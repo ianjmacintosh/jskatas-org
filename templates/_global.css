@@ -1,0 +1,281 @@
+@import "./_vars.css";
+@import "./_reset.css";
+
+body {
+  font-family: monospace;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+  margin: var(--spacing-small);
+  color: var(--color-foreground-main);
+  background: var(--color-background-main);
+}
+@media screen and (min-width: 60rem) {
+  body {
+    margin: var(--spacing-medium);
+  }
+}
+@media screen and (min-width: 90rem) {
+  body {
+    margin: var(--spacing-larger);
+  }
+}
+@media screen and (max-width: 60rem) {
+  * {
+    line-break: loose;
+  }
+  h1, h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {
+    line-break: strict;
+  }
+}
+body > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+blockquote {
+  box-shadow: 0 0 10px lightgrey;
+  padding: var(--spacing-big);
+  margin-bottom: var(--spacing-big);
+}
+  blockquote :last-child {
+    margin-bottom: 0;
+  }
+
+a {
+  color: var(--color-foreground-main);
+  text-decoration-color: var(--color-foreground-highlight);
+  text-decoration-thickness: 2px;
+}
+  a:hover {
+    color: inherit;
+    text-decoration-style: dashed;
+  }
+
+/*   formatting code blocks   */
+pre {
+  padding: var(--spacing-big);
+  margin-bottom: var(--spacing-big);
+  overflow: auto; /* make the code scrollable if the width is too narrow */
+  background-color: var(--color-highlight-lighter);
+}
+p code, li code {
+  background-color: var(--color-foreground-highlight-3rd)
+}
+/*code, pre {*/
+/*  font-size: 1.1em; !* Use `em` to make all <code> relative to the element that it contains, e.g. an H1. *!*/
+/*}*/
+
+p,
+:not(li) > ul,
+:not(li) > ol { /* The `:not(li) > ` prefix prevents nested lists to have a margin on the sub-levels */
+  margin-bottom: var(--spacing-big);
+  text-align: justify;
+}
+ul, ol {
+  margin-left: var(--spacing-larger);
+}
+
+
+
+h1, h2, h3, h4, h5, h6,
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a
+{
+  color: var(--color-foreground-highlight);
+  margin-bottom: var(--spacing-small);
+}
+  h1 code, h2 code, h3 code, h4 code, h5 code {
+    background-color: var(--color-foreground-highlight-3rd);
+  }
+h1 {
+  font-size: 2rem;
+  margin: var(--spacing-larger) 0;
+}
+
+@media screen and (max-width: 60rem) {
+  h1, h2, h3, h4, h5, h6 {
+    text-align: center;
+  }
+}
+
+body > header a {
+  text-decoration: none;
+}
+body > header a:hover {
+  color: var(--color-foreground-highlight)
+}
+
+/*   styling images    */
+img.sizeup-onhover-image {
+  transition: 0.2s linear;
+  transition-delay: 0.5s;
+}
+  img.sizeup-onhover-image:hover {
+    box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.2);
+  }
+  img.sizeup-onhover-image.scale2:hover {
+    transform: scale(2);
+  }
+  img.sizeup-onhover-image.scale4:hover {
+    transform: scale(4);
+  }
+  img.sizeup-onhover-image.origin-left-top:hover {
+    transform-origin: left top;
+  }
+  img.sizeup-onhover-image.origin-left-center:hover {
+    transform-origin: left center;
+  }
+  img.sizeup-onhover-image.origin-right-top:hover {
+    transform-origin: right top;
+  }
+@media screen and (max-width: 60rem) {
+  img {
+    max-width: 90%;
+  }
+}
+
+figure {
+  margin-bottom: var(--spacing-big);
+  margin-right: var(--spacing-big);
+  padding: var(--spacing-big);
+  border: 1px solid var(--color-foreground-highlight-3rd);
+  display: inline-block;
+}
+  figure.float-right {
+    float: right;
+  }
+@media screen and (max-width: 60rem) {
+  figure.float-right {
+    float: none;
+  }
+}
+figcaption {
+  font-style: italic;
+}
+
+td {
+  padding: 0.5rem;
+  background-color: lightgrey;
+}
+
+.metadata {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-small);
+}
+
+footer {
+  padding: var(--spacing-larger);
+  margin-top: var(--spacing-larger);
+  border-top: 1px solid var(--color-foreground-highlight-3rd);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+  footer div {
+    text-align: center;
+    margin-top: var(--spacing-larger);
+  }
+  footer ul {
+    margin: 0;
+    padding: 0;
+    display: block;
+  }
+  footer li {
+    list-style: none;
+    display: inline;
+    margin: var(--spacing-small);
+  }
+
+kbd {
+  border-radius: 3px;
+  border: 1px solid #b4b4b4;
+  padding: 0.1rem var(--spacing-small);
+  white-space: nowrap;
+}
+
+/*   twitter styling    */
+
+blockquote.twitter-tweet {
+  font-weight: bold;
+  display: inline-block;
+  box-shadow: 0 0 10px lightgrey;
+}
+  blockquote.twitter-tweet p {
+    font-weight: normal;
+  }
+  blockquote.twitter-tweet a {
+    font-weight: normal;
+  }
+  blockquote.twitter-tweet a:hover,
+  blockquote.twitter-tweet a:focus {
+    text-decoration: underline;
+  }
+
+.box-main-content,
+.box-sidebar {
+  box-shadow: none;
+  padding: var(--spacing-medium);
+  margin: var(--spacing-small);
+  overflow: hidden;
+}
+.box-sidebar {
+  background-image: linear-gradient(121deg, var(--color-background-main) 50%, var(--color-foreground-highlight-3rd));
+  flex: 0 0 10rem;
+  display: none;
+}
+  @media screen and (min-width: 60rem) {
+    .box-main-content,
+    .box-sidebar {
+      box-shadow: 0px 0px 30px 8px var(--color-foreground-highlight-3rd);
+      margin: var(--spacing-larger) var(--spacing-medium);
+      padding: var(--spacing-larger);
+    }
+  }
+  @media screen and (min-width: 90rem) {
+    .box-main-content,
+    .box-sidebar {
+      box-shadow: 0px 0px 40px 10px var(--color-foreground-highlight-3rd);
+      margin: var(--spacing-larger);
+    }
+    .box-sidebar:last-child {
+      display: flex; /* Replace display:none */
+    }
+  }
+
+.box-sidebar:last-child { /* The sidebar right of main. */
+  flex-direction: column;
+}
+
+main {
+  flex: 0 1 var(--readable-max-width);
+  /*min-width: 60%; !* Make sure this column gets at least a major amount of the available width! *!*/
+
+  /* Needed for the pre's overflow:auto to work and make the code boxes scrollable when they are too wide.
+    learned it at https://stackoverflow.com/questions/36247140/why-dont-flex-items-shrink-past-content-size */
+  min-width: 0;
+}
+  main > h1 {
+    text-align: center;
+    margin-top: 0;
+  }
+
+  @media screen and (max-width: 60rem) {
+    main {
+      box-shadow: none;
+      padding: var(--spacing-medium);
+    }
+  }
+
+.box-sidebar a.link-as-button {
+  display: inline-block;
+  background: var(--color-foreground-highlight);
+  color: var(--color-foreground-inverse);
+  text-decoration: none;
+  padding: var(--spacing-medium);
+  border-radius: var(--distance-small);
+}
+.box-sidebar a.link-as-button:hover {
+  background-color: var(--color-foreground-highlight-2nd);
+  transition: background-color 0.5s;
+  text-decoration: underline;
+}
