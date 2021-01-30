@@ -25,32 +25,39 @@
 {% block body %}
   {{ parts.sitename(site) }}
   <div>
-    {{ parts.primaryNavigation(navigationItems) }}
-    <main class="box-main-content">
+    <div class="box-sidebar">
+      <h2>Breadcrumb</h2>
+      <ul>
+        <li><a href="">ES1</a> &raquo;
+        <li><a href="">Global API</a> &raquo;
+        <li><code>parseInt()</code>
+      </ul>
+
+      <h2>Requires Knowledge From</h2>
+      No other kata is recommended to have done before doing this one.
+      You can basically start learning JS from here ;).
+    </div>
+    <main>
       {% block main %}{% endblock %}
     </main>
     <div class="box-sidebar">
-      <h3>Latest Katas</h3>
-      <p>
-        The <b>String API</b>
-        has received a new kata
-        <code>string.trimStart()</code>
-        released November 28th, 2020.
-      </p>
-      <p style="text-align: center">
-        <a href="https://jskatas.org/#bundle-es10-katas" target="_blank" class="link-as-button">Open Kata</a>
-      </p>
+      <h2>Recommended next katas</h2>
+      <ul style="margin: 1rem">
+        <li><a href="">parseInt in depth</a>
+      </ul>
 
-      <h3>Did You Know?</h3>
-      <p>
-        <code>Number.isInteger()</code>
-        was introduced with ES6 in 2015,
-        it can be used to determine if a value is an integer.
-        <code>Number.isInteger(0) === true</code>
-      </p>
-      <p style="text-align: center">
-        <a href="https://jskatas.org/#bundle-es1-katas" target="_blank" class="link-as-button">Open Kata</a>
-      </p>
+      <h2>Created</h2>
+      <p>6th October 2019</p>
+
+      <h2>Difficulty</h2>
+      <p>Beginner</p>
+
+      <h2>Stats</h2>
+      <ul>
+        <li>12 tests</li>
+        <li>2 test groups</li>
+      </ul>
+
     </div>
   </div>
 

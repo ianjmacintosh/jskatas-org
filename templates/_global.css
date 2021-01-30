@@ -237,12 +237,12 @@ blockquote.twitter-tweet {
       box-shadow: 0px 0px 40px 10px var(--color-foreground-highlight-3rd);
       margin: var(--spacing-larger);
     }
-    .box-sidebar:last-child {
+    .box-sidebar {
       display: flex; /* Replace display:none */
     }
   }
 
-.box-sidebar:last-child { /* The sidebar right of main. */
+.box-sidebar { /* The sidebar right of main. */
   flex-direction: column;
 }
 
