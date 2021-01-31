@@ -19,8 +19,18 @@
     {% for link in kataData.metadata.links %}
       <p>
         <a href="{{ link.url }}">{{ link.comment }}</a>
+        <br />
+        tags: ...
       </p>
     {% endfor %}
+
+    <p>
+      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+        Building the parseInt() Katas
+      </a>
+      <br/>
+      tags: article
+    </p>
   </div>
 
 {% endblock %}
