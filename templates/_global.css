@@ -119,7 +119,6 @@ nav.breadcrumb {
 }
   nav.breadcrumb li {
     display: inline-block;
-    margin-left: var(--spacing-medium);
   }
   nav.breadcrumb li:first-child {
     margin-left: 0;

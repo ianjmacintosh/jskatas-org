@@ -16,9 +16,6 @@
   <meta property="og:site_name" content="{{ site.title }} - {{ site.subtitle }}">
 {% endblock %}
 
-{% block moreHtmlElements %}
-  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
-{% endblock %}
 {% block head %}{% endblock %}
 
 {% import "_parts.html" as parts %}
@@ -31,15 +28,17 @@
       </span>
     </a>
     {{ parts.primaryNavigation(navigationItems) }}
-
   </header>
 
   <nav class="breadcrumb">
-    <ul>
-      <li><a href="">ES1</a> &raquo;
-      <li><a href="">Global API</a> &raquo;
-      <li><code>parseInt()</code>
-    </ul>
+    {% if breadCrumbs | length > 0 %}
+      <ul>
+        {% for item in breadCrumbs.slice(0, -1) %}
+          <li><a href="{{ item.url }}">{{ item.title }}</a> &raquo;</li>
+        {% endfor %}
+        <li>{{ (breadCrumbs | last).title | safe }}</li>
+      </ul>
+    {% endif %}
   </nav>
 
   <h1>Global API: <code>parseInt()</code></h1>
@@ -52,7 +51,7 @@
       {% block main %}{% endblock %}
     </main>
     <aside class="box-sidebar">
-      <a class="link-as-button">Open the Kata</a>
+      <a class="link-as-button" href="{{ kataData.url }}" target="_blank">Open the Kata</a>
       <br/>
       <br/>
 

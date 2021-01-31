@@ -18,15 +18,20 @@ const defaultRenderParams = {
   },
 };
 
+const breadCrumbs = [
+  {title: 'ES1', url: '/katas/es1/'},
+  {title: 'Global Object API', url: '/katas/es1/global-object-api/'},
+  {title: '<code>parseInt()</code>'},
+];
 const kataData = {
-
+  url: 'https://tddbin.com/#?kata=es1/language/global-api/parseInt',
 };
 
 const generateKataPage = async () => {
   const destDir = path.join(OUTPUT_DIRECTORY, 'es1/language/global-object-api/parseint');
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
-  const renderedFile = renderTemplate('kata.html', {...defaultRenderParams, kataData});
+  const renderedFile = renderTemplate('kata.html', {...defaultRenderParams, kataData, breadCrumbs});
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
