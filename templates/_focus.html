@@ -41,9 +41,9 @@
     {% endif %}
   </nav>
 
-  <h1>Global API: <code>parseInt()</code></h1>
+  <h1>{{ page.headlineAsHtml | safe }}</h1>
   <p>
-    <code>parseInt()</code> parses a string and returns an integer.
+    {{ page.abstractAsHtml | safe }}
   </p>
 
   <div>

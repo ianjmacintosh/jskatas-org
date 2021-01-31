@@ -63,8 +63,7 @@ const runAndTimeIt = async (label, fn) => {
 }
 
 const loadKataPages = async sourceFiles => {
-  const posts = (await loadManyBlogPosts()(sourceFiles));
-  return posts;
+  return (await loadManyBlogPosts()(sourceFiles));
 }
 
 (async() => {
