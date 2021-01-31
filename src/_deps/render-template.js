@@ -1,6 +1,5 @@
 import nunjucks from "nunjucks";
 import {TEMPLATES_DIRECTORY} from "../config.js";
-import {toReadableDate, toReadableYearAndMonth, toWeekday} from "../_shared/date.js";
 
 const nunjucksOptions = {
   autoescape: true,
@@ -10,9 +9,6 @@ const nunjucksOptions = {
 };
 
 const nunjucksEnv = new nunjucks.Environment(new nunjucks.FileSystemLoader(TEMPLATES_DIRECTORY), nunjucksOptions);
-nunjucksEnv.addFilter('toReadableDate', toReadableDate);
-nunjucksEnv.addFilter('toReadableYearAndMonth', toReadableYearAndMonth);
-nunjucksEnv.addFilter('toWeekday', toWeekday);
 
 /**
  * @param templateFilename {string}
