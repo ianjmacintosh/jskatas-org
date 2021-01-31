@@ -23,20 +23,33 @@
 
 {% import "_parts.html" as parts %}
 {% block body %}
-  {{ parts.sitename(site) }}
-  <div>
-    <div class="box-sidebar">
-      <h2>Breadcrumb</h2>
-      <ul>
-        <li><a href="">ES1</a> &raquo;
-        <li><a href="">Global API</a> &raquo;
-        <li><code>parseInt()</code>
-      </ul>
+  <header>
+    <a class="sitename" href="/">
+      {{ site.title }}
+      <span class="subtitle">
+        {{ site.subtitle }}
+      </span>
+    </a>
+    {{ parts.primaryNavigation(navigationItems) }}
 
+  </header>
+  <h1>Global API: <code>parseInt()</code></h1>
+
+  <nav class="breadcrumb">
+    <ul>
+      <li><a href="">ES1</a> &raquo;
+      <li><a href="">Global API</a> &raquo;
+      <li><code>parseInt()</code>
+    </ul>
+  </nav>
+
+
+  <div>
+    <aside class="box-sidebar">
       <h2>Requires Knowledge From</h2>
       No other kata is recommended to have done before doing this one.
       You can basically start learning JS from here ;).
-    </div>
+    </aside>
     <main>
       {% block main %}{% endblock %}
     </main>

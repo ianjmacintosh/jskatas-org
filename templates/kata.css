@@ -1,2 +1,6 @@
 @import "./_global.css";
-@import "./_nav.css";
+@import "./_header.css";
+
+h1 {
+  text-align: center;
+}

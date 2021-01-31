@@ -105,6 +105,17 @@ body > header a:hover {
   color: var(--color-foreground-highlight)
 }
 
+nav.breadcrumb {
+  display: flex;
+}
+  nav.breadcrumb li {
+    display: inline-block;
+    margin-left: var(--spacing-medium);
+  }
+  nav.breadcrumb li:first-child {
+    margin-left: 0;
+  }
+
 /*   styling images    */
 img.sizeup-onhover-image {
   transition: 0.2s linear;

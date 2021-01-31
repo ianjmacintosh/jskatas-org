@@ -7,19 +7,11 @@
 {% endmacro %}
 
 {% macro primaryNavigation(navigationItems) %}
-  <nav class="primary box-sidebar">
+  <nav class="primary">
     {{ _itemsAsListOfLinks(navigationItems) }}
   </nav>
 {% endmacro %}
 
-{% macro sitename(site, navigationItems) %}
-  <header class="sitename">
-    <a href="/">{{ site.title }}</a>
-    <p class="subtitle">
-      {{ site.subtitle }}
-    </p>
-  </header>
-{% endmacro %}
 
 {% macro pageFooter(navigationItems) %}
   <footer>

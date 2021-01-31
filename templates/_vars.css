@@ -5,6 +5,11 @@
   --layout-box-distance: 4rem;
 
   --font-family-main: monospace;
+  --font-size-smaller: 0.6rem;
+  --font-size-small: 0.75rem;
+  --font-size-medium: 1rem;
+  --font-size-large: 1.5rem;
+  --font-size-larger: 2rem;
 
   --border-radius-small: var(--distance-small); /* Does this kinda think work? */
 

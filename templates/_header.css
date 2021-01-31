@@ -1,13 +1,49 @@
-header.sitename {
-  margin-bottom: var(--layout-box-distance);
+header {
+  display: none;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+
+  /*
+     The negative margin, is basically just removing the body's margin
+     so we can place the entire <header> at the very top and give it a different bgcolor.
+     1) It prevents to wrap all the page in a div just to do that
+     2) (Hopefully) makes the entire HTML simpler
+     3) Downside: It MUST stay in sync with the body's margin.
+     Better ideas welcome ;).
+  */
+  margin: calc(-1 * var(--spacing-small));
+  margin-bottom: var(--spacing-small);
+  padding: var(--spacing-small);
+  background-color: var(--color-background-inverse);
 }
-header.sitename, header.sitename * {
-  text-align: center;
-}
-  header.sitename a {
-    font-size: 2rem;
+  @media screen and (min-width: 60rem) {
+    header {
+      display: flex;
+      margin: calc(-1 * var(--spacing-medium));
+      margin-bottom: var(--spacing-medium);
+      padding: var(--spacing-medium);
+    }
   }
-  header.sitename .subtitle {
+  @media screen and (min-width: 90rem) {
+    header {
+      margin: calc(-1 * var(--spacing-larger));
+      margin-bottom: var(--spacing-larger);
+      padding: var(--spacing-small) var(--spacing-larger);
+    }
+  }
+
+  header * {
+    color: var(--color-foreground-inverse);
+  }
+  header a.sitename {
+    display: inline-block;
+    text-align: center;
+    font-size: var(--font-size-larger);
+  }
+  header .sitename .subtitle {
+    display: block;
+    font-size: var(--font-size-small);
     white-space: nowrap;
   }
   @media screen and (max-width: 60rem) {
@@ -17,7 +53,6 @@ header.sitename, header.sitename * {
       flex: 1;
     }
   }
-
 
 nav.primary a,
 nav.secondary a {
@@ -34,9 +69,10 @@ nav.primary {
   display: none;
 }
   nav.primary li * {
-    color: var(--color-foreground-highlight);
-    font-size: 1.5rem;
+    color: var(--color-foreground-highlight-3rd);
+    font-size: var(--font-size-large);
     font-weight: bold;
+    padding: var(--spacing-large);
   }
   nav.primary ul {
     list-style-type: none;
@@ -45,20 +81,23 @@ nav.primary {
     margin: 0;
   }
   nav.primary li {
+    display: inline;
     margin-bottom: var(--spacing-medium);
   }
   @media screen and (min-width: 60rem) {
     nav.primary {
-      display: flex;
+      display: inline-block;
     }
   }
 
 
 nav.secondary {
   position: fixed;
-  right: 0;
-  bottom: 0;
+  left: 0;
+  top: 0;
   margin: 0;
+  bottom: auto;
+  right: auto;
   padding: var(--spacing-big);
   background-color: var(--color-foreground-highlight-2nd);
 }
@@ -95,12 +134,11 @@ nav.secondary {
     font-size: 1.5rem;
   }
 
-  @media screen and (max-width: 60rem) {
+  @media screen and (min-width: 60rem) {
     nav.secondary {
-      left: 0;
-      top: 0;
-      margin: 0;
-      bottom: auto;
-      right: auto;
+      left: auto;
+      top: auto;
+      right: 0;
+      bottom: 0;
     }
   }
