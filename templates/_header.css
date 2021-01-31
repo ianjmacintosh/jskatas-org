@@ -75,10 +75,8 @@ nav.primary {
     padding: var(--spacing-large);
   }
   nav.primary ul {
-    list-style-type: none;
-  }
-  nav.primary ul {
     margin: 0;
+    list-style-type: none;
   }
   nav.primary li {
     display: inline;

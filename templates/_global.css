@@ -67,8 +67,8 @@ p code, li code {
 /*}*/
 
 p,
-:not(li) > ul,
-:not(li) > ol { /* The `:not(li) > ` prefix prevents nested lists to have a margin on the sub-levels */
+article :not(li) > ul,
+article :not(li) > ol { /* The `:not(li) > ` prefix prevents nested lists to have a margin on the sub-levels */
   margin-bottom: var(--spacing-big);
   text-align: justify;
 }
@@ -114,6 +114,11 @@ nav.breadcrumb {
   }
   nav.breadcrumb li:first-child {
     margin-left: 0;
+  }
+  @media screen and (min-width: 60rem) {
+    nav.breadcrumb {
+      margin: var(--spacing-medium);
+    }
   }
 
 /*   styling images    */
