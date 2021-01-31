@@ -1,8 +1,10 @@
 import * as path from 'path';
 import marked from 'marked';
 import * as fs from 'fs';
-import {CONTENT_DIRECTORY, BLOG_POSTS_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
+import {CONTENT_DIRECTORY, KATAS_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
+import {loadManyBlogPosts} from "./blog-post/load-blog-post.js";
+import {loadManyBlogPostSourceFiles} from "./blog-post/load-blog-post-source-file.js";
 
 const navigationItems = [
   {path: '/', name: 'Home'},
@@ -27,11 +29,12 @@ const kataData = {
   url: 'https://tddbin.com/#?kata=es1/language/global-api/parseInt',
 };
 
-const generateKataPage = async () => {
+const generateKataPage = async (page) => {
   const destDir = path.join(OUTPUT_DIRECTORY, 'es1/language/global-object-api/parseint');
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
-  const renderedFile = renderTemplate('kata.html', {...defaultRenderParams, kataData, breadCrumbs});
+  const data = {...defaultRenderParams, kataData, breadCrumbs, page};
+  const renderedFile = renderTemplate('kata.html', data);
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
@@ -59,7 +62,15 @@ const runAndTimeIt = async (label, fn) => {
   console.timeEnd(paddedLabel);
 }
 
+const loadKataPages = async sourceFiles => {
+  const posts = (await loadManyBlogPosts()(sourceFiles));
+  return posts;
+}
+
 (async() => {
+  const sourceFiles = await loadManyBlogPostSourceFiles()(KATAS_DIRECTORY);
+  const kataPages = await loadKataPages(sourceFiles);
+
   console.time('Overall');
   console.log('Preparing data\n========');
 
@@ -67,7 +78,7 @@ const runAndTimeIt = async (label, fn) => {
 
   await runAndTimeIt('About pages', () => generateAboutPages());
 
-  await runAndTimeIt('Kata page', () => generateKataPage());
+  await runAndTimeIt('Kata page', () => generateKataPage(kataPages[0]));
 
   console.log('-----');
   console.timeEnd('Overall');

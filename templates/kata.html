@@ -5,42 +5,13 @@
 {% block pageTitlePrefix %}Global Object API / parseInt{% endblock %}
 
 {% block head %}
-<link rel="stylesheet" href="/kata.css" type="text/css">
+  <link rel="stylesheet" href="/kata.css" type="text/css">
 {% endblock %}
 
 {% block main %}
 
 <div class="box-main-content">
-<h2>Description</h2>
-
-<h3>Summary</h3>
-<p>
-`parseInt()` parses a string and returns an integer.
-</p>
-
-<p>
-      it is a global function
-</p>
-
-<h3>WHEN given a numeric string</h3>
-<ul>
-  <li>THEN converts it to an integer
-  <li>AND a radix=16 THEN converts to an integer applying the radix (like hexadecimal)
-  <li>AND a radix=9 THEN converts to an integer applying the radix
-  <li>AND a radix=0 THEN converts to an integer assuming radix=10
-  <li>AND the string starts with `0x` THEN converts to an integer assuming radix=16
-  <li>AND the string starts with `0X` THEN converts to an integer assuming radix=16
-</ul>
-
-<h3>WHEN given a NOT-numeric string (it will be tried to be converted to a string)</h3>
-  <ul>
-    <li>a string starting with numbers THEN converts containing the leading numbers only
-    <li>a string starting with `-F` (a hexadecimal number) AND radix=16 THEN returns -15
-    <li>a string, a word made of letters only THEN returns `NaN` (not a number)
-    <li>an empty object literal THEN returns `NaN`
-    <li>an empty array THEN returns `NaN`
-    <li>an array with `[123,456]` THEN converts it to a string and then to an integer
-  </ul>
+  {{ page.bodyAsHtml | safe }}
 </div>
 
 
