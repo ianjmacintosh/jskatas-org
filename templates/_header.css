@@ -29,7 +29,7 @@ header {
     header {
       margin: calc(-1 * var(--spacing-larger));
       margin-bottom: var(--spacing-larger);
-      padding: var(--spacing-small) var(--spacing-larger);
+      padding: var(--spacing-medium) var(--spacing-larger);
     }
   }
 
@@ -40,10 +40,12 @@ header {
     display: inline-block;
     text-align: center;
     font-size: var(--font-size-larger);
+    font-weight: bold;
   }
   header .sitename .subtitle {
     display: block;
     font-size: var(--font-size-small);
+    font-weight: normal;
     white-space: nowrap;
   }
   @media screen and (max-width: 60rem) {

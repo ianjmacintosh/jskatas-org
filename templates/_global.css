@@ -284,14 +284,19 @@ main {
 
 .box-sidebar a.link-as-button {
   display: inline-block;
-  background: var(--color-foreground-highlight);
+  text-align: center;
+  font-weight: bold;
+  background: var(--color-foreground-highlight-2nd);
   color: var(--color-foreground-inverse);
   text-decoration: none;
   padding: var(--spacing-medium);
   border-radius: var(--distance-small);
+  border: 1px solid var(--color-foreground-highlight);
 }
 .box-sidebar a.link-as-button:hover {
-  background-color: var(--color-foreground-highlight-2nd);
+  cursor: pointer;
+  background-color: var(--color-foreground-highlight);
   transition: background-color 0.5s;
   text-decoration: underline;
+  box-shadow: 0px 0px 20px 5px var(--color-foreground-highlight-3rd);
 }

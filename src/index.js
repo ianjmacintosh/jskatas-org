@@ -6,12 +6,13 @@ import {renderTemplate} from './_deps/render-template.js';
 
 const navigationItems = [
   {path: '/', name: 'Home'},
+  {path: '/katas', name: 'Katas'},
   {path: '/about', name: 'About'},
 ];
 const defaultRenderParams = {
   navigationItems,
   site: {
-    title: 'JSKatas',
+    title: 'JSKatas.org',
     subtitle: 'Continuously Learn JavaScript. Your Way.',
     domain: 'jskatas.org',
   },
