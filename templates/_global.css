@@ -29,9 +29,18 @@ body {
 }
 body > div {
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
+  flex-direction: column;
 }
+  @media screen and (min-width: 90rem) {
+    body > div {
+      flex-direction: row;
+      justify-content: space-around;
+    }
+    body > div > .box-sidebar:first-of-type {
+      /* Render the first `.box-sidebar` as the left column. */
+      order: -1;
+    }
+  }
 
 blockquote {
   box-shadow: 0 0 10px lightgrey;
@@ -237,7 +246,6 @@ blockquote.twitter-tweet {
 .box-sidebar {
   background-image: linear-gradient(121deg, var(--color-background-main) 50%, var(--color-foreground-highlight-3rd));
   flex: 0 0 10rem;
-  display: none;
 }
   @media screen and (min-width: 60rem) {
     .box-main-content,
