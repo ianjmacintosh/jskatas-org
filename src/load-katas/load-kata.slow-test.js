@@ -19,7 +19,7 @@ const testsToList = (tests) => {
 };
 
 const loadAndConvert = async () => {
-  const fileName = path.join(TEST_CONTENT_DIRECTORY, 'kata.test.js')
+  const fileName = path.join(TEST_CONTENT_DIRECTORY, 'big-complex-kata.test.js')
   const text = await extractTextFromFile(fileName);
   return [
     `# ${text.suites[0].name}`,
