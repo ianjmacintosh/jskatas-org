@@ -6,6 +6,7 @@ const suiteToParagraph = (suite, headingLevel) => {
     `${headingPrefix} ${suite.name}`,
     ...testsToList(suite.tests),
     '\n',
+    ...suite.suites.flatMap(suite => suiteToParagraph(suite, headingLevel + 1)),
   ];
 };
 
@@ -15,12 +16,11 @@ const testsToList = (tests) => {
 
 export const testFileToMarkdown = async (fileName) => {
   const text = await extractTextFromFile(fileName);
+  const suites = text.suites[0].suites;
   return [
     `# ${text.suites[0].name}`,
     `${text.suites[0].tests[0].name}`,
     '',
-    ...suiteToParagraph(text.suites[0].suites[0], 2),
-    ...suiteToParagraph(text.suites[0].suites[0].suites[0], 3),
-    ...suiteToParagraph(text.suites[0].suites[1], 2),
+    ...suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ].join('\n') + '\n';
 };
