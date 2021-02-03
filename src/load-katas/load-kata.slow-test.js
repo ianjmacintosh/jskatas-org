@@ -6,6 +6,16 @@ import {extractTextFromFile} from 'test-stitcher';
 import path from 'path';
 import {TEST_CONTENT_DIRECTORY} from "../config.js";
 
+const suiteToParagraph = (suite, headingLevel) => {
+  return [
+    `## ${suite.name}`,
+    ...testsToList(suite.tests),
+  ];
+};
+const testsToList = (tests) => {
+  return tests.map(test => `* ${test.name}`);
+};
+
 const loadAndConvert = async () => {
   const fileName = path.join(TEST_CONTENT_DIRECTORY, 'kata.test.js')
   const text = await extractTextFromFile(fileName);
@@ -13,9 +23,7 @@ const loadAndConvert = async () => {
     `# ${text.suites[0].name}`,
     `${text.suites[0].tests[0].name}`,
     '',
-    `## ${text.suites[0].suites[0].name}`,
-    `* ${text.suites[0].suites[0].tests[0].name}`,
-    `* ${text.suites[0].suites[0].tests[1].name}`,
+    ...suiteToParagraph(text.suites[0].suites[0]),
   ].join('\n') + '\n';
 };
 
