@@ -1,0 +1,38 @@
+import {describe, it} from '../test.js';
+import {assertThat, startsWith, equalTo} from 'hamjest';
+
+import {extractTextFromFile} from 'test-stitcher';
+
+import path from 'path';
+import {TEST_CONTENT_DIRECTORY} from "../config.js";
+
+const loadAndConvert = async () => {
+  const fileName = path.join(TEST_CONTENT_DIRECTORY, 'kata.test.js')
+  const text = await extractTextFromFile(fileName);
+  return [
+    `# ${text.suites[0].name}`,
+    `${text.suites[0].tests[0].name}`,
+    '',
+    `## ${text.suites[0].suites[0].name}`,
+  ].join('\n');
+};
+
+describe('Load tests and convert to markdown', () => {
+  describe('GIVEN loading a file with tests works WHEN loaded+converted', () => {
+    it('THEN the 1st `describe` becomes the H1 on the first line', async () => {
+      const markdown = await loadAndConvert();
+      assertThat(markdown, startsWith('# Example tests\n'))
+    });
+    it('THEN the 1st `it` after `describe` is the 2nd line', async () => {
+      const markdown = await loadAndConvert();
+      const secondLine = markdown.split('\n')[1];
+      assertThat(secondLine, equalTo('tests #1'));
+    });
+
+    it('THEN the 2nd `describe` is the first H2', async () => {
+      const markdown = await loadAndConvert();
+      const secondLine = markdown.split('\n')[3];
+      assertThat(secondLine, equalTo('## test group #1'));
+    });
+  });
+});
