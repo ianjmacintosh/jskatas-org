@@ -11,6 +11,7 @@ const suiteToParagraph = (suite, headingLevel) => {
   return [
     `${headingPrefix} ${suite.name}`,
     ...testsToList(suite.tests),
+    '\n',
   ];
 };
 const testsToList = (tests) => {
@@ -56,11 +57,17 @@ describe('Load tests and convert to markdown', () => {
       const markdown = await loadAndConvert();
       assertThat(markdown, containsString('### test group #1.1'));
     });
-    xit('THEN the first H3 is followed by a list of the tests', async () => {
+    it('THEN the first H3 is followed by a list of the tests', async () => {
       const markdown = await loadAndConvert();
       assertThat(markdown, containsString('* test #4\n'));
       assertThat(markdown, containsString('* test #5\n'));
       assertThat(markdown, containsString('* test #6\n'));
+      assertThat(markdown, containsString('* test #7\n'));
+    });
+
+    it('THEN every paragraph ends with an empty new line', async () => {
+      const markdown = await loadAndConvert();
+      assertThat(markdown, containsString('* test #3\n\n'));
       assertThat(markdown, containsString('* test #7\n\n'));
     });
   });
