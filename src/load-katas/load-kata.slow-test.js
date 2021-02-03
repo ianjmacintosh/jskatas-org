@@ -7,8 +7,9 @@ import path from 'path';
 import {TEST_CONTENT_DIRECTORY} from "../config.js";
 
 const suiteToParagraph = (suite, headingLevel) => {
+  const headingPrefix = Array(headingLevel).fill('#').join('');
   return [
-    `## ${suite.name}`,
+    `${headingPrefix} ${suite.name}`,
     ...testsToList(suite.tests),
   ];
 };
@@ -23,7 +24,7 @@ const loadAndConvert = async () => {
     `# ${text.suites[0].name}`,
     `${text.suites[0].tests[0].name}`,
     '',
-    ...suiteToParagraph(text.suites[0].suites[0]),
+    ...suiteToParagraph(text.suites[0].suites[0], 2),
   ].join('\n') + '\n';
 };
 
