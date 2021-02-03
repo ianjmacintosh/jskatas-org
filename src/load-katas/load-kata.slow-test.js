@@ -1,5 +1,5 @@
 import {describe, it} from '../test.js';
-import {assertThat, startsWith, equalTo} from 'hamjest';
+import {assertThat, startsWith, equalTo, containsString} from 'hamjest';
 
 import {extractTextFromFile} from 'test-stitcher';
 
@@ -14,7 +14,9 @@ const loadAndConvert = async () => {
     `${text.suites[0].tests[0].name}`,
     '',
     `## ${text.suites[0].suites[0].name}`,
-  ].join('\n');
+    `* ${text.suites[0].suites[0].tests[0].name}`,
+    `* ${text.suites[0].suites[0].tests[1].name}`,
+  ].join('\n') + '\n';
 };
 
 describe('Load tests and convert to markdown', () => {
@@ -31,8 +33,13 @@ describe('Load tests and convert to markdown', () => {
 
     it('THEN the 2nd `describe` is the first H2', async () => {
       const markdown = await loadAndConvert();
-      const secondLine = markdown.split('\n')[3];
-      assertThat(secondLine, equalTo('## test group #1'));
+      const firstH2 = markdown.split('\n')[3];
+      assertThat(firstH2, equalTo('## test group #1'));
+    });
+    it('THEN the first H2 is followed by a list of the tests', async () => {
+      const markdown = await loadAndConvert();
+      assertThat(markdown, containsString('* test #2\n'));
+      assertThat(markdown, containsString('* test #3\n'));
     });
   });
 });
