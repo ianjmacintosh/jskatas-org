@@ -9,5 +9,11 @@ describe('Example tests', () => {
     it('test #3', () => {
 
     });
+    describe('test group #1.1', () => {
+      it('test #4', () => {});
+      it('test #5', () => {});
+      it('test #6', () => {});
+      it('test #7', () => {});
+    });
   });
 });
