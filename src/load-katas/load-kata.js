@@ -21,5 +21,6 @@ export const testFileToMarkdown = async (fileName) => {
     '',
     ...suiteToParagraph(text.suites[0].suites[0], 2),
     ...suiteToParagraph(text.suites[0].suites[0].suites[0], 3),
+    ...suiteToParagraph(text.suites[0].suites[1], 2),
   ].join('\n') + '\n';
 };

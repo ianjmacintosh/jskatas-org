@@ -35,6 +35,16 @@ describe('Load tests and convert to markdown', () => {
         assertThat(markdown, containsString('* test #2\n'));
         assertThat(markdown, containsString('* test #3\n'));
       });
+
+      it('THEN the next `describe` on this level renders an H2', async () => {
+        const markdown = await loadAndConvert();
+        assertThat(markdown, containsString('## test group #2'));
+      });
+      it('THEN the first H2 is followed by a list of the tests', async () => {
+        const markdown = await loadAndConvert();
+        assertThat(markdown, containsString('* test #8\n'));
+        assertThat(markdown, containsString('* test #9\n'));
+      });
     });
 
     describe('the H3 on the 2nd level', () => {
