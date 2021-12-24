@@ -288,7 +288,6 @@ blockquote.twitter-tweet {
   text-align: center;
   font-weight: bold;
   background: var(--color-foreground-highlight-2nd);
-  color: var(--color-foreground-inverse);
   text-decoration: none;
   padding: var(--spacing-medium);
   border-radius: var(--distance-small);
