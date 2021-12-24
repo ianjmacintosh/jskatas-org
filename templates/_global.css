@@ -53,11 +53,12 @@ blockquote {
 
 a {
   color: var(--color-foreground-main);
-  text-decoration-color: var(--color-foreground-highlight);
+  text-decoration-color: var(--color-foreground-highlight-3rd);
   text-decoration-thickness: 2px;
 }
   a:hover {
-    color: inherit;
+    color: var(--color-foreground-highlight);
+    text-decoration-color: var(--color-foreground-highlight);
     text-decoration-style: dashed;
   }
 
@@ -75,7 +76,6 @@ p code, li code {
 /*  font-size: 1.1em; !* Use `em` to make all <code> relative to the element that it contains, e.g. an H1. *!*/
 /*}*/
 
-p,
 article :not(li) > ul,
 article :not(li) > ol { /* The `:not(li) > ` prefix prevents nested lists to have a margin on the sub-levels */
   margin-bottom: var(--spacing-big);
