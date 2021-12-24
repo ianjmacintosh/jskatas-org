@@ -34,7 +34,7 @@ body > div {
   @media screen and (min-width: 90rem) {
     body > div {
       flex-direction: row;
-      justify-content: space-around;
+      justify-content: center;
     }
     body > div > .box-sidebar:first-of-type {
       /* Render the first `.box-sidebar` as the left column. */
@@ -253,7 +253,7 @@ blockquote.twitter-tweet {
 .box-sidebar {
   box-shadow: none;
   padding: var(--spacing-medium);
-  margin: var(--spacing-small);
+  margin: var(--spacing-medium);
   overflow: hidden;
 }
 .box-sidebar {
@@ -263,16 +263,15 @@ blockquote.twitter-tweet {
   @media screen and (min-width: 60rem) {
     .box-main-content,
     .box-sidebar {
-      box-shadow: 0px 0px 30px 8px var(--color-foreground-highlight-3rd);
-      margin: var(--spacing-larger) var(--spacing-medium);
       padding: var(--spacing-larger);
+    }
+    .box-sidebar {
+      border: 1px solid var(--color-foreground-highlight-3rd);
     }
   }
   @media screen and (min-width: 90rem) {
     .box-main-content,
     .box-sidebar {
-      box-shadow: 0px 0px 40px 10px var(--color-foreground-highlight-3rd);
-      margin: var(--spacing-larger);
     }
     .box-sidebar {
       display: flex; /* Replace display:none */
