@@ -50,17 +50,18 @@
     <main>
       {% block main %}{% endblock %}
     </main>
-    <aside class="box-sidebar">
-      <a class="link-as-button" href="{{ kataData.url }}" target="_blank">Open the Kata</a>
-      <br/>
-      <br/>
 
-      <h2>Required Knowledge</h2>
-      No other kata is recommended to have done before doing this one.
-      You can basically start learning JS from here ;).
-    </aside>
-    <div>
-      <div class="box-sidebar">
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <a class="link-as-button" href="{{ kataData.url }}" target="_blank">Open the Kata</a>
+        <br/>
+        <br/>
+
+        <h2>Required Knowledge</h2>
+        No other kata is recommended to have done before doing this one.
+        You can basically start learning JS from here ;).
+      </aside>
+      <aside class="box-sidebar">
         <h2>Difficulty</h2>
         <p>Beginner</p>
 
@@ -72,15 +73,17 @@
           <li>12 tests</li>
           <li>2 test groups</li>
         </ul>
-      </div>
-      <div class="box-sidebar">
+      </aside>
+    </aside>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
         <h2>Recommended next katas</h2>
         <ul style="margin: 1rem">
           <li><a href="">parseInt in depth</a>
         </ul>
-      </div>
-
-    </div>
+      </aside>
+    </aside>
   </div>
 
   {{ parts.pageFooter(navigationItems) }}
