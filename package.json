@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "JSKatas - learn js your way",
   "main": "index.js",
+  "type": "module",
   "scripts": {
+    "download:katas": "mkdir -p _katas-cache; cd _katas-cache; wget -x https://katas.tddbin.com/katas/es1/language/global-api/parseInt.js; cd -",
+    "convert:kataToMarkdown": "node scripts/testToMarkdown.js",
     "start": "npm run build && npm run serve",
     "serve": "http-server _output -d -i --port 5004",
     "dev:start": "npm run build --silent && (npm run serve & ./run-on-file-change.sh npm run build --silent)",
@@ -24,7 +27,6 @@
   "author": "Wolfram Kriesing",
   "license": "MIT",
   "devDependencies": {
-    "esm": "^3.2.25",
     "hamjest": "^3.7.1",
     "http-server": "^0.12.3",
     "mocha": "^8.2.1"
