@@ -9,4 +9,13 @@
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
 - [ ] generate all kata pages
-- 
+  - [ ] move the parseint link into the metadata, not hardcoded in the template
+  - [ ] provide all the meta data to render them into the kata page
+      - [ ] get all meta files
+        - [ ] provide the locations of all meta files to be found under a certain root-URL
+        - [ ] download the all into a local cache (so we dont have to redo it every time), invalidate cache just by removing it
+      - [ ] provide all the data objects for the meta data as usable in the katas page
+  - [ ] generate the md files for the kata pages
+      - [ ] get all tests
+      - [ ] generate the md files out of the test
+- [ ] take it live (using codeberg pages?)
