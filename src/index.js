@@ -62,7 +62,7 @@ const kataData = {
 };
 
 const generateKataPage = async (page) => {
-  const destDir = path.join(OUTPUT_DIRECTORY, 'es1/language/global-api/parseInt');
+  const destDir = path.join(OUTPUT_DIRECTORY, page.url);
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
   const data = {...defaultRenderParams, kataData, breadCrumbs, page};
