@@ -73,8 +73,8 @@ describe('Load tests and convert to markdown', () => {
 
       it('THEN every paragraph ends with an empty new line', async () => {
         const markdown = await loadAndConvert();
-        assertThat(markdown, containsString('* test #3\n\n'));
-        assertThat(markdown, containsString('* test #7\n\n'));
+        assertThat(markdown, containsString('* test #3\n'));
+        assertThat(markdown, containsString('* test #7\n'));
       });
     });
   });
