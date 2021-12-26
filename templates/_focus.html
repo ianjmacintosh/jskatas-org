@@ -34,7 +34,11 @@
     {% if breadCrumbs | length > 0 %}
       <ul>
         {% for item in breadCrumbs.slice(0, -1) %}
-          <li><a href="{{ item.url }}">{{ item.title }}</a> &raquo;</li>
+          {% if item.url %}
+            <li><a href="{{ item.url }}">{{ item.title }}</a> &raquo;</li>
+          {% else %}
+            <li>{{ item.title }} &raquo;</li>
+          {% endif %}
         {% endfor %}
         <li>{{ (breadCrumbs | last).title | safe }}</li>
       </ul>

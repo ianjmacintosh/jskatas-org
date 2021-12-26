@@ -22,8 +22,8 @@ const defaultRenderParams = {
 };
 
 const breadCrumbs = [
-  {title: 'ES1', url: '/katas/es1/'},
-  {title: 'Global Object API', url: '/katas/es1/global-api/'},
+  {title: 'ES1'/*, url: '/katas/es1/'*/},
+  {title: 'Global Object API'/*, url: '/katas/es1/global-api/'*/},
   {title: '<code>parseInt()</code>'},
 ];
 const kataData = {
