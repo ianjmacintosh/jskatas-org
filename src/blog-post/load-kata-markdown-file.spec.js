@@ -3,7 +3,7 @@ import {strict as assert} from 'assert';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties} = hamjest;
 
-import {loadManyKataMarkdownFiles} from './load-blog-post-source-file.js';
+import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';
 
 describe('Load kata-markdown files from a directory', () => {
   describe('GIVEN a list of files', () => {

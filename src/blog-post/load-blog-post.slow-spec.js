@@ -1,7 +1,7 @@
 import {describe, it} from '../test.js';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties} = hamjest;
-import {loadManyKataMarkdownFiles} from './load-blog-post-source-file.js';
+import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';
 import {loadManyBlogPosts} from './load-blog-post.js';
 import * as path from 'path';
 import {TEST_CONTENT_DIRECTORY} from '../config.js';
