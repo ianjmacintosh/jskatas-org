@@ -3,8 +3,8 @@ import * as marked from 'marked';
 import * as fs from 'fs';
 import {CONTENT_DIRECTORY, KATAS_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
-import {loadManyBlogPosts} from "./blog-post/load-blog-post.js";
-import {loadManyKataMarkdownFiles} from "./blog-post/load-kata-markdown-file.js";
+import {loadManyKataSites} from "./kata-site/load-kata-site.js";
+import {loadManyKataMarkdownFiles} from "./kata-site/load-kata-markdown-file.js";
 
 const navigationItems = [
   {path: '/', name: 'Home'},
@@ -94,7 +94,7 @@ const runAndTimeIt = async (label, fn) => {
 }
 
 const loadKataPages = async sourceFiles => {
-  return (await loadManyBlogPosts()(sourceFiles));
+  return (await loadManyKataSites()(sourceFiles));
 }
 
 (async() => {

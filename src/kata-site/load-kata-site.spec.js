@@ -2,7 +2,7 @@ import {describe, it} from '../test.js';
 import {strict as assert} from 'assert';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties, instanceOf, everyItem} = hamjest;
-import {loadBlogPost, loadManyBlogPosts} from './load-blog-post.js';
+import {loadKataSite, loadManyKataSites} from './load-kata-site.js';
 import {KataSite} from './KataSite.js';
 import {KataMarkdownFile} from './KataMarkdownFile.js';
 
@@ -13,7 +13,7 @@ describe('Load a blog post, with all data ready to render', () => {
       const {fileContent, markdownFilename} = {...defaults, ...params};
       const sourceFile = KataMarkdownFile.withFilename(markdownFilename);
       const readFile = async () => fileContent;
-      return await loadBlogPost({readFile})(sourceFile);
+      return await loadKataSite({readFile})(sourceFile);
     };
     it('WHEN post ONLY has a headline and a first paragraph THEN provide: url, slug, urlForMonth, dateCreated, markdownFilename, headline and abstract', async () => {
       const post = await loadPost({
@@ -177,7 +177,7 @@ describe('Load a blog post, with all data ready to render', () => {
       KataMarkdownFile.withFilename('2011/11/11-post.md'),
     ];
     const readFile = async () => '# headline\nabstract';
-    const posts = await loadManyBlogPosts({readFile})(manySourceFiles);
+    const posts = await loadManyKataSites({readFile})(manySourceFiles);
     assert.strictEqual(posts.length, 2);
     const expectedAttributes = {headline: 'headline', abstractAsHtml: 'abstract'};
     assertThat(posts, everyItem(instanceOf(KataSite)));

@@ -9,7 +9,7 @@ export type RawKataSite = {
   headlineAsHtml: string;
 };
 
-export type BlogPostMetadata = {
+export type KataSiteMetadata = {
   canonicalUrl: string;
   canonicalHint: string;
   dateCreated: DateString | DateTimeString;
@@ -22,28 +22,28 @@ export type BlogPostMetadata = {
   youtubeId?: string;
 };
 
-export class BlogPost implements Article {
-  private _dateCreated: BlogPostMetadata['dateCreated'];
+export class KataSite implements Article {
+  private _dateCreated: KataSiteMetadata['dateCreated'];
   _rawTags: string[];
   abstract: RawKataSite['abstract'];
   abstractAsHtml: RawKataSite['abstractAsHtml'];
   bodyAsHtml: RawKataSite['bodyAsHtml'];
-  canonicalUrl: BlogPostMetadata['canonicalUrl'];
-  canonicalHint: BlogPostMetadata['canonicalHint'];
-  dateCreated: BlogPostMetadata['dateCreated'];
+  canonicalUrl: KataSiteMetadata['canonicalUrl'];
+  canonicalHint: KataSiteMetadata['canonicalHint'];
+  dateCreated: KataSiteMetadata['dateCreated'];
   hasVideo: boolean;
   headline: string;
   headlineAsHtml: string;
-  isDraft: BlogPostMetadata['isDraft'];
+  isDraft: KataSiteMetadata['isDraft'];
   markdownFilename: Filename;
-  oldUrls:  BlogPostMetadata['oldUrls'];
+  oldUrls:  KataSiteMetadata['oldUrls'];
   tags:  Tag[];
-  previewImageUrl: BlogPostMetadata['previewImage'];
+  previewImageUrl: KataSiteMetadata['previewImage'];
   url: string;
-  vimeoId?: BlogPostMetadata['vimeoId'];
-  videoStartTime?: BlogPostMetadata['videoStartTime'];
-  youtubeId?: BlogPostMetadata['youtubeId'];
+  vimeoId?: KataSiteMetadata['vimeoId'];
+  videoStartTime?: KataSiteMetadata['videoStartTime'];
+  youtubeId?: KataSiteMetadata['youtubeId'];
 
-  static withSourceFile(blogPostSourceFile: KataMarkdownFile, rawBlogPostData: RawKataSite): BlogPost;
-  static withRawData(rawBlogPostData: RawKataSite): BlogPost;
+  static withSourceFile(blogPostSourceFile: KataMarkdownFile, rawBlogPostData: RawKataSite): KataSite;
+  static withRawData(rawBlogPostData: RawKataSite): KataSite;
 }

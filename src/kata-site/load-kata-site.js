@@ -61,12 +61,12 @@ const renderBodyAsHtml = tokens => {
   return tokensToHtml(tokens);
 }
 
-export const loadManyBlogPosts = ({readFile} = prodDeps()) => async manySourceFiles => {
-  const loadPost = loadBlogPost({readFile});
+export const loadManyKataSites = ({readFile} = prodDeps()) => async manySourceFiles => {
+  const loadPost = loadKataSite({readFile});
   return Promise.all(manySourceFiles.map(loadPost));
 };
 
-export const loadBlogPost = ({readFile}) => async (sourceFile) => {
+export const loadKataSite = ({readFile}) => async (sourceFile) => {
   const rawPost = await readFile(sourceFile.filename);
   const tokens = marked.lexer(rawPost);
   const parsedPostData = parseRawPost(tokens);

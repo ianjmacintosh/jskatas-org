@@ -1,7 +1,6 @@
 /**
  * @typedef {import("./parse-metadata").MetadataParseConfig} MetadataParseConfig
- * @typedef {import("../blog-post/BlogPost").BlogPostMetadata} BlogPostMetadata
- * @typedef {import("../load-tidbit/Tidbit").TidbitMetadata} TidbitMetadata
+ * @typedef {import("../kata-site/KataSite").BlogPostMetadata} BlogPostMetadata
  */
 
 /**
@@ -51,7 +50,7 @@ const parseMetadataKey = (lines, keyConfig) => {
 /**
  * @param token {marked.Token}
  * @param configs {MetadataParseConfig[]}
- * @returns {BlogPostMetadata | TidbitMetadata}
+ * @returns {BlogPostMetadata}
  */
 export const parseMetadata = (token, configs) => {
   const lines = token.type === 'paragraph' ? token.text.split('\n') : [];
