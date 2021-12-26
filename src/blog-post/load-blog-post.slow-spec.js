@@ -1,22 +1,23 @@
-import {describe, it} from '../test.js';
+import * as path from 'path';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties} = hamjest;
+
+import {describe, it} from '../test.js';
+import {TEST_CONTENT_DIRECTORY} from '../config.js';
 import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';
 import {loadManyBlogPosts} from './load-blog-post.js';
-import * as path from 'path';
-import {TEST_CONTENT_DIRECTORY} from '../config.js';
 
-const blogPostsDirectory = path.join(TEST_CONTENT_DIRECTORY, 'blog-posts');
+const katasDirectory = path.join(TEST_CONTENT_DIRECTORY, 'katas');
 
-xdescribe('Build posts from real files (tests are slow therefore)', () => {
+describe('Build posts from real files (tests are slow therefore)', () => {
   it('GIVEN one file WHEN loading works THEN return a complete BlogPost object', async () => {
-    const sourceFiles = await loadManyKataMarkdownFiles()(blogPostsDirectory);
-    const posts = await loadManyBlogPosts()(sourceFiles);
+    const kataMarkdownFiles = await loadManyKataMarkdownFiles()(katasDirectory);
+    const posts = await loadManyBlogPosts()(kataMarkdownFiles);
 
-    const expectedAbstract = `Abstract`;
+    const expectedAbstract = `<code>parseInt()</code> parses a string and returns an integer.`;
     assertThat(posts[0], hasProperties({
-      dateCreated: '2000-01-01',
-      headline: 'Simplest Post',
+      dateCreated: '2021-12-26T13:56:42.025Z',
+      headline: 'Global Object API: `parseInt()`',
       abstractAsHtml: expectedAbstract,
     }));
   });
