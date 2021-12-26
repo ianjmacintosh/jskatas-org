@@ -109,7 +109,7 @@ const loadKataPages = async sourceFiles => {
 
   await runAndTimeIt('About pages', () => generateAboutPages());
 
-  await runAndTimeIt('Kata page', () => Promise.all(kataPages.map(generateKataPage)));
+  await runAndTimeIt(`Kata pages (${kataPages.length})`, () => Promise.all(kataPages.map(generateKataPage)));
 
   console.log('-----');
   console.timeEnd('Overall');
