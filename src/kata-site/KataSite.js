@@ -4,25 +4,19 @@
  */
 import {slug} from "../_shared/slug.js";
 
-const dateDirectoryAndFilename = markdownFilename => markdownFilename.match(/\d{4}\/\d{2}\/\d{2}-.*/)[0];
 /**
- * @param {string} s
+ * @param s {string}
  * @return {string}
  */
-const directoryToIsoDate = s => s.split('-')[0].replace(/\//g, '-');
-/**
- * @param {Filename} markdownFilename
- * @return {DateString}
- */
-const dateCreatedFromMarkdownFilename = (markdownFilename) =>
-  directoryToIsoDate(dateDirectoryAndFilename(markdownFilename));
+const trimExtension = (s) => {
+  return s.replace(/.md$/, '');
+}
 /**
  * @param {Filename} markdownFilename
  * @return {RelativeUrl}
  */
 const urlFromMarkdownFilename = (markdownFilename) => {
-  const extensionToReplace = markdownFilename.endsWith('index.md') ? '/index.md' : '.md';
-  return '/blog/' + dateDirectoryAndFilename(markdownFilename).replace(extensionToReplace, '/');
+  return '/katas/' + trimExtension(markdownFilename) + '/';
 };
 /**
  * @param path {RelativeUrl}
@@ -33,8 +27,9 @@ const removeLastPartOfPath = path => path.split('/').slice(0, -2).join('/') + '/
  * @param {Filename} markdownFilename
  * @return {RelativeUrl}
  */
-const urlForMonthFromMarkdownFilename = (markdownFilename) => {
-  return removeLastPartOfPath(urlFromMarkdownFilename(markdownFilename));
+const urlForKataGroupFromMarkdownFilename = (markdownFilename) => {
+  // if there would just be a pipe operator ;)
+  return removeLastPartOfPath(removeLastPartOfPath(urlFromMarkdownFilename(markdownFilename)));
 };
 
 export class KataSite {
@@ -90,19 +85,14 @@ export class KataSite {
     return this.url + this.previewImage;
   }
   get slug() {
-    const trimDay = s => s.substr(3);
-    const trimExtension = s => s.replace(/.md$/, '');
-    if (this.markdownFilename.endsWith('index.md')) {
-      return trimDay(this.markdownFilename.split('/').slice(-2)[0]);
-    }
     const filename = this.markdownFilename.split('/').slice(-1)[0];
-    return trimExtension(trimDay(filename));
+    return trimExtension(filename);
   }
-  get urlForMonth() {
-    return urlForMonthFromMarkdownFilename(this.markdownFilename);
+  get urlForKataGroup() {
+    return urlForKataGroupFromMarkdownFilename(this.markdownFilename);
   }
   get dateCreated() {
-    return this._dateCreated || dateCreatedFromMarkdownFilename(this.markdownFilename);
+    return this._dateCreated;
   }
   set dateCreated(dateCreated) {
     this._dateCreated = dateCreated;
