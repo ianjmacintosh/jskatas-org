@@ -295,9 +295,9 @@ blockquote.twitter-tweet {
 }
 .box-sidebar a.link-as-button:hover {
   cursor: pointer;
+  color: var(--color-foreground-inverse);
   background-color: var(--color-foreground-highlight);
   transition: background-color 0.5s;
-  text-decoration: underline;
   box-shadow: 0px 0px 20px 5px var(--color-foreground-highlight-3rd);
 }
 
