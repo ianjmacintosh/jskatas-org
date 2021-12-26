@@ -16,7 +16,7 @@ describe('Load kata-markdown files from a directory', () => {
     it('WHEN the list is empty THEN no source files are returned', async () => {
       const noFiles = [];
       const manySourceFiles = await loadManyKataMdFiles(noFiles);
-      assert.deepStrictEqual(manySourceFiles, []);
+      assert.deepEqual(manySourceFiles, []);
     });
     it('WHEN one file is given THEN return one KataMarkdownFile', async () => {
       const manySourceFiles = await loadManyKataMdFiles(['es1/global-object/parseint.md']);
