@@ -18,7 +18,7 @@ export const testFileToMarkdown = ({ now = new Date() }) => async (fileName, tit
   const text = await extractTextFromFile(fileName);
   const suites = text.suites[0].suites;
   const lines = [
-    `dateCreated: 2021-01-31 23:23 CET  `,
+    `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
     `# ${title}`,
     `## Summary`,

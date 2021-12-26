@@ -18,10 +18,10 @@ describe('Load tests and convert to markdown', () => {
       assertThat(markdown, containsString('# The title\n'))
     });
 
-    xit('THEN the file starts with `dateCreated` at the top AND and empty line after it', async () => {
+    it('THEN the file starts with `dateCreated` at the top AND and empty line after it', async () => {
       const date = new Date(Date.UTC(2000, 1, 2, 3, 4));
       const markdown = await loadAndConvert({ now: date });
-      assertThat(markdown, startsWith('dateCreated: 2000-01-02 03:04 CET  \n\n'))
+      assertThat(markdown, startsWith('dateCreated: 2000-02-02T03:04:00.000Z  \n\n'))
     });
 
     it('THEN the 1st `describe` becomes the first paragraph und the H2 "Summary"', async () => {
