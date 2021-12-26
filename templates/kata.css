@@ -9,7 +9,11 @@ h1 ~ p {
   text-align: center;
 }
 
+h2:not(:first-of-type) {
+  margin-top: var(--spacing-large);
+}
+
 /* hide the first paragraph in the main content, since this is the abstract, that is already rendered right below the H1 */
-main .box-main-content > p {
+main .box-main-content > p:first-child {
   display: none;
 }

@@ -12,10 +12,11 @@
   - [ ] generate the md files for the kata pages
     - [x] provide a local script to convert test into md file
     - [x] generate the headers for the MD file, the H1 and the tags and attributes above it
+    - [x] remove requirement for strange md-file prefix (which used to be useful for the blog, iirc)
+    - [x] generate the md files for any number of tests (so we can later just loop over it when processing the meta files)
     - [ ] make backticks in kata titles render into the md file (some bash magic prevents this currently :( )
-    - [ ] remove requirement for strange md-file prefix (which used to be useful for the blog, iirc)
     - [ ] provide the H1 for a md file, use the `groupName`+`name` of the kata
-    - [ ] generate the md files for any number of tests (so we can later just loop over it when processing the meta files)
+    - [ ] provide and use the metadata properly on the site
   - [ ] move the parseint link into the metadata, not hardcoded in the template
   - [ ] provide all the meta data to render them into the kata page
       - [ ] get all meta files
