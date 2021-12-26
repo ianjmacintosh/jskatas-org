@@ -21,6 +21,8 @@ export const testFileToMarkdown = ({ now = new Date() }) => async (fileName, tit
     `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
     `# ${title}`,
+    text.suites[0].name,
+    ``,
     `## Summary`,
     `* ${text.suites[0].name}`,
     `* ${text.suites[0].tests[0].name}`,

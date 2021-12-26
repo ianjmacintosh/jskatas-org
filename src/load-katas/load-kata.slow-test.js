@@ -13,15 +13,19 @@ const loadAndConvert = ({ title = '', now = new Date() } = {}) => {
 
 describe('Load tests and convert to markdown', () => {
   describe('WHEN a test file was loaded and converting succeeded', () => {
-    it('THEN the passed `title` becomes the H1', async () => {
-      const markdown = await loadAndConvert({title: 'The title'});
-      assertThat(markdown, containsString('# The title\n'))
-    });
-
     it('THEN the file starts with `dateCreated` at the top AND and empty line after it', async () => {
       const date = new Date(Date.UTC(2000, 1, 2, 3, 4));
       const markdown = await loadAndConvert({ now: date });
       assertThat(markdown, startsWith('dateCreated: 2000-02-02T03:04:00.000Z  \n\n'))
+    });
+
+    it('THEN the passed `title` becomes the H1', async () => {
+      const markdown = await loadAndConvert({title: 'The title'});
+      assertThat(markdown, containsString('# The title\n'))
+    });
+    it('AND right after the H1 the first describe`s content is rendered as the abstract-paragraph', async () => {
+      const markdown = await loadAndConvert({title: 'The title'});
+      assertThat(markdown, containsString('# The title\nThe text in the first describe\n'))
     });
 
     it('THEN the 1st `describe` becomes the first bullet point after the H2 "Summary"', async () => {
