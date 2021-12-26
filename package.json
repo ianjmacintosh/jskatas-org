@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "download:katas": "mkdir -p _katas-cache; cd _katas-cache; wget -x https://katas.tddbin.com/katas/es1/language/global-api/parseInt.js; cd -",
+    "download:katas": "run(){ mkdir -p _katas-cache; cd _katas-cache; wget -x $@; cd -; }; run",
     "convert:kataToMarkdown": "node scripts/testToMarkdown.js",
     "start": "npm run build && npm run serve",
     "serve": "http-server _output -d -i --port 5004",
