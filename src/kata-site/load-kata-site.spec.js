@@ -12,7 +12,7 @@ describe('Load a kata-site, with all data ready to render', () => {
     const loadPost = async (params) => {
       const defaults = {fileContent: '', markdownFilename: 'es1/global/parseInt.md'};
       const {fileContent, markdownFilename} = {...defaults, ...params};
-      const sourceFile = KataMarkdownFile.withFilename(markdownFilename);
+      const sourceFile = KataMarkdownFile.withFilename('', markdownFilename);
       const readFile = async () => fileContent;
       return await loadKataSite({readFile})(sourceFile);
     };
@@ -160,8 +160,8 @@ describe('Load a kata-site, with all data ready to render', () => {
   });
   it('GIVEN many kata markdown files THEN load all the KataSite items', async () => {
     const manySourceFiles = [
-      KataMarkdownFile.withFilename('es1/array/sort.md'),
-      KataMarkdownFile.withFilename('es6/number/isinteger.md'),
+      KataMarkdownFile.withFilename('', 'es1/array/sort.md'),
+      KataMarkdownFile.withFilename('', 'es6/number/isinteger.md'),
     ];
     const readFile = async () => '# headline\nabstract';
     const posts = await loadManyKataSites({readFile})(manySourceFiles);

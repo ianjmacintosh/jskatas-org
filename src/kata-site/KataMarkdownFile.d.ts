@@ -1,4 +1,5 @@
 export class KataMarkdownFile {
   filename: Filename;
-  static withFilename(filename: Filename): KataMarkdownFile;
+  path: Path;
+  static withFilename(path: Path, filename: Filename): KataMarkdownFile;
 }

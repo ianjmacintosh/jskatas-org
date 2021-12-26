@@ -61,9 +61,9 @@ const renderBodyAsHtml = tokens => {
   return tokensToHtml(tokens);
 }
 
-export const loadManyKataSites = ({readFile} = prodDeps()) => async manySourceFiles => {
+export const loadManyKataSites = ({readFile} = prodDeps()) => async manyKataMarkdownFiles => {
   const loadPost = loadKataSite({readFile});
-  return Promise.all(manySourceFiles.map(loadPost));
+  return Promise.all(manyKataMarkdownFiles.map(loadPost));
 };
 
 export const loadKataSite = ({readFile}) => async (sourceFile) => {

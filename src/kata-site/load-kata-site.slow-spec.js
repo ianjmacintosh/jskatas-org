@@ -18,6 +18,7 @@ describe('Build posts from real files (tests are slow therefore)', () => {
     assertThat(posts[0], hasProperties({
       dateCreated: '2021-12-26T13:56:42.025Z',
       headline: 'Global Object API: `parseInt()`',
+      url: '/katas/es1/global-object/parseint/',
       abstractAsHtml: expectedAbstract,
     }));
   });

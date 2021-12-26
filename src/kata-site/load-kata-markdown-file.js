@@ -5,9 +5,9 @@ const prodDeps = () => {
   return {findKataSourceFilenames};
 };
 
-const toSourceFile = (filename) => KataMarkdownFile.withFilename(filename);
+const toSourceFile = (path, filename) => KataMarkdownFile.withFilename(path, filename);
 
-export const loadManyKataMarkdownFiles = ({findKataSourceFilenames} = prodDeps()) => async (dir) => {
-  const files = await findKataSourceFilenames(dir);
-  return files.map(toSourceFile);
+export const loadManyKataMarkdownFiles = ({findKataSourceFilenames} = prodDeps()) => async (path) => {
+  const files = await findKataSourceFilenames(path);
+  return files.map((filename) => toSourceFile(path, filename));
 };

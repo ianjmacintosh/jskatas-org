@@ -41,7 +41,7 @@ export class KataSite {
   static withSourceFile(kataMarkdownFile, rawKataSite) {
     const raw = {
       ...rawKataSite,
-      markdownFilename: kataMarkdownFile.filename, // should this become a KataMarkdownFile instance?
+      markdownFilename: kataMarkdownFile.filename.replace(kataMarkdownFile.path, '').replace(/^\//, ''),
     };
     return KataSite.withRawData(raw);
   }
