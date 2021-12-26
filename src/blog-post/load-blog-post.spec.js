@@ -1,6 +1,7 @@
 import {describe, it} from '../test.js';
 import {strict as assert} from 'assert';
-import {assertThat, hasProperties, instanceOf, everyItem} from 'hamjest';
+import hamjest from 'hamjest';
+const {assertThat, hasProperties, instanceOf, everyItem} = hamjest;
 import {loadBlogPost, loadManyBlogPosts} from './load-blog-post.js';
 import {BlogPost} from './BlogPost.js';
 import {BlogPostSourceFile} from './BlogPostSourceFile.js';

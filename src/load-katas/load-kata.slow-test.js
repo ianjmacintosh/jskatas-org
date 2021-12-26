@@ -1,5 +1,6 @@
 import {describe, it} from '../test.js';
-import {assertThat, startsWith, equalTo, containsString} from 'hamjest';
+import hamjest from 'hamjest';
+const {assertThat, startsWith, equalTo, containsString} = hamjest;
 import {testFileToMarkdown} from './load-kata.js';
 
 import path from 'path';

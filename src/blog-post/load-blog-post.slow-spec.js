@@ -1,5 +1,6 @@
 import {describe, it} from '../test.js';
-import {assertThat, hasProperties} from 'hamjest';
+import hamjest from 'hamjest';
+const {assertThat, hasProperties} = hamjest;
 import {loadManyBlogPostSourceFiles} from './load-blog-post-source-file.js';
 import {loadManyBlogPosts} from './load-blog-post.js';
 import * as path from 'path';
