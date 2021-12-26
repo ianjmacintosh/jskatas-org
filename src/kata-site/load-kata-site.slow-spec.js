@@ -5,14 +5,14 @@ const {assertThat, hasProperties} = hamjest;
 import {describe, it} from '../test.js';
 import {TEST_CONTENT_DIRECTORY} from '../config.js';
 import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';
-import {loadManyBlogPosts} from './load-blog-post.js';
+import {loadManyKataSites} from './load-kata-site.js';
 
 const katasDirectory = path.join(TEST_CONTENT_DIRECTORY, 'katas');
 
 describe('Build posts from real files (tests are slow therefore)', () => {
   it('GIVEN one file WHEN loading works THEN return a complete BlogPost object', async () => {
     const kataMarkdownFiles = await loadManyKataMarkdownFiles()(katasDirectory);
-    const posts = await loadManyBlogPosts()(kataMarkdownFiles);
+    const posts = await loadManyKataSites()(kataMarkdownFiles);
 
     const expectedAbstract = `<code>parseInt()</code> parses a string and returns an integer.`;
     assertThat(posts[0], hasProperties({

@@ -1,6 +1,7 @@
 import * as path from 'path';
 import * as marked from 'marked';
 import * as fs from 'fs';
+
 import {CONTENT_DIRECTORY, KATAS_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
 import {loadManyKataSites} from "./kata-site/load-kata-site.js";

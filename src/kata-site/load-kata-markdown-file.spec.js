@@ -1,7 +1,8 @@
-import {describe, it} from '../test.js';
 import {strict as assert} from 'assert';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties} = hamjest;
+
+import {describe, it} from '../test.js';
 
 import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';
 
