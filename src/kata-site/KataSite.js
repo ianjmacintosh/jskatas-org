@@ -40,18 +40,18 @@ const urlForMonthFromMarkdownFilename = (markdownFilename) => {
 export class KataSite {
   /**
    * @param kataMarkdownFile {KataMarkdownFile}
-   * @param rawBlogPostData {RawBlogPost}
+   * @param rawKataSite {RawKataSite}
    * @return {KataSite}
    */
-  static withSourceFile(kataMarkdownFile, rawBlogPostData) {
+  static withSourceFile(kataMarkdownFile, rawKataSite) {
     const raw = {
-      ...rawBlogPostData,
-      markdownFilename: kataMarkdownFile.filename, // should this become a BlogPostSourceFile instance?
+      ...rawKataSite,
+      markdownFilename: kataMarkdownFile.filename, // should this become a KataMarkdownFile instance?
     };
     return KataSite.withRawData(raw);
   }
   /**
-   * @param raw {RawBlogPost}
+   * @param raw {RawKataSite}
    * @return {KataSite}
    */
   static withRawData(raw) {

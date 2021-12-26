@@ -101,7 +101,6 @@ const loadKataPages = async sourceFiles => {
 (async() => {
   const sourceFiles = await loadManyKataMarkdownFiles()(KATAS_DIRECTORY);
   const kataPages = await loadKataPages(sourceFiles);
-console.log("kataPages= ", kataPages);
 
   console.time('Overall');
   console.log('Preparing data\n========');

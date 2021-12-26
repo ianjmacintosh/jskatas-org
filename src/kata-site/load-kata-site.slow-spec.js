@@ -10,7 +10,7 @@ import {loadManyKataSites} from './load-kata-site.js';
 const katasDirectory = path.join(TEST_CONTENT_DIRECTORY, 'katas');
 
 describe('Build posts from real files (tests are slow therefore)', () => {
-  it('GIVEN one file WHEN loading works THEN return a complete BlogPost object', async () => {
+  it('GIVEN one file WHEN loading works THEN return a complete KataSite object', async () => {
     const kataMarkdownFiles = await loadManyKataMarkdownFiles()(katasDirectory);
     const posts = await loadManyKataSites()(kataMarkdownFiles);
 

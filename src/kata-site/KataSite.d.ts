@@ -44,6 +44,6 @@ export class KataSite implements Article {
   videoStartTime?: KataSiteMetadata['videoStartTime'];
   youtubeId?: KataSiteMetadata['youtubeId'];
 
-  static withSourceFile(blogPostSourceFile: KataMarkdownFile, rawBlogPostData: RawKataSite): KataSite;
-  static withRawData(rawBlogPostData: RawKataSite): KataSite;
+  static withSourceFile(blogPostSourceFile: KataMarkdownFile, rawKataSite: RawKataSite): KataSite;
+  static withRawData(rawKataSite: RawKataSite): KataSite;
 }

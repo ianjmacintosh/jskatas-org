@@ -172,7 +172,7 @@ describe('Load a blog post, with all data ready to render', () => {
       assertThat(post, hasProperties({headlineAsHtml: expectedHtmlHeadline}));
     });
   });
-  it('GIVEN many blog post source files THEN load all the BlogPost items', async () => {
+  it('GIVEN many kata markdown files THEN load all the KataSite items', async () => {
     const manySourceFiles = [
       KataMarkdownFile.withFilename('2018/05/13-post.md'),
       KataMarkdownFile.withFilename('2011/11/11-post.md'),

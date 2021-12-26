@@ -18,7 +18,7 @@ describe('Load kata-markdown files from a directory', () => {
       const manySourceFiles = await loadManyKataMdFiles(noFiles);
       assert.deepStrictEqual(manySourceFiles, []);
     });
-    it('WHEN one file is given THEN return one BlogPostSourceFile', async () => {
+    it('WHEN one file is given THEN return one KataMarkdownFile', async () => {
       const manySourceFiles = await loadManyKataMdFiles(['es1/global-object/parseint.md']);
       assert.strictEqual(manySourceFiles.length, 1);
       // TODO must be SourceFile instance (or not?)!!!
@@ -26,7 +26,7 @@ describe('Load kata-markdown files from a directory', () => {
         filename: 'es1/global-object/parseint.md',
       }));
     });
-    it('WHEN multiple files are given THEN return all BlogPostSourceFiles', async () => {
+    it('WHEN multiple files are given THEN return all KataMarkdownFiles', async () => {
       const files = [
         '/es1/global-object/unary-operators.md',
         '/es6/number-api/isinteger.md',

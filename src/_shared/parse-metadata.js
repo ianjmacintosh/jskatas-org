@@ -1,6 +1,6 @@
 /**
  * @typedef {import("./parse-metadata").MetadataParseConfig} MetadataParseConfig
- * @typedef {import("../kata-site/KataSite").BlogPostMetadata} BlogPostMetadata
+ * @typedef {import("../kata-site/KataSite").KataSiteMetadata} KataSiteMetadata
  */
 
 /**
@@ -50,7 +50,7 @@ const parseMetadataKey = (lines, keyConfig) => {
 /**
  * @param token {marked.Token}
  * @param configs {MetadataParseConfig[]}
- * @returns {BlogPostMetadata}
+ * @returns {KataSiteMetadata}
  */
 export const parseMetadata = (token, configs) => {
   const lines = token.type === 'paragraph' ? token.text.split('\n') : [];
