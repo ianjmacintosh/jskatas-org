@@ -14,10 +14,12 @@ const testsToList = (tests) => {
   return tests.map(test => `* ${test.name}`);
 };
 
-export const testFileToMarkdown = async (fileName, title) => {
+export const testFileToMarkdown = ({ now = new Date() }) => async (fileName, title) => {
   const text = await extractTextFromFile(fileName);
   const suites = text.suites[0].suites;
   const lines = [
+    `dateCreated: 2021-01-31 23:23 CET  `,
+    ``,
     `# ${title}`,
     `## Summary`,
     `${text.suites[0].name}`,

@@ -6,16 +6,22 @@ import {testFileToMarkdown} from './load-kata.js';
 import path from 'path';
 import {TEST_CONTENT_DIRECTORY} from "../config.js";
 
-const loadAndConvert = (title = '') => {
+const loadAndConvert = ({ title = '', now = new Date() } = {}) => {
   const fileName = path.join(TEST_CONTENT_DIRECTORY, 'big-complex-kata.test.js');
-  return testFileToMarkdown(fileName, title);
+  return testFileToMarkdown({ now })(fileName, title);
 };
 
 describe('Load tests and convert to markdown', () => {
   describe('WHEN a test file was loaded and converting succeeded', () => {
     it('THEN the passed `title` becomes the H1', async () => {
-      const markdown = await loadAndConvert('The title');
+      const markdown = await loadAndConvert({title: 'The title'});
       assertThat(markdown, containsString('# The title\n'))
+    });
+
+    xit('THEN the file starts with `dateCreated` at the top AND and empty line after it', async () => {
+      const date = new Date(Date.UTC(2000, 1, 2, 3, 4));
+      const markdown = await loadAndConvert({ now: date });
+      assertThat(markdown, startsWith('dateCreated: 2000-01-02 03:04 CET  \n\n'))
     });
 
     it('THEN the 1st `describe` becomes the first paragraph und the H2 "Summary"', async () => {

@@ -22,3 +22,4 @@
         - [ ] download the all into a local cache (so we dont have to redo it every time), invalidate cache just by removing it
       - [ ] provide all the data objects for the meta data as usable in the katas page
 - [ ] take it live (using codeberg pages?)
+- [ ] add types, strict and relentless (I know that would mean use rescript ... <excuse1>, <excuse2>, ...)
