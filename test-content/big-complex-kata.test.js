@@ -1,4 +1,4 @@
-describe('Example tests', () => {
+describe('The text in the first describe', () => {
   it('tests #1', () => {});
   describe('test group #1', () => {
     it('test #2', () => {});

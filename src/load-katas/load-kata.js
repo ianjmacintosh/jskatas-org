@@ -14,13 +14,16 @@ const testsToList = (tests) => {
   return tests.map(test => `* ${test.name}`);
 };
 
-export const testFileToMarkdown = async (fileName) => {
+export const testFileToMarkdown = async (fileName, title) => {
   const text = await extractTextFromFile(fileName);
   const suites = text.suites[0].suites;
-  return [
-    `# ${text.suites[0].name}`,
+  const lines = [
+    `# ${title}`,
+    `## Summary`,
+    `${text.suites[0].name}`,
     `${text.suites[0].tests[0].name}`,
     '',
     ...suites.flatMap(suite => suiteToParagraph(suite, 2)),
-  ].join('\n') + '\n';
+  ];
+  return lines.join('\n') + '\n';
 };
