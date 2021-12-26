@@ -2,4 +2,5 @@ import {testFileToMarkdown} from '../src/load-katas/load-kata.js';
 import {argv}  from 'process';
 
 const fileName = argv[2];
-console.log(await testFileToMarkdown(fileName));
+const title = argv[3];
+console.log(await testFileToMarkdown()(fileName, title));
