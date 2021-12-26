@@ -47,9 +47,9 @@ describe('Load tests and convert to markdown', () => {
         assertThat(markdown, containsString('## test group #1\n* test #2\n* test #3\n'));
       });
 
-      it('THEN the next `describe` on this level renders an H2', async () => {
+      it('THEN the next `describe` on this level renders an H2 AND an empty line above', async () => {
         const markdown = await loadAndConvert();
-        assertThat(markdown, containsString('## test group #2'));
+        assertThat(markdown, containsString('\n\n## test group #2'));
       });
       it('THEN the first H2 is followed by a list of the tests', async () => {
         const markdown = await loadAndConvert();

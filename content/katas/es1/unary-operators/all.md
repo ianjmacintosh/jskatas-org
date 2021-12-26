@@ -1,4 +1,4 @@
-dateCreated: 2021-12-26T19:27:01.284Z  
+dateCreated: 2021-12-26T23:05:27.622Z  
 
 # Unary Operators: all
 All unary operators
@@ -17,6 +17,7 @@ All unary operators
 * AND it is `typeof` THEN it returns the operand`s type
 * AND it is `++` THEN it increments the operand
 * AND it is a `--` THEN it decrements the operand
+
 ## WHEN the operator is after the operand
 * AND it is `++` THEN the operand is incremented
 * AND it is `--` THEN the operand is decremented
