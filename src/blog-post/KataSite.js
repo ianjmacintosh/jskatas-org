@@ -37,25 +37,25 @@ const urlForMonthFromMarkdownFilename = (markdownFilename) => {
   return removeLastPartOfPath(urlFromMarkdownFilename(markdownFilename));
 };
 
-export class BlogPost {
+export class KataSite {
   /**
-   * @param blogPostSourceFile {BlogPostSourceFile}
+   * @param kataMarkdownFile {KataMarkdownFile}
    * @param rawBlogPostData {RawBlogPost}
-   * @return {BlogPost}
+   * @return {KataSite}
    */
-  static withSourceFile(blogPostSourceFile, rawBlogPostData) {
+  static withSourceFile(kataMarkdownFile, rawBlogPostData) {
     const raw = {
       ...rawBlogPostData,
-      markdownFilename: blogPostSourceFile.filename, // should this become a BlogPostSourceFile instance?
+      markdownFilename: kataMarkdownFile.filename, // should this become a BlogPostSourceFile instance?
     };
-    return BlogPost.withRawData(raw);
+    return KataSite.withRawData(raw);
   }
   /**
    * @param raw {RawBlogPost}
-   * @return {BlogPost}
+   * @return {KataSite}
    */
   static withRawData(raw) {
-    const post = new BlogPost();
+    const post = new KataSite();
     post._rawTags = raw.tags;
     post.abstract = raw.abstract;
     post.abstractAsHtml = raw.abstractAsHtml;

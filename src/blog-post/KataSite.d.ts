@@ -1,6 +1,6 @@
-import {BlogPostSourceFile} from "./BlogPostSourceFile";
+import {KataMarkdownFile} from "./KataMarkdownFile";
 
-export type RawBlogPost = {
+export type RawKataSite = {
   abstract: string;
   abstractAsHtml: string;
   bodyAsHtml: string;
@@ -25,9 +25,9 @@ export type BlogPostMetadata = {
 export class BlogPost implements Article {
   private _dateCreated: BlogPostMetadata['dateCreated'];
   _rawTags: string[];
-  abstract: RawBlogPost['abstract'];
-  abstractAsHtml: RawBlogPost['abstractAsHtml'];
-  bodyAsHtml: RawBlogPost['bodyAsHtml'];
+  abstract: RawKataSite['abstract'];
+  abstractAsHtml: RawKataSite['abstractAsHtml'];
+  bodyAsHtml: RawKataSite['bodyAsHtml'];
   canonicalUrl: BlogPostMetadata['canonicalUrl'];
   canonicalHint: BlogPostMetadata['canonicalHint'];
   dateCreated: BlogPostMetadata['dateCreated'];
@@ -44,6 +44,6 @@ export class BlogPost implements Article {
   videoStartTime?: BlogPostMetadata['videoStartTime'];
   youtubeId?: BlogPostMetadata['youtubeId'];
 
-  static withSourceFile(blogPostSourceFile: BlogPostSourceFile, rawBlogPostData: RawBlogPost): BlogPost;
-  static withRawData(rawBlogPostData: RawBlogPost): BlogPost;
+  static withSourceFile(blogPostSourceFile: KataMarkdownFile, rawBlogPostData: RawKataSite): BlogPost;
+  static withRawData(rawBlogPostData: RawKataSite): BlogPost;
 }

@@ -3,15 +3,15 @@ import {strict as assert} from 'assert';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties, instanceOf, everyItem} = hamjest;
 import {loadBlogPost, loadManyBlogPosts} from './load-blog-post.js';
-import {BlogPost} from './BlogPost.js';
-import {BlogPostSourceFile} from './BlogPostSourceFile.js';
+import {KataSite} from './KataSite.js';
+import {KataMarkdownFile} from './KataMarkdownFile.js';
 
 describe('Load a blog post, with all data ready to render', () => {
   describe('GIVEN one blog post source file', () => {
     const loadPost = async (params) => {
       const defaults = {fileContent: '', markdownFilename: '2001/01/01-post.md'};
       const {fileContent, markdownFilename} = {...defaults, ...params};
-      const sourceFile = BlogPostSourceFile.withFilename(markdownFilename);
+      const sourceFile = KataMarkdownFile.withFilename(markdownFilename);
       const readFile = async () => fileContent;
       return await loadBlogPost({readFile})(sourceFile);
     };
@@ -31,7 +31,7 @@ describe('Load a blog post, with all data ready to render', () => {
         abstract: 'the first paragraph of the blog post ...',
         abstractAsHtml: 'the first paragraph of the blog post ...',
       };
-      assertThat(post, instanceOf(BlogPost));
+      assertThat(post, instanceOf(KataSite));
       assertThat(post, hasProperties(expectedProps));
     });
     it('WHEN source file is inside a directory THEN still get the URLs right', async () => {
@@ -173,14 +173,14 @@ describe('Load a blog post, with all data ready to render', () => {
   });
   it('GIVEN many blog post source files THEN load all the BlogPost items', async () => {
     const manySourceFiles = [
-      BlogPostSourceFile.withFilename('2018/05/13-post.md'),
-      BlogPostSourceFile.withFilename('2011/11/11-post.md'),
+      KataMarkdownFile.withFilename('2018/05/13-post.md'),
+      KataMarkdownFile.withFilename('2011/11/11-post.md'),
     ];
     const readFile = async () => '# headline\nabstract';
     const posts = await loadManyBlogPosts({readFile})(manySourceFiles);
     assert.strictEqual(posts.length, 2);
     const expectedAttributes = {headline: 'headline', abstractAsHtml: 'abstract'};
-    assertThat(posts, everyItem(instanceOf(BlogPost)));
+    assertThat(posts, everyItem(instanceOf(KataSite)));
     assertThat(posts[0], hasProperties({...expectedAttributes, dateCreated: '2018-05-13'}));
     assertThat(posts[1], hasProperties({...expectedAttributes, dateCreated: '2011-11-11'}));
   });

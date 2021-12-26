@@ -1,5 +1,5 @@
 import * as marked from 'marked';
-import {BlogPost} from "./BlogPost.js";
+import {KataSite} from "./KataSite.js";
 import {readFile} from '../_deps/fs.js';
 import {parseMetadata} from '../_shared/parse-metadata.js';
 import {findNextParagraphTokens, renderAbstractAsHtml, renderHeadlineAsHtml} from '../_shared/markdown.js';
@@ -71,5 +71,5 @@ export const loadBlogPost = ({readFile}) => async (sourceFile) => {
   const tokens = marked.lexer(rawPost);
   const parsedPostData = parseRawPost(tokens);
   const bodyAsHtml = renderBodyAsHtml(tokens);
-  return BlogPost.withSourceFile(sourceFile, {...parsedPostData, bodyAsHtml})
+  return KataSite.withSourceFile(sourceFile, {...parsedPostData, bodyAsHtml})
 }
