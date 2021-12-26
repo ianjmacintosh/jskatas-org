@@ -22,8 +22,8 @@ export const testFileToMarkdown = ({ now = new Date() }) => async (fileName, tit
     ``,
     `# ${title}`,
     `## Summary`,
-    `${text.suites[0].name}`,
-    `${text.suites[0].tests[0].name}`,
+    `* ${text.suites[0].name}`,
+    `* ${text.suites[0].tests[0].name}`,
     '',
     ...suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ];

@@ -24,16 +24,15 @@ describe('Load tests and convert to markdown', () => {
       assertThat(markdown, startsWith('dateCreated: 2000-02-02T03:04:00.000Z  \n\n'))
     });
 
-    it('THEN the 1st `describe` becomes the first paragraph und the H2 "Summary"', async () => {
+    it('THEN the 1st `describe` becomes the first bullet point after the H2 "Summary"', async () => {
       const markdown = await loadAndConvert();
-      assertThat(markdown, containsString('## Summary\nThe text in the first describe\n'))
+      assertThat(markdown, containsString('## Summary\n* The text in the first describe\n'))
     });
-  //   it('THEN the 1st `it` after `describe` is the 2nd line', async () => {
-  //     const markdown = await loadAndConvert();
-  //     const secondLine = markdown.split('\n')[1];
-  //     assertThat(secondLine, equalTo('tests #1'));
-  //   });
-  //
+    it('THEN the 1st `it` after `describe` is the 2nd bullet point', async () => {
+      const markdown = await loadAndConvert();
+      assertThat(markdown, containsString('* The text in the first describe\n* tests #1\n'));
+    });
+
   //   describe('the H2s', () => {
   //     it('THEN the 2nd `describe` is the first H2', async () => {
   //       const markdown = await loadAndConvert();
