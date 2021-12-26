@@ -1,11 +1,11 @@
 dateCreated: 2021-01-31 23:23 CET
 
 # Global Object API: `parseInt()`
-
-## Summary
 `parseInt()` parses a string and returns an integer.
 
-it is a global function
+## Summary
+* `parseInt()` parses a string and returns an integer.
+* it is a global function
 
 ## WHEN given a numeric string
 

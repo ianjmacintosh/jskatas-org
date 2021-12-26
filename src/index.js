@@ -1,5 +1,5 @@
 import * as path from 'path';
-import marked from 'marked';
+import * as marked from 'marked';
 import * as fs from 'fs';
 import {CONTENT_DIRECTORY, KATAS_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
@@ -73,7 +73,7 @@ const aboutIndexPage = async () => {
   const destDir = path.join(OUTPUT_DIRECTORY, 'about');
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
-  const content = marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
+  const content = marked.marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
   const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content});
   await fs.promises.writeFile(destFilename, renderedFile);
 };

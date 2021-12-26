@@ -8,3 +8,8 @@ h1 {
 h1 ~ p {
   text-align: center;
 }
+
+/* hide the first paragraph in the main content, since this is the abstract, that is already rendered right below the H1 */
+main .box-main-content > p {
+  display: none;
+}
