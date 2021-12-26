@@ -1,4 +1,5 @@
 import {testFileToMarkdown} from '../src/load-katas/load-kata.js';
+import {argv}  from 'process';
 
-const fileName = '/app/_katas-cache/katas.tddbin.com/katas/es1/language/global-api/parseInt.js';
+const fileName = argv[2];
 console.log(await testFileToMarkdown(fileName));

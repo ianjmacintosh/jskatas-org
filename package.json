@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "download:katas": "run(){ mkdir -p _katas-cache; cd _katas-cache; wget -x $@; cd -; }; run",
-    "convert:kataToMarkdown": "node scripts/testToMarkdown.js",
+    "convert:kataToMarkdown": "run(){ node scripts/testToMarkdown.js $1 > $2; }; run",
     "start": "npm run build && npm run serve",
     "serve": "http-server _output -d -i --port 5004",
     "dev:start": "npm run build --silent && (npm run serve & ./run-on-file-change.sh npm run build --silent)",

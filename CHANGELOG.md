@@ -12,6 +12,8 @@
   - [ ] generate the md files for the kata pages
     - [ ] provide a local script to convert test into md file
     - [ ] generate the headers for the MD file, the H1 and the tags and attributes above it
+    - [ ] remove requirement for strange md-file prefix (which used to be useful for the blog, iirc)
+    - [ ] provide the H1 for a md file, I assume its the title from the meta file
     - [ ] generate the md files for any number of tests (so we can later just loop over it when processing the meta files)
   - [ ] move the parseint link into the metadata, not hardcoded in the template
   - [ ] provide all the meta data to render them into the kata page
