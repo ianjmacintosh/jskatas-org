@@ -43,14 +43,13 @@ const toAbsoluteDirectoryOrFilename = (dir) => (entries) => {
   return entries
     .map(entry => path.join(dir, entry.name))
 };
-const filenameStartRegex = /\d\d-/;
 /**
  * @param entries {fs.Dirent[]}
  * @return {*}
  */
-const findOnlyBlogPostSourceFilesOrDirs = (entries) => {
+const findOnlyMarkdownFiles = (entries) => {
   return entries
-    .filter(entry => entry.name.match(filenameStartRegex))
+    .filter(entry => entry.name.endsWith('.md'))
   ;
 };
 /**
@@ -63,17 +62,15 @@ const findOnlyTidbitSourceFiles = (entries) => {
   ;
 };
 /**
- * TODO not sure that this function should also filter the files and folders by name, this might rather be a "biz log" not a dependency logic
- * // @typedef {BlogPostFilename} = 2000/01/01-xxxx.md
  * @param dir {Path}
  * @returns {Promise<Filename[]>}
  */
-const findBlogPostDirsOrFilesInDir = async (dir) => {
+const findKataFilesInDir = async (dir) => {
   /**
    * @param dir {Path}
    * @return {Promise<string[]>}
    */
-  const findYearDirectories = async (dir) => {
+  const findDirectories = async (dir) => {
     return await fs.promises.readdir(dir, {withFileTypes: true})
       .then(toAbsoluteDirectoryName(dir));
   };
@@ -81,34 +78,23 @@ const findBlogPostDirsOrFilesInDir = async (dir) => {
    * @param dir {Path}
    * @return {Promise<string[]>}
    */
-  const findMonthDirectories = async (dir) => {
+  const findKataMarkdownFiles = async (dir) => {
     return fs.promises.readdir(dir, {withFileTypes: true})
-      .then(toAbsoluteDirectoryName(dir));
-  };
-  /**
-   * @param dir {Path}
-   * @return {Promise<string[]>}
-   */
-  const findBlogPostSourceFiles = async (dir) => {
-    return fs.promises.readdir(dir, {withFileTypes: true})
-      .then(findOnlyBlogPostSourceFilesOrDirs)
+      .then(findOnlyMarkdownFiles)
       .then(toAbsoluteDirectoryOrFilename(dir))
     ;
   };
-  const yearDirectories = await findYearDirectories(dir);
-  const monthDirectories = (await Promise.all(yearDirectories.map(findMonthDirectories))).flat();
-  const files = (await Promise.all(monthDirectories.map(findBlogPostSourceFiles))).flat();
+  const topLevelDirs = await findDirectories(dir);
+  const secondLevelDirs = (await Promise.all(topLevelDirs.map(findDirectories))).flat();
+  const files = (await Promise.all(secondLevelDirs.map(findKataMarkdownFiles))).flat();
   return files;
 };
 /**
  * @param dir {Path}
  * @return {Promise<*[]>}
  */
-export const findBlogPostSourceFilenames = async (dir) => {
-  return (await findBlogPostDirsOrFilesInDir(dir))
-    .map(file => file.endsWith('.md') ? file : `${file}/index.md`)
-  ;
-}
+export const findKataSourceFilenames = findKataFilesInDir;
+
 /**
  * @param dir {Path}
  * @return {Promise<Filename[]>}

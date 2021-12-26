@@ -1,13 +1,13 @@
-import {findBlogPostSourceFilenames} from '../_deps/fs.js';
+import {findKataSourceFilenames} from '../_deps/fs.js';
 import {BlogPostSourceFile} from './BlogPostSourceFile.js';
 
 const prodDeps = () => {
-  return {findBlogPostSourceFilenames};
+  return {findKataSourceFilenames};
 };
 
 const toSourceFile = (filename) => BlogPostSourceFile.withFilename(filename);
 
-export const loadManyBlogPostSourceFiles = ({findBlogPostSourceFilenames} = prodDeps()) => async (dir) => {
-  const files = await findBlogPostSourceFilenames(dir);
+export const loadManyKataMarkdownFiles = ({findKataSourceFilenames} = prodDeps()) => async (dir) => {
+  const files = await findKataSourceFilenames(dir);
   return files.map(toSourceFile);
 };

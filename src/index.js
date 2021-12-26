@@ -4,7 +4,7 @@ import * as fs from 'fs';
 import {CONTENT_DIRECTORY, KATAS_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
 import {loadManyBlogPosts} from "./blog-post/load-blog-post.js";
-import {loadManyBlogPostSourceFiles} from "./blog-post/load-blog-post-source-file.js";
+import {loadManyKataMarkdownFiles} from "./blog-post/load-blog-post-source-file.js";
 
 const navigationItems = [
   {path: '/', name: 'Home'},
@@ -61,7 +61,7 @@ const kataData = {
 };
 
 const generateKataPage = async (page) => {
-  const destDir = path.join(OUTPUT_DIRECTORY, 'es1/language/global-object-api/parseint');
+  const destDir = path.join(OUTPUT_DIRECTORY, 'es1/language/global-object/parseint');
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
   const data = {...defaultRenderParams, kataData, breadCrumbs, page};
@@ -98,7 +98,7 @@ const loadKataPages = async sourceFiles => {
 }
 
 (async() => {
-  const sourceFiles = await loadManyBlogPostSourceFiles()(KATAS_DIRECTORY);
+  const sourceFiles = await loadManyKataMarkdownFiles()(KATAS_DIRECTORY);
   const kataPages = await loadKataPages(sourceFiles);
 
   console.time('Overall');
