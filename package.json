@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "download:katas": "run(){ mkdir -p _katas-cache; cd _katas-cache; wget -x $@; cd -; }; run",
+    "download:katas": "mkdir -p _katas-cache; cd _katas-cache; git clone --depth 1 --branch gh-pages https://github.com/tddbin/katas.git .; cd -",
     "convert:kataToMarkdown": "run(){ node scripts/testToMarkdown.js \"$1\" \"$2\" > $3; }; run",
     "start": "npm run build && npm run serve",
     "serve": "http-server _output -d -i --port 5004",

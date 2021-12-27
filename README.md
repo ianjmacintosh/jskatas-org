@@ -2,8 +2,9 @@
 
 # npm scripts
 
-- `npm run download:katas <http://url1> <http://url2>` takes any number of URLs and downloads them and puts
-  them in the directory `_katas-cache`, including their subdirectories, just run it and observe the content generated
+- `npm run download:katas` copies all katas that exist and provided in the https://github.com/tddbin/katas repo 
+  an "copies" them in the `_katas-cache` directory, it copies all the files just as provided on https://katas.tddbin.com/
+  (it uses the built branch `gh-pages` for that and just git-clones it)
 - `npm run convert:kataToMarkdown <kata.js> <title> <kata.md>` convert a test file (a kata) to a markdown file, the `<title>` will
   become the H1 of the page 
 
