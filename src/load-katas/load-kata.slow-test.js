@@ -1,10 +1,10 @@
-import {describe, it} from '../test.js';
+import * as path from 'path';
 import hamjest from 'hamjest';
 const {assertThat, startsWith, containsString} = hamjest;
-import {testFileToMarkdown} from './load-kata.js';
 
-import path from 'path';
 import {TEST_CONTENT_DIRECTORY} from "../config.js";
+import {describe, it} from '../test.js';
+import {testFileToMarkdown} from './load-kata.js';
 
 const loadAndConvert = ({ title = '', now = new Date() } = {}) => {
   const fileName = path.join(TEST_CONTENT_DIRECTORY, 'big-complex-kata.test.js');
