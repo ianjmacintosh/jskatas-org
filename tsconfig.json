@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "strict": true,
+    "downlevelIteration": true,
+    "lib": [
+      "esnext"
+    ],
+    "target": "ESNext"
+  },
+  "exclude": [
+    "_katas-cache",
+    "_output",
+    "content",
+    "test-content",
+    "src"
+  ]
+}

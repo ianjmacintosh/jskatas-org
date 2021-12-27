@@ -3,4 +3,6 @@ import {argv}  from 'process';
 
 const fileName = argv[2];
 const title = argv[3];
-console.log(await testFileToMarkdown()(fileName, title));
+(async () => {
+  console.log(await testFileToMarkdown()(fileName, title));
+})();
