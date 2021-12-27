@@ -18,5 +18,10 @@
     "_output",
     "content",
     "test-content"
+  ],
+  "include": [
+    "src/types.d.ts",
+    "src/typings",
+    "src/load-katas"
   ]
 }

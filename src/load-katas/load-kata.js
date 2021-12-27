@@ -1,5 +1,23 @@
 import {extractTextFromFile} from 'test-stitcher';
 
+/**
+ * @typedef {import('test-stitcher').Test} Test
+ * @typedef {import('test-stitcher').Suite} Suite
+ */
+
+/**
+ * @param tests {Test[]}
+ * @return {string[]}
+ */
+const testsToList = (tests) => {
+  return tests.map(test => `* ${test.name}`);
+};
+
+/**
+ * @param suite {Suite}
+ * @param headingLevel {number}
+ * @return {string[]}
+ */
 const suiteToParagraph = (suite, headingLevel) => {
   const headingPrefix = Array(headingLevel).fill('#').join('');
   return [
@@ -10,13 +28,13 @@ const suiteToParagraph = (suite, headingLevel) => {
   ];
 };
 
-const testsToList = (tests) => {
-  return tests.map(test => `* ${test.name}`);
-};
-
-export const testFileToMarkdown = ({ now = new Date() } = {}) => async (fileName, title) => {
+/**
+ * @param {import("./load-kata").TestFileToMarkdownDeps} deps
+ * @return {function(Filename, string): Promise<string>}
+ */
+export const testFileToMarkdown = ({ now} = { now: new Date() }) => async (fileName, title) => {
   const text = await extractTextFromFile(fileName);
-  const suites = text.suites[0].suites;
+  const suites = /** @type {Suite[]} */(text.suites[0].suites);
   const lines = [
     `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
