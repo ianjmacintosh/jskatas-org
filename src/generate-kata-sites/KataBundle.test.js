@@ -1,7 +1,7 @@
-import {describe, it} from './test.js';
+import {describe, it} from '../test.js';
 import hamjest from 'hamjest';
 const {assertThat, hasProperties, throws, instanceOf} = hamjest;
-import {Kata, KataBundle} from './KataBundle.js';
+import {KataBundle, Kata} from './KataBundle.js';
 
 const oneRawMetadataObject = (partial = {}) => {
   return {
