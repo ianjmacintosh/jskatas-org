@@ -22,6 +22,7 @@
   "include": [
     "src/types.d.ts",
     "src/typings",
-    "src/load-katas"
+    "src/load-katas",
+    "src/KataBundle.*"
   ]
 }

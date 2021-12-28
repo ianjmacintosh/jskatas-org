@@ -1,9 +1,19 @@
-const verifyProps = (json, requiredProps) => {
-  return requiredProps.filter(prop => Reflect.has(json, prop) === false);
+/**
+ * @param obj {PlainObject}
+ * @param requiredProps {string[]}
+ * @return {string[]}
+ */
+const verifyProps = (obj, requiredProps) => {
+  return requiredProps.filter(prop => Reflect.has(obj, prop) === false);
 };
 
 export class Kata {
   static #requiredProps = ['name', 'description'];
+
+  /**
+   * @param obj {PlainObject}
+   * @return {KataBundle}
+   */
   static fromRawMetadataObject(obj) {
     const instance = new Kata();
     const missingProps = verifyProps(obj, Kata.#requiredProps);
@@ -18,12 +28,17 @@ export class Kata {
 
 export class KataBundle {
   static #requiredProps = ['name', 'nameSlug', 'items'];
+
+  /**
+   * @param obj {PlainObject}
+   * @return {KataBundle}
+   */
   static fromRawMetadataObject(obj) {
-    const instance = new KataBundle();
     const missingProps = verifyProps(obj, KataBundle.#requiredProps);
     if (missingProps.length > 0) {
       throw new Error('Missing props in kata-bundle object: ' + missingProps.join(', '));
     }
+    const instance = new KataBundle();
     instance.name = obj.name;
     instance.nameSlug = obj.nameSlug;
     instance.katas = obj.items.map(Kata.fromRawMetadataObject);
