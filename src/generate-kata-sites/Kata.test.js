@@ -35,4 +35,38 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('publishDateRfc822'));
     assertThat(errorMessage, containsString('id'));
   });
+  it('WHEN props have the wrong type THEN throw and tell so', () => {
+    let errorMessage;
+    const notAString = 0;
+    const notAnArray = '';
+    const notANumber = '';
+    const wrongTypedRawKata = {
+      name: notAString,
+      description: notAString,
+      path: notAString,
+      level: notAString,
+      requiresKnowledgeFrom: notAnArray,
+      links: notAnArray,
+      groupName: notAString,
+      groupNameSlug: notAString,
+      publishDateRfc822: notAString,
+      id: notANumber,
+    }
+    try {
+      // @ts-ignore
+      Kata.fromRawMetadataObject(wrongTypedRawKata);
+    } catch (error) {
+      errorMessage = /** @type {Error} */(error).message;
+    }
+    assertThat(errorMessage, containsString('name (string)'));
+    assertThat(errorMessage, containsString('description (string)'));
+    assertThat(errorMessage, containsString('path (string)'));
+    assertThat(errorMessage, containsString('level (string)'));
+    // assertThat(errorMessage, containsString('requiresKnowledgeFrom (string)'));
+    // assertThat(errorMessage, containsString('links'));
+    assertThat(errorMessage, containsString('groupName (string)'));
+    assertThat(errorMessage, containsString('groupNameSlug (string)'));
+    assertThat(errorMessage, containsString('publishDateRfc822 (string)'));
+    // assertThat(errorMessage, containsString('id'));
+  });
 });

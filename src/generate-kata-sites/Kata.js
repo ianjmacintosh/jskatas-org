@@ -2,13 +2,24 @@
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  */
 
+// const typeOf = (x) => {
+//   if (typeof(x) === 'object')
+// }
+//
 /**
  * @param obj {PlainObject}
  * @return {string[]}
  */
-const verifyProps = (obj) => {
-  const requiredProps = Object.keys(oneRawKataObject());
-  return requiredProps.filter(prop => Reflect.has(obj, prop) === false);
+const checkObject = (obj) => {
+  const o = oneRawKataObject();
+  const requiredProps = Object.keys(o);
+  const missing = requiredProps.filter(prop => Reflect.has(obj, prop) === false);
+  const wrongTypes = requiredProps
+    .filter(prop => typeof(obj[prop]) !== typeof(o[prop]))
+    .map(name => `${name} (${typeof(o[name])})`)
+  ;
+  const isValid = missing.length === 0 && wrongTypes.length === 0;
+  return { missing, wrongTypes, isValid };
 };
 
 export class Kata {
@@ -18,9 +29,14 @@ export class Kata {
    * @constructor
    */
   static fromRawMetadataObject(obj) {
-    const missingProps = verifyProps(obj);
-    if (missingProps.length > 0) {
-      throw new Error('Missing props in kata object: ' + missingProps.join(', '));
+    const checkResult = checkObject(obj);
+    if (checkResult.isValid === false) {
+      if (checkResult.missing.length > 0) {
+        throw new Error('Missing props in kata object: ' + checkResult.missing.join(', '));
+      }
+      if (checkResult.wrongTypes.length > 0) {
+        throw new Error('Wrong types in kata object, should be like so: ' + checkResult.wrongTypes.join(', '));
+      }
     }
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
     instance.name = String(obj.name);
