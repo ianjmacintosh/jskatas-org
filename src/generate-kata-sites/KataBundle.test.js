@@ -1,10 +1,11 @@
 import {describe, it} from '../test.js';
 import {assertThat, hasProperties, throws, instanceOf, Matcher} from '../hamjest.js';
-import {KataBundle, Kata} from './KataBundle.js';
+import {KataBundle} from './KataBundle.js';
+import {Kata} from './Kata.js';
 
 /**
  * @typedef {import('./KataBundle').UnvalidatedKataBundleObjectFromMetadata} UnvalidatedKataBundleObjectFromMetadata
- * @typedef {import('./KataBundle').UnvalidatedKataObjectFromMetadata} UnvalidatedKataObjectFromMetadata
+ * @typedef {import('./Kata').RawKataObjectFromMetadata} UnvalidatedKataObjectFromMetadata
  */
 
 /**

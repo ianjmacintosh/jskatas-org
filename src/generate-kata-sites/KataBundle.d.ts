@@ -1,27 +1,10 @@
-type UnvalidatedKataObjectFromMetadata = {
-  name?: string;
-  description?: string;
-  path?: string;
-  level?: string;
-  requiresKnowledgeFrom?: any[],
-  links?: any[],
-  groupName?: string;
-  groupNameSlug?: string;
-  publishDateRfc822?: string,
-  id?: number,
-};
+import {Kata, RawKataObjectFromMetadata} from "./Kata";
 
 type UnvalidatedKataBundleObjectFromMetadata = {
   name?: string;
   nameSlug?: Slug;
-  items?: UnvalidatedKataObjectFromMetadata[];
+  items?: RawKataObjectFromMetadata[];
 };
-
-export class Kata {
-  name: string;
-  description: string;
-  static fromRawMetadataObject: (obj: PlainObject) => KataBundle;
-}
 
 export class KataBundle {
   name: string;

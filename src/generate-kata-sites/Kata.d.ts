@@ -1,0 +1,18 @@
+type RawKataObjectFromMetadata = {
+  name?: string;
+  description?: string;
+  path?: string;
+  level?: string;
+  requiresKnowledgeFrom?: any[],
+  links?: any[],
+  groupName?: string;
+  groupNameSlug?: string;
+  publishDateRfc822?: string,
+  id?: number,
+};
+
+export class Kata {
+  name: string;
+  description: string;
+  static fromRawMetadataObject: (obj: PlainObject) => Kata;
+}
