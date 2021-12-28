@@ -15,11 +15,11 @@ export class Kata {
    * @return {KataBundle}
    */
   static fromRawMetadataObject(obj) {
-    const instance = new Kata();
     const missingProps = verifyProps(obj, Kata.#requiredProps);
     if (missingProps.length > 0) {
       throw new Error('Missing props in kata-bundle object: ' + missingProps.join(', '));
     }
+    const instance = new Kata();
     instance.name = obj.name;
     instance.description = obj.description;
     return instance;

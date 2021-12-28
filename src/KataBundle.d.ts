@@ -1,4 +1,4 @@
-type slug = string;
+type Slug = string;
 
 export class Kata {
   name: string;
@@ -8,7 +8,7 @@ export class Kata {
 
 export class KataBundle {
   name: string;
-  nameSlug: slug;
+  nameSlug: Slug;
   katas: Kata[];
   static fromRawMetadataObject: (obj: PlainObject) => KataBundle;
 }
