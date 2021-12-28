@@ -13,7 +13,7 @@ export class KataBundle {
   static #requiredProps = ['name', 'nameSlug', 'items'];
 
   /**
-   * @param obj {import('./KataBundle').UnvalidatedKataBundleObjectFromMetadata}
+   * @param obj {import('./KataBundle').RawKataBundleFromMetadata}
    * @return {import('./KataBundle').KataBundle}
    */
   static fromRawMetadataObject(obj) {

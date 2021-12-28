@@ -1,4 +1,4 @@
-type RawKataObjectFromMetadata = {
+type RawKataFromMetadata = {
   name?: string;
   description?: string;
   path?: string;
@@ -14,5 +14,5 @@ type RawKataObjectFromMetadata = {
 export class Kata {
   name: string;
   description: string;
-  static fromRawMetadataObject: (obj: PlainObject) => Kata;
+  static fromRawMetadataObject: (obj: RawKataFromMetadata) => Kata;
 }

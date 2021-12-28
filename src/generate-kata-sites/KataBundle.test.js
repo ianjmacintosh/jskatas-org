@@ -4,13 +4,13 @@ import {KataBundle} from './KataBundle.js';
 import {Kata} from './Kata.js';
 
 /**
- * @typedef {import('./KataBundle').UnvalidatedKataBundleObjectFromMetadata} UnvalidatedKataBundleObjectFromMetadata
- * @typedef {import('./Kata').RawKataObjectFromMetadata} UnvalidatedKataObjectFromMetadata
+ * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
+ * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  */
 
 /**
- * @param partial {Partial<UnvalidatedKataBundleObjectFromMetadata>}
- * @return {UnvalidatedKataBundleObjectFromMetadata}
+ * @param partial {Partial<RawKataBundleFromMetadata>}
+ * @return {RawKataBundleFromMetadata}
  */
 const oneRawMetadataObject = (partial = {}) => {
   return {
@@ -22,8 +22,8 @@ const oneRawMetadataObject = (partial = {}) => {
 };
 
 /**
- * @param partial {Partial<UnvalidatedKataObjectFromMetadata>}
- * @return {UnvalidatedKataObjectFromMetadata}
+ * @param partial {Partial<RawKataFromMetadata>}
+ * @return {RawKataFromMetadata}
  */
 const oneRawKataObject = (partial = {}) => {
   return {
@@ -105,13 +105,6 @@ describe('The KataBundle object', () => {
       const kataItem = oneRawKataObject({name: 'kata', description: ''});
       const bundle = KataBundle.fromRawMetadataObject(oneRawMetadataObject({ items: [kataItem] }));
       assertThat(bundle.katas[0], isKataWithProps({ name: 'kata', description: '' }))
-    });
-    it('WHEN `name` is missing THEN throw', () => {
-      const kataItem = oneRawKataObject();
-      delete kataItem.name;
-      assertThat(() => { Kata.fromRawMetadataObject(kataItem); },
-        throws(hasProperties({message: 'Missing props in kata object: name'}))
-      );
     });
   });
 });

@@ -1,14 +1,14 @@
-import {Kata, RawKataObjectFromMetadata} from "./Kata";
+import {Kata, RawKataFromMetadata} from "./Kata";
 
-type UnvalidatedKataBundleObjectFromMetadata = {
+type RawKataBundleFromMetadata = {
   name?: string;
   nameSlug?: Slug;
-  items?: RawKataObjectFromMetadata[];
+  items?: RawKataFromMetadata[];
 };
 
 export class KataBundle {
   name: string;
   nameSlug: Slug;
   katas: Kata[];
-  static fromRawMetadataObject: (obj: PlainObject) => KataBundle;
+  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata) => KataBundle;
 }

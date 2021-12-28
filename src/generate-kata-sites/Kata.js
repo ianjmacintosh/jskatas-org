@@ -11,7 +11,7 @@ export class Kata {
   static #requiredProps = ['name', 'description'];
 
   /**
-   * @param obj {import('./Kata').RawKataObjectFromMetadata}
+   * @param obj {import('./Kata').RawKataFromMetadata}
    * @return {import('./Kata').Kata}
    * @constructor
    */
