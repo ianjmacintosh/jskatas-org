@@ -1,14 +1,14 @@
 type RawKataFromMetadata = {
-  name?: string;
-  description?: string;
-  path?: string;
-  level?: string;
-  requiresKnowledgeFrom?: any[],
-  links?: any[],
-  groupName?: string;
-  groupNameSlug?: string;
+  name: string;
+  description: string;
+  path: string;
+  level: string;
+  requiresKnowledgeFrom: any[],
+  links: any[],
+  groupName: string;
+  groupNameSlug: string;
   publishDateRfc822?: string,
-  id?: number,
+  id: number,
 };
 
 export class Kata {

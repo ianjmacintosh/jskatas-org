@@ -18,7 +18,7 @@ const areSameType = (var1, var2) => {
  * @return {{ missing: string[], wrongTypes: string[], isValid: boolean }}
  */
 const checkObject = (obj) => {
-  const o = oneRawKataObject();
+  const o = _requiredProps;
   const requiredProps = Object.keys(o);
   const missing = requiredProps.filter(prop => Reflect.has(obj, prop) === false);
   const wrongTypes = requiredProps
@@ -52,22 +52,26 @@ export class Kata {
   }
 }
 
+/** @type {RawKataFromMetadata} */
+const _requiredProps = {
+  name: '',
+  description: '',
+  path: '',
+  level: '',
+  requiresKnowledgeFrom: [],
+  links: [],
+  groupName: '',
+  groupNameSlug: '',
+  id: 42,
+};
 /**
  * @param partial {Partial<RawKataFromMetadata>}
  * @return {RawKataFromMetadata}
  */
 const oneRawKataObject = (partial = {}) => {
   return {
-    name: '',
-    description: '',
-    path: '',
-    level: '',
-    requiresKnowledgeFrom: [],
-    links: [],
-    groupName: '',
-    groupNameSlug: '',
+    ..._requiredProps,
     publishDateRfc822: 'Sun, 28 Jul 2019 22:55:00 GMT',
-    id: 42,
     ...partial,
   };
 };

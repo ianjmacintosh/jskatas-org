@@ -1,6 +1,10 @@
+import assert from 'assert/strict';
+
 import {describe, it} from '../test.js';
 import {assertThat, containsString, hasProperties, throws} from '../hamjest.js';
-import {Kata, forTestingOnly} from './Kata.js';
+import {forTestingOnly, Kata} from './Kata.js';
+// @ts-ignore no idea how to make tsc pass for the following line, :shrug:
+import testKataBundle from '../../test-content/katas/es10/language/__all__.json' assert { type: "json" };
 
 const oneRawKataObject = forTestingOnly.fixtures.oneRawKataObject;
 
@@ -12,6 +16,7 @@ const oneRawKataObject = forTestingOnly.fixtures.oneRawKataObject;
 describe('The Kata', () => {
   it('WHEN `name` is missing THEN throw', () => {
     const kataItem = oneRawKataObject();
+    // @ts-ignore
     delete kataItem.name;
     assertThat(() => { Kata.fromRawMetadataObject(kataItem); },
       throws(hasProperties({message: 'Missing props in kata object: name'}))
@@ -20,6 +25,7 @@ describe('The Kata', () => {
   it('WHEN all props are missing THEN throw and list all props', () => {
     let errorMessage;
     try {
+      // @ts-ignore
       Kata.fromRawMetadataObject({});
     } catch (error) {
       errorMessage = /** @type {Error} */(error).message;
@@ -32,7 +38,6 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('links'));
     assertThat(errorMessage, containsString('groupName'));
     assertThat(errorMessage, containsString('groupNameSlug'));
-    assertThat(errorMessage, containsString('publishDateRfc822'));
     assertThat(errorMessage, containsString('id'));
   });
   it('WHEN props have the wrong type THEN throw and tell so', () => {
@@ -66,7 +71,14 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('links (array)'));
     assertThat(errorMessage, containsString('groupName (string)'));
     assertThat(errorMessage, containsString('groupNameSlug (string)'));
-    assertThat(errorMessage, containsString('publishDateRfc822 (string)'));
+    // assertThat(errorMessage, containsString('publishDateRfc822 (string)'));
     assertThat(errorMessage, containsString('id (number)'));
+  });
+
+  it('all Katas from `test-content/katas/es10/language/__all__.json` can be converted to valid Kata instance', () => {
+    const rawKatas = /** @type {RawKataFromMetadata[]} */(testKataBundle.items);
+    assert.doesNotThrow(() => rawKatas
+      .forEach(rawKata => Kata.fromRawMetadataObject(rawKata))
+    );
   });
 });
