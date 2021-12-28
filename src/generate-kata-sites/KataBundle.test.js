@@ -28,14 +28,40 @@ const oneRawKataObject = (partial = {}) => {
 };
 
 /**
- * @param partial {Partial<import('./KataBundle').UnvalidatedKataObjectFromMetadata>}
+ * @param partial {Partial<Kata>}
+ * @return {import('hamjest').Matcher}
  */
-const hasKataProperties = (partial) => new Matcher({
+const isKataWithProps = (partial) => new Matcher({
   /**
    * @param maybeKata {any}
+   * @return {true}
+   * @throws
    */
   matches: function(maybeKata) {
     assertThat(maybeKata, instanceOf(Kata));
+    assertThat(maybeKata, hasProperties(partial));
+    return true; // the above throw otherwise
+  },
+  /**
+   * @param description {import('hamjest').Description}
+   */
+  describeTo: function(description) {
+    // irrelevant, since the matchers in `matches()` throw with the according message, on failure
+  },
+});
+
+/**
+ * @param partial {Partial<KataBundle>}
+ * @return {import('hamjest').Matcher}
+ */
+const isKataBundleWithProps = (partial) => new Matcher({
+  /**
+   * @param maybeKata {any}
+   * @return {true}
+   * @throws
+   */
+  matches: function(maybeKata) {
+    assertThat(maybeKata, instanceOf(KataBundle));
     assertThat(maybeKata, hasProperties(partial));
     return true; // the above throw otherwise
   },
@@ -56,13 +82,13 @@ describe('The KataBundle object', () => {
     });
     it('WHEN name+nameSlug given THEN provide them', () => {
       const bundle = KataBundle.fromRawMetadataObject({ name: 'ES10', nameSlug: 'es10', items: [] });
-      assertThat(bundle, hasProperties({ name: 'ES10', nameSlug: 'es10', katas: [] }))
+      assertThat(bundle, isKataBundleWithProps({ name: 'ES10', nameSlug: 'es10', katas: [] }))
     });
 
     it('WHEN one kata (in `items`) given THEN provide a `Kata` instance AND name and description', () => {
       const kataItem = oneRawKataObject({name: 'kata', description: ''});
       const bundle = KataBundle.fromRawMetadataObject(oneRawMetadataObject({ items: [kataItem] }));
-      assertThat(bundle.katas[0], hasKataProperties({ name: 'kata', description: '' }))
+      assertThat(bundle.katas[0], isKataWithProps({ name: 'kata', description: '' }))
     });
   });
 });
