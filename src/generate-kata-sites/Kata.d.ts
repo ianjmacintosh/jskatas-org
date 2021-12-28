@@ -16,3 +16,10 @@ export class Kata {
   description: string;
   static fromRawMetadataObject: (obj: RawKataFromMetadata) => Kata;
 }
+
+type ForTestingOnly = {
+  fixtures: {
+    oneRawKataObject: (partial?: Partial<RawKataFromMetadata>) => RawKataFromMetadata;
+  }
+};
+export const forTestingOnly: ForTestingOnly;
