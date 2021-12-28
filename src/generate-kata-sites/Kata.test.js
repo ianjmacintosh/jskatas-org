@@ -62,11 +62,11 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('description (string)'));
     assertThat(errorMessage, containsString('path (string)'));
     assertThat(errorMessage, containsString('level (string)'));
-    // assertThat(errorMessage, containsString('requiresKnowledgeFrom (string)'));
-    // assertThat(errorMessage, containsString('links'));
+    assertThat(errorMessage, containsString('requiresKnowledgeFrom (array)'));
+    assertThat(errorMessage, containsString('links (array)'));
     assertThat(errorMessage, containsString('groupName (string)'));
     assertThat(errorMessage, containsString('groupNameSlug (string)'));
     assertThat(errorMessage, containsString('publishDateRfc822 (string)'));
-    // assertThat(errorMessage, containsString('id'));
+    assertThat(errorMessage, containsString('id (number)'));
   });
 });

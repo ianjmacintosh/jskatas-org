@@ -11,6 +11,7 @@
     "downlevelIteration": true,
     "useDefineForClassFields": true,
     "strictPropertyInitialization": true,
+    "allowSyntheticDefaultImports": true,
     "lib": [
       "esnext"
     ],

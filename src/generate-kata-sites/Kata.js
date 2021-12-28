@@ -1,22 +1,29 @@
+import typeOf from 'typeof';
+
 /**
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  */
 
-// const typeOf = (x) => {
-//   if (typeof(x) === 'object')
-// }
-//
+/**
+ * @param var1 {any}
+ * @param var2 {any}
+ * @return {boolean}
+ */
+const areSameType = (var1, var2) => {
+  return typeOf(var1) === typeOf(var2);
+}
+
 /**
  * @param obj {PlainObject}
- * @return {string[]}
+ * @return {{ missing: string[], wrongTypes: string[], isValid: boolean }}
  */
 const checkObject = (obj) => {
   const o = oneRawKataObject();
   const requiredProps = Object.keys(o);
   const missing = requiredProps.filter(prop => Reflect.has(obj, prop) === false);
   const wrongTypes = requiredProps
-    .filter(prop => typeof(obj[prop]) !== typeof(o[prop]))
-    .map(name => `${name} (${typeof(o[name])})`)
+    .filter(prop => areSameType(obj[prop], Reflect.get(o, prop)) === false)
+    .map(name => `${name} (${typeOf(Reflect.get(o, name))})`)
   ;
   const isValid = missing.length === 0 && wrongTypes.length === 0;
   return { missing, wrongTypes, isValid };
