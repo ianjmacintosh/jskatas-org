@@ -1,33 +1,8 @@
-import typeOf from 'typeof';
+import {checkObject} from "./_checkObject.js";
 
 /**
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  */
-
-/**
- * @param var1 {any}
- * @param var2 {any}
- * @return {boolean}
- */
-const areSameType = (var1, var2) => {
-  return typeOf(var1) === typeOf(var2);
-}
-
-/**
- * @param obj {PlainObject}
- * @return {{ missing: string[], wrongTypes: string[], isValid: boolean }}
- */
-const checkObject = (obj) => {
-  const o = _requiredProps;
-  const requiredProps = Object.keys(o);
-  const missing = requiredProps.filter(prop => Reflect.has(obj, prop) === false);
-  const wrongTypes = requiredProps
-    .filter(prop => areSameType(obj[prop], Reflect.get(o, prop)) === false)
-    .map(name => `${name} (${typeOf(Reflect.get(o, name))})`)
-  ;
-  const isValid = missing.length === 0 && wrongTypes.length === 0;
-  return { missing, wrongTypes, isValid };
-};
 
 export class Kata {
   /**
@@ -36,7 +11,7 @@ export class Kata {
    * @constructor
    */
   static fromRawMetadataObject(obj) {
-    const checkResult = checkObject(obj);
+    const checkResult = checkObject(obj, _requiredProps);
     if (checkResult.isValid === false) {
       if (checkResult.missing.length > 0) {
         throw new Error('Missing props in kata object: ' + checkResult.missing.join(', '));
