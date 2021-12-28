@@ -2,6 +2,15 @@ import {describe, it} from '../test.js';
 import {assertThat, hasProperties, throws, instanceOf, Matcher} from '../hamjest.js';
 import {KataBundle, Kata} from './KataBundle.js';
 
+/**
+ * @typedef {import('./KataBundle').UnvalidatedKataBundleObjectFromMetadata} UnvalidatedKataBundleObjectFromMetadata
+ * @typedef {import('./KataBundle').UnvalidatedKataObjectFromMetadata} UnvalidatedKataObjectFromMetadata
+ */
+
+/**
+ * @param partial {Partial<UnvalidatedKataBundleObjectFromMetadata>}
+ * @return {UnvalidatedKataBundleObjectFromMetadata}
+ */
 const oneRawMetadataObject = (partial = {}) => {
   return {
     name: '',
@@ -11,6 +20,10 @@ const oneRawMetadataObject = (partial = {}) => {
   };
 };
 
+/**
+ * @param partial {Partial<UnvalidatedKataObjectFromMetadata>}
+ * @return {UnvalidatedKataObjectFromMetadata}
+ */
 const oneRawKataObject = (partial = {}) => {
   return {
     name: '',

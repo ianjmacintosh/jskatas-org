@@ -12,7 +12,7 @@ export class Kata {
   static #requiredProps = ['name', 'description'];
 
   /**
-   * @param obj {PlainObject}
+   * @param obj {UnvalidatedKataObjectFromMetadata}
    * @return {KataBundle}
    * @constructor
    */
@@ -32,7 +32,7 @@ export class KataBundle {
   static #requiredProps = ['name', 'nameSlug', 'items'];
 
   /**
-   * @param obj {PlainObject}
+   * @param obj {UnvalidatedKataBundleObjectFromMetadata}
    * @return {KataBundle}
    */
   static fromRawMetadataObject(obj) {
