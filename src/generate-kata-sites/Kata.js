@@ -45,10 +45,14 @@ export class Kata {
         throw new Error('Wrong types in kata object, should be like so: ' + checkResult.wrongTypes.join(', '));
       }
     }
-    if (new Date(obj.publishDateRfc822 ?? '').toString() === 'Invalid Date') {
-      throw new Error('Invalid date for field: "publishDateRfc822".');
-    }
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
+    const isPublished = Reflect.has(obj, 'publishDateRfc822');
+    if (isPublished) {
+      if (new Date(obj.publishDateRfc822 ?? '').toString() === 'Invalid Date') {
+        throw new Error('Invalid date for field: "publishDateRfc822".');
+      }
+    }
+    instance.isPublished = isPublished;
     instance.name = String(obj.name);
     instance.description = String(obj.description);
     return instance;

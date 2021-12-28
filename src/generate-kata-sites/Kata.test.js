@@ -74,13 +74,27 @@ describe('The Kata', () => {
     // assertThat(errorMessage, containsString('publishDateRfc822 (string)'));
     assertThat(errorMessage, containsString('id (number)'));
   });
-  it('WHEN the data is not parseable THEN throw', () => {
-    const rawKata = oneRawKataObject({ publishDateRfc822: 'invalid date' });
-    assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
-      name: 'Error',
-      message: 'Invalid date for field: "publishDateRfc822".'
+  describe('the publish-date and isPublished flag', () => {
+    it('WHEN the date is not parseable THEN throw', () => {
+      const rawKata = oneRawKataObject({ publishDateRfc822: 'invalid date' });
+      assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
+        name: 'Error',
+        message: 'Invalid date for field: "publishDateRfc822".'
+      });
+    });
+    it('WHEN no publish-date is given THEN isPublished=false', () => {
+      const rawKata = oneRawKataObject();
+      delete rawKata.publishDateRfc822;
+      const kata = Kata.fromRawMetadataObject(rawKata);
+      assertThat(kata, hasProperties({ isPublished: false }));
+    });
+    it('WHEN publish-date is given THEN isPublished=true', () => {
+      const rawKata = oneRawKataObject();
+      const kata = Kata.fromRawMetadataObject(rawKata);
+      assertThat(kata, hasProperties({ isPublished: true }));
     });
   });
+
 
   xit('all Katas from `test-content/katas/es10/language/__all__.json` can be converted to valid Kata instance', () => {
     const rawKatas = /** @type {RawKataFromMetadata[]} */(testKataBundle.items);

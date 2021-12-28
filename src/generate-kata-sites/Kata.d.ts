@@ -14,6 +14,7 @@ type RawKataFromMetadata = {
 export class Kata {
   name: string;
   description: string;
+  isPublished: boolean;
   static fromRawMetadataObject: (obj: RawKataFromMetadata) => Kata;
 }
 
