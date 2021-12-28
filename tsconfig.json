@@ -7,12 +7,17 @@
     "noImplicitReturns": true,
     "noUnusedLocals": true,
     "strict": true,
+    "strictNullChecks": true,
     "downlevelIteration": true,
     "useDefineForClassFields": true,
+    "strictPropertyInitialization": true,
     "lib": [
       "esnext"
     ],
-    "target": "ESNext"
+    "target": "ESNext",
+    "paths": {
+      "hamjest": ["./node_modules/hamjest/@types/index.d.ts"]
+    }
   },
   "exclude": [
     "_katas-cache",
@@ -20,10 +25,5 @@
     "content",
     "test-content"
   ],
-  "include": [
-    "src/types.d.ts",
-    "src/typings",
-    "src/load-katas",
-    "src/KataBundle.*"
-  ]
+  "include": ["src"]
 }

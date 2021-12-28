@@ -1,3 +1,8 @@
+type UnvalidatedKataObjectFromMetadata = {
+  name?: string;
+  description?: string;
+}
+
 export class Kata {
   name: string;
   description: string;
@@ -7,6 +12,6 @@ export class Kata {
 export class KataBundle {
   name: string;
   nameSlug: Slug;
-  katas: any;
+  katas: Kata[];
   static fromRawMetadataObject: (obj: PlainObject) => KataBundle;
 }

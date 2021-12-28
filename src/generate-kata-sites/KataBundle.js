@@ -14,6 +14,7 @@ export class Kata {
   /**
    * @param obj {PlainObject}
    * @return {KataBundle}
+   * @constructor
    */
   static fromRawMetadataObject(obj) {
     const missingProps = verifyProps(obj, Kata.#requiredProps);

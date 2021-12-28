@@ -1,6 +1,5 @@
 import {describe, it} from '../test.js';
-import hamjest from 'hamjest';
-const {assertThat, hasProperties, throws, instanceOf} = hamjest;
+import {assertThat, hasProperties, throws, instanceOf, Matcher} from '../hamjest.js';
 import {KataBundle, Kata} from './KataBundle.js';
 
 const oneRawMetadataObject = (partial = {}) => {
@@ -28,6 +27,26 @@ const oneRawKataObject = (partial = {}) => {
   };
 };
 
+/**
+ * @param partial {Partial<import('./KataBundle').UnvalidatedKataObjectFromMetadata>}
+ */
+const hasKataProperties = (partial) => new Matcher({
+  /**
+   * @param maybeKata {any}
+   */
+  matches: function(maybeKata) {
+    assertThat(maybeKata, instanceOf(Kata));
+    assertThat(maybeKata, hasProperties(partial));
+    return true; // the above throw otherwise
+  },
+  /**
+   * @param description {import('hamjest').Description}
+   */
+  describeTo: function(description) {
+    // irrelevant, since the matchers in `matches()` throw with the according message, on failure
+  },
+});
+
 describe('The KataBundle object', () => {
   describe('initialized with a metadata object (`KataBundle.fromMetadataObject()`)', () => {
     it('WHEN an empty object is given THEN throw', () => {
@@ -43,8 +62,7 @@ describe('The KataBundle object', () => {
     it('WHEN one kata (in `items`) given THEN provide a `Kata` instance AND name and description', () => {
       const kataItem = oneRawKataObject({name: 'kata', description: ''});
       const bundle = KataBundle.fromRawMetadataObject(oneRawMetadataObject({ items: [kataItem] }));
-      assertThat(bundle.katas[0], instanceOf(Kata))
-      assertThat(bundle.katas[0], hasProperties({ name: 'kata', description: '' }))
+      assertThat(bundle.katas[0], hasKataProperties({ name: 'kata', description: '' }))
     });
   });
 });
