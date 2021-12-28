@@ -18,7 +18,7 @@ export class Kata {
   static fromRawMetadataObject(obj) {
     const missingProps = verifyProps(obj, Kata.#requiredProps);
     if (missingProps.length > 0) {
-      throw new Error('Missing props in kata-bundle object: ' + missingProps.join(', '));
+      throw new Error('Missing props in kata object: ' + missingProps.join(', '));
     }
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
     instance.name = String(obj.name);

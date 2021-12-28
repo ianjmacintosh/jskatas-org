@@ -88,7 +88,7 @@ const isKataBundleWithProps = (partial) => new Matcher({
 });
 
 describe('The KataBundle object', () => {
-  describe('initialized with a metadata object (`KataBundle.fromMetadataObject()`)', () => {
+  describe('initialized with a metadata object (`KataBundle.fromRawMetadataObject()`)', () => {
     it('WHEN an empty object is given THEN throw', () => {
       assertThat(() => { KataBundle.fromRawMetadataObject({}); },
         throws(hasProperties({message: 'Missing props in kata-bundle object: name, nameSlug, items'}))
@@ -98,11 +98,20 @@ describe('The KataBundle object', () => {
       const bundle = KataBundle.fromRawMetadataObject({ name: 'ES10', nameSlug: 'es10', items: [] });
       assertThat(bundle, isKataBundleWithProps({ name: 'ES10', nameSlug: 'es10', katas: [] }))
     });
+  });
 
-    it('WHEN one kata (in `items`) given THEN provide a `Kata` instance AND name and description', () => {
+  describe('verify the Katas given (provided in `items`)', () => {
+    it('WHEN one kata given THEN provide a `Kata` instance AND name and description', () => {
       const kataItem = oneRawKataObject({name: 'kata', description: ''});
       const bundle = KataBundle.fromRawMetadataObject(oneRawMetadataObject({ items: [kataItem] }));
       assertThat(bundle.katas[0], isKataWithProps({ name: 'kata', description: '' }))
+    });
+    it('WHEN `name` is missing THEN throw', () => {
+      const kataItem = oneRawKataObject();
+      delete kataItem.name;
+      assertThat(() => { Kata.fromRawMetadataObject(kataItem); },
+        throws(hasProperties({message: 'Missing props in kata object: name'}))
+      );
     });
   });
 });
