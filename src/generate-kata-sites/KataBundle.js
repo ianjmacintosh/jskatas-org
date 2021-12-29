@@ -1,6 +1,10 @@
 import {Kata} from "./Kata.js";
 
 /**
+ * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
+ */
+
+/**
  * @param obj {PlainObject}
  * @param requiredProps {string[]}
  * @return {string[]}
@@ -28,3 +32,23 @@ export class KataBundle {
     return instance;
   }
 }
+
+/**
+ * @param partial {Partial<RawKataBundleFromMetadata>}
+ * @return {RawKataBundleFromMetadata}
+ */
+const oneRawKataBundleObject = (partial = {}) => {
+  return {
+    name: '',
+    nameSlug: '',
+    items: [],
+    ...partial,
+  };
+};
+
+/**
+ * @type {import('./KataBundle').ForTestingOnly}
+ */
+export const forTestingOnly = {
+  fixtures: { oneRawKataBundleObject },
+};

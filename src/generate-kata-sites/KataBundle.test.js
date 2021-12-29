@@ -1,45 +1,15 @@
 import {describe, it} from '../test.js';
 import {assertThat, hasProperties, throws, instanceOf, Matcher} from '../hamjest.js';
-import {KataBundle} from './KataBundle.js';
-import {Kata} from './Kata.js';
+import {forTestingOnly, KataBundle} from './KataBundle.js';
+import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
 
 /**
  * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  */
 
-/**
- * @param partial {Partial<RawKataBundleFromMetadata>}
- * @return {RawKataBundleFromMetadata}
- */
-const oneRawMetadataObject = (partial = {}) => {
-  return {
-    name: '',
-    nameSlug: '',
-    items: [],
-    ...partial,
-  };
-};
-
-/**
- * @param partial {Partial<RawKataFromMetadata>}
- * @return {RawKataFromMetadata}
- */
-const oneRawKataObject = (partial = {}) => {
-  return {
-    name: '',
-    description: '',
-    path: '',
-    level: '',
-    requiresKnowledgeFrom: [],
-    links: [],
-    groupName: '',
-    groupNameSlug: '',
-    publishDateRfc822: 'Sun, 28 Jul 2019 22:55:00 GMT',
-    id: 42,
-    ...partial,
-  };
-};
+const { oneRawKataBundleObject } = forTestingOnly.fixtures;
+const { oneRawKataObject } = forTestingKataOnly.fixtures;
 
 /**
  * @param partial {Partial<Kata>}
@@ -90,6 +60,7 @@ const isKataBundleWithProps = (partial) => new Matcher({
 describe('The KataBundle object', () => {
   describe('initialized with a metadata object (`KataBundle.fromRawMetadataObject()`)', () => {
     it('WHEN an empty object is given THEN throw', () => {
+      // @ts-ignore
       assertThat(() => { KataBundle.fromRawMetadataObject({}); },
         throws(hasProperties({message: 'Missing props in kata-bundle object: name, nameSlug, items'}))
       );
@@ -103,7 +74,7 @@ describe('The KataBundle object', () => {
   describe('verify the Katas given (provided in `items`)', () => {
     it('WHEN one kata given THEN provide a `Kata` instance AND name and description', () => {
       const kataItem = oneRawKataObject({name: 'kata', description: ''});
-      const bundle = KataBundle.fromRawMetadataObject(oneRawMetadataObject({ items: [kataItem] }));
+      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: [kataItem] }));
       assertThat(bundle.katas[0], isKataWithProps({ name: 'kata', description: '' }))
     });
   });
