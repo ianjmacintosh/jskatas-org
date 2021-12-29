@@ -3,12 +3,14 @@ export class KataMarkdownFile {
   /**
    * @param {Path} path
    * @param {Filename} filename
+   * @param {string} markdownText
    * @return {KataMarkdownFile}
    */
-  static withFilename(path, filename) {
+  static withFilename(path, filename, markdownText) {
     const sourceFile = new KataMarkdownFile();
     sourceFile.filename = filename;
     sourceFile.path = path;
+    sourceFile.markdownText = markdownText;
     return sourceFile;
   }
 }

@@ -1,29 +1,30 @@
 // @ts-nocheck TODO make this type checked, but for getting 0 errors for now, some files dont get checked yet. Improve it!
 import {strict as assert} from 'assert';
-import hamjest from 'hamjest';
-const {assertThat, hasProperties} = hamjest;
+import {assertThat, hasProperties, instanceOf} from '../hamjest.js';
 
 import {describe, it} from '../test.js';
 
 import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';
+import {KataMarkdownFile} from "./KataMarkdownFile.js";
 
 describe('Load kata-markdown files from a directory', () => {
   describe('GIVEN a list of files', () => {
     const loadManyKataMdFiles = async (files) => {
       const findKataSourceFilenames = async () => files;
-      const load = loadManyKataMarkdownFiles({findKataSourceFilenames});
+      const readFile = async () => {};
+      const load = loadManyKataMarkdownFiles({findKataSourceFilenames, readFile});
       return await load();
     };
-    it('WHEN the list is empty THEN no source files are returned', async () => {
+    it('WHEN the list is empty THEN no KataMarkdownFile is returned', async () => {
       const noFiles = [];
       const manySourceFiles = await loadManyKataMdFiles(noFiles);
       assert.deepEqual(manySourceFiles, []);
     });
     it('WHEN one file is given THEN return one KataMarkdownFile', async () => {
-      const manySourceFiles = await loadManyKataMdFiles(['es1/global-object/parseint.md']);
-      assert.strictEqual(manySourceFiles.length, 1);
-      // TODO must be SourceFile instance (or not?)!!!
-      assertThat(manySourceFiles[0], hasProperties({
+      const mdFiles = await loadManyKataMdFiles(['es1/global-object/parseint.md']);
+      assert.equal(mdFiles.length, 1);
+      assertThat(mdFiles[0], instanceOf(KataMarkdownFile));
+      assertThat(mdFiles[0], hasProperties({
         filename: 'es1/global-object/parseint.md',
       }));
     });
@@ -33,7 +34,7 @@ describe('Load kata-markdown files from a directory', () => {
         '/es6/number-api/isinteger.md',
       ];
       const manySourceFiles = await loadManyKataMdFiles(files);
-      assert.strictEqual(manySourceFiles.length, 2);
+      assert.equal(manySourceFiles.length, 2);
       assertThat(manySourceFiles[0], hasProperties({filename: files[0]}));
       assertThat(manySourceFiles[1], hasProperties({filename: files[1]}));
     });

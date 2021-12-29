@@ -9,6 +9,8 @@
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
 - [ ] generate all kata pages
+  - [ ] provide the md content via the KataMarkdownFile object
+  - [ ] a KataSite should require the `Kata`, `KataMarkdownFile` and maybe the `KataBundle` object
   - [x] ~~generate~~ provide all data for the md (files/string) for the kata pages
     - [x] provide a local script to convert test into md file
     - [x] generate the headers for the MD file, the H1 and the tags and attributes above it

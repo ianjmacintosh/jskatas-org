@@ -4,6 +4,7 @@ import {KataSite} from "./KataSite.js";
 import {readFile} from '../_deps/fs.js';
 import {parseMetadata} from '../_shared/parse-metadata.js';
 import {findNextParagraphTokens, renderAbstractAsHtml, renderHeadlineAsHtml} from '../_shared/markdown.js';
+import {tokensToHtml} from '../_shared/more-html-markdown.js';
 
 const prodDeps = () => {
   return {readFile};
@@ -56,21 +57,19 @@ const findBodyToRender = tokens => {
     tokens.shift();
   }
 }
-import {tokensToHtml} from '../_shared/more-html-markdown.js';
 const renderBodyAsHtml = tokens => {
   findBodyToRender(tokens);
   return tokensToHtml(tokens);
 }
 
-export const loadManyKataSites = ({readFile} = prodDeps()) => async manyKataMarkdownFiles => {
-  const loadPost = loadKataSite({readFile});
-  return Promise.all(manyKataMarkdownFiles.map(loadPost));
+export const loadManyKataSites = () => async manyKataMarkdownFiles => {
+  return Promise.all(manyKataMarkdownFiles.map(loadKataSite()));
 };
 
-export const loadKataSite = ({readFile}) => async (sourceFile) => {
-  const rawPost = await readFile(sourceFile.filename);
-  const tokens = marked.lexer(rawPost);
+export const loadKataSite = () => async (kataMarkdownFile) => {
+  // const siteAsMarkdownString = await readFile(kataMarkdownFile.filename);
+  const tokens = marked.lexer(kataMarkdownFile.markdownText);
   const parsedPostData = parseRawPost(tokens);
   const bodyAsHtml = renderBodyAsHtml(tokens);
-  return KataSite.withSourceFile(sourceFile, {...parsedPostData, bodyAsHtml})
+  return KataSite.withSourceFile(kataMarkdownFile, {...parsedPostData, bodyAsHtml})
 }
