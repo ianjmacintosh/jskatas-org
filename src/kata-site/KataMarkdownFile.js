@@ -1,13 +1,12 @@
-// @ts-nocheck TODO make this type checked, but for getting 0 errors for now, some files dont get checked yet. Improve it!
 export class KataMarkdownFile {
   /**
    * @param {Path} path
    * @param {Filename} filename
    * @param {string} markdownText
-   * @return {KataMarkdownFile}
+   * @return {import('./KataMarkdownFile').KataMarkdownFile}
    */
   static withFilename(path, filename, markdownText) {
-    const sourceFile = new KataMarkdownFile();
+    const sourceFile = /** @type {import('./KataMarkdownFile').KataMarkdownFile} */(new KataMarkdownFile());
     sourceFile.filename = filename;
     sourceFile.path = path;
     sourceFile.markdownText = markdownText;
