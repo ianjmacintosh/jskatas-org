@@ -1,4 +1,5 @@
 import typeOf from 'typeof';
+
 /**
  * @param var1 {any}
  * @param var2 {any}

@@ -71,7 +71,6 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('links (array)'));
     assertThat(errorMessage, containsString('groupName (string)'));
     assertThat(errorMessage, containsString('groupNameSlug (string)'));
-    // assertThat(errorMessage, containsString('publishDateRfc822 (string)'));
     assertThat(errorMessage, containsString('id (number)'));
   });
   describe('the publish-date and isPublished flag', () => {

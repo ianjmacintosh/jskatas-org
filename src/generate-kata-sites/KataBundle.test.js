@@ -1,5 +1,5 @@
 import {describe, it} from '../test.js';
-import {assertThat, hasProperties, throws, instanceOf, Matcher} from '../hamjest.js';
+import {assertThat, hasProperties, throws, instanceOf, Matcher, containsString} from '../hamjest.js';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
 
@@ -62,12 +62,31 @@ describe('The KataBundle object', () => {
     it('WHEN an empty object is given THEN throw', () => {
       // @ts-ignore
       assertThat(() => { KataBundle.fromRawMetadataObject({}); },
-        throws(hasProperties({message: 'Missing props in kata-bundle object: name, nameSlug, items'}))
+        throws(hasProperties({message: 'Missing props in KataBundle object: name, nameSlug, items'}))
       );
     });
     it('WHEN name+nameSlug given THEN provide them', () => {
       const bundle = KataBundle.fromRawMetadataObject({ name: 'ES10', nameSlug: 'es10', items: [] });
       assertThat(bundle, isKataBundleWithProps({ name: 'ES10', nameSlug: 'es10', katas: [] }))
+    });
+    it('WHEN props have the wrong type THEN throw and tell so', () => {
+      let errorMessage;
+      const notAString = 0;
+      const notAnArray = '';
+      const wrongTypedRawKata = {
+        name: notAString,
+        nameSlug: notAString,
+        items: notAnArray,
+      }
+      try {
+        // @ts-ignore
+        KataBundle.fromRawMetadataObject(wrongTypedRawKata);
+      } catch (error) {
+        errorMessage = /** @type {Error} */(error).message;
+      }
+      assertThat(errorMessage, containsString('name (string)'));
+      assertThat(errorMessage, containsString('nameSlug (string)'));
+      assertThat(errorMessage, containsString('items (array)'));
     });
   });
 
