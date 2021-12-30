@@ -18,7 +18,7 @@ describe('Load a kata-site, with all data ready to render', () => {
     };
     it('WHEN site ONLY has a headline and a first paragraph THEN provide: url, slug, urlForKataGroup, dateCreated, markdownFilename, headline and abstract', async () => {
       const post = await loadPost({
-        markdownFilename: '/es1/global/parseInt.md',
+        markdownFilename: 'es1/global/parseInt.md',
         markdownText: 'dateCreated: 2021-12-26T13:56:42.025Z  \n\n# parseInt()\nsummary in first paragraph'
       });
       const expectedProps = {
@@ -111,7 +111,7 @@ describe('Load a kata-site, with all data ready to render', () => {
       });
       it('WHEN it has `previewImage` THEN provide `previewImageUrl`', async () => {
         const post = await loadPost({
-          markdownFilename: '/2020/12/21-post.md',
+          markdownFilename: '2020/12/21-post.md',
           markdownText: 'previewImage: road.jpg  \n\n# headline',
         });
         assertThat(post, hasProperties({previewImageUrl: '/katas/2020/12/21-post/road.jpg',}));

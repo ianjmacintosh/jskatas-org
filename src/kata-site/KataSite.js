@@ -1,4 +1,5 @@
 // @ts-nocheck TODO make this type checked, but for getting 0 errors for now, some files dont get checked yet. Improve it!
+import * as path from 'path';
 import {slug} from "../_shared/slug.js";
 
 /**
@@ -14,7 +15,7 @@ const trimExtension = (s) => {
  */
 const urlFromMarkdownFile = (markdownFile) => {
   const filename = markdownFile.filename.replace(markdownFile.kataRoot, '');
-  return '/katas' + trimExtension(filename) + '/';
+  return '/' + path.join('katas', trimExtension(filename)) + '/';
 };
 /**
  * @param path {RelativeUrl}
