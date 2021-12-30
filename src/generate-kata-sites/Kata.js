@@ -41,7 +41,6 @@ const _requiredProps = {
   path: '',
   level: '',
   requiresKnowledgeFrom: [],
-  links: [],
   groupName: '',
   groupNameSlug: '',
   id: 42,
@@ -54,6 +53,7 @@ const oneRawKataObject = (partial = {}) => {
   return {
     ..._requiredProps,
     publishDateRfc822: 'Sun, 28 Jul 2019 22:55:00 GMT',
+    links: [],
     ...partial,
   };
 };

@@ -35,7 +35,6 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('path'));
     assertThat(errorMessage, containsString('level'));
     assertThat(errorMessage, containsString('requiresKnowledgeFrom'));
-    assertThat(errorMessage, containsString('links'));
     assertThat(errorMessage, containsString('groupName'));
     assertThat(errorMessage, containsString('groupNameSlug'));
     assertThat(errorMessage, containsString('id'));
@@ -68,7 +67,6 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('path (string)'));
     assertThat(errorMessage, containsString('level (string)'));
     assertThat(errorMessage, containsString('requiresKnowledgeFrom (array)'));
-    assertThat(errorMessage, containsString('links (array)'));
     assertThat(errorMessage, containsString('groupName (string)'));
     assertThat(errorMessage, containsString('groupNameSlug (string)'));
     assertThat(errorMessage, containsString('id (number)'));
