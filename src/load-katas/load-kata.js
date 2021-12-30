@@ -30,21 +30,22 @@ const suiteToParagraph = (suite, headingLevel) => {
 
 /**
  * @param {import("./load-kata").TestFileToMarkdownDeps} deps
- * @return {function(Filename, string): Promise<string>}
+ * @return {function({fileName: Filename, title: string, subtitle: string}): Promise<string>}
  */
-export const testFileToMarkdown = ({ now} = { now: new Date() }) => async (fileName, title) => {
+export const testFileToMarkdown = ({ now} = { now: new Date() }) => async ({fileName, title, subtitle}) => {
   const text = await extractTextFromFile(fileName);
   const suites = /** @type {Suite[]} */(text.suites[0].suites);
   const lines = [
     `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
     `# ${title}`,
-    text.suites[0].name,
     ``,
-    `## Summary`,
-    `* ${text.suites[0].name}`,
-    `* ${text.suites[0].tests[0].name}`,
-    ...suites.flatMap(suite => suiteToParagraph(suite, 2)),
+    `${subtitle}`,
+    // ``,
+    // `## Summary`,
+    // `* ${text.suites[0].name}`,
+    // `* ${text.suites[0].tests[0].name}`,
+    // ...suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ];
   return lines.join('\n') + '\n';
 };
