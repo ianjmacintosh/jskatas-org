@@ -1,5 +1,6 @@
-describe('The text in the first describe', () => {
-  it('tests #1', () => {});
+describe('The first describe', () => {
+  it('tests #1.0', () => {});
+  it('tests #1.1', () => {});
   describe('test group #1', () => {
     it('test #2', () => {});
     it('test #3', () => {});

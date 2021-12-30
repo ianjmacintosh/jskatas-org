@@ -21,9 +21,9 @@ const testsToList = (tests) => {
 const suiteToParagraph = (suite, headingLevel) => {
   const headingPrefix = Array(headingLevel).fill('#').join('');
   return [
-    ``,
-    `${headingPrefix} ${suite.name}`,
+    `${headingPrefix} ${suite.name}\n`,
     ...testsToList(suite.tests),
+    ``,
     ...suite.suites.flatMap(suite => suiteToParagraph(suite, headingLevel + 1)),
   ];
 };
@@ -38,14 +38,10 @@ export const testFileToMarkdown = ({ now} = { now: new Date() }) => async ({file
   const lines = [
     `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
-    `# ${title}`,
-    ``,
+    `# ${title}\n`,
     `${subtitle}`,
-    // ``,
-    // `## Summary`,
-    // `* ${text.suites[0].name}`,
-    // `* ${text.suites[0].tests[0].name}`,
-    // ...suites.flatMap(suite => suiteToParagraph(suite, 2)),
+    ``,
+    ...text.suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ];
   return lines.join('\n') + '\n';
 };
