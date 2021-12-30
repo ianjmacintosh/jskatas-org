@@ -87,15 +87,15 @@ describe('Load tests and convert to markdown', () => {
       });
     });
 
-    xdescribe('a file with three nested describes, before the first `it`', () => {
+    describe('a file with three nested describes, before the first `it`', () => {
       const loadAndConvert = loadAndConvertMiniTestFile;
-      it('THEN the 1st `describe` becomes the first bullet point after the H2 "Summary"', async () => {
+      it('THEN the 1st `describe` becomes the H2', async () => {
         const markdown = await loadAndConvert();
-        assertThat(markdown, containsString('## Summary\n* top level describe\n'))
+        assertThat(markdown, containsString('## top level describe\n\n'))
       });
-      it('THEN the 2nd `describe` becomes the first bullet point after the H2 "Summary"', async () => {
+      it('THEN the 2nd `describe` becomes the H3', async () => {
         const markdown = await loadAndConvert();
-        assertThat(markdown, containsString('## Summary\n* top level describe\n'))
+        assertThat(markdown, containsString('### 1st level describe'))
       });
     });
   });
