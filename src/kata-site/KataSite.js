@@ -1,8 +1,4 @@
 // @ts-nocheck TODO make this type checked, but for getting 0 errors for now, some files dont get checked yet. Improve it!
-/**
- * @param {Filename} markdownFilename
- * @return {Filename}
- */
 import {slug} from "../_shared/slug.js";
 
 /**
@@ -13,11 +9,12 @@ const trimExtension = (s) => {
   return s.replace(/.md$/, '');
 }
 /**
- * @param {Filename} markdownFilename
+ * @param {KataMarkdownFile} markdownFile
  * @return {RelativeUrl}
  */
-const urlFromMarkdownFilename = (markdownFilename) => {
-  return '/katas/' + trimExtension(markdownFilename) + '/';
+const urlFromMarkdownFile = (markdownFile) => {
+  const filename = markdownFile.filename.replace(markdownFile.kataRoot, '');
+  return '/katas' + trimExtension(filename) + '/';
 };
 /**
  * @param path {RelativeUrl}
@@ -25,12 +22,12 @@ const urlFromMarkdownFilename = (markdownFilename) => {
  */
 const removeLastPartOfPath = path => path.split('/').slice(0, -2).join('/') + '/';
 /**
- * @param {Filename} markdownFilename
+ * @param {KataMarkdownFile} markdownFile
  * @return {RelativeUrl}
  */
-const urlForKataGroupFromMarkdownFilename = (markdownFilename) => {
+const urlForKataGroupFromMarkdownFile = (markdownFile) => {
   // if there would just be a pipe operator ;)
-  return removeLastPartOfPath(removeLastPartOfPath(urlFromMarkdownFilename(markdownFilename)));
+  return removeLastPartOfPath(removeLastPartOfPath(urlFromMarkdownFile(markdownFile)));
 };
 
 export class KataSite {
@@ -39,10 +36,10 @@ export class KataSite {
    * @param rawKataSite {RawKataSite}
    * @return {KataSite}
    */
-  static withSourceFile(kataMarkdownFile, rawKataSite) {
+  static fromKataMarkdownFile(kataMarkdownFile, rawKataSite) {
     const raw = {
       ...rawKataSite,
-      markdownFilename: kataMarkdownFile.filename.replace(kataMarkdownFile.path, '').replace(/^\//, ''),
+      markdownFile: kataMarkdownFile,
     };
     return KataSite.withRawData(raw);
   }
@@ -61,7 +58,7 @@ export class KataSite {
     post.dateCreated = raw.dateCreated;
     post.headline = raw.headline;
     post.headlineAsHtml = raw.headlineAsHtml;
-    post.markdownFilename = raw.markdownFilename;
+    post.markdownFile = raw.markdownFile;
     post.isDraft = raw.isDraft;
     post.oldUrls = raw.oldUrls;
     post.previewImage = raw.previewImage;
@@ -80,17 +77,17 @@ export class KataSite {
    * @return {RelativeUrl}
    */
   get url() {
-    return urlFromMarkdownFilename(this.markdownFilename);
+    return urlFromMarkdownFile(this.markdownFile);
   }
   get previewImageUrl() {
     return this.url + this.previewImage;
   }
   get slug() {
-    const filename = this.markdownFilename.split('/').slice(-1)[0];
+    const filename = this.markdownFile.filename.split('/').slice(-1)[0];
     return trimExtension(filename);
   }
   get urlForKataGroup() {
-    return urlForKataGroupFromMarkdownFilename(this.markdownFilename);
+    return urlForKataGroupFromMarkdownFile(this.markdownFile);
   }
   get dateCreated() {
     return this._dateCreated;

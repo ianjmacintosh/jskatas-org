@@ -13,7 +13,7 @@ describe('Load kata-markdown files from a directory (tests are slow, working aga
     const katas = await loadManyKataMarkdownFiles()(katasDirectory);
     assert(katas.length > 0);
     assert.equal(katas[0].filename, `${katasDirectory}/es1/global-object/parseint.md`);
-    assert.equal(katas[0].path, katasDirectory);
+    assert.equal(katas[0].kataRoot, katasDirectory);
   });
   it('GIVEN an invalid kata-markdown file (not ending in .md) THEN don`t find it', async () => {
     const katas = await loadManyKataMarkdownFiles()(katasDirectory);

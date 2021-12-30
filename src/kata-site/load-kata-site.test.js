@@ -13,12 +13,12 @@ describe('Load a kata-site, with all data ready to render', () => {
     const loadPost = async (params) => {
       const defaults = {markdownText: '', markdownFilename: 'es1/global/parseInt.md'};
       const {markdownText, markdownFilename} = {...defaults, ...params};
-      const sourceFile = KataMarkdownFile.withFilename('', markdownFilename, markdownText);
+      const sourceFile = KataMarkdownFile.fromFile('', markdownFilename, markdownText);
       return await loadKataSite()(sourceFile);
     };
     it('WHEN site ONLY has a headline and a first paragraph THEN provide: url, slug, urlForKataGroup, dateCreated, markdownFilename, headline and abstract', async () => {
       const post = await loadPost({
-        markdownFilename: 'es1/global/parseInt.md',
+        markdownFilename: '/es1/global/parseInt.md',
         markdownText: 'dateCreated: 2021-12-26T13:56:42.025Z  \n\n# parseInt()\nsummary in first paragraph'
       });
       const expectedProps = {
@@ -26,7 +26,6 @@ describe('Load a kata-site, with all data ready to render', () => {
         slug: 'parseInt',
         urlForKataGroup: '/katas/es1/',
         dateCreated: '2021-12-26T13:56:42.025Z',
-        markdownFilename: 'es1/global/parseInt.md',
         headline: 'parseInt()',
         headlineAsHtml: 'parseInt()',
         abstract: 'summary in first paragraph',
@@ -112,7 +111,7 @@ describe('Load a kata-site, with all data ready to render', () => {
       });
       it('WHEN it has `previewImage` THEN provide `previewImageUrl`', async () => {
         const post = await loadPost({
-          markdownFilename: '2020/12/21-post.md',
+          markdownFilename: '/2020/12/21-post.md',
           markdownText: 'previewImage: road.jpg  \n\n# headline',
         });
         assertThat(post, hasProperties({previewImageUrl: '/katas/2020/12/21-post/road.jpg',}));
@@ -161,8 +160,8 @@ describe('Load a kata-site, with all data ready to render', () => {
   it('GIVEN many kata markdown files THEN load all the KataSite items', async () => {
     const markdownText = '# headline\nabstract';
     const manySourceFiles = [
-      KataMarkdownFile.withFilename('', 'es1/array/sort.md', markdownText),
-      KataMarkdownFile.withFilename('', 'es6/number/isinteger.md', markdownText),
+      KataMarkdownFile.fromFile('', 'es1/array/sort.md', markdownText),
+      KataMarkdownFile.fromFile('', 'es6/number/isinteger.md', markdownText),
     ];
     const posts = await loadManyKataSites()(manySourceFiles);
     assert.equal(posts.length, 2);

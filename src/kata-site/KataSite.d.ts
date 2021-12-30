@@ -35,7 +35,7 @@ export class KataSite implements Article {
   headline: string;
   headlineAsHtml: string;
   isDraft: KataSiteMetadata['isDraft'];
-  markdownFilename: Filename;
+  markdownFile: KataMarkdownFile;
   oldUrls:  KataSiteMetadata['oldUrls'];
   tags:  Tag[];
   previewImageUrl: KataSiteMetadata['previewImage'];
@@ -44,6 +44,6 @@ export class KataSite implements Article {
   videoStartTime?: KataSiteMetadata['videoStartTime'];
   youtubeId?: KataSiteMetadata['youtubeId'];
 
-  static withSourceFile(blogPostSourceFile: KataMarkdownFile, rawKataSite: RawKataSite): KataSite;
+  static fromKataMarkdownFile(kataMarkdownFile: KataMarkdownFile, rawKataSite: RawKataSite): KataSite;
   static withRawData(rawKataSite: RawKataSite): KataSite;
 }

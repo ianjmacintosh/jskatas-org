@@ -9,6 +9,6 @@ const prodDeps = () => {
 export const loadManyKataMarkdownFiles = ({findKataSourceFilenames, readFile} = prodDeps()) => async (katasPath) => {
   const files = await findKataSourceFilenames(katasPath);
   return await Promise.all(files.map(async (filename) => {
-    return KataMarkdownFile.withFilename(katasPath, filename, await readFile(filename));
+    return KataMarkdownFile.fromFile(katasPath, filename, await readFile(filename));
   }));
 };

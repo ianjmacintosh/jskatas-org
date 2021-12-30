@@ -1,14 +1,14 @@
 export class KataMarkdownFile {
   /**
-   * @param {Path} path
+   * @param {Path} kataRoot
    * @param {Filename} filename
    * @param {string} markdownText
    * @return {import('./KataMarkdownFile').KataMarkdownFile}
    */
-  static withFilename(path, filename, markdownText) {
+  static fromFile(kataRoot, filename, markdownText) {
     const sourceFile = /** @type {import('./KataMarkdownFile').KataMarkdownFile} */(new KataMarkdownFile());
     sourceFile.filename = filename;
-    sourceFile.path = path;
+    sourceFile.kataRoot = kataRoot;
     sourceFile.markdownText = markdownText;
     return sourceFile;
   }
