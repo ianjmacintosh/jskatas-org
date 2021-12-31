@@ -30,6 +30,10 @@ export class Kata {
     instance.isPublished = isPublished;
     instance.name = String(obj.name);
     instance.description = String(obj.description);
+    instance.path = String(obj.path);
+    instance.groupName = String(obj.groupName);
+    instance.links = [];
+    instance.url = '';
     return instance;
   }
 }

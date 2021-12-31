@@ -53,7 +53,7 @@ const runAndTimeIt = async (label, fn) => {
 
   await runAndTimeIt('About pages', () => generateAboutPages());
 
-  await runAndTimeIt(`Kata pages (???)`, generateKataSites);
+  await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams }));
 
   console.log('-----');
   console.timeEnd('Overall');
