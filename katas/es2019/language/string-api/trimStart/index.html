@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="Wolfram Kriesing">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+
+  <link rel="preload" href="/_vars.css" as="style">
+  <link rel="preload" href="/_reset.css" as="style">
+  <link rel="preload" href="/_global.css" as="style">
+  <link rel="preload" href="/_header.css" as="style">
+
+<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
+  <meta name="twitter:title" content="Global Object API / parseInt" />
+
+  <meta property="og:title" content="Global Object API / parseInt">
+  <meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/es1/language/global-object-api/parseint">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+
+  <script async defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.js"></script>
+<link rel="canonical" href="https://jskatas.org/es1/language/global-object-api/parseint">  <title>Global Object API / parseInt | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
+
+  <link rel="stylesheet" href="/kata.css" type="text/css">
+</head>
+
+<body class="page-ES1 / Global Object API / parseInt">
+  <header>
+    <a class="sitename" href="/">
+      JSKatas.org
+      <span class="subtitle">
+        Continuously Learn JavaScript. Your Way.
+      </span>
+    </a>
+      <nav class="primary">
+      <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+  </nav>
+
+  </header>
+
+  <nav class="breadcrumb">
+      <ul>
+            <li>ES2019 (ECMAScript 10) Katas  &raquo;</li>
+            <li>String API &raquo;</li>
+        <li>`string.trimStart()`</li>
+      </ul>
+  </nav>
+
+  <h1>String API: <code>string.trimStart()</code></h1>
+  <p>
+    <code>string.trimStart()</code> - removes whitespace from the beginning of a string
+  </p>
+
+  <div>
+    <main>
+
+  <div class="box-main-content">
+    <p><code>string.trimStart()</code> - removes whitespace from the beginning of a string</p>
+<h2 is="more-h2" id="stringtrimstart-removes-whitespace-from-the-beginning-of-a-string"><code>string.trimStart()</code> removes whitespace from the beginning of a string</h2>
+<ul>
+<li><code>trimStart()</code> method is defined on every string (on the prototype)</li>
+</ul>
+<h3 is="more-h3" id="given-a-string-starting-with-one-space">GIVEN a string starting with one space</h3>
+<ul>
+<li>WHEN the string is only a space THEN <code>trimStart</code> leave an empty string</li>
+<li>WHEN followed by a word THEN just the word will be left</li>
+<li>WHEN followed by a word and then spaces THEN the word and the spaces after will be left</li>
+<li>WHEN trimming a right-to-left (RTL) string THEN spaces are still trimmed from the left side</li>
+<li>WHEN trimming a russian (cyrillic) string THEN gets trimmed on the left too</li>
+<li>WHEN followed by a UTF string THEN it also removes the leading space</li>
+</ul>
+<h3 is="more-h3" id="given-a-string-starting-with-any-number-of-spaces">GIVEN a string starting with any number of spaces</h3>
+<ul>
+<li>WHEN starting without a space THEN <code>trimStart()</code> will leave the string as is</li>
+<li>WHEN starting with many spaces THEN those will be trimmed only at the start (left for a left-to-right language)</li>
+<li>WHEN trimming a RTL string THEN it spaces are removed from the left, ignoring the string direction</li>
+<li>WHEN a string starts with spaces and line breaks THEN those are removed too</li>
+</ul>
+<h3 is="more-h3" id="additional-knowledge">additional knowledge</h3>
+<ul>
+<li>WHEN <code>trimStart()</code> is called THEN the original string stays untouched</li>
+<li>trimLeft and trimStart are the same function</li>
+</ul>
+
+
+    <h2>Links</h2>
+
+    <p>
+      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+        Building the parseInt() Katas
+      </a>
+      <br/>
+      tags: article
+    </p>
+  </div>
+
+    </main>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <a class="link-as-button" href="" target="_blank">Open the Kata</a>
+        <br/>
+        <br/>
+
+        <h2>Required Knowledge</h2>
+        No other kata is recommended to have done before doing this one.
+        You can basically start learning JS from here ;).
+      </aside>
+      <aside class="box-sidebar">
+        <h2>Difficulty</h2>
+        <p>Beginner</p>
+
+        <h2>Created</h2>
+        <p>6th October 2019</p>
+
+        <h2>Stats</h2>
+        <ul>
+          <li>12 tests</li>
+          <li>2 test groups</li>
+        </ul>
+      </aside>
+    </aside>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <h2>Recommended next katas</h2>
+        <ul style="margin: 1rem">
+          <li><a href="">parseInt in depth</a>
+        </ul>
+      </aside>
+
+      <aside class="box-sidebar">
+        <h2>Other Array API Katas</h2>
+        <ul style="margin: 1rem">
+          <li><a href="">one</a>
+          <li><a href="">two</a>
+          <li><a href="">three</a>
+        </ul>
+      </aside>
+    </aside>
+  </div>
+
+    <footer>
+    <div>
+      <b>Pages</b>
+        <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+    </div>
+
+    <div>
+      <b>Contact</b>
+      <ul>
+        <li><a href="https://twitter.com/wolframkriesing" rel="me">Twitter</a></li>
+        <li><a href="https://codeberg.com/wolframkriesing" rel="me">Codeberg</a></li>
+        <li><a href="https://github.com/wolframkriesing" rel="me">Github</a></li>
+        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+    <nav class="secondary">
+    <div class="menu-button">&#9776;</div>
+      <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+  </nav>
+
+</body>
+</html>
