@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="Wolfram Kriesing">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+
+  <link rel="preload" href="/_vars.css" as="style">
+  <link rel="preload" href="/_reset.css" as="style">
+  <link rel="preload" href="/_global.css" as="style">
+  <link rel="preload" href="/_header.css" as="style">
+
+<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
+  <meta name="twitter:title" content="Global Object API / parseInt" />
+
+  <meta property="og:title" content="Global Object API / parseInt">
+  <meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/es1/language/global-object-api/parseint">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+
+  <script async defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.js"></script>
+<link rel="canonical" href="https://jskatas.org/es1/language/global-object-api/parseint">  <title>Global Object API / parseInt | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
+
+  <link rel="stylesheet" href="/kata.css" type="text/css">
+</head>
+
+<body class="page-ES1 / Global Object API / parseInt">
+  <header>
+    <a class="sitename" href="/">
+      JSKatas.org
+      <span class="subtitle">
+        Continuously Learn JavaScript. Your Way.
+      </span>
+    </a>
+      <nav class="primary">
+      <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+  </nav>
+
+  </header>
+
+  <nav class="breadcrumb">
+      <ul>
+            <li>ECMAScript 1 Katas  &raquo;</li>
+            <li>Unary Operators &raquo;</li>
+        <li>Unary "+" operator, in depth</li>
+      </ul>
+  </nav>
+
+  <h1>Unary Operators: Unary &quot;+&quot; operator, in depth</h1>
+  <p>
+    converts its operand to the Number type
+  </p>
+
+  <div>
+    <main>
+
+  <div class="box-main-content">
+    <p>converts its operand to the Number type</p>
+<h2 is="more-h2" id="unary--operator">Unary &quot;+&quot; operator</h2>
+<ul>
+<li>converts its operand to the Number type</li>
+</ul>
+<h3 is="more-h3" id="given-simple-operands">GIVEN simple operands</h3>
+<ul>
+<li>converting <code>undefined</code> returns <code>NaN</code></li>
+<li>converting <code>null</code> returns <code>+0</code></li>
+<li>converting <code>true</code> returns 1</li>
+<li>converting <code>false</code> returns <code>+0</code></li>
+<li>converting <code>false</code> does NOT return <code>-0</code></li>
+<li>a number does NOT get converted</li>
+</ul>
+<h4 is="more-h4" id="when-the-operand-is-a-string">WHEN the operand is a string</h4>
+<ul>
+<li>AND its not numeric THEN it converts to <code>NaN</code></li>
+<li>AND even when it starts with a number THEN it converts to <code>NaN</code></li>
+<li>AND it is the word &quot;Infinity&quot; THEN it returns <code>Infinity</code></li>
+<li>AND it is a &quot;-&quot; and the word &quot;Infinity&quot; THEN it returns <code>-Infinity</code></li>
+<li>AND it is &quot;+0&quot; THEN it does NOT return <code>-0</code></li>
+<li>AND it starts with a decimal point THEN it converts the string to the according number</li>
+<li>AND it contains an exponential value THEN it converts it to the according number</li>
+<li>AND it starts with a hexadecimal number THEN it returns the according decimal number</li>
+<li>AND it is an exponential number THEN it returns it as type Number</li>
+<li>AND it has any kind of spaces surrounding it THEN those are ignored and the number is returned</li>
+</ul>
+<h3 is="more-h3" id="given-complex-operands">GIVEN complex operands</h3>
+<ul>
+<li>WHEN the operand is an array THEN its string`s value is returned as number</li>
+<li>WHEN the operand is a Date THEN the unix timestamp is returned</li>
+</ul>
+<h4 is="more-h4" id="when-the-operand-is-an-object">WHEN the operand is an object</h4>
+<ul>
+<li>AND its an empty object literal THEN it converts to <code>NaN</code></li>
+<li>AND it has one prop <code>{x: 0}</code> THEN it converts to <code>NaN</code></li>
+<li>AND its and empty class THEN it converts to <code>NaN</code></li>
+<li>AND its a class with a <code>valueOf</code> method THEN its result is used</li>
+<li>AND its a class with a <code>toString</code> method THEN its result is used</li>
+<li>AND its a class with <code>valueOf()</code> and <code>toString()</code> THEN <code>valueOf</code>s value is used</li>
+</ul>
+
+
+    <h2>Links</h2>
+
+    <p>
+      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+        Building the parseInt() Katas
+      </a>
+      <br/>
+      tags: article
+    </p>
+  </div>
+
+    </main>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <a class="link-as-button" href="" target="_blank">Open the Kata</a>
+        <br/>
+        <br/>
+
+        <h2>Required Knowledge</h2>
+        No other kata is recommended to have done before doing this one.
+        You can basically start learning JS from here ;).
+      </aside>
+      <aside class="box-sidebar">
+        <h2>Difficulty</h2>
+        <p>Beginner</p>
+
+        <h2>Created</h2>
+        <p>6th October 2019</p>
+
+        <h2>Stats</h2>
+        <ul>
+          <li>12 tests</li>
+          <li>2 test groups</li>
+        </ul>
+      </aside>
+    </aside>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <h2>Recommended next katas</h2>
+        <ul style="margin: 1rem">
+          <li><a href="">parseInt in depth</a>
+        </ul>
+      </aside>
+    </aside>
+  </div>
+
+    <footer>
+    <div>
+      <b>Pages</b>
+        <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+    </div>
+
+    <div>
+      <b>Contact</b>
+      <ul>
+        <li><a href="https://twitter.com/wolframkriesing" rel="me">Twitter</a></li>
+        <li><a href="https://codeberg.com/wolframkriesing" rel="me">Codeberg</a></li>
+        <li><a href="https://github.com/wolframkriesing" rel="me">Github</a></li>
+        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+    <nav class="secondary">
+    <div class="menu-button">&#9776;</div>
+      <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+  </nav>
+
+</body>
+</html>

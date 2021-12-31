@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="Wolfram Kriesing">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+
+  <link rel="preload" href="/_vars.css" as="style">
+  <link rel="preload" href="/_reset.css" as="style">
+  <link rel="preload" href="/_global.css" as="style">
+  <link rel="preload" href="/_header.css" as="style">
+
+<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
+  <meta name="twitter:title" content="Global Object API / parseInt" />
+
+  <meta property="og:title" content="Global Object API / parseInt">
+  <meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/es1/language/global-object-api/parseint">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+
+  <script async defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.js"></script>
+<link rel="canonical" href="https://jskatas.org/es1/language/global-object-api/parseint">  <title>Global Object API / parseInt | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
+
+  <link rel="stylesheet" href="/kata.css" type="text/css">
+</head>
+
+<body class="page-ES1 / Global Object API / parseInt">
+  <header>
+    <a class="sitename" href="/">
+      JSKatas.org
+      <span class="subtitle">
+        Continuously Learn JavaScript. Your Way.
+      </span>
+    </a>
+      <nav class="primary">
+      <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+  </nav>
+
+  </header>
+
+  <nav class="breadcrumb">
+      <ul>
+            <li>ES2016 (ECMAScript 7) Katas  &raquo;</li>
+            <li>Array API &raquo;</li>
+        <li>`[].includes()`</li>
+      </ul>
+  </nav>
+
+  <h1>Array API: <code>[].includes()</code></h1>
+  <p>
+    <code>Array.prototype.includes()</code> determines whether an array includes a certain value
+  </p>
+
+  <div>
+    <main>
+
+  <div class="box-main-content">
+    <p><code>Array.prototype.includes()</code> determines whether an array includes a certain value</p>
+<h2 is="more-h2" id="arrayprototypeincludes-determines-whether-an-array-includes-a-certain-value"><code>Array.prototype.includes()</code> determines whether an array includes a certain value</h2>
+<ul>
+<li><code>includes()</code> method is defined on the prototype</li>
+</ul>
+<h3 is="more-h3" id="given-we-search-simple-values">GIVEN we search simple values</h3>
+<ul>
+<li>WHEN searching an empty list THEN always return false</li>
+<li>WHEN searching for +0 or -0 THEN they are equal</li>
+<li>WHEN searching for a small number THEN they are compared by the number`s value</li>
+<li>WHEN searching for a big number THEN they are compared by the number`s value</li>
+<li>WHEN searching for true in an array of numbers THEN finds nothing</li>
+<li>WHEN searching for a boolean in an array with a boolean THEN works as expected</li>
+</ul>
+<h3 is="more-h3" id="given-we-search-more-complex-values">GIVEN we search (more) complex values</h3>
+<ul>
+<li>WHEN searching for <code>NaN</code> THEN it finds it (as opposed to <code>indexOf()</code>)</li>
+<li>WHEN the array has holes THEN they are seen as <code>undefined</code> (not so by <code>indexOf()</code>)</li>
+<li>WHEN searching for an object THEN the same object (not just the same content) must be given</li>
+<li>WHEN searching for a Symbol THEN only the same symbol is found</li>
+</ul>
+<h4 is="more-h4" id="types-must-always-match-for-example">types must always match, for example</h4>
+<ul>
+<li>WHEN searching a numeric string THEN types must match</li>
+<li>WHEN searching a number THEN types must match</li>
+</ul>
+<h3 is="more-h3" id="the-fromindex-parameter-given-we-start-the-search-at-a-certain-position-in-the-array">the <code>fromIndex</code> parameter, GIVEN we start the search at a certain position in the array</h3>
+<ul>
+<li>WHEN searching from 3rd position THEN find only everything beyond</li>
+<li>WHEN searching at index beyond the array`s end THEN find nothing</li>
+</ul>
+<h4 is="more-h4" id="when-searching-at-a-negative-index">WHEN searching at a negative index</h4>
+<ul>
+<li>THEN use it as index from the end</li>
+<li>AND it would search before the start (fromIndex &lt; 0) of the array THEN search the entire array</li>
+</ul>
+
+
+    <h2>Links</h2>
+
+    <p>
+      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+        Building the parseInt() Katas
+      </a>
+      <br/>
+      tags: article
+    </p>
+  </div>
+
+    </main>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <a class="link-as-button" href="" target="_blank">Open the Kata</a>
+        <br/>
+        <br/>
+
+        <h2>Required Knowledge</h2>
+        No other kata is recommended to have done before doing this one.
+        You can basically start learning JS from here ;).
+      </aside>
+      <aside class="box-sidebar">
+        <h2>Difficulty</h2>
+        <p>Beginner</p>
+
+        <h2>Created</h2>
+        <p>6th October 2019</p>
+
+        <h2>Stats</h2>
+        <ul>
+          <li>12 tests</li>
+          <li>2 test groups</li>
+        </ul>
+      </aside>
+    </aside>
+
+    <aside class="box-sidebar-container">
+      <aside class="box-sidebar">
+        <h2>Recommended next katas</h2>
+        <ul style="margin: 1rem">
+          <li><a href="">parseInt in depth</a>
+        </ul>
+      </aside>
+
+      <aside class="box-sidebar">
+        <h2>Other Array API Katas</h2>
+        <ul style="margin: 1rem">
+          <li><a href="">one</a>
+          <li><a href="">two</a>
+          <li><a href="">three</a>
+        </ul>
+      </aside>
+    </aside>
+  </div>
+
+    <footer>
+    <div>
+      <b>Pages</b>
+        <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+    </div>
+
+    <div>
+      <b>Contact</b>
+      <ul>
+        <li><a href="https://twitter.com/wolframkriesing" rel="me">Twitter</a></li>
+        <li><a href="https://codeberg.com/wolframkriesing" rel="me">Codeberg</a></li>
+        <li><a href="https://github.com/wolframkriesing" rel="me">Github</a></li>
+        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+    <nav class="secondary">
+    <div class="menu-button">&#9776;</div>
+      <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/katas">Katas</a></li>
+      <li><a href="/about">About</a></li>
+  </ul>
+
+  </nav>
+
+</body>
+</html>
