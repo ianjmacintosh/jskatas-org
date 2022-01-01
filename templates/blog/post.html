@@ -38,7 +38,7 @@
     {% endif %}
 
     <header>
-      <h1 id="{{post.slug}}" is="more-h1">
+      <h1 id="{{post.slug}}" is="more-h1" show-link-on-mouseover>
         {{ post.headlineAsHtml | safe }}
         {{ ' [this is a draft]' if post.isDraft else ''}}
       </h1>
