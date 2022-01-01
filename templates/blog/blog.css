@@ -1,25 +1,11 @@
 @import "../_global.css";
 @import "../_header.css";
 
-.box-sidebar {
-  opacity: 0.2;
-}
-.box-sidebar:hover {
-  opacity: 1;
-  transition: opacity 1s;
-}
-
-@media screen and (max-width: 60rem) {
-  nav {
-    opacity: 1;
-  }
-}
-
 .isDraft h1,
 .isDraft h2,
 .isDraft h2 a
 {
-  color: #666;
+  color: var(--color-secondary);
 }
 
 article img.preview-image {

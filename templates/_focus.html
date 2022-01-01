@@ -59,7 +59,17 @@
       {% block main %}{% endblock %}
     </main>
 
-    {% block sidebar %}{% endblock %}
+    {% block sidebar %}
+      <aside class="box-sidebar-container">
+        <aside class="box-sidebar">
+        </aside>
+      </aside>
+
+      <aside class="box-sidebar-container">
+        <aside class="box-sidebar">
+        </aside>
+      </aside>
+    {% endblock %}
   </div>
 
   {{ parts.pageFooter(navigationItems) }}

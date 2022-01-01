@@ -1,4 +1,4 @@
-header {
+body > header {
   display: none;
   flex-direction: row;
   align-items: baseline;
@@ -18,7 +18,7 @@ header {
   background-color: var(--color-background-inverse);
 }
   @media screen and (min-width: 60rem) {
-    header {
+    body > header {
       display: flex;
       margin: calc(-1 * var(--spacing-medium));
       margin-bottom: var(--spacing-medium);
@@ -26,30 +26,30 @@ header {
     }
   }
   @media screen and (min-width: 90rem) {
-    header {
+    body > header {
       margin: calc(-1 * var(--spacing-larger));
       margin-bottom: var(--spacing-larger);
       padding: var(--spacing-medium) var(--spacing-larger);
     }
   }
 
-  header * {
+  body > header * {
     color: var(--color-foreground-inverse);
   }
-  header a.sitename {
+  body > header a.sitename {
     display: inline-block;
     text-align: center;
     font-size: var(--font-size-larger);
     font-weight: bold;
   }
-  header .sitename .subtitle {
+  body > header .sitename .subtitle {
     display: block;
     font-size: var(--font-size-small);
     font-weight: normal;
     white-space: nowrap;
   }
   @media screen and (max-width: 60rem) {
-    header.sitename {
+    body > header.sitename {
       margin-top: var(--spacing-larger);
       margin-bottom: 0;
       flex: 1;
