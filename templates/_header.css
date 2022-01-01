@@ -56,6 +56,21 @@ body > header {
     }
   }
 
+  /** make the menu items seem clicked, when on the according page **/
+  body.page-blog > header nav.primary a.blog {
+    text-decoration: none;
+    color: var(--color-foreground-highlight);
+  }
+  body.page-kata > header nav.primary a.kata {
+    text-decoration: none;
+    color: var(--color-foreground-highlight);
+  }
+  body.page-about > header nav.primary a.about {
+    text-decoration: none;
+    color: var(--color-foreground-highlight);
+  }
+
+
 nav.primary a,
 nav.secondary a {
   text-decoration: underline;

@@ -1,6 +1,6 @@
 {% extends "_focus.html" %}
 
-{% block pagename %}post{% endblock %}
+{% block pagename %}blog{% endblock %}
 {% block canonicalUrl %}{{ post.canonicalUrl if post.canonicalUrl else 'https://' + site.domain + post.url }}{% endblock %}
 {% block pageTitlePrefix %}{{post.headline}}{% endblock %}
 

@@ -1,7 +1,7 @@
 {% macro _itemsAsListOfLinks(items) %}
   <ul>
     {% for item in items %}
-      <li><a href="{{ item.path }}">{{ item.name }}</a></li>
+      <li><a href="{{ item.path }}" class="{{ item.pagename }}">{{ item.name }}</a></li>
     {% endfor %}
   </ul>
 {% endmacro %}
