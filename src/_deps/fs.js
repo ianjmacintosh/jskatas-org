@@ -131,10 +131,65 @@ const findTidbitFilesInDir = async (dir) => {
   const files = (await Promise.all(monthDirectories.map(findTidbitSourceFiles))).flat();
   return files;
 };
+
+
+
+const filenameStartRegex = /\d\d-/;
+/**
+ * @param entries {fs.Dirent[]}
+ * @return {*}
+ */
+const findOnlyBlogPostSourceFilesOrDirs = (entries) => {
+  return entries
+    .filter(entry => entry.name.match(filenameStartRegex))
+  ;
+};
+/**
+ * TODO not sure that this function should also filter the files and folders by name, this might rather be a "biz log" not a dependency logic
+ * // @typedef {BlogPostFilename} = 2000/01/01-xxxx.md
+ * @param dir {Path}
+ * @returns {Promise<Filename[]>}
+ */
+const findBlogPostDirsOrFilesInDir = async (dir) => {
+  /**
+   * @param dir {Path}
+   * @return {Promise<string[]>}
+   */
+  const findYearDirectories = async (dir) => {
+    return await fs.promises.readdir(dir, {withFileTypes: true})
+      .then(toAbsoluteDirectoryName(dir));
+  };
+  /**
+   * @param dir {Path}
+   * @return {Promise<string[]>}
+   */
+  const findMonthDirectories = async (dir) => {
+    return fs.promises.readdir(dir, {withFileTypes: true})
+      .then(toAbsoluteDirectoryName(dir));
+  };
+  /**
+   * @param dir {Path}
+   * @return {Promise<string[]>}
+   */
+  const findBlogPostSourceFiles = async (dir) => {
+    return fs.promises.readdir(dir, {withFileTypes: true})
+      .then(findOnlyBlogPostSourceFilesOrDirs)
+      .then(toAbsoluteDirectoryOrFilename(dir))
+    ;
+  };
+  const yearDirectories = await findYearDirectories(dir);
+  const monthDirectories = (await Promise.all(yearDirectories.map(findMonthDirectories))).flat();
+  const files = (await Promise.all(monthDirectories.map(findBlogPostSourceFiles))).flat();
+  return files;
+};
 /**
  * @param dir {Path}
- * @return {Promise<Filename[]>}
+ * @return {Promise<*[]>}
  */
-export const findTidbitSourceFilenames = async (dir) => {
-  return await findTidbitFilesInDir(dir);
+export const findBlogPostSourceFilenames = async (dir) => {
+  return (await findBlogPostDirsOrFilesInDir(dir))
+    .map(file => file.endsWith('.md') ? file : `${file}/index.md`)
+  ;
 }
+
+

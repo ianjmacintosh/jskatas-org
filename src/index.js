@@ -6,6 +6,7 @@ import * as fs from 'fs';
 import {CONTENT_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
 import {generateKataSites} from "./generate-kata-sites/index.js";
+import {generateBlogPosts} from "./generate-blog-sites/index.js";
 
 const navigationItems = [
   {path: '/', name: 'Home'},
@@ -54,6 +55,7 @@ const runAndTimeIt = async (label, fn) => {
   await runAndTimeIt('About pages', () => generateAboutPages());
 
   await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams }));
+  await runAndTimeIt(`Blog pages (???)`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
 
   console.log('-----');
   console.timeEnd('Overall');
