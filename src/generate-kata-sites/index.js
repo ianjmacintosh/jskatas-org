@@ -4,7 +4,7 @@ import * as fs from 'fs';
 
 import {KATAS_DIRECTORY, OUTPUT_DIRECTORY} from '../config.js';
 import {KataBundle} from "./KataBundle.js";
-import {testFileToMarkdown} from "../load-katas/load-kata.js";
+import {testFileToMarkdown} from "./load-kata.js";
 import {loadKataSite} from "../kata-site/load-kata-site.js";
 import {KataMarkdownFile} from "../kata-site/KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
