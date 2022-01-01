@@ -5,13 +5,25 @@ import {TEST_CONTENT_DIRECTORY} from "../config.js";
 import {describe, it} from '../test.js';
 import {testFileToMarkdown} from './load-kata.js';
 
+/**
+ * @typedef {import('./load-kata').TestFileToMarkdownParams} TestFileToMarkdownParams
+ */
+
 const testFileName = (file = 'big-complex-kata.test.js') => {
   return path.join(TEST_CONTENT_DIRECTORY, file);
 };
-const loadAndConvert = (params) => {
+/**
+ * @param {Partial<TestFileToMarkdownParams>?} params
+ * @return {Promise<string>}
+ */
+const loadAndConvert = (params= {}) => {
   return testFileToMarkdown({ now: new Date() })({fileName: testFileName(), title: '', subtitle: '', ...params});
 };
-const loadAndConvertMiniTestFile = (params) => {
+/**
+ * @param {Partial<TestFileToMarkdownParams>?} params
+ * @return {Promise<string>}
+ */
+const loadAndConvertMiniTestFile = (params= {}) => {
   const fileName = testFileName('mini-kata.test.js');
   return testFileToMarkdown({ now: new Date() })({fileName, title: '', subtitle: '', ...params});
 };

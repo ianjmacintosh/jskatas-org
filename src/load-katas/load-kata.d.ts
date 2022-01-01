@@ -1,6 +1,11 @@
 type TestFileToMarkdownDeps = {
   now: Date;
 }
+type TestFileToMarkdownParams = {
+  fileName: Filename;
+  title: string;
+  subtitle: string;
+}
 
 export function testFileToMarkdown(deps?: TestFileToMarkdownDeps):
-  (fileName: Filename, title: string) => Promise<string>;
+  (params: TestFileToMarkdownParams) => Promise<string>;

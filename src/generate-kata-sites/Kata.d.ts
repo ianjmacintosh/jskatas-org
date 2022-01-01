@@ -4,17 +4,23 @@ type RawKataFromMetadata = {
   path: string;
   level: string;
   requiresKnowledgeFrom: any[],
-  links: any[],
   groupName: string;
   groupNameSlug: string;
-  publishDateRfc822?: string,
   id: number,
+
+  links?: any[],
+  publishDateRfc822?: string,
 };
 
+type KataLink = {};
 export class Kata {
   name: string;
   description: string;
   isPublished: boolean;
+  links: KataLink[];
+  url: RelativeUrl;
+  groupName: string;
+  path: Path;
   static fromRawMetadataObject: (obj: RawKataFromMetadata) => Kata;
 }
 

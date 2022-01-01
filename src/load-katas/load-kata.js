@@ -34,7 +34,6 @@ const suiteToParagraph = (suite, headingLevel) => {
  */
 export const testFileToMarkdown = ({ now} = { now: new Date() }) => async ({fileName, title, subtitle}) => {
   const text = await extractTextFromFile(fileName);
-  const suites = /** @type {Suite[]} */(text.suites[0].suites);
   const lines = [
     `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
