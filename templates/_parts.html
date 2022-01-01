@@ -12,6 +12,14 @@
   </nav>
 {% endmacro %}
 
+{% macro sitename(site, navigationItems) %}
+  <header class="sitename">
+    <a href="/">{{ site.title }}</a>
+    <p class="subtitle">
+      {{ site.subtitle }}
+    </p>
+  </header>
+{% endmacro %}
 
 {% macro pageFooter(navigationItems) %}
   <footer>
