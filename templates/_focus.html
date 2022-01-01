@@ -16,6 +16,10 @@
   <meta property="og:site_name" content="{{ site.title }} - {{ site.subtitle }}">
 {% endblock %}
 
+{% block moreHtmlElements %}
+  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+{% endblock %}
+
 {% block head %}{% endblock %}
 
 {% import "_parts.html" as parts %}

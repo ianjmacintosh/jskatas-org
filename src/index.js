@@ -11,6 +11,7 @@ import {generateBlogPosts} from "./generate-blog-sites/index.js";
 const navigationItems = [
   {path: '/', name: 'Home'},
   {path: '/katas', name: 'Katas'},
+  {path: '/blog', name: 'Blog'},
   {path: '/about', name: 'About'},
 ];
 const defaultRenderParams = {
