@@ -1,4 +1,4 @@
-{% extends "blog/_focus.html" %}
+{% extends "_focus.html" %}
 
 {% block pagename %}post{% endblock %}
 {% block canonicalUrl %}{{ post.canonicalUrl if post.canonicalUrl else 'https://' + site.domain + post.url }}{% endblock %}
