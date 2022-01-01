@@ -15,11 +15,11 @@ const loadPosts = async sourceFiles => {
   return posts;
 }
 
-const generateBlogPost = async (post, pageParams) => {
+const generateBlogPost = async (posts, post, pageParams) => {
   const destDir = path.join(OUTPUT_DIRECTORY, post.url);
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
-  const renderedFile = renderTemplate('blog/post.html', {...pageParams, post});
+  const renderedFile = renderTemplate('blog/post.html', {...pageParams, post, posts});
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
@@ -35,7 +35,7 @@ export const generateBlogPosts = async ({ pageParams }) => {
   const sourceFiles = await loadManyBlogPostSourceFiles()(BLOG_POSTS_DIRECTORY);
   const posts = await loadPosts(sourceFiles);
   return Promise.all([
-    ...posts.map((post) => generateBlogPost(post, pageParams)),
+    ...posts.map((post) => generateBlogPost(posts, post, pageParams)),
     generateOverviewPage(posts.excludingDrafts(), pageParams)
   ]);
 }
