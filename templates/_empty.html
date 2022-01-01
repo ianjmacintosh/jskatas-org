@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
-  {% set pageTitlePrefix %}{% block pageTitlePrefix %}{% endblock %}{% endset %}
   {% set canonicalUrl %}{% block canonicalUrl %}{% endblock %}{% endset %}
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
   <meta name="mobile-web-app-capable" content="yes" />
@@ -21,7 +20,7 @@
 
   <script async defer data-domain="{{ site.domain }}" src="https://plausible.io/js/plausible.js"></script>
   {% if canonicalUrl %}<link rel="canonical" href="{{ canonicalUrl }}">{% endif %}
-  <title>{{ pageTitlePrefix }} | {{ site.title }} - {{ site.subtitle }}</title>
+  <title>{% block pageTitlePrefix %}{% endblock %} | {{ site.title }} - {{ site.subtitle }}</title>
 
   {% block moreHtmlElements %}{% endblock %}
   {% block head %}{% endblock %}
