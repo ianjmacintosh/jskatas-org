@@ -1,5 +1,24 @@
 # About jskatas.org
 
+The vision of jskatas.org in short is:  
+**Continuously Learn JavaScript. Your Way.**
+
+A bit more explicit and longer it is:   
+**Learn and re-learn (all of) JavaScript, at your level and at your speed.**  
+The above is shorter, more explicit and is more visionary.
+
+No matter if you are beginner or an expert, a slow or fast learner.
+The site jskatas aims to allow anyone to discover and learn unknown or new parts of JavaScript.
+You can also consolidate your JavaScript knowledge or extend
+your skills and sharpen them.
+
+Learning with jskatas requires you to **actively** work with and on the language. There
+is no lean-back content to "just consume" and hope to have acquired knowledge,
+this is NOT what jskatas offers, and also does not want to offer.
+
+[Read more about it in the blog post **"JSKatas.org explained"**](/blog/2021/01/09-jskatas-explained/).
+
+
 
 ## Impressum (Germany)
 
