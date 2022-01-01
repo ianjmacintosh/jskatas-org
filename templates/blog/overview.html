@@ -1,0 +1,17 @@
+{% extends "_focus.html" %}
+
+{% block pagename %}blog{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/{% endblock %}
+{% block pageTitlePrefix %}Blog{% endblock %}
+{% block head %}<link rel="stylesheet" href="/blog/overview.css" type="text/css">{% endblock %}
+
+{% block main %}
+  <h1>Latest Posts</h1>
+
+  {% import "blog/_parts.html" as blogParts %}
+  <section>
+    {% for post in posts %}
+      {{ blogParts.articlePreview(post) }}
+    {% endfor %}
+  </section>
+{% endblock %}
