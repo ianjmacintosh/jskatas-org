@@ -10,26 +10,24 @@
 
 {% block main %}
 
-  <div class="box-main-content">
-    {{ page.bodyAsHtml | safe }}
+  {{ page.bodyAsHtml | safe }}
 
-    <h2>Links</h2>
-    {% for link in kataData.links %}
-      <p>
-        <a href="{{ link.url }}">{{ link.comment }}</a>
-        <br />
-        tags: ...
-      </p>
-    {% endfor %}
-
+  <h2>Links</h2>
+  {% for link in kataData.links %}
     <p>
-      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
-        Building the parseInt() Katas
-      </a>
-      <br/>
-      tags: article
+      <a href="{{ link.url }}">{{ link.comment }}</a>
+      <br />
+      tags: ...
     </p>
-  </div>
+  {% endfor %}
+
+  <p>
+    <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+      Building the parseInt() Katas
+    </a>
+    <br/>
+    tags: article
+  </p>
 
 {% endblock %}
 
