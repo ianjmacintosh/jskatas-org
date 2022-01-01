@@ -34,25 +34,7 @@
     {{ parts.primaryNavigation(navigationItems) }}
   </header>
 
-  <nav class="breadcrumb">
-    {% if breadCrumbs | length > 0 %}
-      <ul>
-        {% for item in breadCrumbs.slice(0, -1) %}
-          {% if item.url %}
-            <li><a href="{{ item.url }}">{{ item.title }}</a> &raquo;</li>
-          {% else %}
-            <li>{{ item.title }} &raquo;</li>
-          {% endif %}
-        {% endfor %}
-        <li>{{ (breadCrumbs | last).title | safe }}</li>
-      </ul>
-    {% endif %}
-  </nav>
-
-  <h1>{{ page.headlineAsHtml | safe }}</h1>
-  <p>
-    {{ page.abstractAsHtml | safe }}
-  </p>
+  {% block beforeMain %}{% endblock %}
 
   <div>
     <main>

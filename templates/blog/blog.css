@@ -13,3 +13,7 @@ article img.preview-image {
   max-height: 10rem;
   object-fit: cover;
 }
+
+article header {
+  margin-bottom: var(--spacing-large);
+}
