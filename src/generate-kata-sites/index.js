@@ -40,30 +40,32 @@ const bundlePaths = [
 ];
 
 export const generateKataSites = async ({ pageParams }) => {
-  return await Promise.all(bundlePaths.map(async (bundlePath) => {
+  const bundlesAndPath = await Promise.all(bundlePaths.map(async (bundlePath) => {
     const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
-    const bundle = KataBundle.fromRawMetadataObject(bundleJson)
-
-    await generateKatasOverviewPage([bundle], pageParams);
-
-    return bundle.katas.map(async kata => {
-      const title = `${kata.groupName}: ${kata.name}`;
-      const subtitle = kata.description;
-
-      const kataFilename = path.join(kataRoot, bundlePath, `${kata.path}.js`);
-      const markdownFilename = path.join(kataRoot, bundlePath, `${kata.path}.md`);
-      const markdown = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
-
-      const kataMarkdownFile = KataMarkdownFile.fromFile(kataRoot, markdownFilename, markdown);
-      const site = await loadKataSite()(kataMarkdownFile);
-
-      const breadCrumbs = [
-        {title: bundle.name/*, url: '/katas/es1/'*/},
-        {title: kata.groupName/*, url: '/katas/es1/global-api/'*/},
-        {title: kata.name},
-      ];
-
-      await generateKataPage(site, kata, breadCrumbs, pageParams);
-    });
+    return [bundlePath, KataBundle.fromRawMetadataObject(bundleJson)];
   }));
+
+  return Promise.all([
+    generateKatasOverviewPage(bundlesAndPath.map(([,bundle]) => bundle), pageParams),
+    ...bundlesAndPath.map(([bundlePath, bundle]) =>
+      bundle.katas.map(async kata => {
+        const title = `${kata.groupName}: ${kata.name}`;
+        const subtitle = kata.description;
+
+        const kataFilename = path.join(kataRoot, bundlePath, `${kata.path}.js`);
+        const markdownFilename = path.join(kataRoot, bundlePath, `${kata.path}.md`);
+        const markdown = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
+
+        const kataMarkdownFile = KataMarkdownFile.fromFile(kataRoot, markdownFilename, markdown);
+        const site = await loadKataSite()(kataMarkdownFile);
+
+        const breadCrumbs = [
+          {title: bundle.name/*, url: '/katas/es1/'*/},
+          {title: kata.groupName/*, url: '/katas/es1/global-api/'*/},
+          {title: kata.name},
+        ];
+
+        await generateKataPage(site, kata, breadCrumbs, pageParams);
+      })
+    )]);
 };

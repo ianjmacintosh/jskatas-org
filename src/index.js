@@ -9,8 +9,7 @@ import {generateKataSites} from "./generate-kata-sites/index.js";
 import {generateBlogPosts} from "./generate-blog-sites/index.js";
 
 const navigationItems = [
-  {path: '/', name: 'Home', pagename: 'home'},
-  {path: '/katas', name: 'Katas', pagename: 'kata'},
+  {path: '/', name: 'Katas', pagename: 'kata'},
   {path: '/blog', name: 'Blog', pagename: 'blog'},
   {path: '/about', name: 'About', pagename: 'about'},
 ];
