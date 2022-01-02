@@ -24,13 +24,14 @@ export class KataBundle {
     instance.name = String(obj.name);
     instance.nameSlug = String(obj.nameSlug);
     instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, rootUrl));
-    instance.rootUrl = rootUrl;
+    instance.rootUrl = String(rootUrl);
     return instance;
   }
 
   get kataGroups() {
+    /** @type {PlainObject} */
     const groups = {};
-    this.katas.forEach(kata => {
+    /** @type {Kata[]} */(this.katas).forEach((kata) => {
       if (Array.isArray(groups?.[kata.groupName]) === false) {
         groups[kata.groupName] = [];
       }

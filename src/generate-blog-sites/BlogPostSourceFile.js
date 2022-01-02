@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * @param {Filename} filename
  * @return {Filename}

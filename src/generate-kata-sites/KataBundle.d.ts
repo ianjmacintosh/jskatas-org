@@ -10,8 +10,9 @@ export class KataBundle {
   name: string;
   nameSlug: Slug;
   katas: Kata[];
-  get kataGroups(): Kata[][];
-  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata) => KataBundle;
+  kataGroups: Kata[][];
+  rootUrl: string;
+  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, rootUrl?: string) => KataBundle;
 }
 
 type ForTestingOnly = {

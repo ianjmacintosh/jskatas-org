@@ -20,8 +20,10 @@ export class Kata {
   links: KataLink[];
   url: RelativeUrl;
   groupName: string;
+  level: string;
+  siteUrl: string;
   path: Path;
-  static fromRawMetadataObject: (obj: RawKataFromMetadata) => Kata;
+  static fromRawMetadataObject: (obj: RawKataFromMetadata, rootUrl?: string) => Kata;
 }
 
 type ForTestingOnly = {

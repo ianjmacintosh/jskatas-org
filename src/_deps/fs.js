@@ -53,15 +53,6 @@ const findOnlyMarkdownFiles = (entries) => {
   ;
 };
 /**
- * @param entries {fs.Dirent[]}
- * @return {fs.Dirent[]}
- */
-const findOnlyTidbitSourceFiles = (entries) => {
-  return entries
-    .filter(entry => entry.name === 'index.md')
-  ;
-};
-/**
  * @param dir {Path}
  * @returns {Promise<Filename[]>}
  */
@@ -95,42 +86,6 @@ const findKataFilesInDir = async (dir) => {
  */
 export const findKataSourceFilenames = findKataFilesInDir;
 
-/**
- * @param dir {Path}
- * @return {Promise<Filename[]>}
- */
-const findTidbitFilesInDir = async (dir) => {
-  /**
-   * @param dir {Path}
-   * @return {Promise<string[]>}
-   */
-  const findYearDirectories = async (dir) => {
-    return await fs.promises.readdir(dir, {withFileTypes: true})
-      .then(toAbsoluteDirectoryName(dir));
-  };
-  /**
-   * @param dir {Path}
-   * @return {Promise<string[]>}
-   */
-  const findMonthDirectories = async (dir) => {
-    return fs.promises.readdir(dir, {withFileTypes: true})
-      .then(toAbsoluteDirectoryName(dir));
-  };
-  /**
-   * @param dir {Path}
-   * @return {Promise<string[]>}
-   */
-  const findTidbitSourceFiles = async (dir) => {
-    return fs.promises.readdir(dir, {withFileTypes: true})
-      .then(findOnlyTidbitSourceFiles)
-      .then(toAbsoluteDirectoryOrFilename(dir))
-    ;
-  };
-  const yearDirectories = await findYearDirectories(dir);
-  const monthDirectories = (await Promise.all(yearDirectories.map(findMonthDirectories))).flat();
-  const files = (await Promise.all(monthDirectories.map(findTidbitSourceFiles))).flat();
-  return files;
-};
 
 
 

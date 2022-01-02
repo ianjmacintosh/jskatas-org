@@ -1,3 +1,4 @@
+// @ts-nocheck
 import * as marked from 'marked';
 import {BlogPost} from "./BlogPost.js";
 import {readFile} from '../_deps/fs.js';
