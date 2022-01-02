@@ -67,5 +67,6 @@ export const generateKataSites = async ({ pageParams }) => {
 
         await generateKataPage(site, kata, breadCrumbs, pageParams);
       })
-    )]);
+    )]
+  );
 };
