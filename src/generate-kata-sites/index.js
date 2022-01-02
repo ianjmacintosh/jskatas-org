@@ -14,7 +14,7 @@ const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
   const data = {...pageParams, kataData: kata, breadCrumbs, page: site};
-  const renderedFile = renderTemplate('kata.html', data);
+  const renderedFile = renderTemplate('katas/kata.html', data);
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
