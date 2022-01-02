@@ -18,6 +18,15 @@ const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
+const generateKatasOverviewPage = async (kataBundles, pageParams) => {
+  const destDir = path.join(OUTPUT_DIRECTORY);
+  await fs.promises.mkdir(destDir, {recursive: true});
+  const destFilename = path.join(destDir, 'index.html');
+  const data = {...pageParams, kataBundles};
+  const renderedFile = renderTemplate('katas/overview.html', data);
+  await fs.promises.writeFile(destFilename, renderedFile);
+}
+
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
 const bundlePaths = [
   'es1/language',
@@ -31,9 +40,12 @@ const bundlePaths = [
 ];
 
 export const generateKataSites = async ({ pageParams }) => {
-  await Promise.all(bundlePaths.map(async (bundlePath) => {
+  return await Promise.all(bundlePaths.map(async (bundlePath) => {
     const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
     const bundle = KataBundle.fromRawMetadataObject(bundleJson)
+
+    await generateKatasOverviewPage([bundle], pageParams);
+
     return bundle.katas.map(async kata => {
       const title = `${kata.groupName}: ${kata.name}`;
       const subtitle = kata.description;
