@@ -10,7 +10,7 @@ export class KataBundle {
    * @param obj {import('./KataBundle').RawKataBundleFromMetadata}
    * @return {import('./KataBundle').KataBundle}
    */
-  static fromRawMetadataObject(obj) {
+  static fromRawMetadataObject(obj, rootUrl = '') {
     const checkResult = checkObject(obj, oneRawKataBundleObject());
     if (checkResult.isValid === false) {
       if (checkResult.missing.length > 0) {
@@ -23,7 +23,8 @@ export class KataBundle {
     const instance = /** @type {import('./KataBundle').KataBundle} */(new KataBundle());
     instance.name = String(obj.name);
     instance.nameSlug = String(obj.nameSlug);
-    instance.katas = (obj.items ?? []).map(Kata.fromRawMetadataObject);
+    instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, rootUrl));
+    instance.rootUrl = rootUrl;
     return instance;
   }
 

@@ -40,20 +40,20 @@ const bundlePaths = [
 ];
 
 export const generateKataSites = async ({ pageParams }) => {
-  const bundlesAndPath = await Promise.all(bundlePaths.map(async (bundlePath) => {
+  const bundles = await Promise.all(bundlePaths.map(async (bundlePath) => {
     const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
-    return [bundlePath, KataBundle.fromRawMetadataObject(bundleJson)];
+    return KataBundle.fromRawMetadataObject(bundleJson, bundlePath);
   }));
 
   return Promise.all([
-    generateKatasOverviewPage(bundlesAndPath.map(([,bundle]) => bundle), pageParams),
-    ...bundlesAndPath.map(([bundlePath, bundle]) =>
+    generateKatasOverviewPage(bundles, pageParams),
+    ...bundles.map(bundle =>
       bundle.katas.map(async kata => {
         const title = `${kata.groupName}: ${kata.name}`;
         const subtitle = kata.description;
 
-        const kataFilename = path.join(kataRoot, bundlePath, `${kata.path}.js`);
-        const markdownFilename = path.join(kataRoot, bundlePath, `${kata.path}.md`);
+        const kataFilename = path.join(kataRoot, bundle.rootUrl, `${kata.path}.js`);
+        const markdownFilename = path.join(kataRoot, bundle.rootUrl, `${kata.path}.md`);
         const markdown = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
 
         const kataMarkdownFile = KataMarkdownFile.fromFile(kataRoot, markdownFilename, markdown);
