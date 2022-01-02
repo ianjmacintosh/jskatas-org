@@ -28,7 +28,14 @@ export class KataBundle {
   }
 
   get kataGroups() {
-    return this.katas;
+    const groups = {};
+    this.katas.forEach(kata => {
+      if (Array.isArray(groups?.[kata.groupName]) === false) {
+        groups[kata.groupName] = [];
+      }
+      groups[kata.groupName].push(kata);
+    });
+    return Object.values(groups);
   }
 }
 

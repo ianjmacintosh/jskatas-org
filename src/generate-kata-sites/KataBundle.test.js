@@ -100,9 +100,22 @@ describe('The KataBundle object', () => {
 
   describe('get the katas by group', () => {
     it('WHEN each kata has its own group THEN there are as many groups as katas', () => {
-      const kataItem = oneRawKataObject({name: 'kata', description: ''});
-      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: [kataItem] }));
+      const kataItems = [
+        oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'two'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
+      ];
+      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
       assertThat(bundle.katas.length, bundle.kataGroups.length);
+    });
+    it('WHEN all three katas are in the same group THEN there is just one kataGroup', () => {
+      const kataItems = [
+        oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
+      ];
+      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
+      assertThat(bundle.kataGroups, hasProperties({length: 1}));
     });
   });
 });

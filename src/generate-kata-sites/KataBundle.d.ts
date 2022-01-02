@@ -10,6 +10,7 @@ export class KataBundle {
   name: string;
   nameSlug: Slug;
   katas: Kata[];
+  get kataGroups(): Kata[][];
   static fromRawMetadataObject: (obj: RawKataBundleFromMetadata) => KataBundle;
 }
 
