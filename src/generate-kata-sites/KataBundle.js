@@ -26,6 +26,10 @@ export class KataBundle {
     instance.katas = (obj.items ?? []).map(Kata.fromRawMetadataObject);
     return instance;
   }
+
+  get kataGroups() {
+    return this.katas;
+  }
 }
 
 /**

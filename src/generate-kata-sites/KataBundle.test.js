@@ -97,4 +97,12 @@ describe('The KataBundle object', () => {
       assertThat(bundle.katas[0], isKataWithProps({ name: 'kata', description: '' }))
     });
   });
+
+  describe('get the katas by group', () => {
+    it('WHEN each kata has its own group THEN there are as many groups as katas', () => {
+      const kataItem = oneRawKataObject({name: 'kata', description: ''});
+      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: [kataItem] }));
+      assertThat(bundle.katas.length, bundle.kataGroups.length);
+    });
+  });
 });
