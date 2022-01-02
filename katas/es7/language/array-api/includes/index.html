@@ -14,19 +14,20 @@
   <link rel="preload" href="/_header.css" as="style">
 
 <meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
-  <meta name="twitter:title" content="Global Object API / parseInt" />
+  <meta name="twitter:title" content="undefined" />
 
-  <meta property="og:title" content="Global Object API / parseInt">
+  <meta property="og:title" content="undefined">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://jskatas.org/es1/language/global-object-api/parseint">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
 
   <script async defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.js"></script>
 <link rel="canonical" href="https://jskatas.org/es1/language/global-object-api/parseint">  <title>Global Object API / parseInt | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
 
+  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
   <link rel="stylesheet" href="/kata.css" type="text/css">
 </head>
 
-<body class="page-ES1 / Global Object API / parseInt">
+<body class="page-kata">
   <header>
     <a class="sitename" href="/">
       JSKatas.org
@@ -36,9 +37,9 @@
     </a>
       <nav class="primary">
       <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/katas">Katas</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/" class="kata">Katas</a></li>
+      <li><a href="/blog" class="blog">Blog</a></li>
+      <li><a href="/about" class="about">About</a></li>
   </ul>
 
   </nav>
@@ -60,14 +61,14 @@
 
   <div>
     <main>
+      <div class="box-main-content">
 
-  <div class="box-main-content">
-    <p><code>Array.prototype.includes()</code> determines whether an array includes a certain value</p>
-<h2 is="more-h2" id="arrayprototypeincludes-determines-whether-an-array-includes-a-certain-value"><code>Array.prototype.includes()</code> determines whether an array includes a certain value</h2>
+  <p><code>Array.prototype.includes()</code> determines whether an array includes a certain value</p>
+<h2 is="more-h2" show-link-on-mouseover id="arrayprototypeincludes-determines-whether-an-array-includes-a-certain-value"><code>Array.prototype.includes()</code> determines whether an array includes a certain value</h2>
 <ul>
 <li><code>includes()</code> method is defined on the prototype</li>
 </ul>
-<h3 is="more-h3" id="given-we-search-simple-values">GIVEN we search simple values</h3>
+<h3 is="more-h3" show-link-on-mouseover id="given-we-search-simple-values">GIVEN we search simple values</h3>
 <ul>
 <li>WHEN searching an empty list THEN always return false</li>
 <li>WHEN searching for +0 or -0 THEN they are equal</li>
@@ -76,94 +77,94 @@
 <li>WHEN searching for true in an array of numbers THEN finds nothing</li>
 <li>WHEN searching for a boolean in an array with a boolean THEN works as expected</li>
 </ul>
-<h3 is="more-h3" id="given-we-search-more-complex-values">GIVEN we search (more) complex values</h3>
+<h3 is="more-h3" show-link-on-mouseover id="given-we-search-more-complex-values">GIVEN we search (more) complex values</h3>
 <ul>
 <li>WHEN searching for <code>NaN</code> THEN it finds it (as opposed to <code>indexOf()</code>)</li>
 <li>WHEN the array has holes THEN they are seen as <code>undefined</code> (not so by <code>indexOf()</code>)</li>
 <li>WHEN searching for an object THEN the same object (not just the same content) must be given</li>
 <li>WHEN searching for a Symbol THEN only the same symbol is found</li>
 </ul>
-<h4 is="more-h4" id="types-must-always-match-for-example">types must always match, for example</h4>
+<h4 is="more-h4" show-link-on-mouseover id="types-must-always-match-for-example">types must always match, for example</h4>
 <ul>
 <li>WHEN searching a numeric string THEN types must match</li>
 <li>WHEN searching a number THEN types must match</li>
 </ul>
-<h3 is="more-h3" id="the-fromindex-parameter-given-we-start-the-search-at-a-certain-position-in-the-array">the <code>fromIndex</code> parameter, GIVEN we start the search at a certain position in the array</h3>
+<h3 is="more-h3" show-link-on-mouseover id="the-fromindex-parameter-given-we-start-the-search-at-a-certain-position-in-the-array">the <code>fromIndex</code> parameter, GIVEN we start the search at a certain position in the array</h3>
 <ul>
 <li>WHEN searching from 3rd position THEN find only everything beyond</li>
 <li>WHEN searching at index beyond the array`s end THEN find nothing</li>
 </ul>
-<h4 is="more-h4" id="when-searching-at-a-negative-index">WHEN searching at a negative index</h4>
+<h4 is="more-h4" show-link-on-mouseover id="when-searching-at-a-negative-index">WHEN searching at a negative index</h4>
 <ul>
 <li>THEN use it as index from the end</li>
 <li>AND it would search before the start (fromIndex &lt; 0) of the array THEN search the entire array</li>
 </ul>
 
 
-    <h2>Links</h2>
+  <h2>Links</h2>
 
-    <p>
-      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
-        Building the parseInt() Katas
-      </a>
-      <br/>
-      tags: article
-    </p>
-  </div>
+  <p>
+    <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+      Building the parseInt() Katas
+    </a>
+    <br/>
+    tags: article
+  </p>
 
+      </div>
     </main>
 
-    <aside class="box-sidebar-container">
-      <aside class="box-sidebar">
-        <a class="link-as-button" href="" target="_blank">Open the Kata</a>
-        <br/>
-        <br/>
+  <aside class="box-sidebar-container">
+    <aside class="box-sidebar">
+      <a class="link-as-button" href="" target="_blank">Open the Kata</a>
+      <br/>
+      <br/>
 
-        <h2>Required Knowledge</h2>
-        No other kata is recommended to have done before doing this one.
-        You can basically start learning JS from here ;).
-      </aside>
-      <aside class="box-sidebar">
-        <h2>Difficulty</h2>
-        <p>Beginner</p>
+      <h2>Required Knowledge</h2>
+      No other kata is recommended to have done before doing this one.
+      You can basically start learning JS from here ;).
+    </aside>
+    <aside class="box-sidebar">
+      <h2>Difficulty</h2>
+      <p>Beginner</p>
 
-        <h2>Created</h2>
-        <p>6th October 2019</p>
+      <h2>Created</h2>
+      <p>6th October 2019</p>
 
-        <h2>Stats</h2>
-        <ul>
-          <li>12 tests</li>
-          <li>2 test groups</li>
-        </ul>
-      </aside>
+      <h2>Stats</h2>
+      <ul>
+        <li>12 tests</li>
+        <li>2 test groups</li>
+      </ul>
+    </aside>
+  </aside>
+
+  <aside class="box-sidebar-container">
+    <aside class="box-sidebar">
+      <h2>Recommended next katas</h2>
+      <ul style="margin: 1rem">
+        <li><a href="">parseInt in depth</a>
+      </ul>
     </aside>
 
-    <aside class="box-sidebar-container">
-      <aside class="box-sidebar">
-        <h2>Recommended next katas</h2>
-        <ul style="margin: 1rem">
-          <li><a href="">parseInt in depth</a>
-        </ul>
-      </aside>
-
-      <aside class="box-sidebar">
-        <h2>Other Array API Katas</h2>
-        <ul style="margin: 1rem">
-          <li><a href="">one</a>
-          <li><a href="">two</a>
-          <li><a href="">three</a>
-        </ul>
-      </aside>
+    <aside class="box-sidebar">
+      <h2>Other Array API Katas</h2>
+      <ul style="margin: 1rem">
+        <li><a href="">one</a>
+        <li><a href="">two</a>
+        <li><a href="">three</a>
+      </ul>
     </aside>
+  </aside>
   </div>
 
     <footer>
     <div>
       <b>Pages</b>
         <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/katas">Katas</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/" class="kata">Katas</a></li>
+      <li><a href="/blog" class="blog">Blog</a></li>
+      <li><a href="/about" class="about">About</a></li>
   </ul>
 
     </div>
@@ -182,9 +183,9 @@
     <nav class="secondary">
     <div class="menu-button">&#9776;</div>
       <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/katas">Katas</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/" class="kata">Katas</a></li>
+      <li><a href="/blog" class="blog">Blog</a></li>
+      <li><a href="/about" class="about">About</a></li>
   </ul>
 
   </nav>

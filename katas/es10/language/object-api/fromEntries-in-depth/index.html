@@ -14,19 +14,20 @@
   <link rel="preload" href="/_header.css" as="style">
 
 <meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
-  <meta name="twitter:title" content="Global Object API / parseInt" />
+  <meta name="twitter:title" content="undefined" />
 
-  <meta property="og:title" content="Global Object API / parseInt">
+  <meta property="og:title" content="undefined">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://jskatas.org/es1/language/global-object-api/parseint">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
 
   <script async defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.js"></script>
 <link rel="canonical" href="https://jskatas.org/es1/language/global-object-api/parseint">  <title>Global Object API / parseInt | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
 
+  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
   <link rel="stylesheet" href="/kata.css" type="text/css">
 </head>
 
-<body class="page-ES1 / Global Object API / parseInt">
+<body class="page-kata">
   <header>
     <a class="sitename" href="/">
       JSKatas.org
@@ -36,9 +37,9 @@
     </a>
       <nav class="primary">
       <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/katas">Katas</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/" class="kata">Katas</a></li>
+      <li><a href="/blog" class="blog">Blog</a></li>
+      <li><a href="/about" class="about">About</a></li>
   </ul>
 
   </nav>
@@ -60,14 +61,14 @@
 
   <div>
     <main>
+      <div class="box-main-content">
 
-  <div class="box-main-content">
-    <p><code>Object.fromEntries()</code> converts key-value pairs into an object</p>
-<h2 is="more-h2" id="objectfromentries-in-depth"><code>Object.fromEntries()</code> in depth</h2>
+  <p><code>Object.fromEntries()</code> converts key-value pairs into an object</p>
+<h2 is="more-h2" show-link-on-mouseover id="objectfromentries-in-depth"><code>Object.fromEntries()</code> in depth</h2>
 <ul>
 <li>it is a static function defined on <code>Object</code></li>
 </ul>
-<h3 is="more-h3" id="the-key-value-pairs-might-be-given-as">the key-value pairs might be given as</h3>
+<h3 is="more-h3" show-link-on-mouseover id="the-key-value-pairs-might-be-given-as">the key-value pairs might be given as</h3>
 <ul>
 <li>a simple array, with (at least) two values</li>
 <li>a simple array, with multiple key-value pairs</li>
@@ -79,13 +80,13 @@
 <li>an empty <code>Map</code>, results in an empty object</li>
 <li>a <code>Set</code>, used with <code>set.entires()</code>, returns an object with key=value</li>
 </ul>
-<h3 is="more-h3" id="the-1st-parameter">the 1st parameter</h3>
-<h4 is="more-h4" id="must-be-iterable">must be iterable</h4>
+<h3 is="more-h3" show-link-on-mouseover id="the-1st-parameter">the 1st parameter</h3>
+<h4 is="more-h4" show-link-on-mouseover id="must-be-iterable">must be iterable</h4>
 <ul>
 <li>like an array</li>
 <li>a self-made iterable</li>
 </ul>
-<h4 is="more-h4" id="each-entry-must-have-a-property-0-and-1-for-keyvalue">each entry must have a property <code>0</code> and <code>1</code> for key+value</h4>
+<h4 is="more-h4" show-link-on-mouseover id="each-entry-must-have-a-property-0-and-1-for-keyvalue">each entry must have a property <code>0</code> and <code>1</code> for key+value</h4>
 <ul>
 <li>like an object with these explicit properties</li>
 <li>if any (or both) are missing, <code>undefined</code> is used</li>
@@ -93,7 +94,7 @@
 <li>toString-ables can be keys</li>
 <li>iterables (like a <code>Map</code>) are NOT expected, and not used</li>
 </ul>
-<h4 is="more-h4" id="throws-a-typeerror">throws a TypeError</h4>
+<h4 is="more-h4" show-link-on-mouseover id="throws-a-typeerror">throws a TypeError</h4>
 <ul>
 <li>if missing</li>
 <li>if <code>undefined</code> (which is not an iterable)</li>
@@ -101,82 +102,82 @@
 <li>if boolean (which is not an iterable)</li>
 <li>if a Symbol (which is not an iterable)</li>
 </ul>
-<h3 is="more-h3" id="more-use-caseslearnings-are">more use cases/learnings, are</h3>
+<h3 is="more-h3" show-link-on-mouseover id="more-use-caseslearnings-are">more use cases/learnings, are</h3>
 <ul>
 <li>can be used to map data</li>
 <li>an empty string, returns an empty object</li>
 <li>a single-space string, throws</li>
 </ul>
-<h4 is="more-h4" id="not-symetric-to-objectentries">not symetric to <code>Object.entries()</code></h4>
+<h4 is="more-h4" show-link-on-mouseover id="not-symetric-to-objectentries">not symetric to <code>Object.entries()</code></h4>
 <ul>
 <li>allows Symbols as keys, while <code>Object.entries()</code> does not report them</li>
 </ul>
 
 
-    <h2>Links</h2>
+  <h2>Links</h2>
 
-    <p>
-      <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
-        Building the parseInt() Katas
-      </a>
-      <br/>
-      tags: article
-    </p>
-  </div>
+  <p>
+    <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
+      Building the parseInt() Katas
+    </a>
+    <br/>
+    tags: article
+  </p>
 
+      </div>
     </main>
 
-    <aside class="box-sidebar-container">
-      <aside class="box-sidebar">
-        <a class="link-as-button" href="" target="_blank">Open the Kata</a>
-        <br/>
-        <br/>
+  <aside class="box-sidebar-container">
+    <aside class="box-sidebar">
+      <a class="link-as-button" href="" target="_blank">Open the Kata</a>
+      <br/>
+      <br/>
 
-        <h2>Required Knowledge</h2>
-        No other kata is recommended to have done before doing this one.
-        You can basically start learning JS from here ;).
-      </aside>
-      <aside class="box-sidebar">
-        <h2>Difficulty</h2>
-        <p>Beginner</p>
+      <h2>Required Knowledge</h2>
+      No other kata is recommended to have done before doing this one.
+      You can basically start learning JS from here ;).
+    </aside>
+    <aside class="box-sidebar">
+      <h2>Difficulty</h2>
+      <p>Beginner</p>
 
-        <h2>Created</h2>
-        <p>6th October 2019</p>
+      <h2>Created</h2>
+      <p>6th October 2019</p>
 
-        <h2>Stats</h2>
-        <ul>
-          <li>12 tests</li>
-          <li>2 test groups</li>
-        </ul>
-      </aside>
+      <h2>Stats</h2>
+      <ul>
+        <li>12 tests</li>
+        <li>2 test groups</li>
+      </ul>
+    </aside>
+  </aside>
+
+  <aside class="box-sidebar-container">
+    <aside class="box-sidebar">
+      <h2>Recommended next katas</h2>
+      <ul style="margin: 1rem">
+        <li><a href="">parseInt in depth</a>
+      </ul>
     </aside>
 
-    <aside class="box-sidebar-container">
-      <aside class="box-sidebar">
-        <h2>Recommended next katas</h2>
-        <ul style="margin: 1rem">
-          <li><a href="">parseInt in depth</a>
-        </ul>
-      </aside>
-
-      <aside class="box-sidebar">
-        <h2>Other Array API Katas</h2>
-        <ul style="margin: 1rem">
-          <li><a href="">one</a>
-          <li><a href="">two</a>
-          <li><a href="">three</a>
-        </ul>
-      </aside>
+    <aside class="box-sidebar">
+      <h2>Other Array API Katas</h2>
+      <ul style="margin: 1rem">
+        <li><a href="">one</a>
+        <li><a href="">two</a>
+        <li><a href="">three</a>
+      </ul>
     </aside>
+  </aside>
   </div>
 
     <footer>
     <div>
       <b>Pages</b>
         <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/katas">Katas</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/" class="kata">Katas</a></li>
+      <li><a href="/blog" class="blog">Blog</a></li>
+      <li><a href="/about" class="about">About</a></li>
   </ul>
 
     </div>
@@ -195,9 +196,9 @@
     <nav class="secondary">
     <div class="menu-button">&#9776;</div>
       <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/katas">Katas</a></li>
-      <li><a href="/about">About</a></li>
+      <li><a href="/" class="kata">Katas</a></li>
+      <li><a href="/blog" class="blog">Blog</a></li>
+      <li><a href="/about" class="about">About</a></li>
   </ul>
 
   </nav>
