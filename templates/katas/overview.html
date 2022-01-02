@@ -12,103 +12,28 @@
 {% endblock %}
 
 {% block main %}
-{% for bundle in kataBundles %}
-  <h2>
-    <a href="#bundle-es1-katas" title="ECMAScript 1 Katas " id="bundle-es1-katas">{{ bundle.name }}</a>
-    <span class="stats">available katas: {{ bundle.katas | length }}, unfinished or planned: ???</span>
-  </h2>
+  {% for bundle in kataBundles %}
+    <h2>
+      <a href="#bundle-es1-katas" title="{{ bundle.name }}" id="bundle-es1-katas">{{ bundle.name }}</a>
+      <span class="stats">available katas: {{ bundle.katas | length }}, unfinished or planned: ???</span>
+    </h2>
 
-<div class="group ">
-  <h3>Unary Operators</h3>
-  <div class="kata">
-    <a href="https://tddbin.com#?kata=es1/language/unary-operators/all" target="_blank" rel="noopener">
-      <kata-name>All unary operators</kata-name>
-    </a>
-    <span class="notification-bubble easy">easy</span>
-  </div>
+    {% for group in bundle.kataGroups %}
+      <div class="group ">
+        <h3>{{ group[0].name }}</h3>
+        {% for kata in group %}
+          <div class="kata">
+            <a href="????" target="_blank" rel="noopener">{{ kata.name }}</a>
+            {% if kata.level === 'BEGINNER' %}
+              <span class="notification-bubble easy">easy</span>
+            {% endif %}
+            {% if kata.isPublished === false %}
+              <span class="notification-bubble unpublished">planned</span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
 
-  <div class="kata">
-    <a href="https://tddbin.com#?kata=es1/language/unary-operators/plus" target="_blank" rel="noopener">
-      <kata-name>Unary "+" operator</kata-name>
-    </a>
-  </div>
-
-  <div class="kata">
-    <a href="https://tddbin.com#?kata=es1/language/unary-operators/plus-in-depth" target="_blank" rel="noopener">
-      <kata-name>Unary "+" operator, in depth</kata-name>
-    </a>
-    <span class="notification-bubble new">new</span>
-  </div>
-</div>
-
-<div class="group ">
-  <h3>Array API</h3>
-
-  <div class="kata">
-    <a href="https://tddbin.com#?kata=es1/language/array-api/sort-basics" target="_blank" rel="noopener">
-      <kata-name>`[].sort()` basics</kata-name>
-    </a>
-
-    <span class="notification-bubble easy">easy</span>
-
-  </div>
-
-  <div class="kata">
-    <a href="https://tddbin.com#?kata=es1/language/array-api/sort-with-function" target="_blank" rel="noopener">
-      <kata-name>`[].sort()` can take a compare function</kata-name>
-    </a>
-
-  </div>
-
-</div>
-
-<div class="group ">
-  <h3>Global Object API</h3>
-
-  <div class="kata">
-    <a href="https://tddbin.com#?kata=es1/language/global-api/parseInt" target="_blank" rel="noopener">
-      <kata-name>`parseInt()`</kata-name>
-    </a>
-
-    <span class="notification-bubble easy">easy</span>
-
-  </div>
-
-  <div class="kata" unpublished="">
-    <a href="https://tddbin.com#?kata=es1/language/global-api/parseInt-in-depth" target="_blank" rel="noopener">
-      <kata-name>`parseInt()` in depth</kata-name>
-    </a>
-
-    <span class="notification-bubble unpublished">planned</span>
-
-  </div>
-
-</div>
-
-<div class="group noPublishedKatas">
-  <h3>Type conversion</h3>
-
-  <div class="kata" unpublished="">
-    <a href="https://tddbin.com#?kata=es1/language/type-conversion/to-boolean" target="_blank" rel="noopener">
-      <kata-name>to boolean</kata-name>
-    </a>
-
-    <span class="notification-bubble unpublished">planned</span>
-
-  </div>
-
-  <div class="kata" unpublished="">
-    <a href="https://tddbin.com#?kata=es1/language/type-conversion/to-number" target="_blank" rel="noopener">
-      <kata-name>to number</kata-name>
-    </a>
-
-    <span class="notification-bubble unpublished">planned</span>
-
-
-  </div>
-
-</div>
-
-
-{% endfor %}
+  {% endfor %}
 {% endblock %}
