@@ -5,12 +5,14 @@
   - what have I finished already
   - what katas are missing
   - "How much of JS do I 'know'?"
+- Group by kata-group (like "Array API", etc.)
 
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
+- [ ] fix the `twitter:title`, its currently `undefined`
 - [ ] generate all kata pages
-  - [ ] provide the md content via the KataMarkdownFile object
-  - [ ] a KataSite should require the `Kata`, `KataMarkdownFile` and maybe the `KataBundle` object
+  - [x] provide the md content via the KataMarkdownFile object
+  - [x] a KataSite should require the `Kata`, `KataMarkdownFile` and maybe the `KataBundle` object
   - [x] ~~generate~~ provide all data for the md (files/string) for the kata pages
     - [x] provide a local script to convert test into md file
     - [x] generate the headers for the MD file, the H1 and the tags and attributes above it
@@ -20,15 +22,15 @@
     - [x] get all meta files
       - [x] provide the locations of all meta files to be found under a certain root-URL
       - [x] download the all into a local cache (so we dont have to redo it every time), invalidate cache just by removing it
-    - [ ] provide a JS interface to the metadata
-    - [ ] loop over all metadata objects
-    - [ ] provide the md (string) from the tests+metadata
-    - [ ] generate the site (HTML) for per kata
-    - [ ] write it into the _output directory
-    - [ ] make this process run in the index.js when the server runs and update when data changes
-  - [ ] make backticks in kata titles render into the md file (some bash magic prevents this currently :( )
+    - [x] provide a JS interface to the metadata
+    - [x] loop over all metadata objects
+    - [x] provide the md (string) from the tests+metadata
+    - [x] generate the site (HTML) for per kata
+    - [x] write it into the _output directory
+    - [x] make this process run in the index.js when the server runs and update when data changes
+  - [x] make backticks in kata titles render into the md file (some bash magic prevents this currently :( )
   - [ ] provide the H1 for a md file, use the `groupName`+`name` of the kata
   - [ ] provide and use the metadata properly on the site
   - [ ] move the parseint link into the metadata, not hardcoded in the template
 - [ ] take it live (using codeberg pages?)
-- [ ] add types, strict and relentless (I know that would mean use rescript ... <excuse1>, <excuse2>, ...)
+- [x] add types, strict and relentless (I know that would mean use rescript ... <excuse1>, <excuse2>, ...)

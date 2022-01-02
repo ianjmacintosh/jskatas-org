@@ -1,0 +1,31 @@
+{% extends "_focus.html" %}
+
+{% block pagename %}kata{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/es1/language/global-object-api/parseint{% endblock %}
+{% block pageTitlePrefix %}Global Object API / parseInt{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/katas/overview.css" type="text/css">
+{% endblock %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block main %}
+  {% for group in kataGroups %}
+    <div class="group ">
+      <h3>{{ group[0].groupName }}</h3>
+      {% for kata in group %}
+        <div class="kata">
+          <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
+          {% if kata.level === 'BEGINNER' %}
+            <span class="notification-bubble easy">easy</span>
+          {% endif %}
+          {% if kata.isPublished === false %}
+            <span class="notification-bubble unpublished">planned</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endblock %}

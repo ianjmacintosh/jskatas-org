@@ -27,6 +27,26 @@ const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
+const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
+  const groups = {};
+  kataBundles.forEach((bundle) => {
+    bundle.katas.forEach((kata) => {
+      if (Array.isArray(groups?.[kata.groupName]) === false) {
+        groups[kata.groupName] = [];
+      }
+      groups[kata.groupName].push(kata);
+    });
+  });
+  const kataGroups = Object.values(groups).sort((a, b) => a.length < b.length ? 1 : -1);
+
+  const destDir = path.join(OUTPUT_DIRECTORY, 'katas/by-group');
+  await fs.promises.mkdir(destDir, {recursive: true});
+  const destFilename = path.join(destDir, 'index.html');
+  const data = {...pageParams, kataGroups};
+  const renderedFile = renderTemplate('katas/overview-by-group.html', data);
+  await fs.promises.writeFile(destFilename, renderedFile);
+}
+
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
 const bundlePaths = [
   'es1/language',
@@ -47,6 +67,7 @@ export const generateKataSites = async ({ pageParams }) => {
 
   return Promise.all([
     generateKatasOverviewPage(bundles, pageParams),
+    generateKatasByGroupOverviewPage(bundles, pageParams),
     ...bundles.map(bundle =>
       bundle.katas.map(async kata => {
         const title = `${kata.groupName}: ${kata.name}`;
