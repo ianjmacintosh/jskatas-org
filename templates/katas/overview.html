@@ -15,15 +15,15 @@
   {% for bundle in kataBundles %}
     <h2>
       <a href="#bundle-es1-katas" title="{{ bundle.name }}" id="bundle-es1-katas">{{ bundle.name }}</a>
-      <span class="stats">available katas: {{ bundle.katas | length }}, unfinished or planned: ???</span>
+      <span class="stats">{{ bundle.katas | length }} katas</span>
     </h2>
 
     {% for group in bundle.kataGroups %}
       <div class="group ">
-        <h3>{{ group[0].name }}</h3>
+        <h3>{{ group[0].groupName }}</h3>
         {% for kata in group %}
           <div class="kata">
-            <a href="????" target="_blank" rel="noopener">{{ kata.name }}</a>
+            <a href="{{ kata.url }}" target="_blank" rel="noopener">{{ kata.name }}</a>
             {% if kata.level === 'BEGINNER' %}
               <span class="notification-bubble easy">easy</span>
             {% endif %}

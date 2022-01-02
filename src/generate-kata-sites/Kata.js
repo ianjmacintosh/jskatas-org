@@ -32,6 +32,7 @@ export class Kata {
     instance.description = String(obj.description);
     instance.path = String(obj.path);
     instance.groupName = String(obj.groupName);
+    instance.level = String(obj.level);
     instance.links = [];
     instance.url = '';
     return instance;
