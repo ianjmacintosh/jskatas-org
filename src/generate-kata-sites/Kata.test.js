@@ -92,6 +92,18 @@ describe('The Kata', () => {
     });
   });
 
+  describe('the `siteUrl`', () => {
+    it('WHEN a rootUrl is missing THEN the `path` is the `siteUrl`', () => {
+      const rawKata = oneRawKataObject({ path: '/the-kata/path' });
+      const kata = Kata.fromRawMetadataObject(rawKata);
+      assertThat(kata, hasProperties({ siteUrl: '/the-kata/path' }));
+    });
+    it('WHEN a rootUrl is given THEN the `path` is added and it makes the `siteUrl`', () => {
+      const rawKata = oneRawKataObject({ path: '/the-kata/path' });
+      const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
+      assertThat(kata, hasProperties({ siteUrl: '/root-url/the-kata/path' }));
+    });
+  });
 
   xit('all Katas from `test-content/katas/es10/language/__all__.json` can be converted to valid Kata instance', () => {
     const rawKatas = /** @type {RawKataFromMetadata[]} */(testKataBundle.items);

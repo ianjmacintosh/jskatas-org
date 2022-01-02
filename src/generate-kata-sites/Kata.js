@@ -1,3 +1,4 @@
+import * as path from 'path';
 import {checkObject} from "./_checkObject.js";
 
 /**
@@ -10,7 +11,7 @@ export class Kata {
    * @return {import('./Kata').Kata}
    * @constructor
    */
-  static fromRawMetadataObject(obj) {
+  static fromRawMetadataObject(obj, rootUrl = '') {
     const checkResult = checkObject(obj, _requiredProps);
     if (checkResult.isValid === false) {
       if (checkResult.missing.length > 0) {
@@ -35,6 +36,7 @@ export class Kata {
     instance.level = String(obj.level);
     instance.links = [];
     instance.url = '';
+    instance.siteUrl = path.join(rootUrl, obj.path);
     return instance;
   }
 }
