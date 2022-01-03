@@ -37,7 +37,7 @@ export class KataBundle {
       }
       groups[kata.groupName].push(kata);
     });
-    return Object.values(groups);
+    return Object.values(groups).sort((a, b) => a.length < b.length ? 1 : -1);
   }
 }
 

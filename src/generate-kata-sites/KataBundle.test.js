@@ -1,5 +1,5 @@
 import {describe, it} from '../test.js';
-import {assertThat, hasProperties, throws, instanceOf, Matcher, containsString} from '../hamjest.js';
+import {assertThat, hasProperties, throws, instanceOf, Matcher, containsString, contains} from '../hamjest.js';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
 
@@ -116,6 +116,22 @@ describe('The KataBundle object', () => {
       ];
       const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
       assertThat(bundle.kataGroups, hasProperties({length: 1}));
+    });
+    it('WHEN groups have multiple katas THEN the groups are sorted by most katas first', () => {
+      const kataItems = [
+        oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'two'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'two'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
+        oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
+      ];
+      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
+      assertThat(bundle.kataGroups, contains(
+        hasProperties({ length: 3 }),
+        hasProperties({ length: 2 }),
+        hasProperties({ length: 1 }),
+      ));
     });
   });
 });

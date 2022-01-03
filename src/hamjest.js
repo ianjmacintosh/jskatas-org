@@ -3,7 +3,7 @@ import * as hamjest from 'hamjest';
 
 export const {
   assertThat, hasProperties, throws, instanceOf,
-  containsString,
+  contains, containsString,
   endsWith, startsWith,
   not, hasItem, hasProperty,
   Matcher
