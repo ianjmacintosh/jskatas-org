@@ -1,9 +1,37 @@
 @import "/_global.css";
 @import "/_header.css";
 
+@media screen and (min-width: 70rem) {
+  body > div {
+    flex-direction: column;
+  }
+}
 main {
   flex: 1;
 }
+aside {
+  order: -1;
+  align-self: center;
+}
+  aside a {
+    text-decoration: none;
+    font-size: var(--font-size-large);
+    padding: var(--spacing-medium);
+    padding-bottom: 0;
+  }
+  aside a:hover {
+    color: var(--color-foreground-main);
+  }
+  .page-kata.overview aside a.overview {
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 4px solid var(--color-foreground-main)
+  }
+  .page-kata.groups aside a.groups {
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 4px solid var(--color-foreground-main)
+  }
 
 h2 .stats {
   display: block;
