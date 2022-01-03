@@ -39,11 +39,11 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
   });
   const kataGroups = Object.values(groups).sort((a, b) => a.length < b.length ? 1 : -1);
 
-  const destDir = path.join(OUTPUT_DIRECTORY, 'katas/by-group');
+  const destDir = path.join(OUTPUT_DIRECTORY, 'katas/groups');
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
   const data = {...pageParams, kataGroups};
-  const renderedFile = renderTemplate('katas/overview-by-group.html', data);
+  const renderedFile = renderTemplate('katas/overview-groups.html', data);
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
