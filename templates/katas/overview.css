@@ -12,12 +12,17 @@ h2 .stats {
   font-weight: normal;
   text-decoration: none;
 }
+h2 a {
+  color: var(--color-foreground-main);
+  font-size: var(--font-size-larger);
+  text-decoration: none;
+}
 
 .group {
   display: inline-block;
   vertical-align: top;
-  margin: 0 var(--spacing-large) var(--spacing-large) 0;
-  padding: var(--spacing-small) var(--spacing-large);
+  margin: 0 var(--spacing-small) var(--spacing-small) 0;
+  padding: var(--spacing-small) var(--spacing-medium);
   border: 1px solid var(--color-foreground-highlight-3rd);
   background-image: linear-gradient(121deg, var(--color-background-main) 50%, var(--color-foreground-highlight-3rd));
 }
@@ -44,21 +49,8 @@ h2 .stats {
   }
 
 .notification-bubble {
-  position: absolute;
-  margin-left: -3em;
-  margin-top: -0.3rem;
-  padding: 0 0.3rem;
-  font-size: 0.8em;
+  color: var(--color-foreground-highlight-2nd);
+  margin-left: var(--spacing-small);
+  padding: 0 var(--spacing-small);
   font-weight: bold;
-  background-color: var(--color-overlay);
-  box-shadow: 3px 3px 3px lightgrey;
 }
-  .notification-bubble.new {
-    color: darkred;
-  }
-  .notification-bubble.unpublished {
-    color: black;
-  }
-  .notification-bubble.easy {
-    color: darkgreen;
-  }

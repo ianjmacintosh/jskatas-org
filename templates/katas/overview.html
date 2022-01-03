@@ -25,10 +25,10 @@
           <div class="kata">
             <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
             {% if kata.level === 'BEGINNER' %}
-              <span class="notification-bubble easy">easy</span>
+              <span class="notification-bubble easy">#easy</span>
             {% endif %}
             {% if kata.isPublished === false %}
-              <span class="notification-bubble unpublished">planned</span>
+              <span class="notification-bubble unpublished">#planned</span>
             {% endif %}
           </div>
         {% endfor %}
