@@ -16,7 +16,7 @@ aside {
   aside a {
     text-decoration: none;
     font-size: var(--font-size-large);
-    padding: var(--spacing-medium);
+    padding: var(--spacing-small);
     padding-bottom: 0;
   }
   aside a:hover {

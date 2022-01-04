@@ -1,8 +1,8 @@
 {% extends "_focus.html" %}
 
 {% block pagename %}kata groups{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/es1/language/global-object-api/parseint{% endblock %}
-{% block pageTitlePrefix %}Global Object API / parseInt{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/katas/groups{% endblock %}
+{% block pageTitlePrefix %}???{% endblock %}
 
 {% block head %}
 <link rel="stylesheet" href="/katas/overview.css" type="text/css">
@@ -16,6 +16,10 @@
 {% endblock %}
 
 {% block main %}
+  <h2>
+    <a href="#bundle-es1-katas" title="..." id="bundle-es1-katas">Grouped by Category</a>
+    <span class="stats">many katas</span>
+  </h2>
   {% for group in kataGroups %}
     <div class="group ">
       <h3>{{ group[0].groupName }}</h3>

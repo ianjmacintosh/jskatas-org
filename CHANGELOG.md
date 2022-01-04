@@ -9,6 +9,7 @@
 
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
+- [ ] make `/katas` the homepage, use the same canonical (for now)
 - [ ] fix the `twitter:title`, its currently `undefined`
 - [ ] generate all kata pages
   - [x] provide the md content via the KataMarkdownFile object
