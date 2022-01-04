@@ -9,29 +9,26 @@ import {loadKataSite} from "./load-kata-site.js";
 import {KataMarkdownFile} from "./KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
 
-const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
-  const data = {...pageParams, kataData: kata, breadCrumbs, page: site};
-  const renderedFile = renderTemplate('katas/kata.html', data);
-
-  const destDir = path.join(OUTPUT_DIRECTORY, site.url);
-  await fs.promises.mkdir(destDir, {recursive: true});
-  const destFilename = path.join(destDir, 'index.html');
-  await fs.promises.writeFile(destFilename, renderedFile);
-}
-
 const writeOutputFile = async ({directoryName = '', filename = 'index.html', fileContent}) => {
   const destDir = path.join(OUTPUT_DIRECTORY, directoryName);
-  await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, filename);
+  await fs.promises.mkdir(destDir, {recursive: true});
   await fs.promises.writeFile(destFilename, fileContent);
 };
+
+const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
+  const data = {...pageParams, kataData: kata, breadCrumbs, page: site};
+  const fileContent = renderTemplate('katas/kata.html', data);
+
+  await writeOutputFile({directoryName: site.url, fileContent});
+}
 
 const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   const data = {...pageParams, kataBundles};
   const fileContent = renderTemplate('katas/overview.html', data);
 
-  const directoryName = 'katas';
-  await writeOutputFile({directoryName, fileContent});
+  await writeOutputFile({directoryName: 'katas', fileContent});
+  await writeOutputFile({directoryName: '', fileContent});
 }
 
 const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
@@ -46,12 +43,10 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
   });
   const kataGroups = Object.values(groups).sort((a, b) => a.length < b.length ? 1 : -1);
 
-  const destDir = path.join(OUTPUT_DIRECTORY, 'katas/groups');
-  await fs.promises.mkdir(destDir, {recursive: true});
-  const destFilename = path.join(destDir, 'index.html');
   const data = {...pageParams, kataGroups};
-  const renderedFile = renderTemplate('katas/overview-groups.html', data);
-  await fs.promises.writeFile(destFilename, renderedFile);
+  const fileContent = renderTemplate('katas/overview-groups.html', data);
+
+  await writeOutputFile({directoryName: 'katas/groups', fileContent});
 }
 
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
