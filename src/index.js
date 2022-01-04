@@ -3,10 +3,11 @@ import * as path from 'path';
 import * as marked from 'marked';
 import * as fs from 'fs';
 
-import {CONTENT_DIRECTORY, OUTPUT_DIRECTORY} from './config.js';
+import {CONTENT_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
 import {generateKataSites} from "./generate-kata-sites/index.js";
 import {generateBlogPosts} from "./generate-blog-sites/index.js";
+import {writeOutputFile} from "./_deps/fs.js";
 
 const navigationItems = [
   {path: '/katas', name: 'Katas', pagename: 'kata'},
@@ -23,12 +24,9 @@ const defaultRenderParams = {
 };
 
 const aboutIndexPage = async () => {
-  const destDir = path.join(OUTPUT_DIRECTORY, 'about');
-  await fs.promises.mkdir(destDir, {recursive: true});
-  const destFilename = path.join(destDir, 'index.html');
   const content = marked.marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
   const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content});
-  await fs.promises.writeFile(destFilename, renderedFile);
+  await writeOutputFile('about/index.html', renderedFile);
 };
 const generateAboutPages = async () => {
   await aboutIndexPage();
