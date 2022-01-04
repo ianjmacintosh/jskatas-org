@@ -10,21 +10,28 @@ import {KataMarkdownFile} from "./KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
 
 const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
+  const data = {...pageParams, kataData: kata, breadCrumbs, page: site};
+  const renderedFile = renderTemplate('katas/kata.html', data);
+
   const destDir = path.join(OUTPUT_DIRECTORY, site.url);
   await fs.promises.mkdir(destDir, {recursive: true});
   const destFilename = path.join(destDir, 'index.html');
-  const data = {...pageParams, kataData: kata, breadCrumbs, page: site};
-  const renderedFile = renderTemplate('katas/kata.html', data);
   await fs.promises.writeFile(destFilename, renderedFile);
 }
 
-const generateKatasOverviewPage = async (kataBundles, pageParams) => {
-  const destDir = path.join(OUTPUT_DIRECTORY);
+const writeOutputFile = async ({directoryName = '', filename = 'index.html', fileContent}) => {
+  const destDir = path.join(OUTPUT_DIRECTORY, directoryName);
   await fs.promises.mkdir(destDir, {recursive: true});
-  const destFilename = path.join(destDir, 'index.html');
+  const destFilename = path.join(destDir, filename);
+  await fs.promises.writeFile(destFilename, fileContent);
+};
+
+const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   const data = {...pageParams, kataBundles};
-  const renderedFile = renderTemplate('katas/overview.html', data);
-  await fs.promises.writeFile(destFilename, renderedFile);
+  const fileContent = renderTemplate('katas/overview.html', data);
+
+  const directoryName = 'katas';
+  await writeOutputFile({directoryName, fileContent});
 }
 
 const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
