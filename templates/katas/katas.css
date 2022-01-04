@@ -12,6 +12,7 @@ main {
 aside {
   order: -1;
   align-self: center;
+  margin-bottom: var(--spacing-medium);
 }
   aside a {
     text-decoration: none;
@@ -22,15 +23,22 @@ aside {
   aside a:hover {
     color: var(--color-foreground-main);
   }
-  .page-kata.versions aside a.versions {
-    text-decoration: none;
-    font-weight: bold;
-    border-bottom: 4px solid var(--color-foreground-main)
-  }
+  .page-kata.versions aside a.versions,
   .page-kata.groups aside a.groups {
     text-decoration: none;
     font-weight: bold;
     border-bottom: 4px solid var(--color-foreground-main)
+  }
+  aside ~ aside a {
+    font-size: var(--font-size-medium);
+  }
+  .page-kata.groups.all aside ~ aside a.all,
+  .page-kata.groups.hard aside ~ aside a.hard,
+  .page-kata.groups.medium aside ~ aside a.medium,
+  .page-kata.groups.easy aside ~ aside a.easy {
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-foreground-main)
   }
 
 h2 .stats {

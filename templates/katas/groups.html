@@ -1,6 +1,6 @@
 {% extends "_focus.html" %}
 
-{% block pagename %}kata groups{% endblock %}
+{% block pagename %}kata groups {{level}}{% endblock %}
 {% block canonicalUrl %}https://{{ site.domain }}/katas/groups{% endblock %}
 {% block pageTitlePrefix %}???{% endblock %}
 
@@ -14,7 +14,10 @@
     <a href="/katas/versions" class="versions">JS Versions</a>
   </aside>
   <aside>
-    send level
+    <a href="/katas/groups/" class="all">all</a>
+    <a href="/katas/groups/level-easy" class="easy">easy</a>
+    <a href="/katas/groups/level-medium" class="medium">medium</a>
+    <a href="/katas/groups/level-hard" class="hard">hard</a>
   </aside>
 {% endblock %}
 
@@ -29,11 +32,8 @@
       {% for kata in group %}
         <div class="kata">
           <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
-          {% if kata.level === 'BEGINNER' %}
-            <span class="notification-bubble easy">easy</span>
-          {% endif %}
           {% if kata.isPublished === false %}
-            <span class="notification-bubble unpublished">planned</span>
+            <span class="notification-bubble unpublished">#planned</span>
           {% endif %}
         </div>
       {% endfor %}

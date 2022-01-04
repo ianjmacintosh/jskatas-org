@@ -306,6 +306,10 @@ blockquote.twitter-tweet {
 
 main {
   flex: 0 1 var(--readable-max-width);
+
+  /* move the footer always to the lower part of the screen */
+  min-height: 60vh;
+
   /*min-width: 60%; !* Make sure this column gets at least a major amount of the available width! *!*/
 
   /* Needed for the pre's overflow:auto to work and make the code boxes scrollable when they are too wide.

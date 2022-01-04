@@ -23,6 +23,8 @@ const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   await writeOutputFile('katas/versions/index.html', fileContent);
 }
 
+const sortKataGroupsByMostKatasFirst = (a, b) => a.length < b.length ? 1 : -1;
+
 const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
   const groups = {};
   kataBundles.forEach((bundle) => {
@@ -33,13 +35,51 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
       groups[kata.groupName].push(kata);
     });
   });
-  const kataGroups = Object.values(groups).sort((a, b) => a.length < b.length ? 1 : -1);
+  const kataGroups = Object.values(groups).sort(sortKataGroupsByMostKatasFirst);
 
-  const data = {...pageParams, kataGroups};
+  const data = {...pageParams, kataGroups, level: 'all'};
   const fileContent = renderTemplate('katas/groups.html', data);
-
   await writeOutputFile('katas/groups/index.html', fileContent);
   await writeOutputFile('index.html', fileContent);
+
+  const isLevel = {
+    easy: kata => kata.level === 'BEGINNER',
+    hard: kata => kata.level === 'EXPERT' || kata.level === 'ADVANCED',
+    medium: kata => isLevel.easy(kata) === false && isLevel.hard(kata) === false,
+  };
+  {
+    const filteredKataGroups = kataGroups.map(group => {
+      return group.filter(isLevel.easy)
+    })
+      .filter(group => group.length > 0)
+      .sort(sortKataGroupsByMostKatasFirst);
+    const data = {...pageParams, kataGroups: filteredKataGroups, level: 'easy'};
+    const fileContent = renderTemplate('katas/groups.html', data);
+    await writeOutputFile('katas/groups/level-easy/index.html', fileContent);
+  }
+
+  {
+    const filteredKataGroups = kataGroups.map(group => {
+      return group.filter(isLevel.hard)
+    })
+      .filter(group => group.length > 0)
+      .sort(sortKataGroupsByMostKatasFirst);
+    const data = {...pageParams, kataGroups: filteredKataGroups, level: 'hard'};
+    const fileContent = renderTemplate('katas/groups.html', data);
+    await writeOutputFile('katas/groups/level-hard/index.html', fileContent);
+  }
+
+  {
+    // all the rest
+    const filteredKataGroups = kataGroups.map(group => {
+      return group.filter(isLevel.medium)
+    })
+      .filter(group => group.length > 0)
+      .sort(sortKataGroupsByMostKatasFirst);
+    const data = {...pageParams, kataGroups: filteredKataGroups, level: 'medium'};
+    const fileContent = renderTemplate('katas/groups.html', data);
+    await writeOutputFile('katas/groups/level-medium/index.html', fileContent);
+  }
 }
 
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
