@@ -16,14 +16,22 @@ const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
   await writeOutputFile(`${site.url}/index.html`, fileContent);
 }
 
+const sortByItemsCount = (a, b) => a.length < b.length ? 1 : -1;
+const sortByKatasCount = (a, b) => a.katas.length < b.katas.length ? 1 : -1;
+
 const generateKatasOverviewPage = async (kataBundles, pageParams) => {
-  const data = {...pageParams, kataBundles};
+  const data = {...pageParams, kataBundles, subfilter: 'chronological'};
   const fileContent = renderTemplate('katas/versions.html', data);
+  await writeOutputFile('katas/versions/chronological/index.html', fileContent);
 
-  await writeOutputFile('katas/versions/index.html', fileContent);
+  {
+    const kataBundlesView = kataBundles.sort(sortByKatasCount);
+    const data = {...pageParams, kataBundles: kataBundlesView, subfilter: 'popular'};
+    const fileContent = renderTemplate('katas/versions.html', data);
+    await writeOutputFile('katas/versions/popular/index.html', fileContent);
+    await writeOutputFile('katas/versions/index.html', fileContent);
+  }
 }
-
-const sortKataGroupsByMostKatasFirst = (a, b) => a.length < b.length ? 1 : -1;
 
 const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
   const groups = {};
@@ -35,11 +43,13 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
       groups[kata.groupName].push(kata);
     });
   });
-  const kataGroups = Object.values(groups).sort(sortKataGroupsByMostKatasFirst);
+  const kataGroups = Object.values(groups).sort(sortByItemsCount);
 
-  const data = {...pageParams, kataGroups, level: 'all'};
+  const data = {...pageParams, kataGroups, subfilter: 'all'};
   const fileContent = renderTemplate('katas/groups.html', data);
   await writeOutputFile('katas/groups/index.html', fileContent);
+  await writeOutputFile('katas/groups/all/index.html', fileContent);
+  await writeOutputFile('katas/index.html', fileContent);
   await writeOutputFile('index.html', fileContent);
 
   const isLevel = {
@@ -52,8 +62,8 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
       return group.filter(isLevel.easy)
     })
       .filter(group => group.length > 0)
-      .sort(sortKataGroupsByMostKatasFirst);
-    const data = {...pageParams, kataGroups: filteredKataGroups, level: 'easy'};
+      .sort(sortByItemsCount);
+    const data = {...pageParams, kataGroups: filteredKataGroups, subfilter: 'easy'};
     const fileContent = renderTemplate('katas/groups.html', data);
     await writeOutputFile('katas/groups/level-easy/index.html', fileContent);
   }
@@ -63,8 +73,8 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
       return group.filter(isLevel.hard)
     })
       .filter(group => group.length > 0)
-      .sort(sortKataGroupsByMostKatasFirst);
-    const data = {...pageParams, kataGroups: filteredKataGroups, level: 'hard'};
+      .sort(sortByItemsCount);
+    const data = {...pageParams, kataGroups: filteredKataGroups, subfilter: 'hard'};
     const fileContent = renderTemplate('katas/groups.html', data);
     await writeOutputFile('katas/groups/level-hard/index.html', fileContent);
   }
@@ -75,8 +85,8 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
       return group.filter(isLevel.medium)
     })
       .filter(group => group.length > 0)
-      .sort(sortKataGroupsByMostKatasFirst);
-    const data = {...pageParams, kataGroups: filteredKataGroups, level: 'medium'};
+      .sort(sortByItemsCount);
+    const data = {...pageParams, kataGroups: filteredKataGroups, subfilter: 'medium'};
     const fileContent = renderTemplate('katas/groups.html', data);
     await writeOutputFile('katas/groups/level-medium/index.html', fileContent);
   }

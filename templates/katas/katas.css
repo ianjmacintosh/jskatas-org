@@ -35,7 +35,10 @@ aside {
   .page-kata.groups.all aside ~ aside a.all,
   .page-kata.groups.hard aside ~ aside a.hard,
   .page-kata.groups.medium aside ~ aside a.medium,
-  .page-kata.groups.easy aside ~ aside a.easy {
+  .page-kata.groups.easy aside ~ aside a.easy,
+  .page-kata.versions.popular aside ~ aside a.popular,
+  .page-kata.versions.chronological aside ~ aside a.chronological
+  {
     text-decoration: none;
     font-weight: bold;
     border-bottom: 2px solid var(--color-foreground-main)
