@@ -1,7 +1,7 @@
 {% extends "_focus.html" %}
 
-{% block pagename %}kata overview{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/katas{% endblock %}
+{% block pagename %}kata versions{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/katas/versions{% endblock %}
 {% block pageTitlePrefix %}???{% endblock %}
 
 {% block head %}
@@ -10,8 +10,8 @@
 
 {% block sidebar %}
   <aside>
-    <a href="/katas" class="overview">JS Versions</a>
     <a href="/katas/groups" class="groups">Categories</a>
+    <a href="/katas/versions" class="versions">JS Versions</a>
   </aside>
 {% endblock %}
 

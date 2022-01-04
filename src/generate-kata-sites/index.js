@@ -18,10 +18,9 @@ const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
 
 const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   const data = {...pageParams, kataBundles};
-  const fileContent = renderTemplate('katas/index.html', data);
+  const fileContent = renderTemplate('katas/versions.html', data);
 
-  await writeOutputFile('katas/index.html', fileContent);
-  await writeOutputFile('index.html', fileContent);
+  await writeOutputFile('katas/versions/index.html', fileContent);
 }
 
 const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
@@ -40,6 +39,7 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
   const fileContent = renderTemplate('katas/groups.html', data);
 
   await writeOutputFile('katas/groups/index.html', fileContent);
+  await writeOutputFile('index.html', fileContent);
 }
 
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');

@@ -22,7 +22,7 @@ aside {
   aside a:hover {
     color: var(--color-foreground-main);
   }
-  .page-kata.overview aside a.overview {
+  .page-kata.versions aside a.versions {
     text-decoration: none;
     font-weight: bold;
     border-bottom: 4px solid var(--color-foreground-main)
