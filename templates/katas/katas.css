@@ -1,5 +1,5 @@
-@import "/_global.css";
-@import "/_header.css";
+@import "../_global.css";
+@import "../_header.css";
 
 @media screen and (min-width: 70rem) {
   body > div {
