@@ -59,15 +59,12 @@ body > header {
   /** make the menu items seem clicked, when on the according page **/
   body.page-blog > header nav.primary a.blog {
     text-decoration: none;
-    color: var(--color-foreground-highlight);
   }
   body.page-kata > header nav.primary a.kata {
     text-decoration: none;
-    color: var(--color-foreground-highlight);
   }
   body.page-about > header nav.primary a.about {
     text-decoration: none;
-    color: var(--color-foreground-highlight);
   }
 
 
@@ -86,7 +83,7 @@ nav.primary {
   display: none;
 }
   nav.primary li * {
-    color: var(--color-foreground-highlight-3rd);
+    color: var(--color-foreground-inverse);
     font-size: var(--font-size-large);
     font-weight: bold;
     padding: var(--spacing-large);
