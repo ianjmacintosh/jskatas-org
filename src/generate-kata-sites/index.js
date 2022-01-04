@@ -1,34 +1,27 @@
 // @ts-nocheck this is still an experiment
 import * as path from 'path';
-import * as fs from 'fs';
 
-import {KATAS_DIRECTORY, OUTPUT_DIRECTORY} from '../config.js';
+import {KATAS_DIRECTORY} from '../config.js';
 import {KataBundle} from "./KataBundle.js";
 import {testFileToMarkdown} from "./load-kata.js";
 import {loadKataSite} from "./load-kata-site.js";
 import {KataMarkdownFile} from "./KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
-
-const writeOutputFile = async ({directoryName = '', filename = 'index.html', fileContent}) => {
-  const destDir = path.join(OUTPUT_DIRECTORY, directoryName);
-  const destFilename = path.join(destDir, filename);
-  await fs.promises.mkdir(destDir, {recursive: true});
-  await fs.promises.writeFile(destFilename, fileContent);
-};
+import {writeOutputFile} from "../_deps/fs.js";
 
 const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
   const data = {...pageParams, kataData: kata, breadCrumbs, page: site};
   const fileContent = renderTemplate('katas/kata.html', data);
 
-  await writeOutputFile({directoryName: site.url, fileContent});
+  await writeOutputFile(`${site.url}/index.html`, fileContent);
 }
 
 const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   const data = {...pageParams, kataBundles};
   const fileContent = renderTemplate('katas/index.html', data);
 
-  await writeOutputFile({directoryName: 'katas', fileContent});
-  await writeOutputFile({directoryName: '', fileContent});
+  await writeOutputFile('katas/index.html', fileContent);
+  await writeOutputFile('index.html', fileContent);
 }
 
 const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
@@ -46,7 +39,7 @@ const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
   const data = {...pageParams, kataGroups};
   const fileContent = renderTemplate('katas/groups.html', data);
 
-  await writeOutputFile({directoryName: 'katas/groups', fileContent});
+  await writeOutputFile('katas/groups/index.html', fileContent);
 }
 
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
