@@ -25,7 +25,7 @@ const defaultRenderParams = {
 
 const aboutIndexPage = async () => {
   const content = marked.marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
-  const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content});
+  const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content, pageTitlePrefix: 'About'});
   await writeOutputFile('about/index.html', renderedFile);
 };
 const generateAboutPages = async () => {
