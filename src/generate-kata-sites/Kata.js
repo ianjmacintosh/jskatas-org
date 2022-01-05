@@ -31,6 +31,7 @@ const extractLinks = (maybeLinks) => {
       }
     }
   });
+  return maybeLinks;
 }
 
 export class Kata {

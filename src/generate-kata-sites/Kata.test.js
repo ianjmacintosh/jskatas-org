@@ -1,7 +1,7 @@
 import assert from 'assert/strict';
 
 import {describe, it} from '../test.js';
-import {assertThat, containsString, hasProperties, throws} from '../hamjest.js';
+import {assertThat, contains, containsString, hasProperties, throws} from '../hamjest.js';
 import {forTestingOnly, Kata} from './Kata.js';
 // @ts-ignore no idea how to make tsc pass for the following line, :shrug:
 import testKataBundle from '../../test-content/katas/es10/language/__all__.json' assert { type: "json" };
@@ -121,7 +121,8 @@ describe('The Kata', () => {
       });
     });
     it('WHEN a link is missing one of `url` or `comment` THEN throw an error', () => {
-      const rawKata = oneRawKataObject({ links: [oneRawKataLink(), {}] });
+      const validKataLink = oneRawKataLink();
+      const rawKata = oneRawKataObject({ links: [validKataLink, {}] });
       assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
         name: 'TypeError',
         message: 'Missing props in KataLink object: url, comment'
@@ -129,11 +130,19 @@ describe('The Kata', () => {
     });
     it('WHEN a link has a wrong type in any of its props THEN throw an error', () => {
       const wronglyTypedProps = { url: notAString, comment: notAString, tags: notAnArray };
-      const rawKata = oneRawKataObject({ links: [oneRawKataLink(), wronglyTypedProps] });
+      const validKataLink = oneRawKataLink();
+      const rawKata = oneRawKataObject({ links: [validKataLink, wronglyTypedProps] });
       assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
         name: 'TypeError',
         message: 'Wrong types in KataLink object, should be like so: url (string), comment (string), tags (array)'
       });
+    });
+    it('WHEN valid `links` are given THEN provide them', () => {
+      const links = [oneRawKataLink({ url: 'jskatas.org', comment: 'Continuously learn JS', tags: ['javascript', 'learning'] })];
+      const kata = Kata.fromRawMetadataObject(oneRawKataObject({links}), '/root-url/');
+      assertThat(kata.links, contains({
+        url: 'jskatas.org', comment: 'Continuously learn JS', tags: ['javascript', 'learning']
+      }));
     });
   });
 
