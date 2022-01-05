@@ -35,13 +35,16 @@
 
   {% if kataData.links.length %}
     <h2>Links</h2>
-    {% for link in kataData.links %}
-      <p>
+    <p>
+      {% for link in kataData.links %}
         <a href="{{ link.url }}">{{ link.comment }}</a>
-        <br />
-        tags: ...
-      </p>
-    {% endfor %}
+        <br/>
+        <span class="metadata">
+          {% for tag in link.tags %}#{{ tag }} {% endfor %}
+        </span>
+        <br/>
+      {% endfor %}
+    </p>
   {% endif %}
 
 {% endblock %}
