@@ -129,10 +129,10 @@ describe('Load a kata-site, with all data ready to render', () => {
         assertThat(post, hasProperties({canonicalHint: 'This post is from somewhere',}));
       });
     });
-    it('THEN provide `bodyAsHtml` without metadata and headline, etc.', async () => {
-      const markdownText = 'tags: none\ndateCreated: 2000-01-01 10:00\n\n# headline\nfirst paragraph';
+    it('THEN provide `bodyAsHtml` without metadata, headline and first paragraph, etc.', async () => {
+      const markdownText = 'tags: none\ndateCreated: 2000-01-01 10:00\n\n# headline\nfirst paragraph\n\nafter first paragraph';
       const post = await loadPost({markdownText});
-      assertThat(post, hasProperties({bodyAsHtml: '<p>first paragraph</p>\n'}));
+      assertThat(post, hasProperties({bodyAsHtml: '<p>after first paragraph</p>\n'}));
     });
     it('THEN provide `abstractAsHtml` for previewing posts', async () => {
       const markdownText = [

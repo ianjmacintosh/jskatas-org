@@ -52,6 +52,7 @@ const findBodyToRender = tokens => {
   while (tokens.length > 0) {
     if (tokens[0].type === 'heading' && tokens[0].depth === 1) {
       tokens.shift();
+      tokens.shift();
       return;
     }
     tokens.shift();
