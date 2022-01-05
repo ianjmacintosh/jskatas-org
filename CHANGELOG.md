@@ -14,7 +14,7 @@
 - [ ] fix the `twitter:title`, its currently `undefined`
 - [ ] move the parseint link into the metadata, not hardcoded in the template
 - [ ] take it live (using codeberg pages?)
-- [ ] generate but dont link the es6/es2020 pages twice
+- [x] generate but dont link the es6/es2020 pages twice
 
 - [x] make `/katas` the homepage, use the same canonical (for now)
 - [x] generate all kata pages

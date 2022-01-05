@@ -104,8 +104,8 @@ const bundlePaths = [
   'es8/language',
   'es10/language',
   // 'es11/language',
-  'es2019/language',
-  'es2020/language',
+  // 'es2019/language',
+  // 'es2020/language',
 ];
 
 export const generateKataSites = async ({ pageParams }) => {
