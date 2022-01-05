@@ -11,7 +11,7 @@
 
 - [ ] improve the katas content (the describe+it in the katas), which land on each kata's site
 - [ ] show the right metadata on the kata sites (links, related katas, level, ...)
-- [ ] fix the `twitter:title`, its currently `undefined`
+- [x] fix the `twitter:title`, its currently `undefined`
 - [ ] move the parseint link into the metadata, not hardcoded in the template
 - [ ] take it live (using codeberg pages?)
 - [x] generate but dont link the es6/es2020 pages twice
