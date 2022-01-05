@@ -1,7 +1,7 @@
 import assert from 'assert/strict';
 
 import {describe, it} from '../test.js';
-import {assertThat, contains, containsString, hasProperties, throws} from '../hamjest.js';
+import {assertThat, contains, containsString, hasProperties, throws, not, hasProperty} from '../hamjest.js';
 import {forTestingOnly, Kata} from './Kata.js';
 // @ts-ignore no idea how to make tsc pass for the following line, :shrug:
 import testKataBundle from '../../test-content/katas/es10/language/__all__.json' assert { type: "json" };
@@ -79,16 +79,23 @@ describe('The Kata', () => {
         message: 'Invalid date for field: "publishDateRfc822".'
       });
     });
-    it('WHEN no publish-date is given THEN isPublished=false', () => {
+    it('WHEN no publish-date is given THEN isPublished=false AND no `readableCreatedAt` property exists', () => {
       const rawKata = oneRawKataObject();
       delete rawKata.publishDateRfc822;
       const kata = Kata.fromRawMetadataObject(rawKata);
       assertThat(kata, hasProperties({ isPublished: false }));
+      assertThat(kata, not(hasProperty('readableCreatedAt')));
     });
-    it('WHEN publish-date is given THEN isPublished=true', () => {
-      const rawKata = oneRawKataObject();
-      const kata = Kata.fromRawMetadataObject(rawKata);
-      assertThat(kata, hasProperties({ isPublished: true }));
+    describe('WHEN publish-date is given', () => {
+      const rawKata = oneRawKataObject({ publishDateRfc822: '1 Jan 2000' });
+      it('THEN isPublished=true', () => {
+        const kata = Kata.fromRawMetadataObject(rawKata);
+        assertThat(kata, hasProperties({ isPublished: true }));
+      });
+      it('AND readableCreatedAt is ', () => {
+        const kata = Kata.fromRawMetadataObject(rawKata);
+        assertThat(kata, hasProperties({ readableCreatedAt: '1 January 2000' }));
+      });
     });
   });
 

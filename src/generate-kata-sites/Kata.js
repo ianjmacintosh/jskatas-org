@@ -59,6 +59,7 @@ export class Kata {
       if (new Date(obj.publishDateRfc822 ?? '').toString() === 'Invalid Date') {
         throw new Error('Invalid date for field: "publishDateRfc822".');
       }
+      instance.readableCreatedAt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long'}).format(new Date(obj.publishDateRfc822));
     }
     instance.isPublished = isPublished;
     instance.name = String(obj.name);
