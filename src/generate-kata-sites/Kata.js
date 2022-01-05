@@ -3,6 +3,7 @@ import {checkObject} from "./_checkObject.js";
 
 /**
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
+ * @typedef {import('./Kata').RawKataLink} RawKataLink
  * @typedef {import('./Kata').KataLink} KataLink
  */
 
@@ -15,8 +16,21 @@ const extractLinks = (maybeLinks) => {
     return [];
   }
   if (Array.isArray(maybeLinks) === false) {
-    throw new Error('Wrong type in kata object, should be like so: links (array)');
+    throw new TypeError('Wrong type in KataLink object, should be like so: links (array)');
   }
+  maybeLinks.forEach((link) => {
+    const hasTags = Reflect.has(link, 'tags');
+    const optionalProps = hasTags ? {tags: []} : {};
+    const checkResult = checkObject(link, {...requiredProps.KataLink, ...optionalProps});
+    if (checkResult.isValid === false) {
+      if (checkResult.missing.length > 0) {
+        throw new TypeError('Missing props in KataLink object: ' + checkResult.missing.join(', '));
+      }
+      if (checkResult.wrongTypes.length > 0) {
+        throw new TypeError('Wrong types in KataLink object, should be like so: ' + checkResult.wrongTypes.join(', '));
+      }
+    }
+  });
 }
 
 export class Kata {
@@ -27,13 +41,15 @@ export class Kata {
    * @constructor
    */
   static fromRawMetadataObject(obj, rootUrl = '') {
-    const checkResult = checkObject(obj, requiredProps.Kata);
+    const hasLinks = Reflect.has(obj, 'links');
+    const optionalProps = hasLinks ? {links: []} : {};
+    const checkResult = checkObject(obj, {...requiredProps.Kata, ...optionalProps});
     if (checkResult.isValid === false) {
       if (checkResult.missing.length > 0) {
-        throw new Error('Missing props in kata object: ' + checkResult.missing.join(', '));
+        throw new TypeError('Missing props in kata object: ' + checkResult.missing.join(', '));
       }
       if (checkResult.wrongTypes.length > 0) {
-        throw new Error('Wrong types in kata object, should be like so: ' + checkResult.wrongTypes.join(', '));
+        throw new TypeError('Wrong types in kata object, should be like so: ' + checkResult.wrongTypes.join(', '));
       }
     }
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
@@ -85,10 +101,15 @@ const oneRawKataObject = (partial = {}) => {
     ...partial,
   };
 };
+/**
+ * @param partial {Partial<RawKataLink>}
+ * @return {RawKataFromMetadata}
+ */
 const oneRawKataLink = (partial = {}) => {
   return {
-    url: '',
-    comment: ''
+    ...requiredProps.KataLink,
+    tags: [],
+    ...partial,
   };
 };
 /**

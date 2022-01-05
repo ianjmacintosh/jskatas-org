@@ -13,6 +13,10 @@ const {oneRawKataObject, oneRawKataLink} = forTestingOnly.fixtures;
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  */
 
+const notAString = 0;
+const notAnArray = '';
+const notANumber = '';
+
 describe('The Kata', () => {
   it('WHEN `name` is missing THEN throw', () => {
     const kataItem = oneRawKataObject();
@@ -41,9 +45,6 @@ describe('The Kata', () => {
   });
   it('WHEN props have the wrong type THEN throw and tell so', () => {
     let errorMessage;
-    const notAString = 0;
-    const notAnArray = '';
-    const notANumber = '';
     const wrongTypedRawKata = {
       name: notAString,
       description: notAString,
@@ -114,20 +115,25 @@ describe('The Kata', () => {
     it('WHEN links are NOT an array THEN throw the error', () => {
       // @ts-ignore
       const rawKata = oneRawKataObject({ links: '' });
-      let errorMessage = 'no error message';
-      try {
-        // @ts-ignore
-        Kata.fromRawMetadataObject(rawKata);
-      } catch (error) {
-        errorMessage = /** @type {Error} */(error).message;
-      }
-      assertThat(errorMessage, containsString('links (array)'));
+      assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
+        name: 'TypeError',
+        message: 'Wrong types in kata object, should be like so: links (array)'
+      });
     });
-    xit('WHEN a link is missing one of `url` or `comment` THEN throw an error', () => {
+    it('WHEN a link is missing one of `url` or `comment` THEN throw an error', () => {
       const rawKata = oneRawKataObject({ links: [oneRawKataLink(), {}] });
-      delete rawKata.links;
-      const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
-      assertThat(kata.links, []);
+      assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
+        name: 'TypeError',
+        message: 'Missing props in KataLink object: url, comment'
+      });
+    });
+    it('WHEN a link has a wrong type in any of its props THEN throw an error', () => {
+      const wronglyTypedProps = { url: notAString, comment: notAString, tags: notAnArray };
+      const rawKata = oneRawKataObject({ links: [oneRawKataLink(), wronglyTypedProps] });
+      assert.throws(() => Kata.fromRawMetadataObject(rawKata), {
+        name: 'TypeError',
+        message: 'Wrong types in KataLink object, should be like so: url (string), comment (string), tags (array)'
+      });
     });
   });
 
