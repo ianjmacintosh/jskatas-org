@@ -6,7 +6,7 @@ import {forTestingOnly, Kata} from './Kata.js';
 // @ts-ignore no idea how to make tsc pass for the following line, :shrug:
 import testKataBundle from '../../test-content/katas/es10/language/__all__.json' assert { type: "json" };
 
-const oneRawKataObject = forTestingOnly.fixtures.oneRawKataObject;
+const {oneRawKataObject, oneRawKataLink} = forTestingOnly.fixtures;
 
 /**
  * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
@@ -122,6 +122,12 @@ describe('The Kata', () => {
         errorMessage = /** @type {Error} */(error).message;
       }
       assertThat(errorMessage, containsString('links (array)'));
+    });
+    xit('WHEN a link is missing one of `url` or `comment` THEN throw an error', () => {
+      const rawKata = oneRawKataObject({ links: [oneRawKataLink(), {}] });
+      delete rawKata.links;
+      const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
+      assertThat(kata.links, []);
     });
   });
 

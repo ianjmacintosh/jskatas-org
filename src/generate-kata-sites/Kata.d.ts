@@ -11,6 +11,11 @@ type RawKataFromMetadata = {
   links?: any[],
   publishDateRfc822?: string,
 };
+type RawKataLink = {
+  url: string;
+  comment: string;
+  tags?: string[];
+};
 
 type KataLink = {};
 export class Kata {

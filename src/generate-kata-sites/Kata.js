@@ -27,7 +27,7 @@ export class Kata {
    * @constructor
    */
   static fromRawMetadataObject(obj, rootUrl = '') {
-    const checkResult = checkObject(obj, _requiredProps);
+    const checkResult = checkObject(obj, requiredProps.Kata);
     if (checkResult.isValid === false) {
       if (checkResult.missing.length > 0) {
         throw new Error('Missing props in kata object: ' + checkResult.missing.join(', '));
@@ -56,16 +56,22 @@ export class Kata {
   }
 }
 
-/** @type {RawKataFromMetadata} */
-const _requiredProps = {
-  name: '',
-  description: '',
-  path: '',
-  level: '',
-  requiresKnowledgeFrom: [],
-  groupName: '',
-  groupNameSlug: '',
-  id: 42,
+/** @type {{Kata:RawKataFromMetadata, KataLink: RawKataLink}} */
+const requiredProps = {
+  Kata: {
+    name: '',
+    description: '',
+    path: '',
+    level: '',
+    requiresKnowledgeFrom: [],
+    groupName: '',
+    groupNameSlug: '',
+    id: 42,
+  },
+  KataLink: {
+    url: '',
+    comment: '',
+  },
 };
 /**
  * @param partial {Partial<RawKataFromMetadata>}
@@ -73,15 +79,21 @@ const _requiredProps = {
  */
 const oneRawKataObject = (partial = {}) => {
   return {
-    ..._requiredProps,
+    ...requiredProps.Kata,
     publishDateRfc822: 'Sun, 28 Jul 2019 22:55:00 GMT',
     links: [],
     ...partial,
+  };
+};
+const oneRawKataLink = (partial = {}) => {
+  return {
+    url: '',
+    comment: ''
   };
 };
 /**
  * @type {import('./Kata').ForTestingOnly}
  */
 export const forTestingOnly = {
-  fixtures: { oneRawKataObject },
+  fixtures: { oneRawKataObject, oneRawKataLink },
 };
