@@ -50,10 +50,8 @@ describe('The Kata', () => {
       path: notAString,
       level: notAString,
       requiresKnowledgeFrom: notAnArray,
-      links: notAnArray,
       groupName: notAString,
       groupNameSlug: notAString,
-      publishDateRfc822: notAString,
       id: notANumber,
     }
     try {
@@ -71,6 +69,7 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('groupNameSlug (string)'));
     assertThat(errorMessage, containsString('id (number)'));
   });
+
   describe('the publish-date and isPublished flag', () => {
     it('WHEN the date is not parseable THEN throw', () => {
       const rawKata = oneRawKataObject({ publishDateRfc822: 'invalid date' });
@@ -102,6 +101,27 @@ describe('The Kata', () => {
       const rawKata = oneRawKataObject({ path: '/the-kata/path' });
       const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
       assertThat(kata, hasProperties({ siteUrl: '/root-url/the-kata/path' }));
+    });
+  });
+
+  describe('the `links`', () => {
+    it('WHEN `links` are not given THEN return an empty list', () => {
+      const rawKata = oneRawKataObject();
+      delete rawKata.links;
+      const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
+      assertThat(kata.links, []);
+    });
+    it('WHEN links are NOT an array THEN throw the error', () => {
+      // @ts-ignore
+      const rawKata = oneRawKataObject({ links: '' });
+      let errorMessage = 'no error message';
+      try {
+        // @ts-ignore
+        Kata.fromRawMetadataObject(rawKata);
+      } catch (error) {
+        errorMessage = /** @type {Error} */(error).message;
+      }
+      assertThat(errorMessage, containsString('links (array)'));
     });
   });
 

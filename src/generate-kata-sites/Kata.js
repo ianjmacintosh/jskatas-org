@@ -3,11 +3,26 @@ import {checkObject} from "./_checkObject.js";
 
 /**
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
+ * @typedef {import('./Kata').KataLink} KataLink
  */
+
+/**
+ * @param maybeLinks {any}
+ * @return {KataLink[]}
+ */
+const extractLinks = (maybeLinks) => {
+  if (maybeLinks === undefined) {
+    return [];
+  }
+  if (Array.isArray(maybeLinks) === false) {
+    throw new Error('Wrong type in kata object, should be like so: links (array)');
+  }
+}
 
 export class Kata {
   /**
    * @param obj {RawKataFromMetadata}
+   * @param rootUrl {string}
    * @return {import('./Kata').Kata}
    * @constructor
    */
@@ -34,7 +49,7 @@ export class Kata {
     instance.path = String(obj.path);
     instance.groupName = String(obj.groupName);
     instance.level = String(obj.level);
-    instance.links = [];
+    instance.links = extractLinks(obj?.links);
     instance.url = '';
     instance.siteUrl = path.join(rootUrl, obj.path);
     return instance;
