@@ -18,3 +18,12 @@ export const findKatasWithSameGroupName = (bundles, kata, options = { including:
     .flat();
   return options.including ? katas : katas.filter((k) => { return k.isEqual(kata) === false; });
 };
+
+/**
+ * @param bundles {KataBundle[]}
+ * @param kata {Kata}
+ * @return kata {Kata[]}
+ */
+export const findRequiredKnowledgeKatas = (bundles, kata) => {
+  return [];
+};

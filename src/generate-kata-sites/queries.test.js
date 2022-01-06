@@ -2,7 +2,7 @@ import {describe, it} from '../test.js';
 import {assertThat, contains, hasProperties} from '../hamjest.js';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
-import {findKatasWithSameGroupName} from "./queries.js";
+import {findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";
 
 /**
  * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
@@ -73,5 +73,12 @@ describe('Find katas with same group name, given one kata', () => {
       hasProperties({ name: 'kata1.4' }),
       hasProperties({ name: 'kata2.3' }),
     ));
+  });
+});
+
+describe('Find required-knowledge katas, for a given kata', () => {
+  it('WHEN a kata has no required-knowledge katas THEN the list is empty', () => {
+    const kata = Kata.fromRawMetadataObject(oneRawKataObject());
+    assertThat(findRequiredKnowledgeKatas([], kata), []);
   });
 });
