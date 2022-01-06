@@ -26,6 +26,7 @@ export class Kata {
   url: RelativeUrl;
   groupName: string;
   level: string;
+  readableCreatedAt: string;
   siteUrl: string;
   path: Path;
   static fromRawMetadataObject: (obj: RawKataFromMetadata, rootUrl?: string) => Kata;
@@ -35,6 +36,7 @@ export class Kata {
 type ForTestingOnly = {
   fixtures: {
     oneRawKataObject: (partial?: Partial<RawKataFromMetadata>) => RawKataFromMetadata;
+    oneRawKataLink: (partial?: Partial<RawKataLink>) => RawKataLink;
   }
 };
 export const forTestingOnly: ForTestingOnly;

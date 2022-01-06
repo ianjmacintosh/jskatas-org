@@ -28,10 +28,13 @@ export class KataBundle {
     return instance;
   }
 
+  /**
+   * @this {import('./KataBundle').KataBundle}
+   */
   get kataGroups() {
     /** @type {PlainObject} */
     const groups = {};
-    /** @type {Kata[]} */(this.katas).forEach((kata) => {
+    this.katas.forEach((kata) => {
       if (Array.isArray(groups?.[kata.groupName]) === false) {
         groups[kata.groupName] = [];
       }

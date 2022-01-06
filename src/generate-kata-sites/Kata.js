@@ -18,7 +18,8 @@ const extractLinks = (maybeLinks) => {
   if (Array.isArray(maybeLinks) === false) {
     throw new TypeError('Wrong type in KataLink object, should be like so: links (array)');
   }
-  maybeLinks.forEach((link) => {
+  /** @type {function(RawKataLink): void} */
+  const checkIncomingData = (link) => {
     const hasTags = Reflect.has(link, 'tags');
     const optionalProps = hasTags ? {tags: []} : {};
     const checkResult = checkObject(link, {...requiredProps.KataLink, ...optionalProps});
@@ -30,7 +31,8 @@ const extractLinks = (maybeLinks) => {
         throw new TypeError('Wrong types in KataLink object, should be like so: ' + checkResult.wrongTypes.join(', '));
       }
     }
-  });
+  };
+  maybeLinks.forEach(checkIncomingData);
   return maybeLinks;
 }
 
@@ -56,10 +58,11 @@ export class Kata {
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
     const isPublished = Reflect.has(obj, 'publishDateRfc822');
     if (isPublished) {
-      if (new Date(obj.publishDateRfc822 ?? '').toString() === 'Invalid Date') {
+      const publishDate = new Date(obj.publishDateRfc822 ?? '');
+      if (publishDate.toString() === 'Invalid Date') {
         throw new Error('Invalid date for field: "publishDateRfc822".');
       }
-      instance.readableCreatedAt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long'}).format(new Date(obj.publishDateRfc822));
+      instance.readableCreatedAt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long'}).format(publishDate);
     }
     instance.isPublished = isPublished;
     instance.name = String(obj.name);
@@ -72,6 +75,12 @@ export class Kata {
     instance.siteUrl = path.join(rootUrl, obj.path);
     return instance;
   }
+
+  /**
+   * @this {import('./Kata').Kata}
+   * @param kata {import('./Kata').Kata}
+   * @return {boolean}
+   */
   isEqual(kata) {
     return kata.name === this.name && kata.description === this.description; // is this good enough? we should compare the `id` I think ...
   }
@@ -108,7 +117,7 @@ const oneRawKataObject = (partial = {}) => {
 };
 /**
  * @param partial {Partial<RawKataLink>}
- * @return {RawKataFromMetadata}
+ * @return {RawKataLink}
  */
 const oneRawKataLink = (partial = {}) => {
   return {
