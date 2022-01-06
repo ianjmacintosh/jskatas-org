@@ -1,7 +1,7 @@
 {% extends "_focus.html" %}
 
 {% block pagename %}kata{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/es1/language/global-object-api/parseint{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/katas/{{ kataData.siteUrl }}{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
@@ -67,29 +67,31 @@
       <h2>First Published</h2>
       <p>{{ kataData.readableCreatedAt }}</p>
 
-      <h2>Stats</h2>
-      <ul>
-        <li>12 tests</li>
-        <li>2 test groups</li>
-      </ul>
+<!--      <h2>Stats</h2>-->
+<!--      <ul>-->
+<!--        <li>12 tests</li>-->
+<!--        <li>2 test groups</li>-->
+<!--      </ul>-->
     </aside>
   </aside>
 
   <aside class="box-sidebar-container">
-    <aside class="box-sidebar">
-      <h2>Recommended next katas</h2>
-      <ul style="margin: 1rem">
-        <li><a href="">parseInt in depth</a>
-      </ul>
-    </aside>
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
 
-    <aside class="box-sidebar">
-      <h2>Other Array API Katas</h2>
-      <ul style="margin: 1rem">
-        <li><a href="">one</a>
-        <li><a href="">two</a>
-        <li><a href="">three</a>
-      </ul>
-    </aside>
+    {% if moreKatasInGroup.length %}
+      <aside class="box-sidebar">
+        <h2>More {{ kataData.groupName }} Katas</h2>
+        <ul style="margin: 1rem">
+          {% for kata in moreKatasInGroup %}
+            <li><a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
+          {% endfor %}
+        </ul>
+      </aside>
+    {% endif %}
   </aside>
 {% endblock %}

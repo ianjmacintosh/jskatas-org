@@ -8,9 +8,10 @@ import {loadKataSite} from "./load-kata-site.js";
 import {KataMarkdownFile} from "./KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
 import {writeOutputFile} from "../_deps/fs.js";
+import {findKatasWithSameGroupName} from "./queries.js";
 
-const generateKataPage = async (site, kata, breadCrumbs, pageParams) => {
-  const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name};
+const generateKataPage = async (site, kata, moreKatasInGroup, breadCrumbs, pageParams) => {
+  const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name, moreKatasInGroup};
   const fileContent = renderTemplate('katas/kata.html', data);
 
   await writeOutputFile(`${site.url}/index.html`, fileContent);
@@ -37,18 +38,7 @@ const countKatas = (kataGroups) => {
   return kataGroups.map(group => group.length).reduce((prev, cur) => prev+cur, 0)
 };
 
-const generateKatasByGroupOverviewPage = async (kataBundles, pageParams) => {
-  const groups = {};
-  kataBundles.forEach((bundle) => {
-    bundle.katas.forEach((kata) => {
-      if (Array.isArray(groups?.[kata.groupName]) === false) {
-        groups[kata.groupName] = [];
-      }
-      groups[kata.groupName].push(kata);
-    });
-  });
-  const kataGroups = Object.values(groups).sort(sortByItemsCount);
-
+const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
   const data = {...pageParams, kataGroups, subfilter: 'all', katasCount: countKatas(kataGroups), pageTitlePrefix: 'Kata Categories'};
   const fileContent = renderTemplate('katas/groups.html', data);
   await writeOutputFile('katas/groups/index.html', fileContent);
@@ -114,9 +104,21 @@ export const generateKataSites = async ({ pageParams }) => {
     return KataBundle.fromRawMetadataObject(bundleJson, bundlePath);
   }));
 
+  // the kataGroups across ALL katas, independent of their bundle
+  const groups = {};
+  bundles.forEach((bundle) => {
+    bundle.katas.forEach((kata) => {
+      if (Array.isArray(groups?.[kata.groupName]) === false) {
+        groups[kata.groupName] = [];
+      }
+      groups[kata.groupName].push(kata);
+    });
+  });
+  const kataGroups = Object.values(groups).sort(sortByItemsCount);
+
   return Promise.all([
     generateKatasOverviewPage(bundles, pageParams),
-    generateKatasByGroupOverviewPage(bundles, pageParams),
+    generateKatasByGroupOverviewPage(kataGroups, pageParams),
     ...bundles.map(bundle =>
       bundle.katas.map(async kata => {
         const title = `${kata.groupName}: ${kata.name}`;
@@ -135,7 +137,8 @@ export const generateKataSites = async ({ pageParams }) => {
           {title: kata.name},
         ];
 
-        await generateKataPage(site, kata, breadCrumbs, pageParams);
+        const moreKatasInGroup = findKatasWithSameGroupName(bundles, kata);
+        await generateKataPage(site, kata, moreKatasInGroup, breadCrumbs, pageParams);
       })
     )]
   );
