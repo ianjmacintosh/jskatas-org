@@ -1,7 +1,7 @@
 import assert from 'assert/strict';
 
 import {describe, it} from '../test.js';
-import {assertThat, contains, containsString, hasProperties, throws, not, hasProperty} from '../hamjest.js';
+import {assertThat, contains, containsString, hasProperties, throws} from '../hamjest.js';
 import {forTestingOnly, Kata} from './Kata.js';
 // @ts-ignore no idea how to make tsc pass for the following line, :shrug:
 import testKataBundle from '../../test-content/katas/es10/language/__all__.json' assert { type: "json" };
