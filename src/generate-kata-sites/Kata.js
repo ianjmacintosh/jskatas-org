@@ -2,6 +2,7 @@ import * as path from 'path';
 import {checkObject} from "./_checkObject.js";
 
 /**
+ * @typedef {import('./KataBundle').KataBundleId} KataBundleId
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  * @typedef {import('./Kata').RawKataLink} RawKataLink
  * @typedef {import('./Kata').KataLink} KataLink
@@ -39,11 +40,14 @@ const extractLinks = (maybeLinks) => {
 export class Kata {
   /**
    * @param obj {RawKataFromMetadata}
-   * @param config {{rootUrl?: string, bundle: string}}
+   * @param configParam {import('./Kata').KataConfig}
    * @return {import('./Kata').Kata}
    * @constructor
    */
-  static fromRawMetadataObject(obj, config = { rootUrl: '' }) {
+  static fromRawMetadataObject(obj, configParam) {
+    const defaultConfig = { rootUrl: '' };
+    const config = {...defaultConfig, ...configParam};
+
     const hasLinks = Reflect.has(obj, 'links');
     const optionalProps = hasLinks ? {links: []} : {};
     const checkResult = checkObject(obj, {...requiredProps.Kata, ...optionalProps});
@@ -55,6 +59,7 @@ export class Kata {
         throw new TypeError('Wrong types in kata object, should be like so: ' + checkResult.wrongTypes.join(', '));
       }
     }
+
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
     const isPublished = Reflect.has(obj, 'publishDateRfc822');
     instance.readableCreatedAt = '';
@@ -65,6 +70,8 @@ export class Kata {
       }
       instance.readableCreatedAt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long'}).format(publishDate);
     }
+
+    instance.id = { bundle: config.bundleId, id: obj.id };
     instance.isPublished = isPublished;
     instance.name = String(obj.name);
     instance.description = String(obj.description);
@@ -90,6 +97,7 @@ export class Kata {
 /** @type {{Kata:RawKataFromMetadata, KataLink: RawKataLink}} */
 const requiredProps = {
   Kata: {
+    id: 42,
     name: '',
     description: '',
     path: '',
@@ -97,7 +105,6 @@ const requiredProps = {
     requiresKnowledgeFrom: [],
     groupName: '',
     groupNameSlug: '',
-    id: 42,
   },
   KataLink: {
     url: '',

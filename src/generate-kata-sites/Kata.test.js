@@ -71,6 +71,19 @@ describe('The Kata', () => {
     assertThat(errorMessage, containsString('id (number)'));
   });
 
+  describe('construction', () => {
+    it('WHEN calling the constructor THEN throw', () => {
+      // must be initialized via factory method
+    });
+  });
+
+  describe('the id', () => {
+    it('WHEN given a kataBundleId THEN build the complete kata-id ', () => {
+      const kata = Kata.fromRawMetadataObject(oneRawKataObject({id: 42}), { bundleId: 'bundle/id' })
+      assertThat(kata.id, {bundle: 'bundle/id', id: 42});
+    });
+  });
+
   describe('the publish-date and isPublished flag', () => {
     it('WHEN the date is not parseable THEN throw', () => {
       const rawKata = oneRawKataObject({ publishDateRfc822: 'invalid date' });

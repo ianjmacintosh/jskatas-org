@@ -1,4 +1,7 @@
+import {KataBundleId} from "./KataBundle";
+
 type RawKataFromMetadata = {
+  id: number;
   name: string;
   description: string;
   path: string;
@@ -6,7 +9,6 @@ type RawKataFromMetadata = {
   requiresKnowledgeFrom: any[],
   groupName: string;
   groupNameSlug: string;
-  id: number,
 
   links?: any[],
   publishDateRfc822?: string,
@@ -27,7 +29,7 @@ type KataLink = {
   tags: string[];
 };
 type KataConfig = {
-  bundle: string;
+  bundleId: KataBundleId;
   rootUrl?: string;
 };
 export class Kata {

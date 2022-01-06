@@ -6,13 +6,19 @@ type RawKataBundleFromMetadata = {
   items: RawKataFromMetadata[];
 };
 
+type KataBundleId = string;
+type KataBundleConfig = {
+  id: KataBundleId;
+  rootUrl?: string;
+}
 export class KataBundle {
+  id: KataBundleId;
   name: string;
   nameSlug: Slug;
   katas: Kata[];
   kataGroups: Kata[][];
   rootUrl: string;
-  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, rootUrl?: string) => KataBundle;
+  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, config: KataBundleConfig) => KataBundle;
 }
 
 type ForTestingOnly = {
