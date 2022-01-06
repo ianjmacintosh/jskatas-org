@@ -29,6 +29,7 @@ export class Kata {
   siteUrl: string;
   path: Path;
   static fromRawMetadataObject: (obj: RawKataFromMetadata, rootUrl?: string) => Kata;
+  isEqual: (kata: Kata) => boolean;
 }
 
 type ForTestingOnly = {
