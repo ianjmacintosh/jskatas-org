@@ -28,6 +28,7 @@ export const findRequiredKnowledgeKatas = (bundles, kata) => {
   const requiredIds = kata.requiresKnowledgeFrom;
   /** @type {function(Kata): boolean} */
   const isInRequiredKnowledge = (k) => {
+// TODO this MUST go into the Kata, the comparison if a kata is a requiredKnowledge
     const kataIds = requiredIds.filter(id => id.id===k.id.id && id.bundle===k.id.bundle);
     return kataIds.length > 0;
   };
