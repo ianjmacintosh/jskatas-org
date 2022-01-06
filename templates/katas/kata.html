@@ -57,8 +57,16 @@
       <br/>
 
       <h2>Required Knowledge</h2>
-      No other kata is recommended to have done before doing this one.
-      You can basically start learning JS from here ;).
+      {% if requiredKnowledgeKatas.length %}
+        <ul style="margin: 1rem">
+          {% for kata in requiredKnowledgeKatas %}
+            <li>{{ kata.groupName }}:<br/><a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        No other kata is recommended to have done before doing this one.
+        You can basically start learning JS from here ;).
+      {% endif %}
     </aside>
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
@@ -85,11 +93,11 @@
 <!--      </ul>-->
 <!--    </aside>-->
 
-    {% if moreKatasInGroup.length %}
+    {% if allKatasInGroup.length %}
       <aside class="box-sidebar">
         <h2>All {{ kataData.groupName }} Katas</h2>
         <ul style="margin: 1rem">
-          {% for kata in moreKatasInGroup %}
+          {% for kata in allKatasInGroup %}
             {% if kata.name === kataData.name %}
               <li style="background-color: var(--color-foreground-highlight-3rd)">{{ kata.name }}</li>
             {% else %}
