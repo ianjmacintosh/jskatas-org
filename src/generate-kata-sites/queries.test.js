@@ -2,6 +2,7 @@ import {describe, it} from '../test.js';
 import {assertThat, contains, hasProperties} from '../hamjest.js';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
+import {findKatasWithSameGroupName} from "./queries.js";
 
 /**
  * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
@@ -10,15 +11,6 @@ import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
 
 const { oneRawKataBundleObject } = forTestingOnly.fixtures;
 const { oneRawKataObject } = forTestingKataOnly.fixtures;
-
-const findKatasWithSameGroupName = (bundles, kata) => {
-  const groupNameToFind = kata.groupName;
-  const isSameGroup = (kata) => kata.groupName === groupNameToFind;
-  return bundles
-    .map((bundle) => { return bundle.katas.filter(isSameGroup); })
-    .flat()
-    .filter((k) => { return k.isEqual(kata) === false; });
-}
 
 describe('Find katas with same group name, given one kata', () => {
   it('WHEN one bundle given THEN find all its katas but the one searched for', () => {
