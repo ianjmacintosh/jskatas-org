@@ -83,7 +83,7 @@ describe('Find katas with same group name, given one kata', () => {
 
 describe('Find required-knowledge katas, for a given kata', () => {
   it('WHEN a kata has no required-knowledge katas THEN the list is empty', () => {
-    const kata = Kata.fromRawMetadataObject(oneRawKataObject(), {bundleId: ''});
+    const kata = Kata.fromRawMetadataObject(oneRawKataObject({requiresKnowledgeFrom: []}), {bundleId: ''});
     assertThat(findRequiredKnowledgeKatas([], kata), []);
   });
 });

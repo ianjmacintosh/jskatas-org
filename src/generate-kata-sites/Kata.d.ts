@@ -18,6 +18,10 @@ type RawKataLink = {
   comment: string;
   tags?: string[];
 };
+type RawKataId = {
+  id: number;
+  bundle: string;
+};
 
 type KataId = {
   bundle: string;
@@ -42,6 +46,7 @@ export class Kata {
   groupName: string;
   level: string;
   readableCreatedAt: string;
+  requiresKnowledgeFrom: KataId[];
   siteUrl: string;
   path: Path;
   static fromRawMetadataObject: (obj: RawKataFromMetadata, config: KataConfig) => Kata;

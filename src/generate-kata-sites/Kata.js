@@ -5,7 +5,9 @@ import {checkObject} from "./_checkObject.js";
  * @typedef {import('./KataBundle').KataBundleId} KataBundleId
  * @typedef {import('./Kata').RawKataFromMetadata} RawKataFromMetadata
  * @typedef {import('./Kata').RawKataLink} RawKataLink
+ * @typedef {import('./Kata').RawKataId} RawKataId
  * @typedef {import('./Kata').KataLink} KataLink
+ * @typedef {import('./Kata').KataId} KataId
  */
 
 /**
@@ -35,7 +37,28 @@ const extractLinks = (maybeLinks) => {
   };
   maybeLinks.forEach(checkIncomingData);
   return maybeLinks;
-}
+};
+
+/**
+ * @param rawKataIds {RawKataId[]}
+ * @return {KataId[]}
+ */
+const extractRequiredKnowledge = (rawKataIds) => {
+  /** @type {function(RawKataId): void} */
+  const checkIncoming = (rawKataId) => {
+    const checkResult = checkObject(rawKataId, requiredProps.KataId);
+    if (checkResult.isValid === false) {
+      if (checkResult.missing.length > 0) {
+        throw new TypeError('Missing props in KataId object: ' + checkResult.missing.join(', '));
+      }
+      if (checkResult.wrongTypes.length > 0) {
+        throw new TypeError('Wrong types in KataId object, should be like so: ' + checkResult.wrongTypes.join(', '));
+      }
+    }
+  };
+  rawKataIds.forEach(checkIncoming);
+  return rawKataIds;
+};
 
 export class Kata {
   /**
@@ -80,6 +103,7 @@ export class Kata {
     instance.level = String(obj.level);
     instance.links = extractLinks(obj?.links);
     instance.url = '';
+    instance.requiresKnowledgeFrom = extractRequiredKnowledge(obj.requiresKnowledgeFrom);
     instance.siteUrl = path.join(config.rootUrl, obj.path);
     return instance;
   }
@@ -94,8 +118,12 @@ export class Kata {
   }
 }
 
-/** @type {{Kata:RawKataFromMetadata, KataLink: RawKataLink}} */
+/** @type {{Kata:RawKataFromMetadata, KataLink: RawKataLink, KataId: RawKataId}} */
 const requiredProps = {
+  KataId: {
+    bundle: '',
+    id: 42,
+  },
   Kata: {
     id: 42,
     name: '',

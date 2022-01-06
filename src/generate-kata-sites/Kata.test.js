@@ -168,6 +168,30 @@ describe('The Kata', () => {
     });
   });
 
+  describe('the `requiresKnowledgeFrom`', () => {
+    const validKataRef = {bundle: '', id: 1};
+    it('WHEN a prop `bundle` or `id` is missing THEN throw an error', () => {
+      const invalidKataRef = {};
+      const rawKata = oneRawKataObject({requiresKnowledgeFrom: [validKataRef, invalidKataRef]});
+      assert.throws(() => oneKata(rawKata), {
+        name: 'TypeError',
+        message: 'Missing props in KataId object: bundle, id'
+      });
+    });
+    it('WHEN one item has a wrong type in any of its props THEN throw an error', () => {
+      const wronglyTypedProps = { bundle: notAString, id: notANumber };
+      const rawKata = oneRawKataObject({requiresKnowledgeFrom: [validKataRef, wronglyTypedProps]});
+      assert.throws(() => oneKata(rawKata), {
+        name: 'TypeError',
+        message: 'Wrong types in KataId object, should be like so: bundle (string), id (number)'
+      });
+    });
+    it('WHEN valid `requiresKnowledgeFrom` are given THEN provide them', () => {
+      const kata = oneKata(oneRawKataObject({requiresKnowledgeFrom: [{ bundle: 'bundle/id', id: 42 }]}));
+      assertThat(kata.requiresKnowledgeFrom, contains({ bundle: 'bundle/id', id: 42 }));
+    });
+  });
+
   xit('all Katas from `test-content/katas/es10/language/__all__.json` can be converted to valid Kata instance', () => {
     const rawKatas = /** @type {RawKataFromMetadata[]} */(testKataBundle.items);
     assert.doesNotThrow(() => rawKatas
