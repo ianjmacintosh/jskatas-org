@@ -8,10 +8,12 @@ import {checkObject} from "./_checkObject.js";
 export class KataBundle {
   /**
    * @param obj {import('./KataBundle').RawKataBundleFromMetadata}
-   * @param config {import('./KataBundle').KataBundleConfig}
+   * @param configParam {import('./KataBundle').KataBundleConfig}
    * @return {import('./KataBundle').KataBundle}
    */
-  static fromRawMetadataObject(obj, config = {rootUrl: ''}) {
+  static fromRawMetadataObject(obj, configParam) {
+    const config = {rootUrl: '', ...configParam};
+
     const checkResult = checkObject(obj, oneRawKataBundleObject());
     if (checkResult.isValid === false) {
       if (checkResult.missing.length > 0) {
@@ -24,7 +26,7 @@ export class KataBundle {
     const instance = /** @type {import('./KataBundle').KataBundle} */(new KataBundle());
     instance.name = String(obj.name);
     instance.nameSlug = String(obj.nameSlug);
-    instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, { rootUrl: config.rootUrl, bundleId: config.id }));
+    instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, { rootUrl: config.rootUrl, bundleId: config.bundleId }));
     instance.rootUrl = String(config.rootUrl);
     return instance;
   }

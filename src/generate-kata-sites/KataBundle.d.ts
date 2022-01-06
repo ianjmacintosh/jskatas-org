@@ -8,7 +8,7 @@ type RawKataBundleFromMetadata = {
 
 type KataBundleId = string;
 type KataBundleConfig = {
-  id: KataBundleId;
+  bundleId: KataBundleId;
   rootUrl?: string;
 }
 export class KataBundle {

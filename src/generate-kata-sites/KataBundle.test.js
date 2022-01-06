@@ -57,16 +57,19 @@ const isKataBundleWithProps = (partial) => new Matcher({
   },
 });
 
+/** @type {function(RawKataBundleFromMetadata): KataBundle} */
+const oneBundle = raw => KataBundle.fromRawMetadataObject(raw, {bundleId: ''});
+
 describe('The KataBundle object', () => {
   describe('initialized with a metadata object (`KataBundle.fromRawMetadataObject()`)', () => {
     it('WHEN an empty object is given THEN throw', () => {
       // @ts-ignore
-      assertThat(() => { KataBundle.fromRawMetadataObject({}); },
+      assertThat(() => { oneBundle({}); },
         throws(hasProperties({message: 'Missing props in KataBundle object: name, nameSlug, items'}))
       );
     });
     it('WHEN name+nameSlug given THEN provide them', () => {
-      const bundle = KataBundle.fromRawMetadataObject({ name: 'ES10', nameSlug: 'es10', items: [] });
+      const bundle = oneBundle({ name: 'ES10', nameSlug: 'es10', items: [] });
       assertThat(bundle, isKataBundleWithProps({ name: 'ES10', nameSlug: 'es10', katas: [] }))
     });
     it('WHEN props have the wrong type THEN throw and tell so', () => {
@@ -80,7 +83,7 @@ describe('The KataBundle object', () => {
       }
       try {
         // @ts-ignore
-        KataBundle.fromRawMetadataObject(wrongTypedRawKata);
+        oneBundle(wrongTypedRawKata);
       } catch (error) {
         errorMessage = /** @type {Error} */(error).message;
       }
@@ -93,7 +96,7 @@ describe('The KataBundle object', () => {
   describe('verify the Katas given (provided in `items`)', () => {
     it('WHEN one kata given THEN provide a `Kata` instance AND name and description', () => {
       const kataItem = oneRawKataObject({name: 'kata', description: ''});
-      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: [kataItem] }));
+      const bundle = oneBundle(oneRawKataBundleObject({ items: [kataItem] }));
       assertThat(bundle.katas[0], isKataWithProps({ name: 'kata', description: '' }))
     });
   });
@@ -105,7 +108,7 @@ describe('The KataBundle object', () => {
         oneRawKataObject({name: 'kata', description: '', groupName: 'two'}),
         oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
       ];
-      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
+      const bundle = oneBundle(oneRawKataBundleObject({ items: kataItems }));
       assertThat(bundle.katas.length, bundle.kataGroups.length);
     });
     it('WHEN all three katas are in the same group THEN there is just one kataGroup', () => {
@@ -114,7 +117,7 @@ describe('The KataBundle object', () => {
         oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
         oneRawKataObject({name: 'kata', description: '', groupName: 'one'}),
       ];
-      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
+      const bundle = oneBundle(oneRawKataBundleObject({ items: kataItems }));
       assertThat(bundle.kataGroups, hasProperties({length: 1}));
     });
     it('WHEN groups have multiple katas THEN the groups are sorted by most katas first', () => {
@@ -126,7 +129,7 @@ describe('The KataBundle object', () => {
         oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
         oneRawKataObject({name: 'kata', description: '', groupName: 'three'}),
       ];
-      const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }));
+      const bundle = oneBundle(oneRawKataBundleObject({ items: kataItems }));
       assertThat(bundle.kataGroups, contains(
         hasProperties({ length: 3 }),
         hasProperties({ length: 2 }),
