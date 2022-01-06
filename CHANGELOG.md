@@ -7,6 +7,9 @@
   - "How much of JS do I 'know'?"
 - Group by kata-group (like "Array API", etc.)
 
+- [ ] simplify the markdown parsing of katas, e.g. just parse H1+first-paragraph and the kata body (from H2 onwards) as markdown, not the complicated way its done now
+- [ ] move the functions, which are spread across so many files into one file "load-kata", "load-kata-markdown" ... and their names mean almost nothing :(
+
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
 - [ ] improve the katas content (the describe+it in the katas), which land on each kata's site
