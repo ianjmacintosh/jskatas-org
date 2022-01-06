@@ -101,7 +101,7 @@ const bundlePaths = [
 export const generateKataSites = async ({ pageParams }) => {
   const bundles = await Promise.all(bundlePaths.map(async (bundlePath) => {
     const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
-    return KataBundle.fromRawMetadataObject(bundleJson, bundlePath);
+    return KataBundle.fromRawMetadataObject(bundleJson, {rootUrl: bundlePath, bundleId: bundlePath});
   }));
 
   // the kataGroups across ALL katas, independent of their bundle
