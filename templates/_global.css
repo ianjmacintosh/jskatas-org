@@ -16,7 +16,7 @@ body {
 }
 @media screen and (min-width: 90rem) {
   body {
-    margin: var(--spacing-larger);
+    margin: var(--spacing-large);
   }
 }
 @media screen and (max-width: 60rem) {

@@ -27,8 +27,8 @@ body > header {
   }
   @media screen and (min-width: 90rem) {
     body > header {
-      margin: calc(-1 * var(--spacing-larger));
-      margin-bottom: var(--spacing-larger);
+      margin: calc(-1 * var(--spacing-large));
+      margin-bottom: var(--spacing-large);
       padding: var(--spacing-medium) var(--spacing-larger);
     }
   }
