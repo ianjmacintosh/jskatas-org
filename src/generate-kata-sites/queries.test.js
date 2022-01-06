@@ -86,4 +86,32 @@ describe('Find required-knowledge katas, for a given kata', () => {
     const kata = Kata.fromRawMetadataObject(oneRawKataObject({requiresKnowledgeFrom: []}), {bundleId: ''});
     assertThat(findRequiredKnowledgeKatas([], kata), []);
   });
+  it('WHEN kataA is required by kataB THEN return an array with kataA', () => {
+    const bundleId = 'the bundle ID';
+    const rawKataA = oneRawKataObject({name: 'kataA', id: 1});
+    const rawKataB = oneRawKataObject({name: 'kataB', id: 2, requiresKnowledgeFrom: [{bundle: bundleId, id: 1}]});
+    const bundle = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({items: [rawKataA, rawKataB]}), {bundleId});
+    const kataB = Kata.fromRawMetadataObject(rawKataB, {bundleId});
+    assertThat(
+      findRequiredKnowledgeKatas([bundle], kataB),
+      contains(hasProperties({name: 'kataA'}))
+    );
+  });
+  it('WHEN multiple katas are required-knowledge THEN provide them', () => {
+    const bundle1Id = 'the bundle ONE ID';
+    const bundle2Id = 'the bundle TWO ID';
+    const rawKataA = oneRawKataObject({name: 'kata1.A', id: 1});
+    const rawKataB = oneRawKataObject({name: 'kata1.B', id: 2});
+    const rawKataC = oneRawKataObject({name: 'kata2.C', id: 1});
+    const rawKataD = oneRawKataObject({name: 'kata2.B', id: 2, requiresKnowledgeFrom: [
+      {bundle: bundle1Id, id: 1}, {bundle: bundle1Id, id: 2}, {bundle: bundle2Id, id: 1}
+    ]});
+    const bundle1 = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({items: [rawKataA, rawKataB]}), {bundleId: bundle1Id});
+    const bundle2 = KataBundle.fromRawMetadataObject(oneRawKataBundleObject({items: [rawKataC, rawKataD]}), {bundleId: bundle2Id});
+    const kataD = Kata.fromRawMetadataObject(rawKataD, {bundleId: bundle2Id});
+    assertThat(
+      findRequiredKnowledgeKatas([bundle1, bundle2], kataD),
+      contains(hasProperties({name: 'kata1.A'}), hasProperties({name: 'kata1.B'}), hasProperties({name: 'kata2.C'})),
+    );
+  });
 });

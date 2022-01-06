@@ -25,5 +25,15 @@ export const findKatasWithSameGroupName = (bundles, kata, options = { including:
  * @return kata {Kata[]}
  */
 export const findRequiredKnowledgeKatas = (bundles, kata) => {
+  const requiredIds = kata.requiresKnowledgeFrom;
+  /** @type {function(Kata): boolean} */
+  const isInRequiredKnowledge = (k) => {
+    const kataIds = requiredIds.filter(id => id.id===k.id.id && id.bundle===k.id.bundle);
+    return kataIds.length > 0;
+  };
+  if (bundles.length) {
+    const katas = bundles.map(b => b.katas).flat();
+    return katas.filter(isInRequiredKnowledge);
+  }
   return [];
 };
