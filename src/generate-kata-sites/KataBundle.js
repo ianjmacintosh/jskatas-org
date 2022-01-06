@@ -23,7 +23,7 @@ export class KataBundle {
     const instance = /** @type {import('./KataBundle').KataBundle} */(new KataBundle());
     instance.name = String(obj.name);
     instance.nameSlug = String(obj.nameSlug);
-    instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, rootUrl));
+    instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, { rootUrl }));
     instance.rootUrl = String(rootUrl);
     return instance;
   }

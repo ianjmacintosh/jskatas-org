@@ -17,8 +17,21 @@ type RawKataLink = {
   tags?: string[];
 };
 
-type KataLink = {};
+type KataId = {
+  bundle: string;
+  id: number;
+};
+type KataLink = {
+  url: string;
+  comment: string;
+  tags: string[];
+};
+type KataConfig = {
+  bundle: string;
+  rootUrl?: string;
+};
 export class Kata {
+  id: KataId;
   name: string;
   description: string;
   isPublished: boolean;
@@ -29,7 +42,7 @@ export class Kata {
   readableCreatedAt: string;
   siteUrl: string;
   path: Path;
-  static fromRawMetadataObject: (obj: RawKataFromMetadata, rootUrl?: string) => Kata;
+  static fromRawMetadataObject: (obj: RawKataFromMetadata, config: KataConfig) => Kata;
   isEqual: (kata: Kata) => boolean;
 }
 

@@ -106,7 +106,7 @@ describe('The Kata', () => {
     });
     it('WHEN a rootUrl is given THEN the `path` is added and it makes the `siteUrl`', () => {
       const rawKata = oneRawKataObject({ path: '/the-kata/path' });
-      const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
+      const kata = Kata.fromRawMetadataObject(rawKata, { rootUrl: '/root-url/' });
       assertThat(kata, hasProperties({ siteUrl: '/root-url/the-kata/path' }));
     });
   });
@@ -115,7 +115,7 @@ describe('The Kata', () => {
     it('WHEN `links` are not given THEN return an empty list', () => {
       const rawKata = oneRawKataObject();
       delete rawKata.links;
-      const kata = Kata.fromRawMetadataObject(rawKata, '/root-url/');
+      const kata = Kata.fromRawMetadataObject(rawKata, { rootUrl: '/root-url/' });
       assertThat(kata.links, []);
     });
     it('WHEN links are NOT an array THEN throw the error', () => {
@@ -145,7 +145,7 @@ describe('The Kata', () => {
     });
     it('WHEN valid `links` are given THEN provide them', () => {
       const links = [oneRawKataLink({ url: 'jskatas.org', comment: 'Continuously learn JS', tags: ['javascript', 'learning'] })];
-      const kata = Kata.fromRawMetadataObject(oneRawKataObject({links}), '/root-url/');
+      const kata = Kata.fromRawMetadataObject(oneRawKataObject({links}), { rootUrl: '/root-url/' });
       assertThat(kata.links, contains({
         url: 'jskatas.org', comment: 'Continuously learn JS', tags: ['javascript', 'learning']
       }));

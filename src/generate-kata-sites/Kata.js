@@ -39,11 +39,11 @@ const extractLinks = (maybeLinks) => {
 export class Kata {
   /**
    * @param obj {RawKataFromMetadata}
-   * @param rootUrl {string}
+   * @param config {{rootUrl?: string, bundle: string}}
    * @return {import('./Kata').Kata}
    * @constructor
    */
-  static fromRawMetadataObject(obj, rootUrl = '') {
+  static fromRawMetadataObject(obj, config = { rootUrl: '' }) {
     const hasLinks = Reflect.has(obj, 'links');
     const optionalProps = hasLinks ? {links: []} : {};
     const checkResult = checkObject(obj, {...requiredProps.Kata, ...optionalProps});
@@ -73,7 +73,7 @@ export class Kata {
     instance.level = String(obj.level);
     instance.links = extractLinks(obj?.links);
     instance.url = '';
-    instance.siteUrl = path.join(rootUrl, obj.path);
+    instance.siteUrl = path.join(config.rootUrl, obj.path);
     return instance;
   }
 
