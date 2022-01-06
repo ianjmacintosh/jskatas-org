@@ -72,6 +72,9 @@ export class Kata {
     instance.siteUrl = path.join(rootUrl, obj.path);
     return instance;
   }
+  isEqual(kata) {
+    return kata.name === this.name && kata.description === this.description; // is this good enough? we should compare the `id` I think ...
+  }
 }
 
 /** @type {{Kata:RawKataFromMetadata, KataLink: RawKataLink}} */
