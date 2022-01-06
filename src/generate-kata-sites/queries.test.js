@@ -13,7 +13,7 @@ const { oneRawKataBundleObject } = forTestingOnly.fixtures;
 const { oneRawKataObject } = forTestingKataOnly.fixtures;
 
 describe('Find katas with same group name, given one kata', () => {
-  it('WHEN one bundle given THEN find all its katas but the one searched for', () => {
+  it('WHEN one bundle given AND options.including=false THEN find all its katas but the one searched for', () => {
     const kataItems = [
       oneRawKataObject({name: 'kata1', groupName: 'one'}),
       oneRawKataObject({name: 'kata2', groupName: 'one'}),
@@ -21,23 +21,37 @@ describe('Find katas with same group name, given one kata', () => {
     ];
     const bundles = [KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }))];
     const kata = Kata.fromRawMetadataObject(oneRawKataObject(kataItems[0]));
-    const relatedKatas = findKatasWithSameGroupName(bundles, kata);
+    const relatedKatas = findKatasWithSameGroupName(bundles, kata, { including: false });
     assertThat(relatedKatas, contains(
       hasProperties({ name: 'kata2' }),
       hasProperties({ name: 'kata3' }),
     ));
   });
-  it('WHEN the kata we are searching for is the only one in its group THEN return empty list', () => {
-    const kataItems = [
-      oneRawKataObject({name: 'kata1', groupName: 'one'}),
-      oneRawKataObject({name: 'kata2', groupName: 'two'}),
-      oneRawKataObject({name: 'kata3', groupName: 'three'}),
-    ];
-    const bundles = [KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }))];
-    const kata = Kata.fromRawMetadataObject(oneRawKataObject(kataItems[2]));
-    assertThat(findKatasWithSameGroupName(bundles, kata), []);
+  describe('WHEN the kata we are searching for is the only one in its group', () => {
+    it('AND it shall NOT be included in the result THEN return empty list', () => {
+      const kataItems = [
+        oneRawKataObject({name: 'kata1', groupName: 'one'}),
+        oneRawKataObject({name: 'kata2', groupName: 'two'}),
+        oneRawKataObject({name: 'kata3', groupName: 'three'}),
+      ];
+      const bundles = [KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }))];
+      const kata = Kata.fromRawMetadataObject(oneRawKataObject(kataItems[2]));
+      assertThat(findKatasWithSameGroupName(bundles, kata, { including: false }), []);
+    });
+    it('AND it shall be included in the result THEN return empty list', () => {
+      const kataItems = [
+        oneRawKataObject({name: 'kata1', groupName: 'one'}),
+        oneRawKataObject({name: 'kata2', groupName: 'two'}),
+        oneRawKataObject({name: 'kata3', groupName: 'three'}),
+      ];
+      const bundles = [KataBundle.fromRawMetadataObject(oneRawKataBundleObject({ items: kataItems }))];
+      const kata = Kata.fromRawMetadataObject(oneRawKataObject(kataItems[2]));
+      assertThat(findKatasWithSameGroupName(bundles, kata, { including: true }), contains(
+        hasProperties({ name: 'kata3' })
+      ));
+    });
   });
-  it('WHEN there are katas in multiple bundles THEN return all with the same groupName', () => {
+  it('WHEN there are katas in multiple bundles THEN return all with the same groupName, including the one searched for (which is the default option)', () => {
     const kataItems1 = [
       oneRawKataObject({name: 'kata1.1', groupName: 'one'}),
       oneRawKataObject({name: 'kata1.2', groupName: 'two'}),
@@ -56,6 +70,7 @@ describe('Find katas with same group name, given one kata', () => {
     const kata = Kata.fromRawMetadataObject(oneRawKataObject(kataItems1[3]));
     assertThat(findKatasWithSameGroupName(bundles, kata), contains(
       hasProperties({ name: 'kata1.3' }),
+      hasProperties({ name: 'kata1.4' }),
       hasProperties({ name: 'kata2.3' }),
     ));
   });

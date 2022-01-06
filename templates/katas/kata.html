@@ -90,7 +90,11 @@
         <h2>More {{ kataData.groupName }} Katas</h2>
         <ul style="margin: 1rem">
           {% for kata in moreKatasInGroup %}
-            <li><a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
+            {% if kata.name === kataData.name %}
+              <li style="background-color: var(--color-foreground-highlight-3rd)">{{ kata.name }}</li>
+            {% else %}
+              <li><a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a></li>
+            {% endif %}
           {% endfor %}
         </ul>
       </aside>
