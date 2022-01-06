@@ -57,6 +57,7 @@ export class Kata {
     }
     const instance = /** @type {import('./Kata').Kata} */(new Kata());
     const isPublished = Reflect.has(obj, 'publishDateRfc822');
+    instance.readableCreatedAt = '';
     if (isPublished) {
       const publishDate = new Date(obj.publishDateRfc822 ?? '');
       if (publishDate.toString() === 'Invalid Date') {

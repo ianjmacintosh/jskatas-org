@@ -79,12 +79,11 @@ describe('The Kata', () => {
         message: 'Invalid date for field: "publishDateRfc822".'
       });
     });
-    it('WHEN no publish-date is given THEN isPublished=false AND no `readableCreatedAt` property exists', () => {
+    it('WHEN no publish-date is given THEN isPublished=false AND `readableCreatedAt` is empty', () => {
       const rawKata = oneRawKataObject();
       delete rawKata.publishDateRfc822;
       const kata = Kata.fromRawMetadataObject(rawKata);
-      assertThat(kata, hasProperties({ isPublished: false }));
-      assertThat(kata, not(hasProperty('readableCreatedAt')));
+      assertThat(kata, hasProperties({ isPublished: false, readableCreatedAt: '' }));
     });
     describe('WHEN publish-date is given', () => {
       const rawKata = oneRawKataObject({ publishDateRfc822: '1 Jan 2000' });
@@ -92,7 +91,7 @@ describe('The Kata', () => {
         const kata = Kata.fromRawMetadataObject(rawKata);
         assertThat(kata, hasProperties({ isPublished: true }));
       });
-      it('AND readableCreatedAt is ', () => {
+      it('AND readableCreatedAt is a readable date', () => {
         const kata = Kata.fromRawMetadataObject(rawKata);
         assertThat(kata, hasProperties({ readableCreatedAt: '1 January 2000' }));
       });

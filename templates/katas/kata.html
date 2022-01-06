@@ -64,8 +64,10 @@
       <h2>Difficulty Level</h2>
       <p>{{ kataData.level }}</p>
 
-      <h2>First Published</h2>
-      <p>{{ kataData.readableCreatedAt }}</p>
+      {% if kataData.readableCreatedAt %}
+        <h2>First Published</h2>
+        <p>{{ kataData.readableCreatedAt }}</p>
+      {% endif %}
 
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
