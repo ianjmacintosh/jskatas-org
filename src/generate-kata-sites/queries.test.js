@@ -12,7 +12,7 @@ const { oneRawKataBundleObject } = forTestingOnly.fixtures;
 const { oneRawKataObject } = forTestingKataOnly.fixtures;
 
 const findRelatedKatas = (bundles, kata) => {
-  return bundles[0].katas.slice(1);
+  return bundles[0].katas.filter(k => k.isEqual(kata) === false);
 }
 
 describe('Find related katas for one kata', () => {
