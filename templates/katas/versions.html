@@ -30,7 +30,7 @@
         <h3>{{ group[0].groupName }}</h3>
         {% for kata in group %}
           <div class="kata">
-            <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
+            <a href="/katas/{{ kata.siteUrl }}"><kata-name>{{ kata.name }}</kata-name></a>
             {% if kata.level === 'BEGINNER' %}
               <span class="notification-bubble easy">#easy</span>
             {% endif %}
