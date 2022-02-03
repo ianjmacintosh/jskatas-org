@@ -12,7 +12,8 @@
 
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
-- [ ] open the tddbin page properly
+- [ ] open kata's tddbin page
+- [ ] fix the H2 anchors on the overview pages
 - [x] improve the katas content (the describe+it in the katas), which land on each kata's site
 - [x] show the right metadata on the kata sites (links, related katas, level, ...)
 - [x] fix the `twitter:title`, its currently `undefined`
