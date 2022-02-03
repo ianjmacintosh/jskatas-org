@@ -102,9 +102,9 @@ export class Kata {
     instance.groupName = String(obj.groupName);
     instance.level = String(obj.level);
     instance.links = extractLinks(obj?.links);
-    instance.url = '';
     instance.requiresKnowledgeFrom = extractRequiredKnowledge(obj.requiresKnowledgeFrom);
     instance.siteUrl = path.join(config.rootUrl, obj.path);
+    instance.url = `https://tddbin.com/#?kata=${path.join(config.rootUrl, obj.path)}`;
     return instance;
   }
 
