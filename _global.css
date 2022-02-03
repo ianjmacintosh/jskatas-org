@@ -16,7 +16,7 @@ body {
 }
 @media screen and (min-width: 90rem) {
   body {
-    margin: var(--spacing-larger);
+    margin: var(--spacing-large);
   }
 }
 @media screen and (max-width: 60rem) {
@@ -283,22 +283,23 @@ blockquote.twitter-tweet {
       display: flex; /* Replace display:none */
     }
   }
-.box-sidebar a.link-as-button {
+.box-sidebar a.huge-link-as-button {
   display: inline-block;
   text-align: center;
   font-weight: bold;
+  font-size: var(--font-size-large);
   background: var(--color-foreground-highlight-2nd);
   text-decoration: none;
   padding: var(--spacing-medium);
   border-radius: var(--distance-small);
-  border: 1px solid var(--color-foreground-highlight);
+  border: 2px outset var(--color-foreground-highlight);
 }
-.box-sidebar a.link-as-button:hover {
+.box-sidebar a.huge-link-as-button:hover {
   cursor: pointer;
   color: var(--color-foreground-inverse);
   background-color: var(--color-foreground-highlight);
   transition: background-color 0.5s;
-  box-shadow: 0px 0px 20px 5px var(--color-foreground-highlight-3rd);
+  box-shadow: 0 0 20px 5px var(--color-foreground-highlight-3rd);
 }
 
 

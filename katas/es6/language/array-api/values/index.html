@@ -12,16 +12,17 @@
   <link rel="preload" href="/_reset.css" as="style">
   <link rel="preload" href="/_global.css" as="style">
   <link rel="preload" href="/_header.css" as="style">
+  <script src="/components/kata-name.js" type="module"></script>
 
 <meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
   <meta name="twitter:title" content="`[].values()`" />
 
   <meta property="og:title" content="`[].values()`">
   <meta property="og:type" content="website">
-<meta property="og:url" content="https://jskatas.org/es1/language/global-object-api/parseint">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
+<meta property="og:url" content="https://jskatas.org/katas/es6/language/array-api/values">  <meta property="og:site_name" content="JSKatas.org - Continuously Learn JavaScript. Your Way.">
 
   <script async defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.js"></script>
-<link rel="canonical" href="https://jskatas.org/es1/language/global-object-api/parseint">  <title>`[].values()` | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/array-api/values">  <title>`[].values()` | JSKatas.org - Continuously Learn JavaScript. Your Way.</title>
 
   <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
@@ -63,8 +64,7 @@
     <main>
       <div class="box-main-content">
 
-  <p><code>[].values()</code> returns an iterator for all values in the array</p>
-<h2 is="more-h2" show-link-on-mouseover id="arrayprototypevalues-returns-an-iterator-for-all-values-in-the-array"><code>Array.prototype.values</code> returns an iterator for all values in the array</h2>
+  <h2 is="more-h2" show-link-on-mouseover id="arrayprototypevalues-returns-an-iterator-for-all-values-in-the-array"><code>Array.prototype.values</code> returns an iterator for all values in the array</h2>
 <ul>
 <li><code>values()</code> returns an iterator</li>
 <li>use <code>iterator.next()</code> to drop first value</li>
@@ -74,60 +74,65 @@
 </ul>
 
 
-  <h2>Links</h2>
-
-  <p>
-    <a href="https://blog.jskatas.org/blog/2021/01/11-building-the-parseint-kata/">
-      Building the parseInt() Katas
-    </a>
-    <br/>
-    tags: article
-  </p>
 
       </div>
     </main>
 
   <aside class="box-sidebar-container">
     <aside class="box-sidebar">
-      <a class="link-as-button" href="" target="_blank">Open the Kata</a>
+      <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/array-api/values" target="_blank">Open Kata &#9658;️</a>
       <br/>
       <br/>
 
       <h2>Required Knowledge</h2>
-      No other kata is recommended to have done before doing this one.
-      You can basically start learning JS from here ;).
+        <ul style="margin: 1rem">
+            <li>Block scope:<br/><a href="/katas/es6/language/block-scoping/const">`const` declaration</a></li>
+            <li>Destructuring:<br/><a href="/katas/es6/language/destructuring/array">array</a></li>
+            <li>Iterator:<br/><a href="/katas/es6/language/iterator/protocol">protocol</a></li>
+        </ul>
     </aside>
     <aside class="box-sidebar">
-      <h2>Difficulty</h2>
-      <p>Beginner</p>
+      <h2>Difficulty Level</h2>
+      <p>INTERMEDIATE</p>
 
-      <h2>Created</h2>
-      <p>6th October 2019</p>
+        <h2>First Published</h2>
+        <p>20 May 2015</p>
 
-      <h2>Stats</h2>
-      <ul>
-        <li>12 tests</li>
-        <li>2 test groups</li>
-      </ul>
+<!--      <h2>Stats</h2>-->
+<!--      <ul>-->
+<!--        <li>12 tests</li>-->
+<!--        <li>2 test groups</li>-->
+<!--      </ul>-->
     </aside>
   </aside>
 
   <aside class="box-sidebar-container">
-    <aside class="box-sidebar">
-      <h2>Recommended next katas</h2>
-      <ul style="margin: 1rem">
-        <li><a href="">parseInt in depth</a>
-      </ul>
-    </aside>
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
 
-    <aside class="box-sidebar">
-      <h2>Other Array API Katas</h2>
-      <ul style="margin: 1rem">
-        <li><a href="">one</a>
-        <li><a href="">two</a>
-        <li><a href="">three</a>
-      </ul>
-    </aside>
+      <aside class="box-sidebar">
+        <h2>All Array API Katas</h2>
+        <ul style="margin: 1rem">
+              <li><a href="/katas/es1/language/array-api/sort-basics"><kata-name>`[].sort()` basics</kata-name></a></li>
+              <li><a href="/katas/es1/language/array-api/sort-with-function"><kata-name>`[].sort()` can take a compare function</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/from"><kata-name>`Array.from()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/of"><kata-name>`Array.of()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/fill"><kata-name>`[].fill()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/find"><kata-name>`[].find()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/findIndex"><kata-name>`[].findIndex()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/entries"><kata-name>`[].entries()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/keys"><kata-name>`[].keys()`</kata-name></a></li>
+              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`[].values()`</kata-name></li>
+              <li><a href="/katas/es7/language/array-api/includes"><kata-name>`[].includes()`</kata-name></a></li>
+              <li><a href="/katas/es10/language/array-api/flat"><kata-name>`array.flat()`</kata-name></a></li>
+              <li><a href="/katas/es10/language/array-api/flatMap"><kata-name>`array.flatMap()`</kata-name></a></li>
+              <li><a href="/katas/es10/language/array-api/sort"><kata-name>stable `array.sort()`</kata-name></a></li>
+        </ul>
+      </aside>
   </aside>
   </div>
 
