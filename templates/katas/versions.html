@@ -21,7 +21,7 @@
 {% block main %}
   {% for bundle in kataBundles %}
     <h2>
-      <a href="#bundle-es1-katas" title="{{ bundle.name }}" id="bundle-es1-katas">{{ bundle.name }}</a>
+      <a href="#bundle-{{ bundle.nameSlug }}" title="{{ bundle.name }}" id="bundle-{{ bundle.nameSlug }}">{{ bundle.name }}</a>
       <span class="stats">{{ bundle.katas | length }} katas</span>
     </h2>
 
