@@ -191,8 +191,9 @@ footer {
   padding: var(--spacing-larger);
   border-top: 1px solid var(--color-foreground-highlight-3rd);
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: flex-start;
   /*
      The negative margin, is basically just removing the body's margin
      so we can place the entire <header> at the very top and give it a different bgcolor.
@@ -205,12 +206,20 @@ footer {
   margin-top: var(--spacing-larger);
   background-color: var(--color-background-inverse);
 }
+  @media screen and (max-width: 60rem) {
+    footer {
+      flex-direction: column;
+      align-items: center;
+    }
+    footer div {
+      text-align: center;
+    }
+  }
   footer * {
     color: var(--color-foreground-inverse);
     font-size: var(--font-size-medium);
   }
   footer div {
-    text-align: center;
     margin-top: var(--spacing-larger);
   }
   footer ul {
@@ -220,8 +229,7 @@ footer {
   }
   footer li {
     list-style: none;
-    display: inline;
-    margin: var(--spacing-small);
+    margin: 0;
   }
 
 kbd {
