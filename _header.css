@@ -1,5 +1,4 @@
 body > header {
-  display: none;
   flex-direction: row;
   align-items: baseline;
   justify-content: space-between;
@@ -53,6 +52,9 @@ body > header {
       margin-top: var(--spacing-larger);
       margin-bottom: 0;
       flex: 1;
+    }
+    body > header a.sitename {
+      display: block;
     }
   }
 
