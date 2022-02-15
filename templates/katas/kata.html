@@ -37,11 +37,11 @@
     <h2>Links</h2>
     <p>
       {% for link in kataData.links %}
+        {% for tag in link.tags %}
+          <span class="metadata tag">{{ tag }}</span>
+        {% endfor %}
+
         <a href="{{ link.url }}">{{ link.comment }}</a>
-        <br/>
-        <span class="metadata">
-          {% for tag in link.tags %}#{{ tag }} {% endfor %}
-        </span>
         <br/>
       {% endfor %}
     </p>
