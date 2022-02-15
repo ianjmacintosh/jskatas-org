@@ -53,25 +53,23 @@
   <aside class="box-sidebar-container">
     <aside class="box-sidebar">
       <a class="huge-link-as-button" href="{{ kataData.url }}" target="_blank">Open Kata &#9658;️</a>
-      <br/>
-      <br/>
+    </aside>
 
-      <h2>Required Knowledge</h2>
-      {% if requiredKnowledgeKatas.length %}
+    {% if requiredKnowledgeKatas.length %}
+      <aside class="box-sidebar">
+        <h2>Required Knowledge</h2>
         <ul style="margin: 1rem">
           {% for kata in requiredKnowledgeKatas %}
             <li>{{ kata.groupName }}:<br/><a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a></li>
           {% endfor %}
         </ul>
-      {% else %}
-        No other kata is recommended to have done before doing this one.
-        You can basically start learning JS from here ;).
-      {% endif %}
-    </aside>
+      </aside>
+    {% endif %}
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
       <p>{{ kataData.level }}</p>
-
+    </aside>
+    <aside class="box-sidebar">
       {% if kataData.readableCreatedAt %}
         <h2>First Published</h2>
         <p>{{ kataData.readableCreatedAt }}</p>
