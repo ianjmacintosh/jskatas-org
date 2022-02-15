@@ -18,7 +18,7 @@
 - [x] show the right metadata on the kata sites (links, related katas, level, ...)
 - [x] fix the `twitter:title`, its currently `undefined`
 - [x] move the parseint link into the metadata, not hardcoded in the template
-- [ ] take it live (using codeberg pages?)
+- [x] take it live (using codeberg pages?)
 - [x] generate but dont link the es6/es2020 pages twice
 
 - [x] make `/katas` the homepage, use the same canonical (for now)
