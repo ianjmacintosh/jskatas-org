@@ -3,11 +3,12 @@ import * as path from 'path';
 import * as marked from 'marked';
 import * as fs from 'fs';
 
-import {CONTENT_DIRECTORY} from './config.js';
+import {CONTENT_DIRECTORY, KATAS_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
 import {generateKataSites} from "./generate-kata-sites/index.js";
 import {generateBlogPosts} from "./generate-blog-sites/index.js";
 import {writeOutputFile} from "./_deps/fs.js";
+import {KataBundle} from "./generate-kata-sites/KataBundle.js";
 
 const navigationItems = [
   {path: '/katas', name: 'Katas', pagename: 'kata'},
@@ -23,6 +24,26 @@ const defaultRenderParams = {
   },
 };
 
+const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
+const bundlePaths = [
+  'es1/language',
+  'es6/language',
+  'es7/language',
+  'es8/language',
+  'es10/language',
+  // 'es11/language',
+  // 'es2019/language',
+  // 'es2020/language',
+];
+
+const ecmaScriptBundles = () =>
+  Promise.all(
+    bundlePaths.map(async (bundlePath) => {
+        const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
+        return KataBundle.fromRawMetadataObject(bundleJson, {rootUrl: bundlePath, bundleId: bundlePath});
+      }
+    ));
+
 const aboutIndexPage = async () => {
   const content = marked.marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
   const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content, pageTitlePrefix: 'About'});
@@ -31,6 +52,16 @@ const aboutIndexPage = async () => {
 const generateAboutPages = async () => {
   await aboutIndexPage();
 }
+
+const generateRandomPage = async ({ bundles, kataRoot }) => {
+  const katas = [];
+  bundles.forEach((bundle) => {
+    bundle.katas.forEach((kata) => katas.push(kata));
+  });
+
+  const renderedFile = renderTemplate('random.html', {...defaultRenderParams, pageTitlePrefix: 'Random', katas});
+  await writeOutputFile('random/index.html', renderedFile);
+};
 
 const runAndTimeIt = async (label, fn) => {
   const paddedLabel = (label + new Array(20).fill(' ').join('')).substr(0, 25);
@@ -50,9 +81,12 @@ const runAndTimeIt = async (label, fn) => {
 
   console.log('\nBuilding pages\n========');
 
-  await runAndTimeIt('About pages', () => generateAboutPages());
+  const bundles = await ecmaScriptBundles();
 
-  await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams }));
+  await runAndTimeIt('About pages', () => generateAboutPages());
+  await runAndTimeIt('Random page', () => generateRandomPage({ bundles, kataRoot }));
+
+  await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
   await runAndTimeIt(`Blog pages (???)`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
 
   console.log('-----');

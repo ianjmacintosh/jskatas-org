@@ -1,8 +1,6 @@
 // @ts-nocheck this is still an experiment
 import * as path from 'path';
 
-import {KATAS_DIRECTORY} from '../config.js';
-import {KataBundle} from "./KataBundle.js";
 import {testFileToMarkdown} from "./load-kata.js";
 import {loadKataSite} from "./load-kata-site.js";
 import {KataMarkdownFile} from "./KataMarkdownFile.js";
@@ -86,24 +84,7 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
   }
 }
 
-const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
-const bundlePaths = [
-  'es1/language',
-  'es6/language',
-  'es7/language',
-  'es8/language',
-  'es10/language',
-  // 'es11/language',
-  // 'es2019/language',
-  // 'es2020/language',
-];
-
-export const generateKataSites = async ({ pageParams }) => {
-  const bundles = await Promise.all(bundlePaths.map(async (bundlePath) => {
-    const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
-    return KataBundle.fromRawMetadataObject(bundleJson, {rootUrl: bundlePath, bundleId: bundlePath});
-  }));
-
+export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
   // the kataGroups across ALL katas, independent of their bundle
   const groups = {};
   bundles.forEach((bundle) => {

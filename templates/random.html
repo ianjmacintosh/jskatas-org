@@ -1,0 +1,12 @@
+{% extends "_empty.html" %}
+
+{% block pagename %}random{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/random{% endblock %}
+
+{% block head %}
+  <script type="text/javascript">
+    const kataUrls = [{% for kata in katas %}'{{kata.siteUrl}}',{% endfor %}];
+    const randomIndex = Math.round(Math.random() * kataUrls.length);
+    window.location.href = `/katas/${kataUrls[randomIndex]}`;
+  </script>
+{% endblock %}
