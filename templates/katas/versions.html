@@ -1,5 +1,6 @@
 {% extends "katas/_list.html" %}
 
+{% block canonicalUrl %}https://{{site.domain}}/katas/versions/{{subfilter}}{% endblock %}
 {% block pagename %}kata versions {{subfilter}}{% endblock %}
 
 {% block subnavigation %}
