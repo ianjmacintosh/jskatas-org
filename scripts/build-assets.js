@@ -10,11 +10,18 @@ import {$, cd, fs, chalk} from 'zx';
 
 const buildImages = async () => {
   const imageExtensions = ['jpg', 'png', 'gif', 'webp'];
+
   cd('content/blog');
   await Promise.all(
-    imageExtensions.map(ext => $`find . -name '*.${ext}' -exec cp '{}' ../../_output/blog/'{}' \\;`)
+    imageExtensions.map(ext => $`find . -name '*.${ext}' -exec cp '{}' ../../_output/blog/'{}' \\;`),
   );
-  cd('../..');
+
+  cd('../../templates');
+  await Promise.all(
+    imageExtensions.map(ext => $`find . -name '*.${ext}' -exec cp '{}' ../_output/'{}' \\;`),
+  );
+
+  cd('..');
 };
 
 // "build:assets": "cp .domains _output && npm run build:css && npm run build:favicon && npm run build:images:png && npm run build:images:jpg && npm run build:images:gif && npm run build:images:webp && cp templates/google22370c00d132ce23.html _output",
