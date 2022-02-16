@@ -16,7 +16,10 @@ main {
     font-size: var(--font-size-huge);
     text-align: center;
     margin: var(--spacing-larger);
-    margin-bottom: var(--spacing-medium);
+    margin-bottom: 0;
+  }
+  .intro p:first-of-type {
+    text-align: center;
   }
   @media screen and (max-width: 60rem) {
     .intro {
