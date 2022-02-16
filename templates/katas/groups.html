@@ -1,18 +1,8 @@
-{% extends "_focus.html" %}
+{% extends "katas/_list.html" %}
 
 {% block pagename %}kata groups {{subfilter}}{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/katas/groups/{{subfilter}}{% endblock %}
 
-{% block head %}
-<link rel="stylesheet" href="/katas/katas.css" type="text/css">
-{% endblock %}
-
-{% block sidebar %}
-  <aside>
-    <a href="/katas/groups" class="groups">Categories</a>
-    <a href="/katas/versions" class="versions">JS Versions</a>
-    <a href="/random" class="random">Random Kata</a>
-  </aside>
+{% block subnavigation %}
   <aside>
     <a href="/katas/groups/all" class="all">all</a>
     <a href="/katas/groups/level-easy" class="easy">easy</a>
@@ -23,7 +13,7 @@
 
 {% block main %}
   <h2>
-    <a>Grouped by Category</a>
+    <a>Categories</a>
     <span class="stats">{{katasCount}} katas</span>
   </h2>
   {% for group in kataGroups %}

@@ -1,18 +1,8 @@
-{% extends "_focus.html" %}
+{% extends "katas/_list.html" %}
 
 {% block pagename %}kata versions {{subfilter}}{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/katas/versions/{{subfilter}}{% endblock %}
 
-{% block head %}
-<link rel="stylesheet" href="/katas/katas.css" type="text/css">
-{% endblock %}
-
-{% block sidebar %}
-  <aside>
-    <a href="/katas/groups" class="groups">Categories</a>
-    <a href="/katas/versions" class="versions">JS Versions</a>
-    <a href="/random" class="random">Random Kata</a>
-  </aside>
+{% block subnavigation %}
   <aside>
     <a href="/katas/versions/popular" class="popular">popular</a>
     <a href="/katas/versions/chronological" class="chronological">chronological</a>
