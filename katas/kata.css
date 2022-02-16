@@ -12,3 +12,10 @@ h1 ~ p {
 h2:not(:first-of-type) {
   margin-top: var(--spacing-large);
 }
+
+.metadata.tag {
+  color: var(--color-foreground-inverse);
+  background: var(--color-foreground-highlight-2nd);
+  border-radius: var(--distance-small);
+  padding: 0 var(--spacing-small);
+}
