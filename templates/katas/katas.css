@@ -10,8 +10,10 @@ main {
   flex: 1;
 }
 .intro {
-  margin: 0 20% var(--spacing-larger);
 }
+  .intro p {
+    margin: 0 20% var(--spacing-larger);
+  }
   .intro h1 {
     font-size: var(--font-size-huge);
     text-align: center;
@@ -22,12 +24,11 @@ main {
     text-align: center;
   }
   @media screen and (max-width: 60rem) {
-    .intro {
+    .intro p {
       margin: var(--spacing-large);
     }
     .intro h1 {
       font-size: var(--font-size-large);
-      margin: 0;
     }
   }
 
