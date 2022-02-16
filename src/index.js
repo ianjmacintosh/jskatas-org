@@ -18,7 +18,7 @@ const navigationItems = [
 const defaultRenderParams = {
   navigationItems,
   site: {
-    title: 'JSKatas.org',
+    title: 'JavaScript Katas',
     subtitle: 'Continuously Learn JavaScript. Your Way.',
     domain: 'jskatas.org',
   },
