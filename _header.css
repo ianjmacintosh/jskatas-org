@@ -102,13 +102,13 @@ nav.primary {
 
 nav.secondary {
   position: fixed;
+  bottom: 0;
   left: 0;
-  top: 0;
   margin: 0;
-  bottom: auto;
   right: auto;
   padding: var(--spacing-big);
   background-color: var(--color-foreground-highlight-2nd);
+  border-radius: 50%;
 }
   nav.secondary .menu-button {
     text-align: center;
@@ -118,7 +118,7 @@ nav.secondary {
     height: 0;
     width: var(--spacing-big);
     margin: 0;
-    transition: width 0.5s, height 0.5s, opacity 1s; /* transition when the mouse leave */
+    transition: width 0.2s, height 0.2s, opacity 1s; /* transition when the mouse leave */
     opacity: 0;
     overflow: hidden;
     display: flex;
@@ -128,9 +128,12 @@ nav.secondary {
     padding: var(--spacing-bigger); /* move the clickable first menu item out of focus when clicking on the menu-button (hamburger icon) */
     height: 11rem;
     width: 8rem;
-    transition: height 0.5s, opacity 0s; /* transition when the mouse enter */
+    transition: height 0.2s, opacity 0s; /* transition when the mouse enter */
     transition-delay: 0.2s; /* allows the width to jump to full width first */
     opacity: 1;
+  }
+  nav.secondary:hover {
+    border-radius: 0;
   }
   nav.secondary:hover .menu-button {
     visibility: hidden;
