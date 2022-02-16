@@ -9,6 +9,11 @@
 main {
   flex: 1;
 }
+h1 {
+  font-size: var(--font-size-huge);
+  text-align: center;
+  margin: var(--spacing-larger);
+}
 aside {
   order: -1;
   align-self: center;
