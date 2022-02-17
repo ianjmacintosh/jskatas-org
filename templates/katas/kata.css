@@ -13,6 +13,10 @@ h2:not(:first-of-type) {
   margin-top: var(--spacing-large);
 }
 
+main h2 + *, main h3 + * {
+  margin-bottom: var(--spacing-large);
+}
+
 .metadata.tag {
   color: var(--color-foreground-inverse);
   background: var(--color-foreground-highlight-2nd);
