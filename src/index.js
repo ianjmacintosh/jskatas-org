@@ -11,9 +11,9 @@ import {writeOutputFile} from "./_deps/fs.js";
 import {KataBundle} from "./generate-kata-sites/KataBundle.js";
 
 const navigationItems = [
-  {path: '/katas', name: 'Katas', pagename: 'kata'},
-  {path: '/blog', name: 'Blog', pagename: 'blog'},
-  {path: '/about', name: 'About', pagename: 'about'},
+  {path: '/katas/', name: 'Katas', pagename: 'kata'},
+  {path: '/blog/', name: 'Blog', pagename: 'blog'},
+  {path: '/about/', name: 'About', pagename: 'about'},
 ];
 const defaultRenderParams = {
   navigationItems,
