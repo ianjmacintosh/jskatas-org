@@ -67,29 +67,30 @@
     <main>
       <div class="box-main-content">
 
-  <h2 is="more-h2" show-link-on-mouseover id="numberisinteger-determines-if-a-value-is-an-integer"><code>Number.isInteger()</code> determines if a value is an integer</h2>
+  <h2 is="more-h2" show-link-on-mouseover id="the-function-numberisinteger">The function <code>Number.isInteger()</code></h2>
 <ul>
-<li><code>isInteger</code> is a static function on <code>Number</code></li>
+<li>is a static function on <code>Number</code></li>
 </ul>
-<h3 is="more-h3" show-link-on-mouseover id="zero-in-different-ways">zero in different ways</h3>
+<h3 is="more-h3" show-link-on-mouseover id="handles-zero-in-different-ways">handles zero in different ways</h3>
 <ul>
-<li>0 is an integer</li>
-<li>0.000</li>
-<li>the string &quot;0&quot; is NOT an integer</li>
+<li>the literal <code>0</code> is an integer</li>
+<li>the float value <code>0.000</code> is also an integer</li>
+<li>the string <code>0</code> is NOT an integer</li>
 </ul>
-<h3 is="more-h3" show-link-on-mouseover id="one-in-different-ways">one in different ways</h3>
+<h3 is="more-h3" show-link-on-mouseover id="also-sees-the-number-1-in-different-ways">also sees the number 1 in different ways</h3>
 <ul>
-<li>0.111 + 0.889</li>
-<li>0.5 + 0.2 + 0.2 + 0.1 = 1 ... isn`t it?</li>
-<li>parseInt`ed &quot;1&quot; is an integer</li>
+<li>the sum of <code>0.01</code> and  <code>0.99</code> is an integer</li>
+<li>the sum of 0.5 + 0.6 is NOT an integer</li>
+<li>the result of <code>parseInt(&quot;1&quot;)</code> is an integer</li>
+<li>the string &quot;1&quot; is NOT an integer</li>
 </ul>
-<h3 is="more-h3" show-link-on-mouseover id="what-is-not-an-integer">what is not an integer</h3>
+<h3 is="more-h3" show-link-on-mouseover id="identifies-many-things-not-as-integer">identifies many things NOT as integer</h3>
 <ul>
-<li><code>Number()</code> is an integer</li>
-<li><code>{}</code> is NOT an integer</li>
-<li><code>0.1</code> is not an integer</li>
+<li><code>Number()</code> (which returns a 0) is an integer</li>
+<li>the object literal <code>{}</code> is NOT an integer</li>
+<li>the float value <code>0.1</code> is not an integer</li>
 <li><code>Number.Infinity</code> is not an integer</li>
-<li><code>NaN</code> is not an integer</li>
+<li><code>NaN</code> is also not an integer</li>
 </ul>
 
 

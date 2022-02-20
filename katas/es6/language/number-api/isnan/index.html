@@ -67,9 +67,9 @@
     <main>
       <div class="box-main-content">
 
-  <h2 is="more-h2" show-link-on-mouseover id="numberisnan-determines-if-a-value-is-nan"><code>Number.isNaN()</code> determines if a value is <code>NaN</code></h2>
+  <h2 is="more-h2" show-link-on-mouseover id="the-function-numberisnan">The function <code>Number.isNaN()</code></h2>
 <ul>
-<li>it is a static function on <code>Number</code></li>
+<li>is a static function on <code>Number</code></li>
 </ul>
 <h3 is="more-h3" show-link-on-mouseover id="returns-false">returns false</h3>
 <h4 is="more-h4" show-link-on-mouseover id="for-any-not-number-type">for any not-Number type</h4>
@@ -78,12 +78,12 @@
 <li>like a string</li>
 <li>like an object</li>
 </ul>
-<h5 is="more-h5" show-link-on-mouseover id="different-to-the-global-isnan-function-specified-way-before-es6">different to the global <code>isNaN</code> function (specified way before ES6)</h5>
+<h5 is="more-h5" show-link-on-mouseover id="different-to-the-global-isnan-function-specified-in-es1">different to the global <code>isNaN</code> function (specified in ES1)</h5>
 <ul>
 <li>an object gets converted to a Number before the check, and returns true therefore</li>
 <li>a string gets converted to a Number first, and returns true therefore (even though its not <code>NaN</code>)</li>
 </ul>
-<h4 is="more-h4" show-link-on-mouseover id="for-numbers">for Numbers</h4>
+<h4 is="more-h4" show-link-on-mouseover id="for-real-numbers">for real Numbers</h4>
 <ul>
 <li>like 0</li>
 <li>or Infinity (+∞)</li>
@@ -93,7 +93,8 @@
 <h3 is="more-h3" show-link-on-mouseover id="returns-true-for">returns true for</h3>
 <ul>
 <li>exactly <code>NaN</code></li>
-<li>zero divided by zero</li>
+<li>the result of zero divided by zero</li>
+<li>something which seems not to be a number</li>
 </ul>
 
 

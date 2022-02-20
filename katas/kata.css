@@ -13,13 +13,28 @@ h2:not(:first-of-type) {
   margin-top: var(--spacing-large);
 }
 
-main h2 + *, main h3 + * {
-  margin-bottom: var(--spacing-large);
-}
-
 .metadata.tag {
   color: var(--color-foreground-inverse);
   background: var(--color-foreground-highlight-2nd);
   border-radius: var(--distance-small);
   padding: 0 var(--spacing-small);
+}
+
+main h3,
+main h3 + ul li {
+  margin-left: var(--spacing-medium);
+}
+main h4,
+main h4 + ul li {
+  margin-left: calc(2 * var(--spacing-medium));
+}
+main h5,
+main h5 + ul li {
+  margin-left: calc(3 * var(--spacing-medium));
+}
+main h2 + ul,
+main h3 + ul,
+main h4 + ul,
+main h5 + ul {
+  margin-bottom: var(--spacing-large);
 }
