@@ -44,13 +44,10 @@ const ecmaScriptBundles = () =>
       }
     ));
 
-const aboutIndexPage = async () => {
+const generateAboutPages = async () => {
   const content = marked.marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
   const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content, pageTitlePrefix: 'About'});
   await writeOutputFile('about/index.html', renderedFile);
-};
-const generateAboutPages = async () => {
-  await aboutIndexPage();
 }
 
 const generateRandomPage = async ({ bundles, kataRoot }) => {
@@ -75,21 +72,21 @@ const runAndTimeIt = async (label, fn) => {
   console.timeEnd(paddedLabel);
 }
 
-(async() => {
-  console.time('Overall');
-  console.log('Preparing data\n========');
 
-  console.log('\nBuilding pages\n========');
 
-  const bundles = await ecmaScriptBundles();
+console.time('Overall');
+console.log('Preparing data\n========');
 
-  await runAndTimeIt('About pages', () => generateAboutPages());
-  await runAndTimeIt('Random page', () => generateRandomPage({ bundles, kataRoot }));
+console.log('\nBuilding pages\n========');
 
-  await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
-  await runAndTimeIt(`Blog pages (???)`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
+const bundles = await ecmaScriptBundles();
 
-  console.log('-----');
-  console.timeEnd('Overall');
-  console.log('-----');
-})();
+await runAndTimeIt('About pages', () => generateAboutPages());
+await runAndTimeIt('Random page', () => generateRandomPage({ bundles, kataRoot }));
+
+await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
+await runAndTimeIt(`Blog pages (???)`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
+
+console.log('-----');
+console.timeEnd('Overall');
+console.log('-----');
