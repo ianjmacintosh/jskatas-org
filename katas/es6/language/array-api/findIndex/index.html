@@ -18,14 +18,14 @@
   <script src="/components/kata-name.js" type="module"></script>
 
 <meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
-  <meta name="twitter:title" content="`[].findIndex()`" />
+  <meta name="twitter:title" content="`array.findIndex()`" />
 
-  <meta property="og:title" content="`[].findIndex()`">
+  <meta property="og:title" content="`array.findIndex()`">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://jskatas.org/katas/es6/language/array-api/findIndex/">  <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
 
   <script defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.outbound-links.js"></script>
-<link rel="canonical" href="https://jskatas.org/katas/es6/language/array-api/findIndex/">  <title>`[].findIndex()` | JavaScript Katas</title>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/array-api/findIndex/">  <title>`array.findIndex()` | JavaScript Katas</title>
 
   <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
@@ -54,13 +54,13 @@
       <ul>
             <li>ECMAScript 6 / ES2015 &raquo;</li>
             <li>Array API &raquo;</li>
-        <li>`[].findIndex()`</li>
+        <li>`array.findIndex()`</li>
       </ul>
   </nav>
 
-  <h1>Array API: <code>[].findIndex()</code></h1>
+  <h1>Array API: <code>array.findIndex()</code></h1>
   <p>
-    <code>[].findIndex</code> makes finding items in arrays easier.
+    <code>Array.prototype.findIndex()</code> find the index of an item in an array.
   </p>
 
   <div>
@@ -86,6 +86,12 @@
       <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/array-api/findIndex" target="_blank">Open Kata &#9658;️</a>
     </aside>
 
+      <aside class="box-sidebar">
+        <h2>Required Knowledge</h2>
+        <ul style="margin: 1rem">
+            <li>Block scope:<br/><a href="/katas/es6/language/block-scoping/const">`const` declaration</a></li>
+        </ul>
+      </aside>
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
       <p>TBD</p>
@@ -113,17 +119,17 @@
       <aside class="box-sidebar">
         <h2>All Array API Katas</h2>
         <ul style="margin: 1rem">
-              <li><a href="/katas/es1/language/array-api/sort-basics"><kata-name>`[].sort()` basics</kata-name></a></li>
-              <li><a href="/katas/es1/language/array-api/sort-with-function"><kata-name>`[].sort()` can take a compare function</kata-name></a></li>
+              <li><a href="/katas/es1/language/array-api/sort-basics"><kata-name>`array.sort()` basics</kata-name></a></li>
+              <li><a href="/katas/es1/language/array-api/sort-with-function"><kata-name>`array.sort()` can take a compare function</kata-name></a></li>
               <li><a href="/katas/es6/language/array-api/from"><kata-name>`Array.from()`</kata-name></a></li>
               <li><a href="/katas/es6/language/array-api/of"><kata-name>`Array.of()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/fill"><kata-name>`[].fill()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/find"><kata-name>`[].find()`</kata-name></a></li>
-              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`[].findIndex()`</kata-name></li>
-              <li><a href="/katas/es6/language/array-api/entries"><kata-name>`[].entries()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/keys"><kata-name>`[].keys()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/values"><kata-name>`[].values()`</kata-name></a></li>
-              <li><a href="/katas/es7/language/array-api/includes"><kata-name>`[].includes()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/fill"><kata-name>`array.fill()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/find"><kata-name>`array.find()`</kata-name></a></li>
+              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`array.findIndex()`</kata-name></li>
+              <li><a href="/katas/es6/language/array-api/entries"><kata-name>`array.entries()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/keys"><kata-name>`array.keys()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/array-api/values"><kata-name>`array.values()`</kata-name></a></li>
+              <li><a href="/katas/es7/language/array-api/includes"><kata-name>`array.includes()`</kata-name></a></li>
               <li><a href="/katas/es10/language/array-api/flat"><kata-name>`array.flat()`</kata-name></a></li>
               <li><a href="/katas/es10/language/array-api/flatMap"><kata-name>`array.flatMap()`</kata-name></a></li>
               <li><a href="/katas/es10/language/array-api/sort"><kata-name>stable `array.sort()`</kata-name></a></li>
