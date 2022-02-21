@@ -19,13 +19,6 @@ body > header {
   @media screen and (min-width: 60rem) {
     body > header {
       display: flex;
-      margin: calc(-1 * var(--spacing-medium));
-      margin-bottom: var(--spacing-medium);
-      padding: var(--spacing-medium);
-    }
-  }
-  @media screen and (min-width: 90rem) {
-    body > header {
       margin: calc(-1 * var(--spacing-large));
       margin-bottom: var(--spacing-large);
       padding: var(--spacing-medium) var(--spacing-larger);
