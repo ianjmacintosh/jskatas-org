@@ -4,12 +4,16 @@
   <link rel="stylesheet" href="/katas/katas.css" type="text/css">
 {% endblock %}
 
+{% import "_parts.html" as parts %}
 {% block beforeMain %}
   <section class="intro">
+    {{ parts.ukraine() }}
+
     <h1>JavaScript - Learn with Katas</h1>
     <p>
       Learn and re-learn (all of) JavaScript, at your level and at your speed.
     </p>
+
     <p>
       No matter if you are beginner or an expert, a slow or fast learner.
       The site jskatas aims to allow anyone to discover and learn unknown or new parts of JavaScript.

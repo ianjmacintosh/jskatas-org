@@ -23,14 +23,18 @@
     {% endif %}
   </nav>
 
+  {{ parts.ukraine() }}
+
   <h1>{{ page.headlineAsHtml | safe }}</h1>
   <p>
     {{ page.abstractAsHtml | safe }}
   </p>
+
 {% endblock %}
 
-{% block main %}
+{% import "_parts.html" as parts %}
 
+{% block main %}
   {{ page.bodyAsHtml | safe }}
 
   {% if kataData.links.length %}
