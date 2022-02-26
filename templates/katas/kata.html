@@ -23,16 +23,12 @@
     {% endif %}
   </nav>
 
-  {{ parts.ukraine() }}
-
   <h1>{{ page.headlineAsHtml | safe }}</h1>
   <p>
     {{ page.abstractAsHtml | safe }}
   </p>
 
 {% endblock %}
-
-{% import "_parts.html" as parts %}
 
 {% block main %}
   {{ page.bodyAsHtml | safe }}
