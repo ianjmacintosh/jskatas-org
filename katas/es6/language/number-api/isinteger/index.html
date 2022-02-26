@@ -63,10 +63,49 @@
     <code>Number.isInteger()</code> determines if a value is an integer.
   </p>
 
+
+    <style type="text/css">
+    .ukraine-container {
+      background: linear-gradient(to bottom, #0057B8 50%, #FFD700 50%, #FFD700 50%);
+      margin: 2rem calc(-1 * var(--spacing-large));
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+      .ukraine-container * {
+        min-height: 2rem;
+        text-align: center;
+      }
+      .ukraine-container:hover :first-child {
+        text-shadow: white 1px 0 5px;
+        color: black;
+      }
+      .ukraine-container:hover :nth-child(2) {
+        text-shadow: white 1px 0 5px;
+        color: #0057B8;
+        text-decoration: underline;
+      }
+      .ukraine-container span:first-child {
+        text-shadow: black 1px 0 5px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+  </style>
+  <a href="https://julenka.org/spenden" class="fade-in-slow ukraine-container" target="_blank">
+    <span>
+      Donate to NGO Julenka. Support Ukranians in need.
+    </span>
+    <span>
+      Julenka is an NGO which my brother founded in 2011 to support Ukranian families and kids in need.
+    </span>
+  </a>
+
+
   <div>
     <main>
       <div class="box-main-content">
-
   <h2 is="more-h2" show-link-on-mouseover id="the-function-numberisinteger">The function <code>Number.isInteger()</code></h2>
 <ul>
 <li>is a static function on <code>Number</code></li>
