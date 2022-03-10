@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="Wolfram Kriesing">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+
+  <link rel="preload" href="/_vars.css" as="style">
+  <link rel="preload" href="/_reset.css" as="style">
+  <link rel="preload" href="/_global.css" as="style">
+  <link rel="preload" href="/_header.css" as="style">
+  <link rel="apple-touch-icon" href="/logo-180x180.png">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <script src="/components/kata-name.js" type="module"></script>
+
+<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
+  <meta name="twitter:title" content="string.matchAll()" />
+
+  <meta property="og:title" content="string.matchAll()">
+  <meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es11/language/string-api/matchAll/">  <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+
+  <script defer data-domain="jskatas.org" src="https://plausible.io/js/plausible.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es11/language/string-api/matchAll/">  <title>string.matchAll() | JavaScript Katas</title>
+
+  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+  <link rel="stylesheet" href="/katas/kata.css" type="text/css">
+</head>
+
+<body class="page-kata">
+  <header>
+    <a class="sitename" href="/">
+      <span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+      <span class="subtitle">
+        Continuously Learn JavaScript. Your Way.
+      </span>
+    </a>
+      <nav class="primary">
+      <ul>
+      <li><a href="/katas/" class="kata">Katas</a></li>
+      <li><a href="/blog/" class="blog">Blog</a></li>
+      <li><a href="/about/" class="about">About</a></li>
+  </ul>
+
+  </nav>
+
+  </header>
+
+  <nav class="breadcrumb">
+      <ul>
+            <li>ECMAScript 11 / ES2020 &raquo;</li>
+            <li>String API &raquo;</li>
+        <li>string.matchAll()</li>
+      </ul>
+  </nav>
+
+  <h1>String API: string.matchAll()</h1>
+  <p>
+    Returns all results matching a regular expression.
+  </p>
+
+
+    <style type="text/css">
+    .ukraine-container {
+      background: linear-gradient(to bottom, #0057B8 50%, #FFD700 50%, #FFD700 50%);
+      margin: 2rem calc(-1 * var(--spacing-large));
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+      .ukraine-container * {
+        min-height: 2rem;
+        text-align: center;
+      }
+      .ukraine-container:hover :first-child {
+        text-shadow: white 1px 0 5px;
+        color: black;
+      }
+      .ukraine-container:hover :nth-child(2) {
+        text-shadow: white 1px 0 5px;
+        color: #0057B8;
+        text-decoration: underline;
+      }
+      .ukraine-container span:first-child {
+        text-shadow: black 1px 0 5px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+  </style>
+  <a href="https://julenka.org/spenden" class="ukraine-container" target="_blank">
+    <span>
+      Donate to NGO Julenka. Support Ukranians in need.
+    </span>
+    <span>
+      Julenka is an NGO which my brother founded in 2011 to support Ukranian families and kids in need.
+    </span>
+  </a>
+
+
+  <div>
+    <main>
+      <div class="box-main-content">
+  <h2 is="more-h2" show-link-on-mouseover id="matchall-returns-all-results-matching-a-regular-expression">&quot;&quot;.matchAll() returns all results matching a regular expression</h2>
+<ul>
+<li>finds all matches in a string without capture groups</li>
+<li>returns an iterator (having a function <code>next()</code>)</li>
+<li>check all array`s object properties</li>
+</ul>
+<h3 is="more-h3" show-link-on-mouseover id="returns-an-iterator">returns an iterator</h3>
+<p>* </p>
+<h3 is="more-h3" show-link-on-mouseover id="returns-an-array-with-custom-properties">returns an Array with custom properties</h3>
+<ul>
+<li>it is an array</li>
+<li>but it is not a pure array</li>
+<li>it must be converted to be a pure array (without custom properties)</li>
+<li>one property is <code>groups</code></li>
+<li>another property is <code>index</code>, which is the position of the first capture group</li>
+<li>another property is <code>input</code>, which is the actual string to search in</li>
+</ul>
+
+
+    <h2>Links</h2>
+    <p>
+          <span class="metadata tag">spec</span>
+          <span class="metadata tag">discussion</span>
+
+        <a href="https://github.com/tc39/proposal-string-matchall">The proposal repo.</a>
+        <br/>
+          <span class="metadata tag">spec</span>
+
+        <a href="https://tc39.es/ecma262/#sec-string.prototype.matchall">The spec text.</a>
+        <br/>
+          <span class="metadata tag">mdn</span>
+          <span class="metadata tag">docs</span>
+
+        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll">The Mozilla Developer Network docs, contains good examples.</a>
+        <br/>
+    </p>
+
+      </div>
+    </main>
+
+  <aside class="box-sidebar-container">
+    <aside class="box-sidebar">
+      <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es11/language/string-api/matchAll" target="_blank">Open Kata &#9658;️</a>
+    </aside>
+
+    <aside class="box-sidebar">
+      <h2>Difficulty Level</h2>
+      <p>BEGINNER</p>
+    </aside>
+    <aside class="box-sidebar">
+
+<!--      <h2>Stats</h2>-->
+<!--      <ul>-->
+<!--        <li>12 tests</li>-->
+<!--        <li>2 test groups</li>-->
+<!--      </ul>-->
+    </aside>
+  </aside>
+
+  <aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+
+      <aside class="box-sidebar">
+        <h2>All String API Katas</h2>
+        <ul style="margin: 1rem">
+              <li><a href="/katas/es6/language/string-api/includes"><kata-name>`string.includes()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/string-api/repeat"><kata-name>`string.repeat(count)`</kata-name></a></li>
+              <li><a href="/katas/es6/language/string-api/startswith"><kata-name>`string.startsWith()`</kata-name></a></li>
+              <li><a href="/katas/es6/language/string-api/endswith"><kata-name>`string.endsWith()`</kata-name></a></li>
+              <li><a href="/katas/es10/language/string-api/trimStart"><kata-name>`string.trimStart()`</kata-name></a></li>
+              <li><a href="/katas/es10/language/string-api/trimEnd"><kata-name>`string.trimEnd()`</kata-name></a></li>
+              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>string.matchAll()</kata-name></li>
+        </ul>
+      </aside>
+  </aside>
+  </div>
+
+    <footer>
+    <div>
+      <h2>Pages</h2>
+        <ul>
+      <li><a href="/katas/" class="kata">Katas</a></li>
+      <li><a href="/blog/" class="blog">Blog</a></li>
+      <li><a href="/about/" class="about">About</a></li>
+  </ul>
+
+    </div>
+
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+        <li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Source Code</h2>
+      <ul>
+        <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+        <li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Statistics</h2>
+      <ul>
+        <li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+      </ul>
+    </div>
+  </footer>
+
+    <nav class="secondary">
+    <div class="menu-button">&#9776;</div>
+      <ul>
+      <li><a href="/katas/" class="kata">Katas</a></li>
+      <li><a href="/blog/" class="blog">Blog</a></li>
+      <li><a href="/about/" class="about">About</a></li>
+  </ul>
+
+  </nav>
+
+</body>
+</html>
