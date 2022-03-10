@@ -31,7 +31,7 @@ const bundlePaths = [
   'es7/language',
   'es8/language',
   'es10/language',
-  // 'es11/language',
+  'es11/language',
   // 'es2019/language',
   // 'es2020/language',
 ];
