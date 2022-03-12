@@ -106,22 +106,21 @@
   <div>
     <main>
       <div class="box-main-content">
-  <h2 is="more-h2" show-link-on-mouseover id="matchall-returns-all-results-matching-a-regular-expression">&quot;&quot;.matchAll() returns all results matching a regular expression</h2>
+  <h2 is="more-h2" show-link-on-mouseover id="the-function-stringmatchall">The function <code>string.matchAll()</code></h2>
 <ul>
-<li>finds all matches in a string without capture groups</li>
-<li>returns an iterator (having a function <code>next()</code>)</li>
-<li>check all array`s object properties</li>
+<li>searches for a string in another string</li>
+</ul>
+<h3 is="more-h3" show-link-on-mouseover id="can-also-search-using-a-regexp">can also search using a regexp</h3>
+<ul>
+<li>also searches using a regexp</li>
+<li>the regexp MUST use the global flag /g</li>
+<li>finds any number of occurrences</li>
+<li>finds all matches, of all capture groups</li>
 </ul>
 <h3 is="more-h3" show-link-on-mouseover id="returns-an-iterator">returns an iterator</h3>
-<p>* </p>
-<h3 is="more-h3" show-link-on-mouseover id="returns-an-array-with-custom-properties">returns an Array with custom properties</h3>
 <ul>
-<li>it is an array</li>
-<li>but it is not a pure array</li>
-<li>it must be converted to be a pure array (without custom properties)</li>
-<li>one property is <code>groups</code></li>
-<li>another property is <code>index</code>, which is the position of the first capture group</li>
-<li>another property is <code>input</code>, which is the actual string to search in</li>
+<li>the iterator has a key <code>Symbol.iterator</code></li>
+<li>the result can be looped over using for-of</li>
 </ul>
 
 
@@ -130,16 +129,21 @@
           <span class="metadata tag">spec</span>
           <span class="metadata tag">discussion</span>
 
-        <a href="https://github.com/tc39/proposal-string-matchall">The proposal repo.</a>
+        <a href="https://github.com/tc39/proposal-string-matchall">The repository where the proposal was worked on, some interesting details in there about naming and the process of how this became a standard.</a>
         <br/>
           <span class="metadata tag">spec</span>
 
-        <a href="https://tc39.es/ecma262/#sec-string.prototype.matchall">The spec text.</a>
+        <a href="https://tc39.es/ecma262/#sec-string.prototype.matchall">The &quot;ECMAScript Language Specification&quot;, the JavaScript specification text describing this function.</a>
         <br/>
           <span class="metadata tag">mdn</span>
           <span class="metadata tag">docs</span>
 
         <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll">The Mozilla Developer Network docs, contains good examples.</a>
+        <br/>
+          <span class="metadata tag">article</span>
+          <span class="metadata tag">discussion</span>
+
+        <a href="https://stackoverflow.com/questions/61173919/why-does-the-new-matchall-in-javascript-return-an-iterator-vs-an-array">&quot;Why does the new &quot;matchAll&quot; in Javascript return an iterator (vs. an array)?&quot;</a>
         <br/>
     </p>
 
@@ -151,11 +155,22 @@
       <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es11/language/string-api/matchAll" target="_blank">Open Kata &#9658;️</a>
     </aside>
 
+      <aside class="box-sidebar">
+        <h2>Required Knowledge</h2>
+        <ul style="margin: 1rem">
+            <li>Block scope:<br/><a href="/katas/es6/language/block-scoping/const">`const` declaration</a></li>
+            <li>Spread operator:<br/><a href="/katas/es6/language/spread/with-arrays">with arrays</a></li>
+            <li>Array API:<br/><a href="/katas/es6/language/array-api/from">`Array.from()`</a></li>
+            <li>Iterator:<br/><a href="/katas/es6/language/iterator/array">array</a></li>
+        </ul>
+      </aside>
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
       <p>BEGINNER</p>
     </aside>
     <aside class="box-sidebar">
+        <h2>First Published</h2>
+        <p>12 March 2022</p>
 
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
