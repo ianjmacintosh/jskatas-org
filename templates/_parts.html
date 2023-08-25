@@ -1,43 +1,3 @@
-{% macro ukraine() %}
-  <style type="text/css">
-    .ukraine-container {
-      background: linear-gradient(to bottom, #0057B8 50%, #FFD700 50%, #FFD700 50%);
-      margin: 2rem calc(-1 * var(--spacing-large));
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-    }
-      .ukraine-container * {
-        min-height: 2rem;
-        text-align: center;
-      }
-      .ukraine-container:hover :first-child {
-        text-shadow: white 1px 0 5px;
-        color: black;
-      }
-      .ukraine-container:hover :nth-child(2) {
-        text-shadow: white 1px 0 5px;
-        color: #0057B8;
-        text-decoration: underline;
-      }
-      .ukraine-container span:first-child {
-        text-shadow: black 1px 0 5px;
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-        font-size: 1.5rem;
-      }
-  </style>
-  <a href="https://julenka.org/spenden" class="ukraine-container" target="_blank">
-    <span>
-      Donate to NGO Julenka. Support Ukranians in need.
-    </span>
-    <span>
-      Julenka is an NGO which my brother founded in 2011 to support Ukranian families and kids in need.
-    </span>
-  </a>
-{% endmacro %}
-
 {% macro _itemsAsListOfLinks(items) %}
   <ul>
     {% for item in items %}
@@ -63,6 +23,7 @@
       <h2>Contact</h2>
       <ul>
         <li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+        <li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
         <li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
         <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
       </ul>

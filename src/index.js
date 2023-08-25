@@ -14,6 +14,7 @@ const navigationItems = [
   {path: '/katas/', name: 'Katas', pagename: 'kata'},
   {path: '/blog/', name: 'Blog', pagename: 'blog'},
   {path: '/about/', name: 'About', pagename: 'about'},
+  {path: 'https://julenka.org', name: '🇺🇦', pagename: 'support ukraine'},
 ];
 const defaultRenderParams = {
   navigationItems,
