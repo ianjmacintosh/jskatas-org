@@ -76,8 +76,6 @@ const runAndTimeIt = async (label, fn) => {
 
 
 console.time('Overall');
-console.log('Preparing data\n========');
-
 console.log('\nBuilding pages\n========');
 
 const bundles = await ecmaScriptBundles();
