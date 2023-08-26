@@ -111,4 +111,15 @@ describe('Load tests and convert to markdown', () => {
       });
     });
   });
+
+  describe('provide stats for the test file', () => {
+    it('WHEN loading a test file with one test THEN provide stats.numTests=1', async () => {
+      const {stats} = await loadAndConvertMiniTestFile();
+      assertThat(stats.numTests, 1);
+    });
+    it('WHEN loading the big test file with lots of tests THEN provide stats.numTests=10', async () => {
+      const {stats} = await loadAndConvert();
+      assertThat(stats.numTests, 10);
+    });
+  });
 });

@@ -1,4 +1,4 @@
-import {extractTextFromFile} from 'test-stitcher';
+import {extractTextFromFile, stats} from 'test-stitcher';
 
 /**
  * @typedef {import('test-stitcher').Test} Test
@@ -43,6 +43,7 @@ export const testFileToMarkdown = ({ now} = { now: new Date() }) => async ({file
     ...text.suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ];
   return {
-    markdown: lines.join('\n') + '\n'
+    markdown: lines.join('\n') + '\n',
+    stats: {numTests: stats(text).counts.tests},
   };
 };
