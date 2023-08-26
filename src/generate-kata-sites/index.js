@@ -107,7 +107,7 @@ export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
 
         const kataFilename = path.join(kataRoot, bundle.rootUrl, `${kata.path}.js`);
         const markdownFilename = path.join(kataRoot, bundle.rootUrl, `${kata.path}.md`);
-        const markdown = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
+        const {markdown} = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
 
         const kataMarkdownFile = KataMarkdownFile.fromFile(kataRoot, markdownFilename, markdown);
         const site = await loadKataSite()(kataMarkdownFile);
