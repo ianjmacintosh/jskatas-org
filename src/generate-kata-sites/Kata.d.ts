@@ -36,6 +36,11 @@ type KataConfig = {
   bundleId: KataBundleId;
   rootUrl?: string;
 };
+
+type KataStats = {
+  numTests: number;
+}
+
 export class Kata {
   id: KataId;
   name: string;
@@ -49,6 +54,7 @@ export class Kata {
   requiresKnowledgeFrom: KataId[];
   siteUrl: string;
   path: Path;
+  stats?: KataStats;
   static fromRawMetadataObject: (obj: RawKataFromMetadata, config: KataConfig) => Kata;
   isEqual: (kata: Kata) => boolean;
 }
