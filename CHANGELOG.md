@@ -10,6 +10,17 @@
 - [ ] simplify the markdown parsing of katas, e.g. just parse H1+first-paragraph and the kata body (from H2 onwards) as markdown, not the complicated way its done now
 - [ ] move the functions, which are spread across so many files into one file "load-kata", "load-kata-markdown" ... and their names mean almost nothing :(
 
+# A bit more visibility on the web
+
+- [ ] schema.org stuff
+  - [ ] add basic <meta> data for the site (see picostitch)
+  - [ ] make "JavaScript - Learn with Katas" and "Learn and re-learn (all of) JavaScript, at your level and at your speed" be what is shown on google as preview snippet for the site
+  - [ ] add rich snippet for the home page
+  - [ ] add rich snippet for each kata pages
+  - [ ] add rich snippet for each kata group pages
+- [ ] test explainers "what is a kata", "how can i learn here", ... "what is a kata group", "what is a kata bundle"
+
+
 # One page per kata (for explicit pages, SEO, insights on one page and link targets)
 
 - [x] open kata's tddbin page
