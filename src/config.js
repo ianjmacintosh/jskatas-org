@@ -1,6 +1,6 @@
 import * as path from 'path';
 
-const root = process.env.ROOT_DIRECTORY || '/app';
+const root = process.env.ROOT_DIRECTORY || '.';
 export const CONTENT_DIRECTORY = path.join(root, 'content');
 export const BLOG_POSTS_DIRECTORY = path.join(CONTENT_DIRECTORY, 'blog');
 export const TEST_CONTENT_DIRECTORY = path.join(root, 'test-content');

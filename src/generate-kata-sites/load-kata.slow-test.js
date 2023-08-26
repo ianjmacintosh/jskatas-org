@@ -9,7 +9,7 @@ import {testFileToMarkdown} from './load-kata.js';
  * @typedef {import('./load-kata').TestFileToMarkdownParams} TestFileToMarkdownParams
  */
 
-const testFileName = (file = 'big-complex-kata.test.js') => {
+const testFileName = (file) => {
   return path.join(TEST_CONTENT_DIRECTORY, file);
 };
 /**
@@ -17,7 +17,7 @@ const testFileName = (file = 'big-complex-kata.test.js') => {
  * @return {Promise<string>}
  */
 const loadAndConvert = (params= {}) => {
-  return testFileToMarkdown({ now: new Date() })({fileName: testFileName(), title: '', subtitle: '', ...params});
+  return testFileToMarkdown({ now: new Date() })({fileName: testFileName('big-complex-kata.test.js'), title: '', subtitle: '', ...params});
 };
 /**
  * @param {Partial<TestFileToMarkdownParams>?} params
@@ -32,7 +32,7 @@ describe('Load tests and convert to markdown', () => {
   describe('WHEN a test file was loaded and converted to a markdown string', () => {
     it('THEN the markdown starts with `dateCreated` at the top AND and empty line after it', async () => {
       const now = new Date(Date.UTC(2000, 1, 2, 3, 4));
-      const markdown = await testFileToMarkdown({ now })({fileName: testFileName(), title: '', subtitle: ''});
+      const markdown = await testFileToMarkdown({ now })({fileName: testFileName('big-complex-kata.test.js'), title: '', subtitle: ''});
       assertThat(markdown, startsWith('dateCreated: 2000-02-02T03:04:00.000Z  \n\n'))
     });
 
