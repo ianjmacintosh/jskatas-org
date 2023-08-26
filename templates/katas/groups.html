@@ -2,7 +2,7 @@
 
 {% block canonicalUrl %}https://{{site.domain}}/katas/groups/{{subfilter}}/{% endblock %}
 {% block pagename %}kata groups {{subfilter}}{% endblock %}
-{% block metaDescription %}All the {{ subfilter }} katas{% endblock %}
+{% block metaDescription %}All the {% if subfilter !== 'all' %}{{ subfilter }} {% endif %}katas{% endblock %}
 
 {% block subnavigation %}
   <aside>
