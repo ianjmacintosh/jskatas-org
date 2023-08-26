@@ -30,7 +30,7 @@
   {% block head %}{% endblock %}
 </head>
 
-<body class="page-{% block pagename %}{% endblock %}">
+<body class="page-{% block pagename %}{% endblock %}" itemscope itemtype="https://schema.org/{% block itemtype %}{% endblock %}">
   {% block body %}{% endblock %}
 </body>
 </html>

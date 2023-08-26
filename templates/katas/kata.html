@@ -1,6 +1,7 @@
 {% extends "_focus.html" %}
 
 {% block pagename %}kata{% endblock %}
+{% block itemtype %}LearningResource{% endblock %}
 {% block canonicalUrl %}https://{{ site.domain }}/katas/{{ kataData.siteUrl }}/{% endblock %}
 
 {% block head %}
@@ -23,8 +24,8 @@
     {% endif %}
   </nav>
 
-  <h1>{{ page.headlineAsHtml | safe }}</h1>
-  <p>
+  <h1 itemprop="name">{{ page.headlineAsHtml | safe }}</h1>
+  <p itemprop="abstract">
     {{ page.abstractAsHtml | safe }}
   </p>
 
@@ -60,19 +61,22 @@
         <h2>Required Knowledge</h2>
         <ul style="margin: 1rem">
           {% for kata in requiredKnowledgeKatas %}
-            <li>{{ kata.groupName }}:<br/><a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a></li>
+            <li itemprop="competencyRequired">
+              {{ kata.groupName }}:<br/>
+              <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
+            </li>
           {% endfor %}
         </ul>
       </aside>
     {% endif %}
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
-      <p>{{ kataData.level }}</p>
+      <p itemprop="educationalLevel">{{ kataData.level }}</p>
     </aside>
     <aside class="box-sidebar">
       {% if kataData.readableCreatedAt %}
         <h2>First Published</h2>
-        <p>{{ kataData.readableCreatedAt }}</p>
+        <p itemprop="datePublished">{{ kataData.readableCreatedAt }}</p>
       {% endif %}
 
 <!--      <h2>Stats</h2>-->
