@@ -17,7 +17,8 @@
     "build:sites": "mkdir -p _output/; node src/index.js",
     "build:assets": "zx scripts/build-assets.js",
     "typecheck": "tsc",
-    "dev:typecheck": "npm run typecheck -- --watch"
+    "dev:typecheck": "npm run typecheck -- --watch",
+    "deploy": "npm run build && git clone --branch=pages `git remote get-url origin` _deploy 2>/dev/null; cd _deploy && git pull && cp -r ../_output/* . && git add --all . && git commit -m \"Deployed - `date`\";"
   },
   "keywords": [
     "jskatas",
