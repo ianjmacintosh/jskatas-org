@@ -2,6 +2,7 @@
 
 {% block pagename %}blog{% endblock %}
 {% block canonicalUrl %}{{ post.canonicalUrl if post.canonicalUrl else 'https://' + site.domain + post.url }}{% endblock %}
+{% block metaDescription %}{{post.headline}}{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="/blog/blog.css" type="text/css">
