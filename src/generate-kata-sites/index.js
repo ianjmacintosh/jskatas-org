@@ -42,7 +42,6 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
   await writeOutputFile('katas/groups/index.html', fileContent);
   await writeOutputFile('katas/groups/all/index.html', fileContent);
   await writeOutputFile('katas/index.html', fileContent);
-  await writeOutputFile('index.html', fileContent);
 
   const isLevel = {
     easy: kata => kata.level === 'BEGINNER',
@@ -84,6 +83,17 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
   }
 }
 
+const generateHomePage = async (kataGroups, pageParams) => {
+  const data = {
+    ...pageParams,
+    kataGroups,
+    katasCount: countKatas(kataGroups),
+    pageTitlePrefix: 'Home'
+  };
+  const fileContent = renderTemplate('index.html', data);
+  await writeOutputFile('index.html', fileContent);
+}
+
 export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
   // the kataGroups across ALL katas, independent of their bundle
   const groups = {};
@@ -98,6 +108,7 @@ export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
   const kataGroups = Object.values(groups).sort(sortByItemsCount);
 
   return Promise.all([
+    generateHomePage(kataGroups, pageParams),
     generateKatasOverviewPage(bundles, pageParams),
     generateKatasByGroupOverviewPage(kataGroups, pageParams),
     ...bundles.map(bundle =>

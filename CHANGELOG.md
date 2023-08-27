@@ -12,6 +12,10 @@
 
 # A bit more visibility on the web
 
+- [x] make the home page more the main page not the same as the group page, for the search engines!
+- [ ] make the blog post preview work (see mastodon, it currently doesnt work)
+- [ ] make the sub navigation more prominent, in the end this is more interesting than "blog" and "about" page
+- [ ] add a /explained URL which points to the blog post????
 - [ ] schema.org stuff
   - [ ] add basic <meta> data for the site (see picostitch)
   - [ ] make "JavaScript - Learn with Katas" and "Learn and re-learn (all of) JavaScript, at your level and at your speed" be what is shown on google as preview snippet for the site

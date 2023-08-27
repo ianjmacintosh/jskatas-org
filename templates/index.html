@@ -1,0 +1,35 @@
+{% extends "katas/_list.html" %}
+
+{% block canonicalUrl %}https://{{site.domain}}{% endblock %}
+{% block pagename %}home{% endblock %}
+{% block metaDescription %}{{site.domain}} | {{site.title}} | {{site.subtitle}}{% endblock %}
+{% block title %}{{site.title}} | {{site.subtitle}}{% endblock %}
+
+{% block subnavigation %}
+  <aside>
+    <a href="/katas/groups/all/" class="all plausible-event-name=Click+Subgroup">all</a>
+    <a href="/katas/groups/level-easy/" class="easy plausible-event-name=Click+Subgroup">easy</a>
+    <a href="/katas/groups/level-medium/" class="medium plausible-event-name=Click+Subgroup">medium</a>
+    <a href="/katas/groups/level-hard/" class="hard plausible-event-name=Click+Subgroup">hard</a>
+  </aside>
+{% endblock %}
+
+{% block main %}
+  <h2>
+    <a href="#categories" id="categories">Categories</a>
+    <span class="stats">{{katasCount}} katas</span>
+  </h2>
+  {% for group in kataGroups %}
+    <div class="group ">
+      <h3>{{ group[0].groupName }}</h3>
+      {% for kata in group %}
+        <div class="kata">
+          <a href="/katas/{{ kata.siteUrl }}"><kata-name>{{ kata.name }}</kata-name></a>
+          {% if kata.isPublished === false %}
+            <span class="notification-bubble unpublished">#planned</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endblock %}
