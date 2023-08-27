@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="author" content="Wolfram Kriesing">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A kata of Generator | creation | There are many ways to create a generator | 5 tests to solve">
+  <meta name="description" content="A kata to (re-)learn about Generator | creation | There are many ways to create a generator | 5 tests to solve">
 
   <link rel="preload" href="/_vars.css" as="style">
   <link rel="preload" href="/_reset.css" as="style">
@@ -29,9 +29,27 @@
 
   <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "creation",
+      "headline": "Generator: creation",
+      "description": "There are many ways to create a generator",
+      "learningResourceType": "Kata",
+      "educationalLevel": "TBD",
+        "competencyRequired": [
+            "Block scope: `let` declaration",            "Block scope: `const` declaration",            "Object literal: computed properties",            "Class: creation"      
+        ],
+      
+      "contentUrl": "https://jskatas.org/katas/es6/language/generator/creation/",
+      "datePublished": "1 June 2015",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+  </script>
 </head>
 
-<body class="page-kata" itemscope itemtype="https://schema.org/LearningResource">
+<body class="page-kata">
   <header>
     <a class="sitename" href="/">
       <span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
@@ -59,8 +77,8 @@
       </ul>
   </nav>
 
-  <h1 itemprop="name">Generator: creation</h1>
-  <p itemprop="abstract">
+  <h1>Generator: creation</h1>
+  <p>
     There are many ways to create a generator
   </p>
 
@@ -98,19 +116,19 @@
       <aside class="box-sidebar">
         <h2>Required Knowledge</h2>
         <ul style="margin: 1rem">
-            <li itemprop="competencyRequired">
+            <li>
               Block scope:<br/>
               <a href="/katas/es6/language/block-scoping/let">`let` declaration</a>
             </li>
-            <li itemprop="competencyRequired">
+            <li>
               Block scope:<br/>
               <a href="/katas/es6/language/block-scoping/const">`const` declaration</a>
             </li>
-            <li itemprop="competencyRequired">
+            <li>
               Object literal:<br/>
               <a href="/katas/es6/language/object-literal/computed-properties">computed properties</a>
             </li>
-            <li itemprop="competencyRequired">
+            <li>
               Class:<br/>
               <a href="/katas/es6/language/class/creation">creation</a>
             </li>
@@ -118,11 +136,11 @@
       </aside>
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
-      <p itemprop="educationalLevel">TBD</p>
+      <p>TBD</p>
     </aside>
     <aside class="box-sidebar">
         <h2>First Published</h2>
-        <p itemprop="datePublished" data-nosnippet>1 June 2015</p>
+        <p data-nosnippet>1 June 2015</p>
 
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
