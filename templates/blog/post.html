@@ -11,9 +11,9 @@
     <meta property="article:tag" content="{{tag.value}}" />
   {% endfor %}
 
-  <meta property="og:description" content="{{post.abstract}}" />
-  <meta property="article:description" content="{{post.abstract}}" />
-  <meta name="twitter:description" content="{{post.abstract}}" />
+  <meta property="og:description" content="{{post.abstract|replace('\n', '')}}" />
+  <meta property="article:description" content="{{post.abstract|replace('\n', '')}}" />
+  <meta name="twitter:description" content="{{post.abstract|replace('\n', '')}}" />
 
   {% if (post.previewImageUrl) %}
     <meta property="og:image" content="https://{{ site.domain }}{{post.previewImageUrl}}" />
