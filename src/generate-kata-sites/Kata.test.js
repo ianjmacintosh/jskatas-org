@@ -114,16 +114,16 @@ describe('The Kata', () => {
     });
   });
 
-  describe('the `siteUrl`', () => {
-    it('WHEN a rootUrl is missing THEN the `path` is the `siteUrl`', () => {
+  describe('the `relativeUrl`', () => {
+    it('WHEN a rootUrl is missing THEN the `path` is the `relativeUrl`', () => {
       const rawKata = oneRawKataObject({ path: '/the-kata/path' });
       const kata = oneKata(rawKata);
-      assertThat(kata, hasProperties({ siteUrl: '/the-kata/path' }));
+      assertThat(kata, hasProperties({ relativeUrl: '/the-kata/path' }));
     });
-    it('WHEN a rootUrl is given THEN the `path` is added and it makes the `siteUrl`', () => {
+    it('WHEN a rootUrl is given THEN the `path` is added and it makes the `relativeUrl`', () => {
       const rawKata = oneRawKataObject({ path: '/the-kata/path' });
       const kata = Kata.fromRawMetadataObject(rawKata, { rootUrl: '/root-url/', bundleId: '' });
-      assertThat(kata, hasProperties({ siteUrl: '/root-url/the-kata/path' }));
+      assertThat(kata, hasProperties({ relativeUrl: '/root-url/the-kata/path' }));
     });
   });
 
