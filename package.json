@@ -38,6 +38,7 @@
     "zx": "^4.3.0"
   },
   "dependencies": {
+    "html-minifier-terser": "^7.2.0",
     "marked": "^4.0.8",
     "nunjucks": "^3.2.3",
     "test-stitcher": "git+https://codeberg.org/wolframkriesing/test-stitcher.git",

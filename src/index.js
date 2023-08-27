@@ -47,7 +47,7 @@ const ecmaScriptBundles = () =>
 
 const generateAboutPages = async () => {
   const content = marked.marked(await fs.promises.readFile(path.join(CONTENT_DIRECTORY, 'about/index.md'), 'utf8'));
-  const renderedFile = renderTemplate('about/index.html', {...defaultRenderParams, content, pageTitlePrefix: 'About'});
+  const renderedFile = await renderTemplate('about/index.html', {...defaultRenderParams, content, pageTitlePrefix: 'About'});
   await writeOutputFile('about/index.html', renderedFile);
 }
 
@@ -57,7 +57,7 @@ const generateRandomPage = async ({ bundles, kataRoot }) => {
     bundle.katas.forEach((kata) => katas.push(kata));
   });
 
-  const renderedFile = renderTemplate('random.html', {...defaultRenderParams, pageTitlePrefix: 'Random', katas});
+  const renderedFile = await renderTemplate('random.html', {...defaultRenderParams, pageTitlePrefix: 'Random', katas});
   await writeOutputFile('random/index.html', renderedFile);
 };
 

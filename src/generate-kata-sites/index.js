@@ -10,7 +10,7 @@ import {findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.
 
 const generateKataPage = async (site, kata, allKatasInGroup, requiredKnowledgeKatas, breadCrumbs, pageParams) => {
   const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name, allKatasInGroup, requiredKnowledgeKatas};
-  const fileContent = renderTemplate('katas/kata.html', data);
+  const fileContent = await renderTemplate('katas/kata.html', data);
 
   await writeOutputFile(`${site.url}/index.html`, fileContent);
 }
@@ -20,13 +20,13 @@ const sortByKatasCount = (a, b) => a.katas.length < b.katas.length ? 1 : -1;
 
 const generateKatasOverviewPage = async (kataBundles, pageParams) => {
   const data = {...pageParams, kataBundles, subfilter: 'chronological', pageTitlePrefix: 'Katas Chronological'};
-  const fileContent = renderTemplate('katas/versions.html', data);
+  const fileContent = await renderTemplate('katas/versions.html', data);
   await writeOutputFile('katas/versions/chronological/index.html', fileContent);
 
   {
     const kataBundlesView = kataBundles.sort(sortByKatasCount);
     const data = {...pageParams, kataBundles: kataBundlesView, subfilter: 'popular', pageTitlePrefix: 'Popular Katas'};
-    const fileContent = renderTemplate('katas/versions.html', data);
+    const fileContent = await renderTemplate('katas/versions.html', data);
     await writeOutputFile('katas/versions/popular/index.html', fileContent);
     await writeOutputFile('katas/versions/index.html', fileContent);
   }
@@ -38,7 +38,7 @@ const countKatas = (kataGroups) => {
 
 const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
   const data = {...pageParams, kataGroups, subfilter: 'all', katasCount: countKatas(kataGroups), pageTitlePrefix: 'Kata Categories'};
-  const fileContent = renderTemplate('katas/groups.html', data);
+  const fileContent = await renderTemplate('katas/groups.html', data);
   await writeOutputFile('katas/groups/index.html', fileContent);
   await writeOutputFile('katas/groups/all/index.html', fileContent);
   await writeOutputFile('katas/index.html', fileContent);
@@ -55,7 +55,7 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
       .filter(group => group.length > 0)
       .sort(sortByItemsCount);
     const data = {...pageParams, kataGroups: filteredKataGroups, subfilter: 'easy', katasCount: countKatas(filteredKataGroups), pageTitlePrefix: 'Easy Katas'};
-    const fileContent = renderTemplate('katas/groups.html', data);
+    const fileContent = await renderTemplate('katas/groups.html', data);
     await writeOutputFile('katas/groups/level-easy/index.html', fileContent);
   }
 
@@ -66,7 +66,7 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
       .filter(group => group.length > 0)
       .sort(sortByItemsCount);
     const data = {...pageParams, kataGroups: filteredKataGroups, subfilter: 'hard', katasCount: countKatas(filteredKataGroups), pageTitlePrefix: 'Hard Katas'};
-    const fileContent = renderTemplate('katas/groups.html', data);
+    const fileContent = await renderTemplate('katas/groups.html', data);
     await writeOutputFile('katas/groups/level-hard/index.html', fileContent);
   }
 
@@ -78,7 +78,7 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
       .filter(group => group.length > 0)
       .sort(sortByItemsCount);
     const data = {...pageParams, kataGroups: filteredKataGroups, subfilter: 'medium', katasCount: countKatas(filteredKataGroups), pageTitlePrefix: 'Medium Katas'};
-    const fileContent = renderTemplate('katas/groups.html', data);
+    const fileContent = await renderTemplate('katas/groups.html', data);
     await writeOutputFile('katas/groups/level-medium/index.html', fileContent);
   }
 }
@@ -90,7 +90,7 @@ const generateHomePage = async (kataGroups, pageParams) => {
     katasCount: countKatas(kataGroups),
     pageTitlePrefix: 'Home'
   };
-  const fileContent = renderTemplate('index.html', data);
+  const fileContent = await renderTemplate('index.html', data);
   await writeOutputFile('index.html', fileContent);
 }
 

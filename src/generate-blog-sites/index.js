@@ -14,12 +14,12 @@ const loadPosts = async sourceFiles => {
 }
 
 const generateBlogPost = async (posts, post, pageParams) => {
-  const renderedFile = renderTemplate('blog/post.html', {...pageParams, post, posts, pageTitlePrefix: post.headline});
+  const renderedFile = await renderTemplate('blog/post.html', {...pageParams, post, posts, pageTitlePrefix: post.headline});
   await writeOutputFile(`${post.url}/index.html`, renderedFile)
 }
 
 const generateOverviewPage = async (posts, pageParams) => {
-  const renderedFile = renderTemplate('blog/overview.html', {...pageParams, posts, pageTitlePrefix: 'Blog'});
+  const renderedFile = await renderTemplate('blog/overview.html', {...pageParams, posts, pageTitlePrefix: 'Blog'});
   await writeOutputFile('blog/index.html', renderedFile);
 };
 
