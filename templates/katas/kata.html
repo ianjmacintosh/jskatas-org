@@ -84,7 +84,7 @@
           {% for kata in requiredKnowledgeKatas %}
             <li>
               {{ kata.groupName }}:<br/>
-              <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
+              <a href="/katas/{{ kata.siteUrl }}/">{{ kata.name }}</a>
             </li>
           {% endfor %}
         </ul>
@@ -124,7 +124,7 @@
             {% if kata.name === kataData.name %}
               <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>{{ kata.name }}</kata-name></li>
             {% else %}
-              <li><a href="/katas/{{ kata.siteUrl }}"><kata-name>{{ kata.name }}</kata-name></a></li>
+              <li><a href="/katas/{{ kata.siteUrl }}/"><kata-name>{{ kata.name }}</kata-name></a></li>
             {% endif %}
           {% endfor %}
         </ul>

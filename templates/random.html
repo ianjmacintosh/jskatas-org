@@ -7,6 +7,6 @@
   <script type="text/javascript">
     const kataUrls = [{% for kata in katas %}'{{kata.siteUrl}}',{% endfor %}];
     const randomIndex = Math.round(Math.random() * kataUrls.length);
-    window.location.href = `/katas/${kataUrls[randomIndex]}`;
+    window.location.href = `/katas/${kataUrls[randomIndex]}/`;
   </script>
 {% endblock %}
