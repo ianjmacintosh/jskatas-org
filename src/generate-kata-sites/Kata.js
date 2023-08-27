@@ -103,7 +103,7 @@ export class Kata {
     instance.level = String(obj.level);
     instance.links = extractLinks(obj?.links);
     instance.requiresKnowledgeFrom = extractRequiredKnowledge(obj.requiresKnowledgeFrom);
-    instance.absolutePath = path.join(config.rootUrl, obj.path);
+    instance.absolutePath = path.join('/kata', config.rootUrl, obj.path, '/');
     instance.url = `https://tddbin.com/#?kata=${path.join(config.rootUrl, obj.path)}`; // should be tddbinUrl
     return instance;
   }
