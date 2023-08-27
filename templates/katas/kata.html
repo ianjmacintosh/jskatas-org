@@ -1,12 +1,32 @@
 {% extends "_focus.html" %}
 
 {% block pagename %}kata{% endblock %}
-{% block itemtype %}LearningResource{% endblock %}
 {% block canonicalUrl %}https://{{ site.domain }}/katas/{{ kataData.siteUrl }}/{% endblock %}
 {% block metaDescription %}A kata to (re-)learn about {{ kataData.groupName }} | {{ kataData.name }} | {{ kataData.description }}{% if kataData.stats.numTests %} | {{ kataData.stats.numTests }} tests to solve{% endif %}{% if kataData.level and kataData.level !== 'TBD' %} | Difficulty Level: {{ kataData.level }}{% endif %}{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "{{ kataData.name }}",
+      "headline": "{{ page.headline }}",
+      "description": "{{ kataData.description }}",
+      "learningResourceType": "Kata",
+      "educationalLevel": "{{ kataData.level }}",
+      {% if requiredKnowledgeKatas.length %}
+        "competencyRequired": [
+          {% for kata in requiredKnowledgeKatas %}
+            "{{ kata.groupName }}: {{ kata.name }}"{% if not loop.last %},{% endif %}
+          {% endfor %}      
+        ],
+      {% endif %}      
+      "contentUrl": "https://{{ site.domain }}/katas/{{ kataData.siteUrl }}/",
+      "datePublished": "{{ kataData.readableCreatedAt }}",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+  </script>
 {% endblock %}
 
 {% block beforeMain %}
@@ -25,8 +45,8 @@
     {% endif %}
   </nav>
 
-  <h1 itemprop="name">{{ page.headlineAsHtml | safe }}</h1>
-  <p itemprop="abstract">
+  <h1>{{ page.headlineAsHtml | safe }}</h1>
+  <p>
     {{ page.abstractAsHtml | safe }}
   </p>
 
@@ -62,7 +82,7 @@
         <h2>Required Knowledge</h2>
         <ul style="margin: 1rem">
           {% for kata in requiredKnowledgeKatas %}
-            <li itemprop="competencyRequired">
+            <li>
               {{ kata.groupName }}:<br/>
               <a href="/katas/{{ kata.siteUrl }}">{{ kata.name }}</a>
             </li>
@@ -72,12 +92,12 @@
     {% endif %}
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
-      <p itemprop="educationalLevel">{{ kataData.level }}</p>
+      <p>{{ kataData.level }}</p>
     </aside>
     <aside class="box-sidebar">
       {% if kataData.readableCreatedAt %}
         <h2>First Published</h2>
-        <p itemprop="datePublished" data-nosnippet>{{ kataData.readableCreatedAt }}</p>
+        <p data-nosnippet>{{ kataData.readableCreatedAt }}</p>
       {% endif %}
 
 <!--      <h2>Stats</h2>-->
