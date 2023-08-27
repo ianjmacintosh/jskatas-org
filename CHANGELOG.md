@@ -13,8 +13,9 @@
 # A bit more visibility on the web
 
 - [x] make the home page more the main page not the same as the group page, for the search engines!
-- [ ] make the blog post preview work (see mastodon, it currently doesnt work)
-- [ ] make the sub navigation more prominent, in the end this is more interesting than "blog" and "about" page
+- [x] ~~make the blog post preview work (see mastodon, it currently doesnt work)~~ it just used a different link than I thought :)
+- [ ] make "learn array sort" and alike show up jskatas as a search result, currently for "jskatas array sort" is at the top, but thats not generic enough and never searched
+- [x] make the sub navigation more prominent, in the end this is more interesting than "blog" and "about" page
 - [ ] add a /explained URL which points to the blog post????
 - [ ] make the home page be a schema-type "Course"
 - [ ] schema.org stuff

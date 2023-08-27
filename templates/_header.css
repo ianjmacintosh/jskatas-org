@@ -52,6 +52,7 @@ body > header {
   }
 
   /** make the menu items seem clicked, when on the according page **/
+  body.page-home > header nav.primary a.kata,
   body.page-blog > header nav.primary a.blog,
   body.page-kata > header nav.primary a.kata,
   body.page-about > header nav.primary a.about {
