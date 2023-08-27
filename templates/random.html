@@ -5,8 +5,8 @@
 
 {% block head %}
   <script type="text/javascript">
-    const kataUrls = [{% for kata in katas %}'{{kata.siteUrl}}',{% endfor %}];
+    const kataUrls = [{% for kata in katas %}'{{kata.absolutePath}}',{% endfor %}];
     const randomIndex = Math.round(Math.random() * kataUrls.length);
-    window.location.href = `/katas/${kataUrls[randomIndex]}/`;
+    window.location.href = kataUrls[randomIndex];
   </script>
 {% endblock %}

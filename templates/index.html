@@ -24,7 +24,7 @@
       <h3>{{ group[0].groupName }}</h3>
       {% for kata in group %}
         <div class="kata">
-          <a href="/katas/{{ kata.siteUrl }}/"><kata-name>{{ kata.name }}</kata-name></a>
+          <a href="{{ kata.absolutePath }}"><kata-name>{{ kata.name }}</kata-name></a>
           {% if kata.isPublished === false %}
             <span class="notification-bubble unpublished">#planned</span>
           {% endif %}

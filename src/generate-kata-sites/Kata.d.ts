@@ -52,7 +52,7 @@ export class Kata {
   level: string;
   readableCreatedAt: string;
   requiresKnowledgeFrom: KataId[];
-  siteUrl: string;
+  absolutePath: string;
   path: Path;
   stats?: KataStats;
   static fromRawMetadataObject: (obj: RawKataFromMetadata, config: KataConfig) => Kata;

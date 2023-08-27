@@ -1,7 +1,7 @@
 {% extends "_focus.html" %}
 
 {% block pagename %}kata{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/katas/{{ kataData.siteUrl }}/{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}{{ kataData.absolutePath }}{% endblock %}
 {% block metaDescription %}A kata to (re-)learn about {{ kataData.groupName }} | {{ kataData.name }} | {{ kataData.description }}{% if kataData.stats.numTests %} | {{ kataData.stats.numTests }} tests to solve{% endif %}{% if kataData.level and kataData.level !== 'TBD' %} | Difficulty Level: {{ kataData.level }}{% endif %}{% endblock %}
 
 {% block head %}
@@ -22,7 +22,7 @@
           {% endfor %}      
         ],
       {% endif %}      
-      "contentUrl": "https://{{ site.domain }}/katas/{{ kataData.siteUrl }}/",
+      "contentUrl": "https://{{ site.domain }}{{ kataData.absolutePath }}",
       "datePublished": "{{ kataData.readableCreatedAt }}",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
@@ -84,7 +84,7 @@
           {% for kata in requiredKnowledgeKatas %}
             <li>
               {{ kata.groupName }}:<br/>
-              <a href="/katas/{{ kata.siteUrl }}/">{{ kata.name }}</a>
+              <a href="{{ kata.absolutePath }}">{{ kata.name }}</a>
             </li>
           {% endfor %}
         </ul>
@@ -124,7 +124,7 @@
             {% if kata.name === kataData.name %}
               <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>{{ kata.name }}</kata-name></li>
             {% else %}
-              <li><a href="/katas/{{ kata.siteUrl }}/"><kata-name>{{ kata.name }}</kata-name></a></li>
+              <li><a href="{{ kata.absolutePath }}"><kata-name>{{ kata.name }}</kata-name></a></li>
             {% endif %}
           {% endfor %}
         </ul>
