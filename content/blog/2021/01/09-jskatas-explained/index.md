@@ -31,7 +31,7 @@ this is NOT what jskatas offers, and also does not want to offer.
 
 ## Learn (With Tests)
 
-JSKatas strives to allows you to learn the language JavaScript profoundly and complete.
+JSKatas strives to allow you to learn the language JavaScript profoundly and complete.
 The approach to learn is oriented around tests.
 
 The katas are structured closely with how the language evolves.
@@ -65,10 +65,11 @@ intent best. Let's explore what it means.
 
 I use jskatas to re-learn parts of JavaScript that I either did not use for a long time,
 that I never used, that I forgot or parts where I am not sure how they really work.
-Often I had come back to do the Map-katas because I used `Map` sporadically.   
-Another one that I often get wrong, even after many years of JavaScript is the Array method `sort()`.
+Often I had come back to do the [Map-katas](/katas/es6/language/map/basics/) because I used `Map` sporadically.   
+Another one that I often get wrong, even after many years of JavaScript is the 
+[Array method `sort()`](/katas/es1/language/array-api/sort-basics/).
 So I wrote the 
-[ES1 kata](https://jskatas.org/#bundle-es1-katas) for `sort()`. I came back to it
+[ES1 kata](/katas/versions/chronological/#bundle-es1-katas) for `sort()`. I came back to it
 at least twice already again to re-learn how `sort()` works. The last time was just last week.
 The `sort()` function is in JavaScript since ES1, for a long time already, 
 but it's not that intuitive that I get it right all the time. It might just be me.
@@ -94,7 +95,7 @@ and allow jskatas to easily structure all the knowledge.
 
 Due to this crystal clear and simple structure of the JavaScript knowledge it is also very easy to
 measure how much of JavaScript one can learn using jskatas, and also how much jskatas provides
-to be learned. Currently I would claim that [80% of ES6](https://jskatas.org/#bundle-es6-katas) 
+to be learned. Currently I would claim that [80% of ES6](/katas/versions/chronological/#bundle-es6-katas) 
 can be learned using jskatas. But how much of all JavaScript, that is left to be made measurable correctly.
 This is not done yet.
 
@@ -117,7 +118,7 @@ Let's see an example. The Array API katas for ES6 consist of eight katas.
     <figcaption>The eight ES6 Array katas.</figcaption>
 </figure>
 
-The `Array.from()` kata consists of five tests, or five pieces of knowledge.
+[The `Array.from()` kata](/katas/es6/language/array-api/from/) consists of five tests, or five pieces of knowledge.
 You can always decide how much of the kata you do, if you use it for re-learning
 or if you want to learn all the kata provides for this topic.
 
