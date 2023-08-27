@@ -3,7 +3,7 @@
 {% block pagename %}kata{% endblock %}
 {% block itemtype %}LearningResource{% endblock %}
 {% block canonicalUrl %}https://{{ site.domain }}/katas/{{ kataData.siteUrl }}/{% endblock %}
-{% block metaDescription %}A kata to (re-)learn about {{ kataData.groupName }} | {{ kataData.name }} | {{ kataData.description }} | {{ kataData.stats.numTests }} tests to solve{% if kataData.level and kataData.level !== 'TBD' %} | Difficulty Level: {{ kataData.level }}{% endif %}{% endblock %}
+{% block metaDescription %}A kata to (re-)learn about {{ kataData.groupName }} | {{ kataData.name }} | {{ kataData.description }}{% if kataData.stats.numTests %} | {{ kataData.stats.numTests }} tests to solve{% endif %}{% if kataData.level and kataData.level !== 'TBD' %} | Difficulty Level: {{ kataData.level }}{% endif %}{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
