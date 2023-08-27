@@ -1,6 +1,6 @@
 {% extends "katas/_list.html" %}
 
-{% block canonicalUrl %}https://{{site.domain}}/katas/groups/level-{{subfilter}}/{% endblock %}
+{% block canonicalUrl %}https://{{site.domain}}/katas/groups/{% if subfilter === 'all' %}all{% else %}level-{{subfilter}}{% endif %}/{% endblock %}
 {% block pagename %}kata groups {{subfilter}}{% endblock %}
 {% block metaDescription %}All the {% if subfilter !== 'all' %}{{ subfilter }} {% endif %}katas{% endblock %}
 
