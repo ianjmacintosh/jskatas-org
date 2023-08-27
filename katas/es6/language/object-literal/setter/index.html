@@ -1,36 +1,32 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="author" content="Wolfram Kriesing">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A kata to (re-)learn about Object literal | setter | A setter binds an object property to a function to be called when there is an attempt to set that property. | 4 tests to solve | Difficulty Level: BEGINNER">
-
-  <link rel="preload" href="/_vars.css" as="style">
-  <link rel="preload" href="/_reset.css" as="style">
-  <link rel="preload" href="/_global.css" as="style">
-  <link rel="preload" href="/_header.css" as="style">
-  <link rel="apple-touch-icon" href="/logo-180x180.png">
-  <link rel="icon" href="/favicon.ico" type="image/x-icon">
-
-  <script src="/components/kata-name.js" type="module"></script>
-
-<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
-  <meta name="twitter:title" content="setter" />
-
-  <meta property="og:title" content="setter">
-  <meta property="og:type" content="website">
-<meta property="og:url" content="https://jskatas.org/katas/es6/language/object-literal/setter/">  <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
-
-  <script defer data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
-<link rel="canonical" href="https://jskatas.org/katas/es6/language/object-literal/setter/">  <title>setter | JavaScript Katas</title>
-
-  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
-  <link rel="stylesheet" href="/katas/kata.css" type="text/css">
-  <script type="application/ld+json">
-    {
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Object literal | setter | A setter binds an object property to a function to be called when there is an attempt to set that property. | 4 tests to solve | Difficulty Level: BEGINNER">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="preload" href="/components/kata-name.js" as="script">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script src="/components/kata-name.js" type="module"></script>
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="setter">
+<meta property="og:title" content="setter">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es6/language/object-literal/setter/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/object-literal/setter/"> <title>setter | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
       "@context": "https://schema.org",
       "@type": ["Article", "LearningResource"],
       "name": "setter",
@@ -46,47 +42,41 @@
       "datePublished": "28 July 2015",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
-  </script>
+</script>
 </head>
-
 <body class="page-kata">
-  <header>
-    <a class="sitename" href="/">
-      <span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
-      <span class="subtitle">
-        Continuously Learn JavaScript. Your Way.
-      </span>
-    </a>
-      <nav class="primary">
-      <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-  </nav>
-
-  </header>
-
-  <nav class="breadcrumb">
-      <ul>
-            <li>ECMAScript 6 / ES2015 &raquo;</li>
-            <li>Object literal &raquo;</li>
-        <li>setter</li>
-      </ul>
-  </nav>
-
-  <h1>Object literal: setter</h1>
-  <p>
-    A setter binds an object property to a function to be called when there is an attempt to set that property.
-  </p>
-
-
-  <div>
-    <main>
-      <div class="box-main-content">
-  <h2 is="more-h2" show-link-on-mouseover id="an-object-literal-can-also-contain-setters">An object literal can also contain setters</h2>
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 6 / ES2015 &raquo;</li>
+<li>Object literal &raquo;</li>
+<li>setter</li>
+</ul>
+</nav>
+<h1>Object literal: setter</h1>
+<p>
+A setter binds an object property to a function to be called when there is an attempt to set that property.
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<h2 is="more-h2" show-link-on-mouseover id="an-object-literal-can-also-contain-setters">An object literal can also contain setters</h2>
 <h3 is="more-h3" show-link-on-mouseover id="defining-a-setter">defining: a setter</h3>
 <ul>
 <li>by prefixing the property with <code>set</code> (and make it a function)</li>
@@ -97,142 +87,122 @@
 <ul>
 <li>you can use <code>delete</code> to remove the property (including it`s setter)</li>
 </ul>
-
-
-    <h2>Links</h2>
-    <p>
-          <span class="metadata tag">mdn</span>
-          <span class="metadata tag">docs</span>
-
-        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set">Description of all the details of a setter.</a>
-        <br/>
-          <span class="metadata tag">spec</span>
-
-        <a href="http://www.ecma-international.org/ecma-262/6.0/#sec-object-type">&quot;An accessor property associates a key value with one or two accessor functions ...&quot;</a>
-        <br/>
-          <span class="metadata tag">spec</span>
-
-        <a href="http://www.ecma-international.org/ecma-262/6.0/#sec-method-definitions">The syntax definition of how to write an (accessor) method.</a>
-        <br/>
-          <span class="metadata tag">announcement</span>
-
-        <a href="https://twitter.com/es6katas/status/625938211672600576">Announcement of this kata on twitter.</a>
-        <br/>
-    </p>
-
-      </div>
-    </main>
-
-  <aside class="box-sidebar-container">
-    <aside class="box-sidebar">
-      <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/object-literal/setter" target="_blank">Open Kata &#9658;️</a>
-    </aside>
-
-      <aside class="box-sidebar">
-        <h2>Required Knowledge</h2>
-        <ul style="margin: 1rem">
-            <li>
-              Block scope:<br/>
-              <a href="/katas/es6/language/block-scoping/let">`let` declaration</a>
-            </li>
-            <li>
-              Block scope:<br/>
-              <a href="/katas/es6/language/block-scoping/const">`const` declaration</a>
-            </li>
-            <li>
-              Object literal:<br/>
-              <a href="/katas/es6/language/object-literal/basics">basics</a>
-            </li>
-            <li>
-              Object literal:<br/>
-              <a href="/katas/es6/language/object-literal/computed-properties">computed properties</a>
-            </li>
-        </ul>
-      </aside>
-    <aside class="box-sidebar">
-      <h2>Difficulty Level</h2>
-      <p>BEGINNER</p>
-    </aside>
-    <aside class="box-sidebar">
-        <h2>First Published</h2>
-        <p data-nosnippet>28 July 2015</p>
-
+<h2>Links</h2>
+<p>
+<span class="metadata tag">mdn</span>
+<span class="metadata tag">docs</span>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set">Description of all the details of a setter.</a>
+<br>
+<span class="metadata tag">spec</span>
+<a href="http://www.ecma-international.org/ecma-262/6.0/#sec-object-type">&quot;An accessor property associates a key value with one or two accessor functions ...&quot;</a>
+<br>
+<span class="metadata tag">spec</span>
+<a href="http://www.ecma-international.org/ecma-262/6.0/#sec-method-definitions">The syntax definition of how to write an (accessor) method.</a>
+<br>
+<span class="metadata tag">announcement</span>
+<a href="https://twitter.com/es6katas/status/625938211672600576">Announcement of this kata on twitter.</a>
+<br>
+</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/object-literal/setter" target="_blank">Open Kata &#9658;️</a>
+</aside>
+<aside class="box-sidebar">
+<h2>Required Knowledge</h2>
+<ul style="margin: 1rem">
+<li>
+Block scope:<br>
+<a href="/katas/es6/language/block-scoping/let">`let` declaration</a>
+</li>
+<li>
+Block scope:<br>
+<a href="/katas/es6/language/block-scoping/const">`const` declaration</a>
+</li>
+<li>
+Object literal:<br>
+<a href="/katas/es6/language/object-literal/basics">basics</a>
+</li>
+<li>
+Object literal:<br>
+<a href="/katas/es6/language/object-literal/computed-properties">computed properties</a>
+</li>
+</ul>
+</aside>
+<aside class="box-sidebar">
+<h2>Difficulty Level</h2>
+<p>BEGINNER</p>
+</aside>
+<aside class="box-sidebar">
+<h2>First Published</h2>
+<p data-nosnippet>28 July 2015</p>
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
 <!--        <li>12 tests</li>-->
 <!--        <li>2 test groups</li>-->
 <!--      </ul>-->
-    </aside>
-  </aside>
-
-  <aside class="box-sidebar-container">
+</aside>
+</aside>
+<aside class="box-sidebar-container">
 <!--    <aside class="box-sidebar">-->
 <!--      <h2>Recommended next katas</h2>-->
 <!--      <ul style="margin: 1rem">-->
 <!--        <li><a href="">parseInt in depth</a>-->
 <!--      </ul>-->
 <!--    </aside>-->
-
-      <aside class="box-sidebar">
-        <h2>All Object literal Katas</h2>
-        <ul style="margin: 1rem">
-              <li><a href="/katas/es6/language/object-literal/basics"><kata-name>basics</kata-name></a></li>
-              <li><a href="/katas/es6/language/object-literal/computed-properties"><kata-name>computed properties</kata-name></a></li>
-              <li><a href="/katas/es6/language/object-literal/getter"><kata-name>getter</kata-name></a></li>
-              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>setter</kata-name></li>
-        </ul>
-      </aside>
-  </aside>
-  </div>
-
-    <footer>
-    <div>
-      <h2>Pages</h2>
-        <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-    </div>
-
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
-        <li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
-        <li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
-        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>Source Code</h2>
-      <ul>
-        <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-        <li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>Statistics</h2>
-      <ul>
-        <li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
-      </ul>
-    </div>
-  </footer>
-
-    <nav class="secondary">
-    <div class="menu-button">&#9776;</div>
-      <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-  </nav>
-
+<aside class="box-sidebar">
+<h2>All Object literal Katas</h2>
+<ul style="margin: 1rem">
+<li><a href="/katas/es6/language/object-literal/basics"><kata-name>basics</kata-name></a></li>
+<li><a href="/katas/es6/language/object-literal/computed-properties"><kata-name>computed properties</kata-name></a></li>
+<li><a href="/katas/es6/language/object-literal/getter"><kata-name>getter</kata-name></a></li>
+<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>setter</kata-name></li>
+</ul>
+</aside>
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
+</ul>
+</div>
+<div>
+<h2>Statistics</h2>
+<ul>
+<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
 </body>
 </html>

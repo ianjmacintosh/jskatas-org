@@ -1,36 +1,32 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="author" content="Wolfram Kriesing">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A kata to (re-)learn about Array API | `array.keys()` | `Array.prototype.keys()` returns an iterator for all keys in the array. | 5 tests to solve | Difficulty Level: INTERMEDIATE">
-
-  <link rel="preload" href="/_vars.css" as="style">
-  <link rel="preload" href="/_reset.css" as="style">
-  <link rel="preload" href="/_global.css" as="style">
-  <link rel="preload" href="/_header.css" as="style">
-  <link rel="apple-touch-icon" href="/logo-180x180.png">
-  <link rel="icon" href="/favicon.ico" type="image/x-icon">
-
-  <script src="/components/kata-name.js" type="module"></script>
-
-<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
-  <meta name="twitter:title" content="`array.keys()`" />
-
-  <meta property="og:title" content="`array.keys()`">
-  <meta property="og:type" content="website">
-<meta property="og:url" content="https://jskatas.org/katas/es6/language/array-api/keys/">  <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
-
-  <script defer data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
-<link rel="canonical" href="https://jskatas.org/katas/es6/language/array-api/keys/">  <title>`array.keys()` | JavaScript Katas</title>
-
-  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
-  <link rel="stylesheet" href="/katas/kata.css" type="text/css">
-  <script type="application/ld+json">
-    {
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Array API | `array.keys()` | `Array.prototype.keys()` returns an iterator for all keys in the array. | 5 tests to solve | Difficulty Level: INTERMEDIATE">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="preload" href="/components/kata-name.js" as="script">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script src="/components/kata-name.js" type="module"></script>
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="`array.keys()`">
+<meta property="og:title" content="`array.keys()`">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es6/language/array-api/keys/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/array-api/keys/"> <title>`array.keys()` | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
       "@context": "https://schema.org",
       "@type": ["Article", "LearningResource"],
       "name": "`array.keys()`",
@@ -46,47 +42,41 @@
       "datePublished": "19 May 2015",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
-  </script>
+</script>
 </head>
-
 <body class="page-kata">
-  <header>
-    <a class="sitename" href="/">
-      <span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
-      <span class="subtitle">
-        Continuously Learn JavaScript. Your Way.
-      </span>
-    </a>
-      <nav class="primary">
-      <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-  </nav>
-
-  </header>
-
-  <nav class="breadcrumb">
-      <ul>
-            <li>ECMAScript 6 / ES2015 &raquo;</li>
-            <li>Array API &raquo;</li>
-        <li>`array.keys()`</li>
-      </ul>
-  </nav>
-
-  <h1>Array API: <code>array.keys()</code></h1>
-  <p>
-    <code>Array.prototype.keys()</code> returns an iterator for all keys in the array.
-  </p>
-
-
-  <div>
-    <main>
-      <div class="box-main-content">
-  <h2 is="more-h2" show-link-on-mouseover id="arrayprototypekeys-returns-an-iterator-for-all-keys-in-the-array"><code>Array.prototype.keys</code> returns an iterator for all keys in the array</h2>
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 6 / ES2015 &raquo;</li>
+<li>Array API &raquo;</li>
+<li>`array.keys()`</li>
+</ul>
+</nav>
+<h1>Array API: <code>array.keys()</code></h1>
+<p>
+<code>Array.prototype.keys()</code> returns an iterator for all keys in the array.
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<h2 is="more-h2" show-link-on-mouseover id="arrayprototypekeys-returns-an-iterator-for-all-keys-in-the-array"><code>Array.prototype.keys</code> returns an iterator for all keys in the array</h2>
 <ul>
 <li><code>keys()</code> returns an iterator</li>
 <li>gets all keys</li>
@@ -94,132 +84,116 @@
 <li>a sparse array without real values has keys though</li>
 <li>also includes holes in sparse arrays</li>
 </ul>
-
-
-
-      </div>
-    </main>
-
-  <aside class="box-sidebar-container">
-    <aside class="box-sidebar">
-      <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/array-api/keys" target="_blank">Open Kata &#9658;️</a>
-    </aside>
-
-      <aside class="box-sidebar">
-        <h2>Required Knowledge</h2>
-        <ul style="margin: 1rem">
-            <li>
-              Block scope:<br/>
-              <a href="/katas/es6/language/block-scoping/const">`const` declaration</a>
-            </li>
-            <li>
-              Destructuring:<br/>
-              <a href="/katas/es6/language/destructuring/array">array</a>
-            </li>
-            <li>
-              Array API:<br/>
-              <a href="/katas/es6/language/array-api/from">`Array.from()`</a>
-            </li>
-            <li>
-              Iterator:<br/>
-              <a href="/katas/es6/language/iterator/protocol">protocol</a>
-            </li>
-        </ul>
-      </aside>
-    <aside class="box-sidebar">
-      <h2>Difficulty Level</h2>
-      <p>INTERMEDIATE</p>
-    </aside>
-    <aside class="box-sidebar">
-        <h2>First Published</h2>
-        <p data-nosnippet>19 May 2015</p>
-
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/array-api/keys" target="_blank">Open Kata &#9658;️</a>
+</aside>
+<aside class="box-sidebar">
+<h2>Required Knowledge</h2>
+<ul style="margin: 1rem">
+<li>
+Block scope:<br>
+<a href="/katas/es6/language/block-scoping/const">`const` declaration</a>
+</li>
+<li>
+Destructuring:<br>
+<a href="/katas/es6/language/destructuring/array">array</a>
+</li>
+<li>
+Array API:<br>
+<a href="/katas/es6/language/array-api/from">`Array.from()`</a>
+</li>
+<li>
+Iterator:<br>
+<a href="/katas/es6/language/iterator/protocol">protocol</a>
+</li>
+</ul>
+</aside>
+<aside class="box-sidebar">
+<h2>Difficulty Level</h2>
+<p>INTERMEDIATE</p>
+</aside>
+<aside class="box-sidebar">
+<h2>First Published</h2>
+<p data-nosnippet>19 May 2015</p>
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
 <!--        <li>12 tests</li>-->
 <!--        <li>2 test groups</li>-->
 <!--      </ul>-->
-    </aside>
-  </aside>
-
-  <aside class="box-sidebar-container">
+</aside>
+</aside>
+<aside class="box-sidebar-container">
 <!--    <aside class="box-sidebar">-->
 <!--      <h2>Recommended next katas</h2>-->
 <!--      <ul style="margin: 1rem">-->
 <!--        <li><a href="">parseInt in depth</a>-->
 <!--      </ul>-->
 <!--    </aside>-->
-
-      <aside class="box-sidebar">
-        <h2>All Array API Katas</h2>
-        <ul style="margin: 1rem">
-              <li><a href="/katas/es1/language/array-api/sort-basics"><kata-name>`array.sort()` basics</kata-name></a></li>
-              <li><a href="/katas/es1/language/array-api/sort-with-function"><kata-name>`array.sort()` can take a compare function</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/from"><kata-name>`Array.from()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/of"><kata-name>`Array.of()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/fill"><kata-name>`array.fill()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/find"><kata-name>`array.find()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/findIndex"><kata-name>`array.findIndex()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/array-api/entries"><kata-name>`array.entries()`</kata-name></a></li>
-              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`array.keys()`</kata-name></li>
-              <li><a href="/katas/es6/language/array-api/values"><kata-name>`array.values()`</kata-name></a></li>
-              <li><a href="/katas/es7/language/array-api/includes"><kata-name>`array.includes()`</kata-name></a></li>
-              <li><a href="/katas/es10/language/array-api/flat"><kata-name>`array.flat()`</kata-name></a></li>
-              <li><a href="/katas/es10/language/array-api/flatMap"><kata-name>`array.flatMap()`</kata-name></a></li>
-              <li><a href="/katas/es10/language/array-api/sort"><kata-name>stable `array.sort()`</kata-name></a></li>
-        </ul>
-      </aside>
-  </aside>
-  </div>
-
-    <footer>
-    <div>
-      <h2>Pages</h2>
-        <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-    </div>
-
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
-        <li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
-        <li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
-        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>Source Code</h2>
-      <ul>
-        <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-        <li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>Statistics</h2>
-      <ul>
-        <li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
-      </ul>
-    </div>
-  </footer>
-
-    <nav class="secondary">
-    <div class="menu-button">&#9776;</div>
-      <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-  </nav>
-
+<aside class="box-sidebar">
+<h2>All Array API Katas</h2>
+<ul style="margin: 1rem">
+<li><a href="/katas/es1/language/array-api/sort-basics"><kata-name>`array.sort()` basics</kata-name></a></li>
+<li><a href="/katas/es1/language/array-api/sort-with-function"><kata-name>`array.sort()` can take a compare function</kata-name></a></li>
+<li><a href="/katas/es6/language/array-api/from"><kata-name>`Array.from()`</kata-name></a></li>
+<li><a href="/katas/es6/language/array-api/of"><kata-name>`Array.of()`</kata-name></a></li>
+<li><a href="/katas/es6/language/array-api/fill"><kata-name>`array.fill()`</kata-name></a></li>
+<li><a href="/katas/es6/language/array-api/find"><kata-name>`array.find()`</kata-name></a></li>
+<li><a href="/katas/es6/language/array-api/findIndex"><kata-name>`array.findIndex()`</kata-name></a></li>
+<li><a href="/katas/es6/language/array-api/entries"><kata-name>`array.entries()`</kata-name></a></li>
+<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`array.keys()`</kata-name></li>
+<li><a href="/katas/es6/language/array-api/values"><kata-name>`array.values()`</kata-name></a></li>
+<li><a href="/katas/es7/language/array-api/includes"><kata-name>`array.includes()`</kata-name></a></li>
+<li><a href="/katas/es10/language/array-api/flat"><kata-name>`array.flat()`</kata-name></a></li>
+<li><a href="/katas/es10/language/array-api/flatMap"><kata-name>`array.flatMap()`</kata-name></a></li>
+<li><a href="/katas/es10/language/array-api/sort"><kata-name>stable `array.sort()`</kata-name></a></li>
+</ul>
+</aside>
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
+</ul>
+</div>
+<div>
+<h2>Statistics</h2>
+<ul>
+<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
 </body>
 </html>

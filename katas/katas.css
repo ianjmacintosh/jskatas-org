@@ -52,6 +52,7 @@ aside {
     color: var(--color-foreground-main);
     font-weight: bold;
   }
+  .page-home aside a.groups,
   .page-kata.versions aside a.versions,
   .page-kata.groups aside a.groups {
     text-decoration: none;
@@ -64,6 +65,7 @@ aside {
   aside ~ aside a {
     font-size: var(--font-size-medium);
   }
+  .page-home aside ~ aside a.all,
   .page-kata.groups.all aside ~ aside a.all,
   .page-kata.groups.hard aside ~ aside a.hard,
   .page-kata.groups.medium aside ~ aside a.medium,

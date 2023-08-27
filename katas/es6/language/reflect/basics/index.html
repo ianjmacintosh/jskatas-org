@@ -1,36 +1,32 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="author" content="Wolfram Kriesing">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A kata to (re-)learn about Reflect | Basics |  | 6 tests to solve | Difficulty Level: BEGINNER">
-
-  <link rel="preload" href="/_vars.css" as="style">
-  <link rel="preload" href="/_reset.css" as="style">
-  <link rel="preload" href="/_global.css" as="style">
-  <link rel="preload" href="/_header.css" as="style">
-  <link rel="apple-touch-icon" href="/logo-180x180.png">
-  <link rel="icon" href="/favicon.ico" type="image/x-icon">
-
-  <script src="/components/kata-name.js" type="module"></script>
-
-<meta name="twitter:card" content="summary" />  <meta name="twitter:site" content="@jskatas" />
-  <meta name="twitter:title" content="Basics" />
-
-  <meta property="og:title" content="Basics">
-  <meta property="og:type" content="website">
-<meta property="og:url" content="https://jskatas.org/katas/es6/language/reflect/basics/">  <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
-
-  <script defer data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
-<link rel="canonical" href="https://jskatas.org/katas/es6/language/reflect/basics/">  <title>Basics | JavaScript Katas</title>
-
-  <script async defer type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
-  <link rel="stylesheet" href="/katas/kata.css" type="text/css">
-  <script type="application/ld+json">
-    {
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Reflect | Basics |  | 6 tests to solve | Difficulty Level: BEGINNER">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="preload" href="/components/kata-name.js" as="script">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script src="/components/kata-name.js" type="module"></script>
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="Basics">
+<meta property="og:title" content="Basics">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es6/language/reflect/basics/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/reflect/basics/"> <title>Basics | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
       "@context": "https://schema.org",
       "@type": ["Article", "LearningResource"],
       "name": "Basics",
@@ -46,47 +42,40 @@
       "datePublished": "2 July 2015",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
-  </script>
+</script>
 </head>
-
 <body class="page-kata">
-  <header>
-    <a class="sitename" href="/">
-      <span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
-      <span class="subtitle">
-        Continuously Learn JavaScript. Your Way.
-      </span>
-    </a>
-      <nav class="primary">
-      <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-  </nav>
-
-  </header>
-
-  <nav class="breadcrumb">
-      <ul>
-            <li>ECMAScript 6 / ES2015 &raquo;</li>
-            <li>Reflect &raquo;</li>
-        <li>Basics</li>
-      </ul>
-  </nav>
-
-  <h1>Reflect: Basics</h1>
-  <p>
-    
-  </p>
-
-
-  <div>
-    <main>
-      <div class="box-main-content">
-  <h3 is="more-h3" show-link-on-mouseover id="reflect-is-special-it-is-different-to-eg-object">Reflect is special, it is different to e.g. <code>Object</code></h3>
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 6 / ES2015 &raquo;</li>
+<li>Reflect &raquo;</li>
+<li>Basics</li>
+</ul>
+</nav>
+<h1>Reflect: Basics</h1>
+<p>
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<h3 is="more-h3" show-link-on-mouseover id="reflect-is-special-it-is-different-to-eg-object">Reflect is special, it is different to e.g. <code>Object</code></h3>
 <ul>
 <li>it`s of type object</li>
 <li>it can not be instantiated (<code>new Reflect()</code>)</li>
@@ -98,123 +87,107 @@
 <li><code>Reflect.get()</code> returns a property`s value</li>
 <li><code>Reflect.has()</code> is like <code>in</code> just as a function</li>
 </ul>
-
-
-
-      </div>
-    </main>
-
-  <aside class="box-sidebar-container">
-    <aside class="box-sidebar">
-      <a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/reflect/basics" target="_blank">Open Kata &#9658;️</a>
-    </aside>
-
-      <aside class="box-sidebar">
-        <h2>Required Knowledge</h2>
-        <ul style="margin: 1rem">
-            <li>
-              Block scope:<br/>
-              <a href="/katas/es6/language/block-scoping/let">`let` declaration</a>
-            </li>
-            <li>
-              Class:<br/>
-              <a href="/katas/es6/language/class/creation">creation</a>
-            </li>
-            <li>
-              Class:<br/>
-              <a href="/katas/es6/language/class/extends">extends</a>
-            </li>
-            <li>
-              Class:<br/>
-              <a href="/katas/es6/language/class/super-in-constructor">super in constructor</a>
-            </li>
-        </ul>
-      </aside>
-    <aside class="box-sidebar">
-      <h2>Difficulty Level</h2>
-      <p>BEGINNER</p>
-    </aside>
-    <aside class="box-sidebar">
-        <h2>First Published</h2>
-        <p data-nosnippet>2 July 2015</p>
-
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/reflect/basics" target="_blank">Open Kata &#9658;️</a>
+</aside>
+<aside class="box-sidebar">
+<h2>Required Knowledge</h2>
+<ul style="margin: 1rem">
+<li>
+Block scope:<br>
+<a href="/katas/es6/language/block-scoping/let">`let` declaration</a>
+</li>
+<li>
+Class:<br>
+<a href="/katas/es6/language/class/creation">creation</a>
+</li>
+<li>
+Class:<br>
+<a href="/katas/es6/language/class/extends">extends</a>
+</li>
+<li>
+Class:<br>
+<a href="/katas/es6/language/class/super-in-constructor">super in constructor</a>
+</li>
+</ul>
+</aside>
+<aside class="box-sidebar">
+<h2>Difficulty Level</h2>
+<p>BEGINNER</p>
+</aside>
+<aside class="box-sidebar">
+<h2>First Published</h2>
+<p data-nosnippet>2 July 2015</p>
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
 <!--        <li>12 tests</li>-->
 <!--        <li>2 test groups</li>-->
 <!--      </ul>-->
-    </aside>
-  </aside>
-
-  <aside class="box-sidebar-container">
+</aside>
+</aside>
+<aside class="box-sidebar-container">
 <!--    <aside class="box-sidebar">-->
 <!--      <h2>Recommended next katas</h2>-->
 <!--      <ul style="margin: 1rem">-->
 <!--        <li><a href="">parseInt in depth</a>-->
 <!--      </ul>-->
 <!--    </aside>-->
-
-      <aside class="box-sidebar">
-        <h2>All Reflect Katas</h2>
-        <ul style="margin: 1rem">
-              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>Basics</kata-name></li>
-              <li><a href="/katas/es6/language/reflect/apply"><kata-name>`Reflect.apply()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/reflect/getprototypeof"><kata-name>`Reflect.getPrototypeOf()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/reflect/construct"><kata-name>`Reflect.construct()`</kata-name></a></li>
-              <li><a href="/katas/es6/language/reflect/defineproperty"><kata-name>`Reflect.defineProperty()`</kata-name></a></li>
-        </ul>
-      </aside>
-  </aside>
-  </div>
-
-    <footer>
-    <div>
-      <h2>Pages</h2>
-        <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-    </div>
-
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
-        <li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
-        <li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
-        <li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>Source Code</h2>
-      <ul>
-        <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-        <li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>Statistics</h2>
-      <ul>
-        <li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
-      </ul>
-    </div>
-  </footer>
-
-    <nav class="secondary">
-    <div class="menu-button">&#9776;</div>
-      <ul>
-      <li><a href="/katas/" class="kata">Katas</a></li>
-      <li><a href="/blog/" class="blog">Blog</a></li>
-      <li><a href="/about/" class="about">About</a></li>
-      <li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
-  </ul>
-
-  </nav>
-
+<aside class="box-sidebar">
+<h2>All Reflect Katas</h2>
+<ul style="margin: 1rem">
+<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>Basics</kata-name></li>
+<li><a href="/katas/es6/language/reflect/apply"><kata-name>`Reflect.apply()`</kata-name></a></li>
+<li><a href="/katas/es6/language/reflect/getprototypeof"><kata-name>`Reflect.getPrototypeOf()`</kata-name></a></li>
+<li><a href="/katas/es6/language/reflect/construct"><kata-name>`Reflect.construct()`</kata-name></a></li>
+<li><a href="/katas/es6/language/reflect/defineproperty"><kata-name>`Reflect.defineProperty()`</kata-name></a></li>
+</ul>
+</aside>
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
+</ul>
+</div>
+<div>
+<h2>Statistics</h2>
+<ul>
+<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
 </body>
 </html>
