@@ -32,46 +32,46 @@ main {
     }
   }
 
-aside {
+nav.katas {
   order: -1;
   align-self: center;
   margin-bottom: var(--spacing-medium);
 }
 @media screen and (max-width: 60rem) {
-  aside {
+  nav.katas {
     text-align: center;
   }
 }
-  aside a {
+  nav.katas a {
     text-decoration: none;
     font-size: var(--font-size-large);
     padding: var(--spacing-small);
     padding-bottom: 0;
   }
-  aside a:hover {
+  nav.katas a:hover {
     color: var(--color-foreground-main);
     font-weight: bold;
   }
-  .page-home aside a.groups,
-  .page-kata.versions aside a.versions,
-  .page-kata.groups aside a.groups {
+  .page-home nav.katas a.groups,
+  .page-kata.versions nav.katas a.versions,
+  .page-kata.groups nav.katas a.groups {
     text-decoration: none;
     font-weight: bold;
     border-bottom: 4px solid var(--color-foreground-main)
   }
-  aside a.random {
+  nav.katas a.random {
     color: var(--color-foreground-highlight);
   }
-  aside ~ aside a {
+  nav.katas ~ nav.katas.sublevel a {
     font-size: var(--font-size-medium);
   }
-  .page-home aside ~ aside a.all,
-  .page-kata.groups.all aside ~ aside a.all,
-  .page-kata.groups.hard aside ~ aside a.hard,
-  .page-kata.groups.medium aside ~ aside a.medium,
-  .page-kata.groups.easy aside ~ aside a.easy,
-  .page-kata.versions.popular aside ~ aside a.popular,
-  .page-kata.versions.chronological aside ~ aside a.chronological
+  .page-home nav.katas ~ nav.katas.sublevel a.all,
+  .page-kata.groups.all nav.katas ~ nav.katas.sublevel a.all,
+  .page-kata.groups.hard nav.katas ~ nav.katas.sublevel a.hard,
+  .page-kata.groups.medium nav.katas ~ nav.katas.sublevel a.medium,
+  .page-kata.groups.easy nav.katas ~ nav.katas.sublevel a.easy,
+  .page-kata.versions.popular nav.katas ~ nav.katas.sublevel a.popular,
+  .page-kata.versions.chronological nav.katas ~ nav.katas.sublevel a.chronological
   {
     text-decoration: none;
     font-weight: bold;
