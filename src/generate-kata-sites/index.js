@@ -125,6 +125,7 @@ export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
         const site = await loadKataSite()(kataMarkdownFile);
 
         const breadCrumbs = [
+          {title: 'All katas', url: '/katas/'},
           {title: bundle.name/*, url: '/katas/es1/'*/},
           {title: kata.groupName/*, url: '/katas/es1/global-api/'*/},
           {title: kata.name},
