@@ -115,20 +115,20 @@ describe('The Kata', () => {
   });
 
   describe('the `absolutePath`', () => {
-    it('WHEN a `rootUrl` is missing THEN the `/kata/{path}/` is the `absolutePath`', () => {
+    it('WHEN a `rootUrl` is missing THEN the `/katas/{path}/` is the `absolutePath`', () => {
       const rawKata = oneRawKataObject({ path: 'the-kata/path' });
       const kata = oneKata(rawKata);
-      assertThat(kata, hasProperties({ absolutePath: '/kata/the-kata/path/' }));
+      assertThat(kata, hasProperties({ absolutePath: '/katas/the-kata/path/' }));
     });
-    it('WHEN a `rootUrl` is given THEN the `/kata/{rootUrl}/{path}/` is the `absolutePath`', () => {
+    it('WHEN a `rootUrl` is given THEN the `/katas/{rootUrl}/{path}/` is the `absolutePath`', () => {
       const rawKata = oneRawKataObject({ path: '/the-kata/path/' });
       const kata = Kata.fromRawMetadataObject(rawKata, { rootUrl: '/root-url/', bundleId: '' });
-      assertThat(kata, hasProperties({ absolutePath: '/kata/root-url/the-kata/path/' }));
+      assertThat(kata, hasProperties({ absolutePath: '/katas/root-url/the-kata/path/' }));
     });
     it('WHEN all things are given THEN make sure `absolutePath` never has multi-slashes', () => {
       const rawKata = oneRawKataObject({ path: '//x//' });
       const kata = Kata.fromRawMetadataObject(rawKata, { rootUrl: '//root//', bundleId: '' });
-      assertThat(kata, hasProperties({ absolutePath: '/kata/root/x/' }));
+      assertThat(kata, hasProperties({ absolutePath: '/katas/root/x/' }));
     });
   });
 
