@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Bitwise Shift Operators | Right Shift &quot;&gt;&gt;&quot; | shifts the left operand&#39;s value x bits to the right in binary representation | 8 tests to solve | Difficulty Level: INTERMEDIATE">
+<meta content="javascript, learning, coding, kata, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 1, Bitwise Shift Operators, Right Shift &quot;&gt;&gt;&quot;, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="preload" href="/components/kata-name.js" as="script">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script src="/components/kata-name.js" type="module"></script>
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="Right Shift &quot;&gt;&gt;&quot;">
+<meta property="og:title" content="Right Shift &quot;&gt;&gt;&quot;">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es1/language/bitwise-shift-operators/right-shift/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es1/language/bitwise-shift-operators/right-shift/"> <title>Right Shift &quot;&gt;&gt;&quot; | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "Right Shift &quot;&gt;&gt;&quot;",
+      "headline": "Bitwise Shift Operators: Right Shift &quot;&gt;&gt;&quot;",
+      "description": "shifts the left operand&#39;s value x bits to the right in binary representation",
+      "learningResourceType": "Kata",
+      "educationalLevel": "INTERMEDIATE",
+        "competencyRequired": [
+            "Type conversion: to number"      
+        ],
+      
+      "contentUrl": "https://jskatas.org/katas/es1/language/bitwise-shift-operators/right-shift/",
+      "datePublished": "4 September 2023",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+</script>
+</head>
+<body class="page-kata">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 1 &raquo;</li>
+<li>Bitwise Shift Operators &raquo;</li>
+<li>Right Shift &quot;&gt;&gt;&quot;</li>
+</ul>
+</nav>
+<h1>Bitwise Shift Operators: Right Shift &quot;&gt;&gt;&quot;</h1>
+<p>
+shifts the left operand&#39;s value x bits to the right in binary representation
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<h2 is="more-h2" show-link-on-mouseover id="the-right-shift--operator">The right shift &quot;&gt;&gt;&quot; operator</h2>
+<ul>
+<li><code>x &gt;&gt; y</code>, shifts <code>x</code> right by <code>y</code> bits</li>
+<li>shifting 15 (in binary: 1111) right by 4 makes it 0, since all the 1s just &quot;fall off&quot;</li>
+<li>shifting a negative number it stays negative</li>
+</ul>
+<h3 is="more-h3" show-link-on-mouseover id="given-both-operands-are-numbers">GIVEN both operands are numbers</h3>
+<ul>
+<li>WHEN shifting right by 1 THEN this is like a division by 2</li>
+<li>WHEN shifting right an odd number by 1 bit THEN this is like a division by 2 without rounding</li>
+</ul>
+<h3 is="more-h3" show-link-on-mouseover id="given-the-operands-are-not-only-numbers">GIVEN the operands are NOT only numbers</h3>
+<ul>
+<li>THEN the operands are converted to numbers</li>
+<li>WHEN an operand is an array THEN this is also converted to a number</li>
+<li>WHEN the right operand can NOT be converted to a number THEN it becomes 0</li>
+</ul>
+<h2>Links</h2>
+<p>
+<span class="metadata tag">spec</span>
+<a href="https://www.ecma-international.org/wp-content/uploads/ECMA-262_1st_edition_june_1997.pdf">The original ECMAScript 1 specification, &quot;The right shift operator ( &lt;&lt; )&quot; is on page 44, chapter 11.7.2 (in a 110 pages PDF).</a>
+<br>
+<span class="metadata tag">mdn</span>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Right_shift">The MDN page.</a>
+<br>
+<span class="metadata tag">social media post</span>
+<a href="https://mastodontech.de/@wolframkriesing/110968248279414969">Mastodon toot about starting to dive into the rabbit hole about writing this kata.</a>
+<br>
+</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es1/language/bitwise-shift-operators/right-shift" target="_blank">Open Kata &#9658;️</a>
+</aside>
+<aside class="box-sidebar">
+<h2>Required Knowledge</h2>
+<ul style="margin: 1rem">
+<li>
+Type conversion:<br>
+<a href="/katas/es1/language/type-conversion/to-number/">to number</a>
+</li>
+</ul>
+</aside>
+<aside class="box-sidebar">
+<h2>Difficulty Level</h2>
+<p>INTERMEDIATE</p>
+</aside>
+<aside class="box-sidebar">
+<h2>First Published</h2>
+<p data-nosnippet>4 September 2023</p>
+<!--      <h2>Stats</h2>-->
+<!--      <ul>-->
+<!--        <li>12 tests</li>-->
+<!--        <li>2 test groups</li>-->
+<!--      </ul>-->
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+<aside class="box-sidebar">
+<h2>All Bitwise Shift Operators Katas</h2>
+<ul style="margin: 1rem">
+<li><a href="/katas/es1/language/bitwise-shift-operators/left-shift/"><kata-name>Left Shift &quot;&lt;&lt;&quot;</kata-name></a></li>
+<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>Right Shift &quot;&gt;&gt;&quot;</kata-name></li>
+<li><a href="/katas/es1/language/bitwise-shift-operators/all/"><kata-name>All bitwise shift operators</kata-name></a></li>
+</ul>
+</aside>
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
+</ul>
+</div>
+<div>
+<h2>Statistics</h2>
+<ul>
+<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>

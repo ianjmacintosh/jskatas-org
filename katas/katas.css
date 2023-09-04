@@ -127,3 +127,10 @@ h2 a {
   padding: 0 var(--spacing-small);
   font-weight: bold;
 }
+.notification-bubble.new {
+  color: white;
+  background: red;
+  transform: rotate(-10deg);
+  transform-origin: -100% 0;
+  margin-left: 0;
+}
