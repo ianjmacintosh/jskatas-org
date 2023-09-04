@@ -37,7 +37,7 @@ const bundlePaths = [
   // 'es2020/language',
 ];
 
-const ecmaScriptBundles = () =>
+const buildKataBundles = () =>
   Promise.all(
     bundlePaths.map(async (bundlePath) => {
         const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
@@ -91,7 +91,7 @@ const buildKataGroups = ({bundles}) => {
 console.time('Overall');
 console.log('\nBuilding pages\n========');
 
-const bundles = await ecmaScriptBundles();
+const bundles = await buildKataBundles();
 const kataGroups = buildKataGroups({bundles});
 const numKatas = bundles.reduce((acc, bundle) => acc + bundle.katas.length, 0);
 
