@@ -41,7 +41,7 @@
             <li>{{ item.title }} &raquo;</li>
           {% endif %}
         {% endfor %}
-        <li>{{ (breadCrumbs | last).title | safe }}</li>
+        <li>{{ (breadCrumbs | last).title }}</li>
       </ul>
     {% endif %}
   </nav>
