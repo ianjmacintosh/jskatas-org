@@ -113,6 +113,19 @@ describe('The Kata', () => {
       });
     });
   });
+  
+  describe('the new-flag, is set when the kata is from the current year', () => {  
+    it('WHEN the publish-date is from the current year THEN the new-flag is set', () => {
+      const rawKata = oneRawKataObject({ publishDateRfc822: new Date().toDateString() });
+      const kata = oneKata(rawKata);
+      assertThat(kata, hasProperties({ isNew: true }));
+    });
+    it('WHEN the publish-date is from the last year THEN the new-flag is not set', () => {
+      const rawKata = oneRawKataObject({ publishDateRfc822: new Date('1 Jan 2000').toDateString() });
+      const kata = oneKata(rawKata);
+      assertThat(kata, hasProperties({ isNew: false }));
+    });
+  });
 
   describe('the `absolutePath`', () => {
     it('WHEN a `rootUrl` is missing THEN the `/katas/{path}/` is the `absolutePath`', () => {

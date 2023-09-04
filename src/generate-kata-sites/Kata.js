@@ -93,6 +93,8 @@ export class Kata {
       }
       instance.readableCreatedAt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long'}).format(publishDate);
     }
+    const wasPublishedThisYear = new Date(obj.publishDateRfc822 ?? '').getFullYear() === new Date().getFullYear();
+    instance.isNew = isPublished && wasPublishedThisYear;
 
     instance.id = { bundle: config.bundleId, id: obj.id };
     instance.isPublished = isPublished;
