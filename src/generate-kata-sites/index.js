@@ -36,7 +36,7 @@ const countKatas = (kataGroups) => {
   return kataGroups.map(group => group.length).reduce((prev, cur) => prev+cur, 0)
 };
 
-const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
+export const generateKatasByGroupOverviewPage = async ({kataGroups, pageParams}) => {
   const data = {...pageParams, kataGroups, subfilter: 'all', katasCount: countKatas(kataGroups), pageTitlePrefix: 'Kata Categories'};
   const fileContent = await renderTemplate('katas/groups.html', data);
   await writeOutputFile('katas/groups/index.html', fileContent);
@@ -83,7 +83,7 @@ const generateKatasByGroupOverviewPage = async (kataGroups, pageParams) => {
   }
 }
 
-const generateHomePage = async (kataGroups, pageParams) => {
+export const generateHomePage = async ({kataGroups, pageParams}) => {
   const data = {
     ...pageParams,
     kataGroups,
@@ -95,22 +95,8 @@ const generateHomePage = async (kataGroups, pageParams) => {
 }
 
 export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
-  // the kataGroups across ALL katas, independent of their bundle
-  const groups = {};
-  bundles.forEach((bundle) => {
-    bundle.katas.forEach((kata) => {
-      if (Array.isArray(groups?.[kata.groupName]) === false) {
-        groups[kata.groupName] = [];
-      }
-      groups[kata.groupName].push(kata);
-    });
-  });
-  const kataGroups = Object.values(groups).sort(sortByItemsCount);
-
   return Promise.all([
-    generateHomePage(kataGroups, pageParams),
     generateKatasOverviewPage(bundles, pageParams),
-    generateKatasByGroupOverviewPage(kataGroups, pageParams),
     ...bundles.map(bundle =>
       bundle.katas.map(async kata => {
         const title = `${kata.groupName}: ${kata.name}`;

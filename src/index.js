@@ -5,7 +5,7 @@ import * as fs from 'fs';
 
 import {CONTENT_DIRECTORY, KATAS_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
-import {generateKataSites} from "./generate-kata-sites/index.js";
+import {generateKataSites, generateHomePage, generateKatasByGroupOverviewPage} from "./generate-kata-sites/index.js";
 import {generateBlogPosts} from "./generate-blog-sites/index.js";
 import {writeOutputFile} from "./_deps/fs.js";
 import {KataBundle} from "./generate-kata-sites/KataBundle.js";
@@ -73,18 +73,35 @@ const runAndTimeIt = async (label, fn) => {
   console.timeEnd(paddedLabel);
 }
 
-
+const sortByItemsCount = (a, b) => a.length < b.length ? 1 : -1;
+const buildKataGroups = ({bundles}) => {
+  // the kataGroups across ALL katas, independent of their bundle
+  const groups = {};
+  bundles.forEach((bundle) => {
+    bundle.katas.forEach((kata) => {
+      if (Array.isArray(groups?.[kata.groupName]) === false) {
+        groups[kata.groupName] = [];
+      }
+      groups[kata.groupName].push(kata);
+    });
+  });
+  return Object.values(groups).sort(sortByItemsCount);
+}
 
 console.time('Overall');
 console.log('\nBuilding pages\n========');
 
 const bundles = await ecmaScriptBundles();
+const kataGroups = buildKataGroups({bundles});
+const numKatas = bundles.reduce((acc, bundle) => acc + bundle.katas.length, 0);
 
 await runAndTimeIt('About pages', () => generateAboutPages());
 await runAndTimeIt('Random page', () => generateRandomPage({ bundles, kataRoot }));
 
-await runAndTimeIt(`Kata pages (???)`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
-await runAndTimeIt(`Blog pages (???)`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
+await runAndTimeIt(`Home page`, () => generateHomePage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
+await runAndTimeIt(`Kata groups`, () => generateKatasByGroupOverviewPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
+await runAndTimeIt(`Kata pages (${numKatas})`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
+await runAndTimeIt(`Blog pages`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
 
 console.log('-----');
 console.timeEnd('Overall');
