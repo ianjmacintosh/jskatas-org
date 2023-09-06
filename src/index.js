@@ -37,11 +37,17 @@ const bundlePaths = [
   // 'es2020/language',
 ];
 
+const blogPostsForKataGroups = new Map([
+  ['Unary Operators', [{title: 'What\'s an "Unary" Operator?', url: '/blog/2021/02/06-what-is-a-unary-operator/'}]],
+  ['Number API', [{title: 'Building the parseInt() Katas', url: '/blog/2021/01/11-building-the-parseint-kata/'}]],
+  ['Global Object API', [{title: 'Building the parseInt() Katas', url: '/blog/2021/01/11-building-the-parseint-kata/'}]],
+]);
+
 const buildKataBundles = () =>
   Promise.all(
     bundlePaths.map(async (bundlePath) => {
         const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
-        return KataBundle.fromRawMetadataObject(bundleJson, {rootUrl: bundlePath, bundleId: bundlePath});
+        return KataBundle.fromRawMetadataObject(bundleJson, {rootUrl: bundlePath, bundleId: bundlePath}, {blogPostsForKataGroups});
       }
     ));
 
@@ -78,11 +84,14 @@ const buildKataGroups = ({bundles}) => {
   // the kataGroups across ALL katas, independent of their bundle
   const groups = {};
   bundles.forEach((bundle) => {
-    bundle.katas.forEach((kata) => {
-      if (Array.isArray(groups?.[kata.groupName]) === false) {
-        groups[kata.groupName] = [];
+    const bundleGroups = bundle.kataGroups;
+    bundleGroups.forEach((katas) => {
+      const groupName = katas[0].groupName;
+      if (Array.isArray(groups?.[groupName]) === false) {
+        groups[groupName] = [];
       }
-      groups[kata.groupName].push(kata);
+      groups[groupName] = [...groups[groupName], ...katas];
+      groups[groupName].blogPosts = [...(groups[groupName].blogPosts ?? []), ...(katas.blogPosts ?? [])]; 
     });
   });
   return Object.values(groups).sort(sortByItemsCount);

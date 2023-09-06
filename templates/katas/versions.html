@@ -34,6 +34,11 @@
             {% endif %}
           </div>
         {% endfor %}
+        {% for post in group.blogPosts %}
+          <div class="kata">
+            📕&nbsp;<a href="{{ post.url }}">{{post.title}}</a>
+          </div>
+        {% endfor %}
       </div>
     {% endfor %}
 

@@ -1,5 +1,14 @@
 import {describe, it} from '../test.js';
-import {assertThat, hasProperties, throws, instanceOf, Matcher, containsString, contains} from '../hamjest.js';
+import {
+  assertThat,
+  hasProperties,
+  throws,
+  instanceOf,
+  Matcher,
+  containsString,
+  contains,
+  hasProperty
+} from '../hamjest.js';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
 
@@ -135,6 +144,22 @@ describe('The KataBundle object', () => {
         hasProperties({ length: 2 }),
         hasProperties({ length: 1 }),
       ));
+    });
+  });
+  
+  describe('GIVEN there are additional `siteData`', () => {
+    it('WHEN there is a blog posts for the kata group THEN it is provided as `blogPosts`', () => {
+      const kataItems = [
+        oneRawKataObject({name: 'kata', description: '', groupName: 'The Group name'}),
+      ];
+      const blogPost = {title: 'Blog post title', url: 'url/to/blogpost'};
+      const blogPostsForKataGroups = new Map([['The Group name', [blogPost]]]);
+      const bundle = KataBundle.fromRawMetadataObject(
+        oneRawKataBundleObject({ items: kataItems }), 
+        {bundleId: ''}, 
+        {blogPostsForKataGroups}
+      );
+      assertThat(bundle.kataGroups[0], hasProperty('blogPosts', [{title: 'Blog post title',url: 'url/to/blogpost'}]));
     });
   });
 });

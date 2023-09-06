@@ -9,9 +9,10 @@ export class KataBundle {
   /**
    * @param obj {import('./KataBundle').RawKataBundleFromMetadata}
    * @param configParam {import('./KataBundle').KataBundleConfig}
+   * @param siteData {{blogPostsForKataGroups: Map with URLs}}
    * @return {import('./KataBundle').KataBundle}
    */
-  static fromRawMetadataObject(obj, configParam) {
+  static fromRawMetadataObject(obj, configParam, siteData = {}) {
     const config = {rootUrl: '', ...configParam};
 
     const checkResult = checkObject(obj, oneRawKataBundleObject());
@@ -28,6 +29,7 @@ export class KataBundle {
     instance.nameSlug = String(obj.nameSlug);
     instance.katas = (obj.items ?? []).map((kata) => Kata.fromRawMetadataObject(kata, { rootUrl: config.rootUrl, bundleId: config.bundleId }));
     instance.rootUrl = String(config.rootUrl);
+    instance.blogPostsForKataGroups = siteData.blogPostsForKataGroups instanceof Map ? siteData.blogPostsForKataGroups : new Map();
     return instance;
   }
 
@@ -42,6 +44,11 @@ export class KataBundle {
         groups[kata.groupName] = [];
       }
       groups[kata.groupName].push(kata);
+    });
+    this.blogPostsForKataGroups.forEach((blogPosts, kataGroupName) => {
+      if (Reflect.has(groups, kataGroupName)) {
+        groups[kataGroupName].blogPosts = blogPosts; // use the array as an object and add `blogPosts` property
+      }
     });
     return Object.values(groups).sort((a, b) => a.length < b.length ? 1 : -1);
   }
