@@ -24,7 +24,9 @@
       {% for kata in group %}
         <div class="kata">
           <a href="{{ kata.absolutePath }}"><kata-name>{{ kata.name }}</kata-name></a>
-          {% if kata.isPublished === false %}
+          {% if kata.isNew %}
+            <span class="notification-bubble new">#new</span>
+          {% elif kata.isPublished === false %}
             <span class="notification-bubble unpublished">#planned</span>
           {% endif %}
         </div>
