@@ -33,9 +33,8 @@ assert.equal('xyz'.includes(searchString), true);
         mode: "ace/mode/javascript",
         selectionStyle: "text",
         enableBasicAutocompletion: true,
-      });
-      editor.setOptions({
-          enableBasicAutocompletion: true
+        showLineNumbers: false,
+        showGutter: false,
       });
       editor.setTheme("ace/theme/chrome");
       editor.session.setMode("ace/mode/javascript");
