@@ -5,7 +5,12 @@ import * as fs from 'fs';
 
 import {CONTENT_DIRECTORY, KATAS_DIRECTORY} from './config.js';
 import {renderTemplate} from './_deps/render-template.js';
-import {generateKataSites, generateHomePage, generateKatasByGroupOverviewPage} from "./generate-kata-sites/index.js";
+import {
+  generateKataSites,
+  generateHomePage,
+  generateKatasByGroupOverviewPage,
+  generateTryPage
+} from "./generate-kata-sites/index.js";
 import {generateBlogPosts} from "./generate-blog-sites/index.js";
 import {writeOutputFile} from "./_deps/fs.js";
 import {KataBundle} from "./generate-kata-sites/KataBundle.js";
@@ -108,6 +113,7 @@ await runAndTimeIt('About pages', () => generateAboutPages());
 await runAndTimeIt('Random page', () => generateRandomPage({ bundles, kataRoot }));
 
 await runAndTimeIt(`Home page`, () => generateHomePage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
+await runAndTimeIt(`Try page`, () => generateTryPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Kata groups`, () => generateKatasByGroupOverviewPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Kata pages (${numKatas})`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Blog pages`, () => generateBlogPosts({ pageParams: defaultRenderParams }));

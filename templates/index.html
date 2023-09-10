@@ -15,65 +15,6 @@
 {% endblock %}
 
 {% block main %}
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
-  <script src="./assert.js" type="text/javascript" charset="utf-8"></script>
-  <style media="screen">
-      #editor {
-        height: 4rem;
-      }
-  </style>
-  <pre id="editor" style="font-family: var(--font-family-main); font-size: var(--font-size-medium)">
-const searchString = 'a';
-assert.equal('xyz'.includes(searchString), true);</pre>
-  <script>
-      ace.require("ace/ext/language_tools");
-      var editor = ace.edit("editor", {
-        mode: "ace/mode/javascript",
-        selectionStyle: "text",
-        enableBasicAutocompletion: true,
-        enableLiveAutocompletion: true,
-        // Remove most of the UI stuff, so the pure editor is seen.
-        showLineNumbers: false,
-        showGutter: false,
-        showPrintMargin: false,
-      });
-      editor.setTheme("ace/theme/chrome");
-      editor.session.setMode("ace/mode/javascript");
-      editor.focus();
-      
-      function updateEditorHeight() {
-        const lineCount = editor.session.getLength();
-        editor.container.style.height = `${lineCount+1}rem`;
-        editor.resize();
-      }
-      
-      const runTests = () => {
-        try {
-          const f = new Function(editor.session.doc.getAllLines().join('\n'));
-          f();
-console.log("success 🎉");          
-          return {success: true};
-        } catch(e) {
-console.log("e =>>>>>>>>> ", e.message);          
-          return {success: false, error: e};
-        }
-      }
-      
-      editor.session.on('change', updateEditorHeight);
-      updateEditorHeight();
-      editor.session.on('change', runTests);
-      runTests();
-      
-      // Make auto-completion show up right after the "." was typed.
-      editor.commands.on("afterExec", function(e){
-          if (e.command.name === "insertstring" && e.args === ".") {
-              editor.execCommand("startAutocomplete");
-          }
-      });
-  </script>
-
   <h2>
     <a href="#categories" id="categories">Categories</a>
     <span class="stats">{{katasCount}} katas</span>

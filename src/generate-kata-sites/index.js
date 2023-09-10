@@ -94,6 +94,17 @@ export const generateHomePage = async ({kataGroups, pageParams}) => {
   await writeOutputFile('index.html', fileContent);
 }
 
+export const generateTryPage = async ({kataGroups, pageParams}) => {
+  const data = {
+    ...pageParams,
+    kataGroups,
+    katasCount: countKatas(kataGroups),
+    pageTitlePrefix: 'Try'
+  };
+  const fileContent = await renderTemplate('try.html', data);
+  await writeOutputFile('try/index.html', fileContent);
+}
+
 export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
   return Promise.all([
     generateKatasOverviewPage(bundles, pageParams),

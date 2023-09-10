@@ -1,0 +1,113 @@
+{% extends "_focus.html" %}
+
+{% block canonicalUrl %}https://{{site.domain}}{% endblock %}
+{% block pagename %}home{% endblock %}
+{% block metaDescription %}{{site.domain}} | {{site.title}} | {{site.subtitle}}{% endblock %}
+{% block title %}{{site.title}} | {{site.subtitle}}{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="/_global.css" type="text/css">
+  <link rel="stylesheet" href="/_header.css" type="text/css">
+{% endblock %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block beforeMain %}
+<!--string.includes() determines if a string can be found inside another one -->
+<!--finding a single character-->
+<!--can be done (a character is also a string, in JS)-->
+{% endblock %}
+
+{% block main %}
+  <p style="font-size: var(--font-size-large)">
+    🤔 <code>s1.includes(s2)</code> searches for <code>s2</code> in <code>s1</code>.
+  </p>
+  <p>
+    💡 One character is also a valid string!
+  </p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+  <style media="screen">
+      #editor {
+        height: 4rem;
+      }
+      .editor-wrap, .result {
+        padding: var(--spacing-medium);
+      }
+      .editor-wrap {
+        border: 1px solid var(--color-foreground-highlight-2nd);
+        border-radius: var(--font-size-medium);
+      }
+      .result.errors {
+        color: red;
+      }
+      .result.success {
+        color: green;
+      }
+  </style>
+  <section class="editor-wrap">
+    <pre id="editor" style="font-family: var(--font-family-main); font-size: var(--font-size-medium)">
+const searchString = 'a';
+assert.equal('xyz'.includes(searchString), true);
+assert(searchString.length > 0, '`searchString` must not be empty');</pre>
+  </section>
+
+  <p class="result"></p>
+
+  <script>
+      ace.require("ace/ext/language_tools");
+      var editor = ace.edit("editor", {
+        mode: "ace/mode/javascript",
+        selectionStyle: "text",
+        enableBasicAutocompletion: true,
+        enableLiveAutocompletion: true,
+        // Remove most of the UI stuff, so the pure editor is seen.
+        showLineNumbers: false,
+        showGutter: false,
+        showPrintMargin: false,
+      });
+      editor.setTheme("ace/theme/chrome");
+      editor.session.setMode("ace/mode/javascript");
+      editor.focus();
+      
+      function updateEditorHeight() {
+        const lineCount = editor.session.getLength();
+        editor.container.style.height = `${lineCount+1}rem`;
+        editor.resize();
+      }
+      
+      const runTests = () => {
+        const result = document.querySelector('.result');
+        try {
+          const f = new Function(editor.session.doc.getAllLines().join('\n'));
+          f();
+          result.classList.remove('errors');
+          result.classList.add('success');
+          document.querySelector('.result').innerHTML = '🎉 All tests passed! Congrats!';
+          return {success: true};
+        } catch(e) {
+          // print the e.message into the errors
+          result.classList.add('errors');
+          result.classList.remove('success');
+          document.querySelector('.result').innerHTML = '🚨 ' + e.message;
+          return {success: false, error: e};
+        }
+      }
+      
+      editor.session.on('change', updateEditorHeight);
+      updateEditorHeight();
+      editor.session.on('change', runTests);
+      runTests();
+      
+      // Make auto-completion show up right after the "." was typed.
+      editor.commands.on("afterExec", function(e){
+          if (e.command.name === "insertstring" && e.args === ".") {
+              editor.execCommand("startAutocomplete");
+          }
+      });
+  </script>
+{% endblock %}
