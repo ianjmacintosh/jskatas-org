@@ -37,7 +37,8 @@ const buildAssets = async () => {
     // favicon
     $`cp templates/*.ico _output/`,
     // components
-    $`cp -R templates/components _output/`,
+    $`mkdir -p _output/components`,
+    $`cp -R src/public/components/* _output/components`,
   ]);
 };
 
