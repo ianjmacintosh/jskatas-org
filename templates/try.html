@@ -34,6 +34,8 @@
   <style media="screen">
       #editor {
         height: 4rem;
+        line-height: 1.1rem;
+        margin-bottom: 0;
       }
       .editor-wrap, .result {
         padding: var(--spacing-medium);
@@ -76,7 +78,8 @@ assert(searchString.length > 0, '`searchString` must not be empty');</pre>
       
       function updateEditorHeight() {
         const lineCount = editor.session.getLength();
-        editor.container.style.height = `${lineCount+1}rem`;
+        const lineHeight = 1.1;
+        editor.container.style.height = `${lineCount * lineHeight}rem`;
         editor.resize();
       }
       
