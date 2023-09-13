@@ -48,4 +48,27 @@
   <script src="/components/kata-editor.js" ></script>
   <kata-editor></kata-editor>
 
+  <button onclick="setCode()">load kata</button>
+  <button onclick="setCode1()">load kata1</button>
+  <script>
+    const setCode = () => {
+      // Load the code from this url as text
+      const kataId = 'es1/language/array-api/sort-basics';
+      const kataDescription = 'is a function on the array prototype';
+      
+      // Set the text in the editor
+      const editor = document.querySelector('kata-editor');
+      editor.setCode(kataId, kataDescription);
+    }
+    const setCode1 = () => {
+      // Load the code from this url as text
+      const kataId = 'es1/language/array-api/sort-basics';
+      const kataDescription = 'in alphabetical order';
+      
+      // Set the text in the editor
+      const editor = document.querySelector('kata-editor');
+      editor.setCode(kataId, kataDescription);
+    }
+  </script>
+
 {% endblock %}

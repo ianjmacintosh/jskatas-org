@@ -32,8 +32,7 @@ kataEditorTemplate.innerHTML = `
   </style>
     
   <section class="editor-wrap">
-    <pre id="editor">const theType = '???';
-assert.equal(theType, typeof [].sort);</pre>
+    <pre id="editor"></pre>
   </section>
 
   <p class="result"></p>
@@ -87,6 +86,23 @@ class KataEditor extends HTMLElement {
         editor.execCommand("startAutocomplete");
       }
     });
+    this.editor = editor;
+  }
+  
+  setCode(kataId, kataDescription) {
+    const kataUrl = `https://katas.tddbin.com/katas/${kataId}.js`;
+    fetch(kataUrl)
+      .then(response => response.text())
+      .then(text => {
+        // parse the `text` find the text `toFind` and take all lines AFTER `toFind`
+        // that are indented the same depth as the first line after it is, and end when indentation is less.
+        const lines = text.split(kataDescription)[1].split('\n').slice(1);
+        const startIndent = lines[0].match(/^\s*/)[0];
+        const endLine = lines.findIndex(line => line.match(/^\s*/)[0].length < startIndent.length);
+        const code = lines.slice(0, endLine).map(s => s.trim()).join('\n');
+        
+        this.editor.setValue(code);
+      });
   }
 
 }
@@ -94,7 +110,8 @@ class KataEditor extends HTMLElement {
 const updateEditorHeight = (editor) => {
   const lineCount = editor.session.getLength();
   const lineHeight = 1.1;
-  editor.container.style.height = `${lineCount * lineHeight}rem`;
+  const preventEditorBoxFromJumping = 0.1;
+  editor.container.style.height = `${lineCount * lineHeight + preventEditorBoxFromJumping}rem`;
   editor.resize();
 }
 
