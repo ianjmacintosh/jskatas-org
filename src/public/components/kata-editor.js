@@ -14,7 +14,6 @@ kataEditorTemplate.innerHTML = `
     }
     .editor-wrap, .result {
       padding: var(--spacing-medium);
-      margin-left: var(--spacing-big);
     }
     .editor-wrap {
       border: 1px solid var(--color-foreground-highlight-2nd);
@@ -102,6 +101,8 @@ class KataEditor extends HTMLElement {
         const code = lines.slice(0, endLine).map(s => s.trim()).join('\n');
         
         this.editor.setValue(code);
+        this.editor.clearSelection();
+        this.editor.selection.moveCursorTo(0, 0);
       });
   }
 
