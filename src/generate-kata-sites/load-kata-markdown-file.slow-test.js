@@ -1,6 +1,6 @@
 import * as path from 'path';
 import {strict as assert} from 'assert';
-import {assertThat, not, hasItem, hasProperty, endsWith} from '../hamjest.js';
+import {assertThat, not, hasItem, hasProperty, endsWith} from 'hamjest';
 
 import {describe, it} from '../test.js';
 import {loadManyKataMarkdownFiles} from './load-kata-markdown-file.js';

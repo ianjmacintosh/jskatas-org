@@ -1,5 +1,5 @@
 import * as path from 'path';
-import {assertThat, startsWith, containsString} from '../hamjest.js';
+import {assertThat, startsWith, containsString} from 'hamjest';
 
 import {TEST_CONTENT_DIRECTORY} from "../config.js";
 import {describe, it} from '../test.js';

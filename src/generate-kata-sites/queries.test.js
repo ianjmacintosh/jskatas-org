@@ -1,5 +1,5 @@
 import {describe, it} from '../test.js';
-import {assertThat, contains, hasProperties} from '../hamjest.js';
+import {assertThat, contains, hasProperties} from 'hamjest';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
 import {findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";

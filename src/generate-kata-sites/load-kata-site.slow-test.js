@@ -1,6 +1,6 @@
 // @ts-nocheck TODO make this type checked, but for getting 0 errors for now, some files dont get checked yet. Improve it!
 import * as path from 'path';
-import {assertThat, hasProperties} from '../hamjest.js';
+import {assertThat, hasProperties} from 'hamjest';
 
 import {describe, it} from '../test.js';
 import {TEST_CONTENT_DIRECTORY} from '../config.js';
