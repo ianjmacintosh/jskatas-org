@@ -1,5 +1,6 @@
 // @ts-nocheck TODO make this type checked, but for getting 0 errors for now, some files dont get checked yet. Improve it!
 import * as marked from 'marked';
+import {tokensToHtml} from "./more-html-markdown.js";
 
 /**
  * @typedef {import('marked').Token} Token
@@ -56,4 +57,13 @@ export const trimSpaceTokenFromEnd = (tokens) => {
     return tokens.slice(0, -1);
   }
   return tokens;
+}
+
+export const markdownToHtml = (markdown) => {
+  // find backticks used as apostrophes, like in "many`s people `source code`"
+  // then ONLY the backticks around `source code` should be interpreted as code
+  const irregularBackticksFixed = markdown.replace(/([^\s])`([^\s])/g, "$1'$2");
+  
+  const tokens = marked.lexer(irregularBackticksFixed);
+  return removeEnclosingPTag(tokensToHtml(tokens));
 }

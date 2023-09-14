@@ -4,6 +4,7 @@ import {minify} from 'html-minifier-terser';
 
 import {TEMPLATES_DIRECTORY} from "../config.js";
 import {toReadableDate, toReadableYearAndMonth, toWeekday} from "../_shared/date.js";
+import {markdownToHtml} from "../_shared/markdown.js";
 
 const nunjucksOptions = {
   autoescape: true,
@@ -16,6 +17,7 @@ const nunjucksEnv = new nunjucks.Environment(new nunjucks.FileSystemLoader(TEMPL
 nunjucksEnv.addFilter('toReadableDate', toReadableDate);
 nunjucksEnv.addFilter('toReadableYearAndMonth', toReadableYearAndMonth);
 nunjucksEnv.addFilter('toWeekday', toWeekday);
+nunjucksEnv.addFilter('mdToHtml', markdownToHtml);
 
 const minifyOptions = {
   collapseWhitespace: true,
