@@ -69,7 +69,7 @@ pre {
   overflow: auto; /* make the code scrollable if the width is too narrow */
   background-color: var(--color-highlight-lighter);
 }
-p code, li code {
+code {
   background-color: var(--color-foreground-highlight-3rd)
 }
 /*code, pre {*/
