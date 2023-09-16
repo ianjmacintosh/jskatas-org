@@ -51,12 +51,14 @@ kataEditorTemplate.innerHTML = `
   </style>
     
   <section class="container">
-    <pre id="editor">Loading the kata ...</pre>
+    <pre id="editor"></pre>
     <p class="result"></p>
   </section>
 `;
 
 class KataEditor extends HTMLElement {
+  
+  _isLoaded = false;
 
   static get observedAttributes() {
     return [];
@@ -133,13 +135,16 @@ class KataEditor extends HTMLElement {
   }
   
   loadCodeAndFocus() {
-    const lines = this.textContent.split('\n');
-    while (lines[0].trim() === '') lines.shift(); // remove empty lines at the beginning of the code
-    const startIndent = lines[0].match(/^\s*/)[0];
-    const code = lines.map(s => s.substring(startIndent.length)).join('\n');
-    
-    this.editor.setValue(code);
-    this.shadowRoot.querySelector('.result').style.display = 'block';
+    if (false === this._isLoaded) {
+      const lines = this.textContent.split('\n');
+      while (lines[0].trim() === '') lines.shift(); // remove empty lines at the beginning of the code
+      const startIndent = lines[0].match(/^\s*/)[0];
+      const code = lines.map(s => s.substring(startIndent.length)).join('\n');
+      
+      this.editor.setValue(code);
+      this._isLoaded = true;
+      this.shadowRoot.querySelector('.result').style.display = 'block';
+    }
     this.editor.clearSelection();
     this.editor.selection.moveCursorTo(0, 0);
     this.focus();
