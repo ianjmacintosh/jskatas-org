@@ -1,8 +1,8 @@
-import {extractTextFromFile, stats} from 'test-stitcher';
+import {inspectFile, stats} from 'tests-inspector';
 
 /**
- * @typedef {import('test-stitcher').Test} Test
- * @typedef {import('test-stitcher').Suite} Suite
+ * @typedef {import('tests-inspector').Test} Test
+ * @typedef {import('tests-inspector').Suite} Suite
  */
 
 /**
@@ -33,17 +33,17 @@ const suiteToParagraph = (suite, headingLevel) => {
  * @return {function({fileName: Filename, title: string, subtitle: string}): Promise<string>}
  */
 export const testFileToMarkdown = ({ now} = { now: new Date() }) => async ({fileName, title, subtitle}) => {
-  const text = await extractTextFromFile(fileName);
+  const tests = await inspectFile(fileName);
   const lines = [
     `dateCreated: ${new Date(now).toISOString()}  `,
     ``,
     `# ${title}\n`,
     `${subtitle}`,
     ``,
-    ...text.suites.flatMap(suite => suiteToParagraph(suite, 2)),
+    ...tests.suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ];
   return {
     markdown: lines.join('\n') + '\n',
-    stats: {numTests: stats(text).counts.tests},
+    stats: {numTests: stats(tests).counts.tests},
   };
 };

@@ -43,7 +43,7 @@
     "html-minifier-terser": "^7.2.0",
     "marked": "^4.0.8",
     "nunjucks": "^3.2.3",
-    "test-stitcher": "git+https://codeberg.org/wolframkriesing/test-stitcher.git",
+    "tests-inspector": "git+https://codeberg.org/wolframkriesing/tests-inspector.git",
     "typeof": "^1.0.0",
     "url-slug": "^3.0.2"
   }
