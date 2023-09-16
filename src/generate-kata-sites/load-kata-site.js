@@ -67,9 +67,9 @@ export const loadManyKataSites = () => async manyKataMarkdownFiles => {
   return Promise.all(manyKataMarkdownFiles.map(loadKataSite()));
 };
 
-export const loadKataSite = () => async (kataMarkdownFile) => {
+export const loadKataSite = () => async (kataMarkdownFile, tests) => {
   const tokens = marked.lexer(kataMarkdownFile.markdownText);
   const parsedPostData = parseRawPost(tokens);
   const bodyAsHtml = renderBodyAsHtml(tokens);
-  return KataSite.fromKataMarkdownFile(kataMarkdownFile, {...parsedPostData, bodyAsHtml})
+  return KataSite.fromKataMarkdownFile(kataMarkdownFile, {...parsedPostData, bodyAsHtml, tests})
 }

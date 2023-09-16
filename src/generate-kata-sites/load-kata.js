@@ -43,6 +43,7 @@ export const testFileToMarkdown = ({ now} = { now: new Date() }) => async ({file
     ...tests.suites.flatMap(suite => suiteToParagraph(suite, 2)),
   ];
   return {
+    tests,
     markdown: lines.join('\n') + '\n',
     stats: {numTests: stats(tests).counts.tests},
   };

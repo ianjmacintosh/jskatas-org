@@ -66,6 +66,7 @@ export class KataSite {
     post.vimeoId = raw.vimeoId;
     post.videoStartTime = raw.videoStartTime;
     post.youtubeId = raw.youtubeId;
+    post.tests = raw.tests;
     return post;
   }
   /**

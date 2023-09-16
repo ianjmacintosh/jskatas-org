@@ -115,11 +115,11 @@ export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
 
         const kataFilename = path.join(kataRoot, bundle.rootUrl, `${kata.path}.js`);
         const markdownFilename = path.join(kataRoot, bundle.rootUrl, `${kata.path}.md`);
-        const {markdown, stats} = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
+        const {markdown, stats, tests} = await testFileToMarkdown()({fileName: kataFilename, title, subtitle})
         kata.stats = stats; // This might not be the ideal place for it, better would be when loading the kata to also load the file and therefore the stats.
 
         const kataMarkdownFile = KataMarkdownFile.fromFile(kataRoot, markdownFilename, markdown);
-        const site = await loadKataSite()(kataMarkdownFile);
+        const site = await loadKataSite()(kataMarkdownFile, tests);
 
         const breadCrumbs = [
           {title: 'All katas', url: '/katas/'},
