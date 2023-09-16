@@ -60,12 +60,28 @@
 
 {% block main %}
   <script>
+    const loaded = new Map();
     const load = (el) => {
+      if (loaded.has(el)) {
+        return;
+      }
       if (el.open) {
         return;
       }
+      
       const editor = el.querySelector('kata-editor');
       editor.loadCodeAndFocus();
+      loaded.set(el, true);
+      
+      editor.addEventListener('change', (event) => {
+        const testPassed = event.detail?.testPassed;
+        const $summary = el.querySelector('summary');
+        if (testPassed) {
+          $summary.innerHTML = $summary.innerHTML.replace('🟥', '🟩');
+        } else {
+          $summary.innerHTML = $summary.innerHTML.replace('🟩', '🟥')
+        }
+      });
     }
   </script>
   <style>

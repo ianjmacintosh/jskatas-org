@@ -115,12 +115,18 @@ class KataEditor extends HTMLElement {
     let $result = this._selectInShadowRoot('.result');
     const result = runTests(this.editor, $result);
     if (result.success) {
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
+      this.dispatchEvent(evt);
+      
       $result.classList.remove('errors');
       $result.classList.add('success');
       $result.innerHTML = this._successMessage;
       this.$container.classList.remove('error');
       this.$container.classList.add('success');
     } else {
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false}});
+      this.dispatchEvent(evt);
+      
       $result.classList.add('errors');
       $result.classList.remove('success');
       $result.innerHTML = result.message;
