@@ -103,7 +103,7 @@
       <section>
         {% for test in suite.tests %}
           <details onclick="load(this)">
-            <summary>{{ test.name | mdToHtml | safe }}</summary>
+            <summary>🟥 {{ test.name | mdToHtml | safe }}</summary>
             <section class="content-wrapper">
               <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
             </section>
@@ -117,7 +117,7 @@
         <section>
           {% for test in suite.tests %}
             <details onclick="load(this)">
-              <summary>{{ test.name | mdToHtml | safe }}</summary>
+              <summary>🟥 {{ test.name | mdToHtml | safe }}</summary>
               <section class="content-wrapper">
                 <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
               </section>
