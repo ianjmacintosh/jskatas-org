@@ -28,6 +28,11 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="/assert.js" type="text/javascript" charset="utf-8"></script> 
+  <script src="/components/kata-editor.js" ></script>
 {% endblock %}
 
 {% block beforeMain %}
@@ -54,7 +59,75 @@
 {% endblock %}
 
 {% block main %}
-  {{ page.bodyAsHtml | safe }}
+  <script>
+    const load = (el) => {
+      if (el.open) {
+        return;
+      }
+      const editor = el.querySelector('kata-editor');
+      editor.loadCodeAndFocus();
+    }
+  </script>
+  <style>
+    details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+  </style>
+
+  {% for suite in page.tests.suites %}
+    <h2>{{ suite.name | mdToHtml | safe }}</h2>
+    
+    <section>
+      {% for test in suite.tests %}
+        <details onclick="load(this)">
+          <summary>🟥 {{ test.name | mdToHtml | safe }}</summary>
+          <section class="content-wrapper">
+            <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
+          </section>
+        </details>
+      {% endfor %}
+    </section>
+
+    {% for suite in suite.suites %}
+      <h3>{{ suite.name | mdToHtml | safe }}</h3>
+      
+      <section>
+        {% for test in suite.tests %}
+          <details onclick="load(this)">
+            <summary>{{ test.name | mdToHtml | safe }}</summary>
+            <section class="content-wrapper">
+              <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
+            </section>
+          </details>
+        {% endfor %}
+      </section>
+
+      {% for suite in suite.suites %}
+        <h4>{{ suite.name | mdToHtml | safe }}</h4>
+        
+        <section>
+          {% for test in suite.tests %}
+            <details onclick="load(this)">
+              <summary>{{ test.name | mdToHtml | safe }}</summary>
+              <section class="content-wrapper">
+                <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
+              </section>
+            </details>
+          {% endfor %}
+        </section>
+      
+      {% endfor %}
+    {% endfor %}
+  {% endfor %}
 
   {% if kataData.links.length %}
     <h2>Links</h2>
