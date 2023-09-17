@@ -10,6 +10,17 @@
 - [ ] simplify the markdown parsing of katas, e.g. just parse H1+first-paragraph and the kata body (from H2 onwards) as markdown, not the complicated way its done now
 - [ ] move the functions, which are spread across so many files into one file "load-kata", "load-kata-markdown" ... and their names mean almost nothing :(
 
+# v2
+
+- [x] Interactive Coding Environment
+  - [ ] remove the old markdown generation code, this is unused, see `loadKataSite()`
+- [ ] Curated Curriculum
+- [ ] Progress Tracking
+- [ ] Feedback and Support
+- [ ] High-Quality Content: Ensure that the content of your curriculum is of high quality and is accurate. You may also want to provide additional resources, such as links to documentation, tutorials, or articles, for users who want to learn more about a particular topic.
+- [ ] Marketing: Promote your website on social media, coding forums, and other online communities where potential users might hang out. You may also want to consider running online advertisements or collaborating with other websites or influencers in the coding community.
+- [ ] Feedback Loop: Regularly collect feedback from your users and use this feedback to improve your website. You may also want to conduct user testing to identify any usability issues or areas for improvement.
+
 # A bit more visibility on the web
 
 - [x] make the home page more the main page not the same as the group page, for the search engines!
