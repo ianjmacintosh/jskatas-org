@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "download:katas": "zx scripts/download-katas.js",
-    "convert:kataToMarkdown": "run(){ node scripts/testToMarkdown.js \"$1\" \"$2\" > $3; }; run",
     "start": "npm run build && npm run serve",
     "postdev:start": "pkill -f http-server",
     "serve": "http-server _output -d -i --port 5004",
