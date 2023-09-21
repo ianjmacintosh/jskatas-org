@@ -97,7 +97,7 @@ h2 a {
   margin: 0 var(--spacing-small) var(--spacing-small) 0;
   padding: var(--spacing-small) var(--spacing-medium);
   border: 1px solid var(--color-foreground-highlight-3rd);
-  background-image: linear-gradient(121deg, var(--color-background-main) 50%, var(--color-foreground-highlight-3rd));
+  background-image: linear-gradient(121deg, var(--color-background-main) 80%, var(--color-foreground-highlight-4th));
 }
   .group a {
     display: block;
