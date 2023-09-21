@@ -205,14 +205,14 @@
 <!--        <li><a href="">parseInt in depth</a>-->
 <!--      </ul>-->
 <!--    </aside>-->
-
+    
     {% if allKatasInGroup.length %}
       <aside class="box-sidebar">
         <h2>All {{ kataData.groupName }} Katas</h2>
         <ul style="margin: 1rem">
           {% for kata in allKatasInGroup %}
             {% if kata.name === kataData.name %}
-              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);">{{ kata.name | mdToHtml | safe }}</li>
+              <li class="this-kata">{{ kata.name | mdToHtml | safe }}</li>
             {% else %}
               <li><a href="{{ kata.absolutePath }}">{{ kata.name | mdToHtml | safe }}</a></li>
             {% endif %}
@@ -221,4 +221,11 @@
       </aside>
     {% endif %}
   </aside>
+
+  <style>
+    .box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+  </style>
 {% endblock %}
