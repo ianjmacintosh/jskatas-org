@@ -77,9 +77,9 @@
         const testPassed = event.detail?.testPassed;
         const $summary = el.querySelector('summary');
         if (testPassed) {
-          $summary.innerHTML = $summary.innerHTML.replace('🟥', '🟩');
+          $summary.classList.add('test-passed');
         } else {
-          $summary.innerHTML = $summary.innerHTML.replace('🟩', '🟥')
+          $summary.classList.remove('test-passed');
         }
       });
     }
@@ -97,6 +97,13 @@
       margin-left: var(--spacing-medium); 
       padding: var(--spacing-medium) 0;
     }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
   </style>
 
   {% for suite in page.tests.suites %}
@@ -105,7 +112,7 @@
     <section>
       {% for test in suite.tests %}
         <details onclick="load(this)">
-          <summary>🟥 {{ test.name | mdToHtml | safe }}</summary>
+          <summary>{{ test.name | mdToHtml | safe }}</summary>
           <section class="content-wrapper">
             <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
           </section>
@@ -119,7 +126,7 @@
       <section>
         {% for test in suite.tests %}
           <details onclick="load(this)">
-            <summary>🟥 {{ test.name | mdToHtml | safe }}</summary>
+            <summary>{{ test.name | mdToHtml | safe }}</summary>
             <section class="content-wrapper">
               <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
             </section>
@@ -133,7 +140,7 @@
         <section>
           {% for test in suite.tests %}
             <details onclick="load(this)">
-              <summary>🟥 {{ test.name | mdToHtml | safe }}</summary>
+              <summary>{{ test.name | mdToHtml | safe }}</summary>
               <section class="content-wrapper">
                 <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
               </section>
