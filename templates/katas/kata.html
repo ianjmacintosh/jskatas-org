@@ -212,9 +212,9 @@
         <ul style="margin: 1rem">
           {% for kata in allKatasInGroup %}
             {% if kata.name === kataData.name %}
-              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>{{ kata.name }}</kata-name></li>
+              <li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);">{{ kata.name | mdToHtml | safe }}</li>
             {% else %}
-              <li><a href="{{ kata.absolutePath }}"><kata-name>{{ kata.name }}</kata-name></a></li>
+              <li><a href="{{ kata.absolutePath }}">{{ kata.name | mdToHtml | safe }}</a></li>
             {% endif %}
           {% endfor %}
         </ul>
