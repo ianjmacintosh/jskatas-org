@@ -14,7 +14,8 @@
 
 - [x] Interactive Coding Environment
   - [x] make all katas work in the kata-editor
-  - [ ] open the first kata on page load
+  - [ ] track how many katas have been opened, made pass
+  - [x] open the first kata on page load
   - [ ] improve the instructions in the test descriptions for all katas, make them all GIVEN-WHEN-THEN style
   - [ ] remove the old markdown generation code, this is unused, see `loadKataSite()`
 - [ ] Curated Curriculum

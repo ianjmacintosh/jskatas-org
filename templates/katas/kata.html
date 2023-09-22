@@ -60,29 +60,73 @@
 
 {% block main %}
   <script>
-    const loaded = new Map();
-    const load = (el) => {
-      if (loaded.has(el)) {
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
         return;
       }
-      if (el.open) {
-        return;
-      }
-      
-      const editor = el.querySelector('kata-editor');
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      loaded.set(el, true);
-      
+      const $summary = $detailsNode.querySelector('summary');
       editor.addEventListener('change', (event) => {
         const testPassed = event.detail?.testPassed;
-        const $summary = el.querySelector('summary');
         if (testPassed) {
           $summary.classList.add('test-passed');
         } else {
           $summary.classList.remove('test-passed');
         }
       });
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
     }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      handleKataClick($firstKata);
+      $firstKata.open = true;
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $katas = document.querySelectorAll('details.test');
+      $katas.forEach(($kata) => {
+        $kata.addEventListener('click', onKataClick);
+      });
+    });
+    
   </script>
   <style>
     details[open] .content-wrapper {
@@ -111,7 +155,7 @@
     
     <section>
       {% for test in suite.tests %}
-        <details onclick="load(this)">
+        <details class="test">
           <summary>{{ test.name | mdToHtml | safe }}</summary>
           <section class="content-wrapper">
             <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
@@ -125,7 +169,7 @@
       
       <section>
         {% for test in suite.tests %}
-          <details onclick="load(this)">
+          <details class="test">
             <summary>{{ test.name | mdToHtml | safe }}</summary>
             <section class="content-wrapper">
               <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
@@ -139,7 +183,7 @@
         
         <section>
           {% for test in suite.tests %}
-            <details onclick="load(this)">
+            <details class="test">
               <summary>{{ test.name | mdToHtml | safe }}</summary>
               <section class="content-wrapper">
                 <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
@@ -170,8 +214,10 @@
 
 {% block sidebar %}
   <aside class="box-sidebar-container">
-    <aside class="box-sidebar">
-      <a class="huge-link-as-button" href="{{ kataData.url }}" target="_blank">Open Kata &#9658;️</a>
+    <aside class="box-sidebar" style="text-align: center">
+      <button class="huge-link-as-button" onclick="openAndFocusFirstKata()">Start &#9658;️</button>
+      <br/>
+      <a href="{{ kataData.url }}" target="_blank">Open kata in tddbin️.com</a>
     </aside>
 
     {% if requiredKnowledgeKatas.length %}

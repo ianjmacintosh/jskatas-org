@@ -291,7 +291,7 @@ blockquote.twitter-tweet {
       display: flex; /* Replace display:none */
     }
   }
-.box-sidebar a.huge-link-as-button {
+.box-sidebar .huge-link-as-button {
   display: inline-block;
   text-align: center;
   font-weight: bold;
@@ -302,7 +302,7 @@ blockquote.twitter-tweet {
   border-radius: var(--distance-small);
   border: 2px outset var(--color-foreground-highlight);
 }
-.box-sidebar a.huge-link-as-button:hover {
+.box-sidebar .huge-link-as-button:hover {
   cursor: pointer;
   color: var(--color-foreground-inverse);
   background-color: var(--color-foreground-highlight);

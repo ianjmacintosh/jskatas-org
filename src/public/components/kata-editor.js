@@ -153,7 +153,14 @@ class KataEditor extends HTMLElement {
     }
     this.editor.clearSelection();
     this.editor.selection.moveCursorTo(0, 0);
-    this.focus();
+    this.delayedFocus();
+  }
+  
+  delayedFocus() {
+    this.editor.focus(); // if this works right away, cool, the backup with the delay is done below. 
+    
+    // Let the fading in and showing up finish, then focus it.
+    setTimeout(() => this.editor.focus(), 1000);
   }
   
   focus() {
