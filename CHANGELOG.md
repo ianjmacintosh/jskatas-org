@@ -16,8 +16,11 @@
   - [x] make all katas work in the kata-editor
   - [ ] track how many katas have been opened, made pass
   - [x] open the first kata on page load
-  - [ ] improve the instructions in the test descriptions for all katas, make them all GIVEN-WHEN-THEN style
-  - [ ] remove the old markdown generation code, this is unused, see `loadKataSite()`
+
+# v3
+
+- [ ] improve the instructions in the test descriptions for all katas, make them all GIVEN-WHEN-THEN style
+- [ ] remove the old markdown generation code, this is unused, see `loadKataSite()`
 - [ ] Curated Curriculum
 - [ ] Progress Tracking
 - [ ] Feedback and Support
@@ -25,8 +28,11 @@
 - [ ] Marketing: Promote your website on social media, coding forums, and other online communities where potential users might hang out. You may also want to consider running online advertisements or collaborating with other websites or influencers in the coding community.
 - [ ] Feedback Loop: Regularly collect feedback from your users and use this feedback to improve your website. You may also want to conduct user testing to identify any usability issues or areas for improvement.
 
-# A bit more visibility on the web
+# More (ideas)
 
+- [ ] handle terms
+  - [ ] list all "terms" on one site and explain them
+  - [ ] link all terms (in test descriptions), maybe look at <dfn> and <a>+aria-describedby 
 - [x] make the home page more the main page not the same as the group page, for the search engines!
 - [x] ~~make the blog post preview work (see mastodon, it currently doesnt work)~~ it just used a different link than I thought :)
 - [ ] make "learn array sort" and alike show up jskatas as a search result, currently for "jskatas array sort" is at the top, but thats not generic enough and never searched
