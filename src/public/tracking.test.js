@@ -1,26 +1,6 @@
 import {describe, it} from '../test.js';
 import {assertThat} from 'hamjest';
-
-/**
- * @typedef {{passed: boolean}} Test
- */
-
-const trackTestProgress = (deps) => (tests) => {
-};
-class Tracking {
-  /**
-   * @param deps {{track: function(string): void}
-   */
-  constructor(deps) {
-    this.track = deps.track;
-  }
-  /**
-   * @param {Test[]} tests
-   */
-  trackTestProgress(tests) {
-    this.track('1st Test Passed');
-  }
-}
+import {Tracking} from "./Tracking.js";
 
 describe('Tracking the test progress', () => {
   it('WHEN a test passes AND it is the first time the first test passes THEN track this as "1st Test Passed"', () => {
@@ -35,9 +15,10 @@ describe('Tracking the test progress', () => {
     
     let numberOfCalls = 0;
     const track = () => numberOfCalls++;
-    trackTestProgress({track})([{passed: true}]);
-    trackTestProgress({track})([{passed: false}]);
-    trackTestProgress({track})([{passed: true}]);
-    // assertThat('track-function was only called once', numberOfCalls, 1);
+    const tracking = new Tracking({track});
+    tracking.trackTestProgress([{passed: true}]);
+    tracking.trackTestProgress([{passed: false}]);
+    tracking.trackTestProgress([{passed: true}]);
+    assertThat('track-function was only called once', numberOfCalls, 1);
   });
 });
