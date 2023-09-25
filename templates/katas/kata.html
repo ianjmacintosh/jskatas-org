@@ -33,6 +33,8 @@
   <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
   <script src="/assert.js" type="text/javascript" charset="utf-8"></script> 
   <script src="/components/kata-editor.js" ></script>
+  <script defer data-domain="{{ site.domain }}" src="https://plausible.io/js/script.js"></script>
+  <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 {% endblock %}
 
 {% block beforeMain %}
@@ -59,7 +61,21 @@
 {% endblock %}
 
 {% block main %}
-  <script>
+  <script type="module">
+    import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
     /**
      * @param event {Event}
      */
@@ -75,15 +91,21 @@
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
       const $summary = $detailsNode.querySelector('summary');
-      editor.addEventListener('change', (event) => {
+      
+      const onKataChange = (testIndex) => (event) => {
         const testPassed = event.detail?.testPassed;
         if (testPassed) {
+          markTestAsPassed(testIndex);
           $summary.classList.add('test-passed');
         } else {
+          markTestAsFailed(testIndex);
           $summary.classList.remove('test-passed');
         }
-      });
+      };
+      
+      editor.addEventListener('change', onKataChange(testIndex));
     };
 
     const loadedKataEditors = new Map();
@@ -121,9 +143,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       setTimeout(openAndFocusFirstKata, 1000);
       
-      const $katas = document.querySelectorAll('details.test');
-      $katas.forEach(($kata) => {
-        $kata.addEventListener('click', onKataClick);
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
       });
     });
     
@@ -152,10 +175,12 @@
 
   {% for suite in page.tests.suites %}
     <h2>{{ suite.name | mdToHtml | safe }}</h2>
-    
+
+    {% set testIndex = -1 %}
     <section>
       {% for test in suite.tests %}
-        <details class="test">
+        {% set testIndex = testIndex + 1 %}
+        <details class="test" data-test-index="{{ testIndex }}">
           <summary>{{ test.name | mdToHtml | safe }}</summary>
           <section class="content-wrapper">
             <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
@@ -169,7 +194,8 @@
       
       <section>
         {% for test in suite.tests %}
-          <details class="test">
+          {% set testIndex = testIndex + 1 %}
+          <details class="test" data-test-index="{{ testIndex }}">
             <summary>{{ test.name | mdToHtml | safe }}</summary>
             <section class="content-wrapper">
               <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
@@ -183,7 +209,8 @@
         
         <section>
           {% for test in suite.tests %}
-            <details class="test">
+            {% set testIndex = testIndex + 1 %}
+            <details class="test" data-test-index="{{ testIndex }}">
               <summary>{{ test.name | mdToHtml | safe }}</summary>
               <section class="content-wrapper">
                 <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
