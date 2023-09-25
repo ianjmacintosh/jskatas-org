@@ -56,6 +56,8 @@ kataEditorTemplate.innerHTML = `
   </section>
 `;
 
+const AsyncFunction = async function () {}.constructor;
+
 class KataEditor extends HTMLElement {
   
   _isLoaded = false;
@@ -111,13 +113,13 @@ class KataEditor extends HTMLElement {
     this.$container.addEventListener('focus', () => this.focus(), true);
   }
   
-  runTests() {
+  async runTests() {
     let $result = this._selectInShadowRoot('.result');
-    const result = runTests(this.editor, $result);
+    const result = await runTests(this.editor, $result);
     if (result.success) {
       const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
       this.dispatchEvent(evt);
-      
+
       $result.classList.remove('errors');
       $result.classList.add('success');
       $result.innerHTML = this._successMessage;
@@ -126,7 +128,7 @@ class KataEditor extends HTMLElement {
     } else {
       const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false}});
       this.dispatchEvent(evt);
-      
+
       $result.classList.add('errors');
       $result.classList.remove('success');
       $result.innerHTML = result.message;
@@ -187,10 +189,10 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
-const runTests = (editor) => {
+const runTests = async (editor) => {
   try {
-    const f = new Function(editor.session.doc.getAllLines().join('\n'));
-    f();
+    const f = new AsyncFunction(editor.session.doc.getAllLines().join('\n'));
+    await f();
     return {success: true};
   } catch (e) {
     return {success: false, message: e.message};

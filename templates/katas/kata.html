@@ -94,7 +94,7 @@
       const testIndex = $detailsNode.dataset.testIndex;
       const $summary = $detailsNode.querySelector('summary');
       
-      const onKataChange = (testIndex) => (event) => {
+      const onTestCodeChange = (testIndex) => (event) => {
         const testPassed = event.detail?.testPassed;
         if (testPassed) {
           markTestAsPassed(testIndex);
@@ -105,7 +105,7 @@
         }
       };
       
-      editor.addEventListener('change', onKataChange(testIndex));
+      editor.addEventListener('change', onTestCodeChange(testIndex));
     };
 
     const loadedKataEditors = new Map();
