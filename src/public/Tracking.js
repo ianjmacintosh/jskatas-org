@@ -23,6 +23,10 @@ export class Tracking {
       if (false === hasFirstTestPassBeenTrackedAlready) {
         this.track('1st Test Passed');
         this._testEventsTracked.add('1st Test Passed');
+        if (tests.length === 1 && firstTest.passed) {
+          this.track('50% Tests Passed');
+          this.track('100% Tests Passed');
+        }
       }
     }
   }

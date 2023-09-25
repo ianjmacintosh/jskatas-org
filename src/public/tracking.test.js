@@ -1,5 +1,5 @@
 import {describe, it} from '../test.js';
-import {assertThat} from 'hamjest';
+import {assertThat, hasItem} from 'hamjest';
 import {Tracking} from "./Tracking.js";
 
 describe('Tracking the test progress', () => {
@@ -10,22 +10,45 @@ describe('Tracking the test progress', () => {
     new Tracking({track}).trackTestProgress(noTests);
     assertThat('how often was the track-function called?', trackCallCount, 0);
   });
-  it('WHEN a test passes AND it is the first time the first test passes THEN track this as "1st Test Passed"', () => {
-    let trackWasCalledWith = false;
-    const track = (...args) => trackWasCalledWith = args;
+
+  describe('GIVEN the first test passes AND we have only one test', () => {
+    it('WHEN it\'s the first time THEN track this as "1st Test Passed"', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
+      
+      const tests = [{passed: true}];
+      new Tracking({track}).trackTestProgress(tests);
+      assertThat('track-function was called with ...', trackCalls[0], ['1st Test Passed']);
+    });
+    it('WHEN it\'s the the nth time THEN track the 1st-time event only once', () => {
+      // This might happen when the user made the test fail again and then pass again.
+
+      let trackedEventNames = [];
+      const track = (eventName) => trackedEventNames.push(eventName);
+      const tracking = new Tracking({track});
+      tracking.trackTestProgress([{passed: true}]);
+      tracking.trackTestProgress([{passed: false}]);
+      tracking.trackTestProgress([{passed: true}]);
+      assertThat('track-function was only called once', trackedEventNames, hasItem('1st Test Passed'));
+      const numberOfTimesCalled = trackedEventNames.filter(name => name === '1st Test Passed').length;
+      assertThat('track-function was only called once', numberOfTimesCalled, 1);
+    });
+  });
+
+  it('WHEN there only 1 test AND it passes THEN track all the events: "1st Test Passed", "50% Tests Passed" and "100% Tests Passed"', () => {
+    let trackCalls = [];
+    const track = (...args) => trackCalls.push(args);
+    
     const tests = [{passed: true}];
     new Tracking({track}).trackTestProgress(tests);
-    assertThat('track-function was called with ...', trackWasCalledWith, ['1st Test Passed']);
+    assertThat(trackCalls, [
+      ['1st Test Passed'],
+      ['50% Tests Passed'],
+      ['100% Tests Passed'],
+    ]);
   });
-  it('WHEN the first test passes for the nth time THEN track only the first time', () => {
-    // This might happen when the user made the test fail again and then pass again.
-    
-    let numberOfCalls = 0;
-    const track = () => numberOfCalls++;
-    const tracking = new Tracking({track});
-    tracking.trackTestProgress([{passed: true}]);
-    tracking.trackTestProgress([{passed: false}]);
-    tracking.trackTestProgress([{passed: true}]);
-    assertThat('track-function was only called once', numberOfCalls, 1);
+
+  it('WHEN there are 2 tests AND the first one passes THEN track two events: "1st Test Passed" and "50% Tests Passed"', () => {
+
   });
 });
