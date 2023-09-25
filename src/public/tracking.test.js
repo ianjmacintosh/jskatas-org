@@ -107,4 +107,60 @@ describe('Tracking the test progress', () => {
       assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed'], ['100% Tests Passed']]);
     });
   });
+
+  describe('GIVEN three tests', () => {
+    it('WHEN all tests pass eventually THEN track each step appropriately', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
+      
+      const tracking = new Tracking({track});
+      // no tracking is being done, since no test has passed yet
+      tracking.trackTestProgress([{passed: false}, {passed: false}, {passed: false}]);
+      assertThat(trackCalls, []);
+      
+      // the first test passes, track the 1st-test-passed event
+      tracking.trackTestProgress([{passed: true}, {passed: false}, {passed: false}]);
+      assertThat(trackCalls, [['1st Test Passed']]);
+      
+      // the third test passes but the first one fails again
+      tracking.trackTestProgress([{passed: false}, {passed: false}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed']]);
+      
+      // first+third test pass, track the 50%-tests-passed event
+      tracking.trackTestProgress([{passed: true}, {passed: false}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed']]);
+      
+      // all tests pass, track the 100%-tests-passed event
+      tracking.trackTestProgress([{passed: true}, {passed: true}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed'], ['100% Tests Passed']]);
+    });
+  });
+
+  describe('GIVEN four tests', () => {
+    it('WHEN all tests pass eventually THEN track each step appropriately', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
+      
+      const tracking = new Tracking({track});
+      // no tracking is being done, since no test has passed yet
+      tracking.trackTestProgress([{passed: false}, {passed: false}, {passed: false}, {passed: false}]);
+      assertThat(trackCalls, []);
+      
+      // the last test passes, track the 1st-test-passed event
+      tracking.trackTestProgress([{passed: false}, {passed: false}, {passed: false}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed']]);
+      
+      // the first test passes, track the 50%-tests-passed event
+      tracking.trackTestProgress([{passed: true}, {passed: false}, {passed: false}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed']]);
+      
+      // the second test passes, no new tracking, 50% had been tracked before
+      tracking.trackTestProgress([{passed: true}, {passed: true}, {passed: false}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed']]);
+      
+      // the third and fourth test pass, track the 100%-tests-passed event
+      tracking.trackTestProgress([{passed: true}, {passed: true}, {passed: true}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed'], ['100% Tests Passed']]);
+    });
+  });
 });
