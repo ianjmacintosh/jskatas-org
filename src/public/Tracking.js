@@ -32,6 +32,7 @@ export class Tracking {
         this._testEventsTracked.add('50% Tests Passed');
       }
     }
+    
     if (numTests === numPassedTests) {
       if (false === this._testEventsTracked.has('100% Tests Passed')) {
         this.track('100% Tests Passed');

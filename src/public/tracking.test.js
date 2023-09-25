@@ -69,7 +69,7 @@ describe('Tracking the test progress', () => {
       tracking.trackTestProgress([{passed: true}, {passed: true}]);
       assertThat(trackCalls, hasItem(['100% Tests Passed']));
     });
-    xit('WHEN only the second test passes THEN track event: "1st Test Passed" and "50% Tests Passed"', () => {
+    it('WHEN only the second test passes THEN track event: "1st Test Passed" and "50% Tests Passed"', () => {
       let trackCalls = [];
       const track = (...args) => trackCalls.push(args);
 
