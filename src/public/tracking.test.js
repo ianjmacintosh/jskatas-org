@@ -48,7 +48,37 @@ describe('Tracking the test progress', () => {
     ]);
   });
 
-  it('WHEN there are 2 tests AND the first one passes THEN track two events: "1st Test Passed" and "50% Tests Passed"', () => {
+  describe('GIVEN there are two tests', () => {
+    it('WHEN the first one passes THEN track two events: "1st Test Passed" and "50% Tests Passed"', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
+      
+      const tests = [{passed: true}, {passed: false}];
+      new Tracking({track}).trackTestProgress(tests);
+      assertThat(trackCalls, [
+        ['1st Test Passed'],
+        ['50% Tests Passed'],
+      ]);
+    });
+    it('WHEN the first and second test passes THEN track event: "100% Tests Passed"', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
 
+      const tracking = new Tracking({track});
+      tracking.trackTestProgress([{passed: true}, {passed: false}]);
+      tracking.trackTestProgress([{passed: true}, {passed: true}]);
+      assertThat(trackCalls, hasItem(['100% Tests Passed']));
+    });
+    xit('WHEN only the second test passes THEN track event: "1st Test Passed" and "50% Tests Passed"', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
+
+      const tracking = new Tracking({track});
+      tracking.trackTestProgress([{passed: false}, {passed: true}]);
+      assertThat(trackCalls, [
+        ['1st Test Passed'],
+        ['50% Tests Passed'],
+      ]);
+    });
   });
 });

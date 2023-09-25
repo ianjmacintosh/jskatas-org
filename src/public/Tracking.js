@@ -15,19 +15,28 @@ export class Tracking {
    * @param {Test[]} tests
    */
   trackTestProgress(tests) {
-    if (tests.length === 0) return;
+    const numTests = tests.length;
+    if (numTests === 0) return;
     
-    const firstTest = tests[0];
-    const hasFirstTestPassBeenTrackedAlready = this._testEventsTracked.has('1st Test Passed');
-    if (firstTest.passed) {
-      if (false === hasFirstTestPassBeenTrackedAlready) {
+    const numPassedTests = tests.filter(test => test.passed).length;
+    if (numPassedTests === 1) {
+      if (false === this._testEventsTracked.has('1st Test Passed')) {
         this.track('1st Test Passed');
         this._testEventsTracked.add('1st Test Passed');
-        if (tests.length === 1 && firstTest.passed) {
-          this.track('50% Tests Passed');
-          this.track('100% Tests Passed');
-        }
       }
     }
+    
+    if (Math.round(numTests/2) === numPassedTests) {
+      if (false === this._testEventsTracked.has('50% Tests Passed')) {
+        this.track('50% Tests Passed');
+        this._testEventsTracked.add('50% Tests Passed');
+      }
+    }
+    if (numTests === numPassedTests) {
+      if (false === this._testEventsTracked.has('100% Tests Passed')) {
+        this.track('100% Tests Passed');
+        this._testEventsTracked.add('100% Tests Passed');
+      }
+    }    
   }
 }
