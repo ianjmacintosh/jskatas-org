@@ -80,5 +80,31 @@ describe('Tracking the test progress', () => {
         ['50% Tests Passed'],
       ]);
     });
+
+    it('WHEN all tests are passed THEN track all events always after the according track-call', () => {
+      let trackCalls = [];
+      const track = (...args) => trackCalls.push(args);
+      
+      const tracking = new Tracking({track});
+      // no tracking is being done, since no test has passed yet
+      tracking.trackTestProgress([{passed: false}, {passed: false}]);
+      assertThat(trackCalls, []);
+      
+      tracking.trackTestProgress([{passed: true}, {passed: false}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed']]);
+      
+      // no changes since the last call, no new tracking call
+      tracking.trackTestProgress([{passed: true}, {passed: false}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed']]);
+      
+      // make test 1 fail again, no tracking
+      tracking.trackTestProgress([{passed: false}, {passed: false}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed']]);
+      
+      // pass all the tests and track the 100% additionally
+      tracking.trackTestProgress([{passed: false}, {passed: true}]);
+      tracking.trackTestProgress([{passed: true}, {passed: true}]);
+      assertThat(trackCalls, [['1st Test Passed'], ['50% Tests Passed'], ['100% Tests Passed']]);
+    });
   });
 });
