@@ -3,6 +3,13 @@ import {assertThat} from 'hamjest';
 import {Tracking} from "./Tracking.js";
 
 describe('Tracking the test progress', () => {
+  it('WHEN there is no test AND tracking is called THEN just do not track', () => {
+    let trackCallCount = 0;
+    const track = () => trackCallCount++;
+    const noTests = [];
+    new Tracking({track}).trackTestProgress(noTests);
+    assertThat('how often was the track-function called?', trackCallCount, 0);
+  });
   it('WHEN a test passes AND it is the first time the first test passes THEN track this as "1st Test Passed"', () => {
     let trackWasCalledWith = false;
     const track = (...args) => trackWasCalledWith = args;

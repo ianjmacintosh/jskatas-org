@@ -15,6 +15,8 @@ export class Tracking {
    * @param {Test[]} tests
    */
   trackTestProgress(tests) {
+    if (tests.length === 0) return;
+    
     const firstTest = tests[0];
     const hasFirstTestPassBeenTrackedAlready = this._testEventsTracked.has('1st Test Passed');
     if (firstTest.passed) {
