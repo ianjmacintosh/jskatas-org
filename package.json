@@ -10,7 +10,7 @@
     "postdev:start": "pkill -f http-server",
     "serve": "http-server _output -d -i --port 5004",
     "dev:start": "npm run build --silent && (npm run serve & ./run-on-file-change.sh npm run build --silent)",
-    "dev:test": "npm run test -- --parallel --watch --bail --reporter=min",
+    "test:watch": "npm run test -- --parallel --watch --bail --reporter=min --watch-extension=js",
     "test": "mocha src/{,*/}*test.js",
     "build": "npm run build:assert-lib && npm run build:sites && npm run build:assets && touch _output/.nojekyll",
     "build:for-offline": "npm run build && ./scripts/build-for-offline.sh",
@@ -18,7 +18,7 @@
     "build:assets": "zx scripts/build-assets.js",
     "build:assert-lib": "parcel build src/public/assert.js -d _output --no-source-maps --no-cache",
     "typecheck": "tsc",
-    "dev:typecheck": "npm run typecheck -- --watch",
+    "typecheck:watch": "npm run typecheck -- --watch",
     "deploy": "npm run build && git clone --branch=pages `git remote get-url origin` _deploy 2>/dev/null; cd _deploy && git pull && cp -r ../_output/* . && git add --all . && git commit -m \"Deployed - `date`\";"
   },
   "keywords": [
