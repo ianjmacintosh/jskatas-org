@@ -67,9 +67,16 @@
     
     const tracking = new Tracking({track: plausible});
     const tests = [];
+    let didConfettiShow = false;
     const markTestAsPassed = (testIndex) => {
       tests[testIndex].passed = true;
       tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        didConfettiShow = true;
+      }
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -308,7 +315,4 @@
       color: var(--color-foreground-highlight);
     }
   </style>
-
-  <script src="/components/confetti.js" ></script>
-  <jskata-confetti></jskata-confetti>
 {% endblock %}

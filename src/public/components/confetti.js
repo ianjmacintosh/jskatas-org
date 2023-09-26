@@ -69,7 +69,7 @@ confettiTemplate.innerHTML = `
         transform: translate(-50%, 0);
         opacity: 0;
         animation-name: rising;
-        animation-duration: calc(var(--speed)*1s);
+        animation-duration: calc(var(--speed) * 1s);
         animation-iteration-count: 2;
         animation-timing-function: ease-out;
       }
