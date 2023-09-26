@@ -4,8 +4,7 @@ const colors = [
 ];
 const speedRange = {min: 1, max: 5}
 const particleCount = 150;
-const particleSize = 5;
-const particleSizeRange = [1, 5];
+const particleSizeRange = [1, 10];
 
 const oneShape = (colorValue, dimension) => {
   const halfDimension = Math.round(dimension / 2);
@@ -21,8 +20,9 @@ const oneParticle = () => {
   const speedValue = (Math.random() * (speedRange.max - speedRange.min) + speedRange.min).toFixed(1);
   const colorValue = colors[Math.floor(Math.random() * colors.length)];
   const dimension = (Math.random() * (particleSizeRange[1] - particleSizeRange[0]) + particleSizeRange[0]).toFixed(1);
+  const spreadDistance = (Math.random() * 100 - 50).toFixed(1) + "vw"; // Random between -50vw and +50vw
   return `
-    <svg height="5" width="5" style="--speed: ${speedValue}">
+    <svg height="5" width="5" style="--speed: ${speedValue}; --spread-distance: ${spreadDistance}">
       ${oneShape(colorValue, dimension)}
     </svg>`;
 }
@@ -44,22 +44,35 @@ confettiTemplate.innerHTML = `
       justify-content: space-evenly;
     }
 
-    @keyframes falling {
-      0% {top: 0; opacity: 0; transform: rotate(0deg);}
-      25% {opacity: 1;}
-      100% {top: calc(100% - 20px); opacity: 0.5; transform: rotate(720deg);}
-    }
+    @keyframes rising {
+        0% {
+          bottom: 0;
+          left: 50%;
+          opacity: 0;
+          transform: rotate(0deg) translate(-50%, 0);
+        }
+        25% {
+          opacity: 1;
+        }
+        100% {
+          bottom: 100%;
+          left: calc(50% + var(--spread-distance, 0px));
+          opacity: 0.5;
+          transform: rotate(720deg);
+        }
+      }
     
-    svg {
-      position: relative;
-      top: 0;
-      opacity: 0;
-      transform: rotate(0);
-      animation-name: falling;
-      animation-duration: calc(var(--speed)*2s);
-      animation-iteration-count: infinite;
-      animation-timing-function: ease-in;
-    }
+      svg {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translate(-50%, 0);
+        opacity: 0;
+        animation-name: rising;
+        animation-duration: calc(var(--speed)*1s);
+        animation-iteration-count: 2;
+        animation-timing-function: ease-out;
+      }
   </style>
 `;
 
