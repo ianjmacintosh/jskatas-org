@@ -117,9 +117,12 @@
     };
 
     const loadedKataEditors = new Map();
-    const handleKataClick = ($detailsNode, $clickedNode = undefined) => {
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
       const editor = $detailsNode.querySelector('kata-editor');
       
+      if (options.forceFocus) {
+        editor.focus();
+      }
       if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
         editor.focus();
         return;
@@ -143,8 +146,10 @@
     
     const openAndFocusFirstKata = () => {
       const $firstKata = document.querySelector('details');
-      handleKataClick($firstKata);
-      $firstKata.open = true;
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
     }
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
@@ -156,6 +161,8 @@
         $detailsNode.addEventListener('click', onKataClick);
         tests.push({passed: false});
       });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
     });
     
   </script>
@@ -250,7 +257,7 @@
 {% block sidebar %}
   <aside class="box-sidebar-container">
     <aside class="box-sidebar" style="text-align: center">
-      <button class="huge-link-as-button" onclick="openAndFocusFirstKata()">Start &#9658;️</button>
+      <button class="huge-link-as-button">Start &#9658;️</button>
       <br/>
       <a href="{{ kataData.url }}" target="_blank">Open kata in tddbin️.com</a>
     </aside>
