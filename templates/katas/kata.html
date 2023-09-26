@@ -75,6 +75,7 @@
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
     }

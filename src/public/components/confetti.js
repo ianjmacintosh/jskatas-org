@@ -87,4 +87,4 @@ class Confetti extends HTMLElement {
   }
 }
 
-customElements.define('jskata-confetti', Confetti);
+customElements.define('jskatas-confetti', Confetti);
