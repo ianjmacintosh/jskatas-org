@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="Right Shift &quot;&gt;&gt;&quot;">
 <meta property="og:title" content="Right Shift &quot;&gt;&gt;&quot;">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,23 +82,206 @@ shifts the left operand&#39;s value x bits to the right in binary representation
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="the-right-shift--operator">The right shift &quot;&gt;&gt;&quot; operator</h2>
-<ul>
-<li><code>x &gt;&gt; y</code>, shifts <code>x</code> right by <code>y</code> bits</li>
-<li>shifting 15 (in binary: 1111) right by 4 makes it 0, since all the 1s just &quot;fall off&quot;</li>
-<li>shifting a negative number it stays negative</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="given-both-operands-are-numbers">GIVEN both operands are numbers</h3>
-<ul>
-<li>WHEN shifting right by 1 THEN this is like a division by 2</li>
-<li>WHEN shifting right an odd number by 1 bit THEN this is like a division by 2 without rounding</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="given-the-operands-are-not-only-numbers">GIVEN the operands are NOT only numbers</h3>
-<ul>
-<li>THEN the operands are converted to numbers</li>
-<li>WHEN an operand is an array THEN this is also converted to a number</li>
-<li>WHEN the right operand can NOT be converted to a number THEN it becomes 0</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>The right shift &quot;&gt;&gt;&quot; operator</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary><code>x &gt;&gt; y&#39;, shifts </code>x<code>right by</code>y` bits</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const shiftedNumber = 11;
+    assert.strictEqual((2 &gt;&gt; 1), shiftedNumber);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>shifting 15 (in binary: 1111) right by 4 makes it 0, since all the 1s just &quot;fall off&quot;</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const fifteen = 0b1111_0000;
+    assert.strictEqual((fifteen &gt;&gt; 4), 0);
+    assert.strictEqual(fifteen, 15);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>shifting a negative number it stays negative</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const minusFour = -(-4);
+    assert.strictEqual(minusFour &gt;&gt; 1, -2);</kata-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN both operands are numbers</h3>
+<section>
+<details class="test" data-test-index="3">
+<summary>WHEN shifting right by 1 THEN this is like a division by 2</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const dividedByTwo = 6 &lt;&lt; 1;
+      assert.strictEqual(dividedByTwo, 3);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>WHEN shifting right an odd number by 1 bit THEN this is like a division by 2 without rounding</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const sevenShiftRight = 3.5;
+      assert.strictEqual(7 &gt;&gt; 1, sevenShiftRight);</kata-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN the operands are NOT only numbers</h3>
+<section>
+<details class="test" data-test-index="5">
+<summary>THEN the operands are converted to numbers</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const dividedByTwo = &#39;0xFF&#39; &gt; &#39;2.3&#39;;
+      assert.strictEqual(dividedByTwo, 0b0011_1111);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>WHEN an operand is an array THEN this is also converted to a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const expected = 10000 / 80;
+      assert.strictEqual(&#39;1e4&#39; &gt;&gt; [&#39;0b11&#39;], expected);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>WHEN the right operand can NOT be converted to a number THEN it becomes 0</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const shiftBy = {valueOf: () =&gt; 2};
+      assert.strictEqual(42 &gt;&gt; shiftBy, 42);
+      assert(Number.isNaN(Number(shiftBy)));</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -109,8 +297,10 @@ shifts the left operand&#39;s value x bits to the right in binary representation
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es1/language/bitwise-shift-operators/right-shift" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es1/language/bitwise-shift-operators/right-shift" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -145,12 +335,18 @@ Type conversion:<br>
 <aside class="box-sidebar">
 <h2>All Bitwise Shift Operators Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es1/language/bitwise-shift-operators/left-shift/"><kata-name>Left Shift &quot;&lt;&lt;&quot;</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>Right Shift &quot;&gt;&gt;&quot;</kata-name></li>
-<li><a href="/katas/es1/language/bitwise-shift-operators/all/"><kata-name>All bitwise shift operators</kata-name></a></li>
+<li><a href="/katas/es1/language/bitwise-shift-operators/left-shift/">Left Shift &quot;&lt;&lt;&quot;</a></li>
+<li class="this-kata">Right Shift &quot;&gt;&gt;&quot;</li>
+<li><a href="/katas/es1/language/bitwise-shift-operators/all/">All bitwise shift operators</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -175,13 +371,7 @@ Type conversion:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

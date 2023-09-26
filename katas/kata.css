@@ -20,21 +20,27 @@ h2:not(:first-of-type) {
   padding: 0 var(--spacing-small);
 }
 
+main h2 + * {
+  margin-left: var(--spacing-small);
+}
 main h3,
-main h3 + ul li {
-  margin-left: var(--spacing-medium);
+main h3 + * {
+  margin-left: var(--spacing-large);
 }
 main h4,
-main h4 + ul li {
-  margin-left: calc(2 * var(--spacing-medium));
+main h4 + * {
+  margin-left: calc(2 * var(--spacing-large));
 }
 main h5,
-main h5 + ul li {
-  margin-left: calc(3 * var(--spacing-medium));
+main h5 + * {
+  margin-left: calc(3 * var(--spacing-large));
 }
-main h2 + ul,
-main h3 + ul,
-main h4 + ul,
-main h5 + ul {
+/* Create a large spacing at the end of all the elements that follow an heading */
+main h2 + *,
+main h3 + *,
+main h4 + *,
+main h5 + * {
   margin-bottom: var(--spacing-large);
 }
+
+

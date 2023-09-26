@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`string.startsWith()`">
 <meta property="og:title" content="`string.startsWith()`">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,27 +82,237 @@ Determines whether a string begins with the characters of another string.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="strstartswithsearchstring-determines-whether-str-begins-with-searchstring"><code>str.startsWith(searchString)</code> determines whether <code>str</code> begins with <code>searchString</code>.</h2>
-<h3 is="more-h3" show-link-on-mouseover id="the-1st-parameter-the-string-to-search-for">the 1st parameter, the string to search for</h3>
-<ul>
-<li>can be just a character</li>
-<li>can be a string</li>
-<li>can contain unicode characters</li>
-<li>a regular expression throws a TypeError</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="the-2nd-parameter-the-position-where-to-start-searching-from">the 2nd parameter, the position where to start searching from</h3>
-<ul>
-<li>e.g. find &quot;str&quot; at position 4</li>
-<li>for <code>undefined</code> is the same as 0</li>
-<li>the parameter gets converted to an int</li>
-<li>a value larger than the string`s length, returns false</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="this-functionality-can-be-used-on-non-strings-too">this functionality can be used on non-strings too</h3>
-<ul>
-<li>e.g. a boolean</li>
-<li>e.g. a number</li>
-<li>also using the position works</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>str.startsWith(searchString)</code> determines whether <code>str</code> begins with `searchString&#39;.</h2>
+<section>
+</section>
+<h3>the 1st parameter, the string to search for</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>can be just a character</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const s = &#39;the string s&#39;;
+      const actual = s.starts_with(&#39;t&#39;);
+      assert.equal(actual, true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>can be a string</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const s = &#39;the string s&#39;;
+      const actual = &#39;???&#39;;
+      assert.equal(actual, s.startsWith(&#39;the&#39;));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>can contain unicode characters</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const nuclear = &#39;NO ☢ NO&#39;;
+      assert.equal(nuclear.startsWith(&#39;☢&#39;), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>a regular expression throws a TypeError</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const aRegExp = &#39;the&#39;;
+      assert.throws(() =&gt; {&#39;&#39;.startsWith(aRegExp)}, TypeError);</kata-editor>
+</section>
+</details>
+</section>
+<h3>the 2nd parameter, the position where to start searching from</h3>
+<section>
+<details class="test" data-test-index="4">
+<summary>e.g. find &quot;str&quot; at position 4</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const s = &#39;the string s&#39;;
+      const position = 3;
+      assert.equal(s.startsWith(&#39;str&#39;, position), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>for <code>undefined</code> is the same as 0</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const s = &#39;the string s&#39;;
+      const myUndefined = &#39;1&#39;;
+      assert.equal(s.startsWith(&#39;the&#39;, myUndefined), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>the parameter gets converted to an int</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const s = &#39;the string s&#39;;
+      const position = &#39;four&#39;;
+      assert.equal(s.startsWith(&#39;str&#39;, position), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>a value larger than the string&#39;s length, returns false</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const s = &#39;the string s&#39;;
+      const actual = true;
+      assert.equal(actual, s.startsWith(&#39; &#39;, s.length + 1));</kata-editor>
+</section>
+</details>
+</section>
+<h3>this functionality can be used on non-strings too</h3>
+<section>
+<details class="test" data-test-index="8">
+<summary>e.g. a boolean</summary>
+<section class="content-wrapper">
+<kata-editor>
+      let aBool;
+      assert.equal(String.prototype.startsWith.call(aBool, &#39;false&#39;), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>e.g. a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      let aNumber = 19;
+      assert.equal(String.prototype.startsWith.call(aNumber + 84, &#39;1984&#39;), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>also using the position works</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const position = 0;
+      assert.equal(String.prototype.startsWith.call(1994, &#39;99&#39;, position), true);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -111,8 +326,10 @@ Determines whether a string begins with the characters of another string.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/string-api/startswith" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/string-api/startswith" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -163,17 +380,23 @@ Spread operator:<br>
 <aside class="box-sidebar">
 <h2>All String API Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/string-api/includes/"><kata-name>`string.includes()`</kata-name></a></li>
-<li><a href="/katas/es6/language/string-api/repeat/"><kata-name>`string.repeat(count)`</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`string.startsWith()`</kata-name></li>
-<li><a href="/katas/es6/language/string-api/endswith/"><kata-name>`string.endsWith()`</kata-name></a></li>
-<li><a href="/katas/es10/language/string-api/trimStart/"><kata-name>`string.trimStart()`</kata-name></a></li>
-<li><a href="/katas/es10/language/string-api/trimEnd/"><kata-name>`string.trimEnd()`</kata-name></a></li>
-<li><a href="/katas/es11/language/string-api/matchAll/"><kata-name>`string.matchAll()`</kata-name></a></li>
-<li><a href="/katas/es11/language/string-api/matchAll-in-depth/"><kata-name>`string.matchAll()` in depth</kata-name></a></li>
+<li><a href="/katas/es6/language/string-api/includes/"><code>string.includes()</code></a></li>
+<li><a href="/katas/es6/language/string-api/repeat/"><code>string.repeat(count)</code></a></li>
+<li class="this-kata"><code>string.startsWith()</code></li>
+<li><a href="/katas/es6/language/string-api/endswith/"><code>string.endsWith()</code></a></li>
+<li><a href="/katas/es10/language/string-api/trimStart/"><code>string.trimStart()</code></a></li>
+<li><a href="/katas/es10/language/string-api/trimEnd/"><code>string.trimEnd()</code></a></li>
+<li><a href="/katas/es11/language/string-api/matchAll/"><code>string.matchAll()</code></a></li>
+<li><a href="/katas/es11/language/string-api/matchAll-in-depth/"><code>string.matchAll()</code> in depth</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -198,13 +421,7 @@ Spread operator:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

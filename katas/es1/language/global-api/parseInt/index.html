@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`parseInt()`">
 <meta property="og:title" content="`parseInt()`">
@@ -41,6 +39,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -74,28 +79,244 @@ Continuously Learn JavaScript. Your Way.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="parseint-parses-a-string-and-returns-an-integer"><code>parseInt()</code> parses a string and returns an integer.</h2>
-<ul>
-<li>it is a global function</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="when-given-a-numeric-string">WHEN given a numeric string</h3>
-<ul>
-<li>THEN converts it to an integer</li>
-<li>AND a radix=16 THEN converts to an integer applying the radix (like hexadecimal)</li>
-<li>AND a radix=9 THEN converts to an integer applying the radix</li>
-<li>AND a radix=0 THEN converts to an integer assuming radix=10</li>
-<li>AND the string starts with <code>0x</code> THEN converts to an integer assuming radix=16</li>
-<li>AND the string starts with <code>0X</code> THEN converts to an integer assuming radix=16</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="when-given-a-not-numeric-string-it-will-be-tried-to-be-converted-to-a-string">WHEN given a NOT-numeric string (it will be tried to be converted to a string)</h3>
-<ul>
-<li>a string starting with numbers THEN converts containing the leading numbers only</li>
-<li>a string starting with <code>-F</code> (a hexadecimal number) AND radix=16 THEN returns -15</li>
-<li>a string, a word made of letters only THEN returns <code>NaN</code> (not a number)</li>
-<li>an empty object literal THEN returns <code>NaN</code></li>
-<li>an empty array THEN returns <code>NaN</code></li>
-<li>an array with <code>[123,456]</code> THEN converts it to a string and then to an integer</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>parseInt()</code> parses a string and returns an integer.</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary>it is a global function</summary>
+<section class="content-wrapper">
+<kata-editor>
+    var whatType = &#39;global function&#39;;
+    assert.equal(whatType, typeof parseInt);</kata-editor>
+</section>
+</details>
+</section>
+<h3>WHEN given a numeric string</h3>
+<section>
+<details class="test" data-test-index="1">
+<summary>THEN converts it to an integer</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var numericString = &#39;&#39;;
+      assert.equal(parseInt(numericString), 1);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>AND a radix=16 THEN converts to an integer applying the radix (like hexadecimal)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var radix = 6;
+      assert.equal(parseInt(&#39;10&#39;, radix), 16);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>AND a radix=9 THEN converts to an integer applying the radix</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var actual = 10;
+      assert.equal(actual, parseInt(&#39;10&#39;, 9));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>AND a radix=0 THEN converts to an integer assuming radix=10</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var radix = 8;
+      assert.equal(parseInt(&#39;10&#39;, radix), 10);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>AND the string starts with <code>0x</code> THEN converts to an integer assuming radix=16</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var parsedToInt = &#39;10&#39;;
+      assert.equal(parseInt(parsedToInt), 16);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>AND the string starts with <code>0X</code> THEN converts to an integer assuming radix=16</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var hex = &#39;1X10&#39;;
+      assert.equal(parseInt(hex), 16);</kata-editor>
+</section>
+</details>
+</section>
+<h3>WHEN given a NOT-numeric string (it will be tried to be converted to a string)</h3>
+<section>
+<details class="test" data-test-index="7">
+<summary>a string starting with numbers THEN converts containing the leading numbers only</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var s = &#39; AB34&#39;;
+      assert.equal(parseInt(s), 12)</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>a string starting with <code>-F</code> (a hexadecimal number) AND radix=16 THEN returns -15</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var hex = &#39;-&#39;;
+      assert.equal(parseInt(hex, 16), -15)</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>a string, a word made of letters only THEN returns <code>NaN</code> (not a number)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var word = &#39;1 word&#39;;
+      assert(isNaN(parseInt(word)));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>an empty object literal THEN returns <code>NaN</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      var emptyObject = 1+{};
+      assert(isNaN(parseInt(emptyObject)));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="11">
+<summary>an empty array THEN returns <code>NaN</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      var emptyArray = [9];
+      assert(isNaN(parseInt(emptyArray)));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="12">
+<summary>an array with <code>[123,456]</code> THEN converts it to a string and then to an integer</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var filledArray = [123456];
+      assert.equal(parseInt(filledArray), 123);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -117,8 +338,10 @@ Continuously Learn JavaScript. Your Way.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es1/language/global-api/parseInt" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es1/language/global-api/parseInt" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
@@ -144,11 +367,17 @@ Continuously Learn JavaScript. Your Way.
 <aside class="box-sidebar">
 <h2>All Global Object API Katas</h2>
 <ul style="margin: 1rem">
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`parseInt()`</kata-name></li>
-<li><a href="/katas/es1/language/global-api/parseInt-in-depth/"><kata-name>`parseInt()` in depth</kata-name></a></li>
+<li class="this-kata"><code>parseInt()</code></li>
+<li><a href="/katas/es1/language/global-api/parseInt-in-depth/"><code>parseInt()</code> in depth</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -173,13 +402,7 @@ Continuously Learn JavaScript. Your Way.
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

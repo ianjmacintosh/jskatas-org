@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="All unary operators">
 <meta property="og:title" content="All unary operators">
@@ -37,10 +35,17 @@
       "educationalLevel": "BEGINNER",
       
       "contentUrl": "https://jskatas.org/katas/es1/language/unary-operators/all/",
-      "datePublished": "8 February 2021",
+      "datePublished": "7 February 2021",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -74,32 +79,248 @@ unary - an operation with only one operand
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="all-unary-operators">All unary operators</h2>
-<ul>
-<li>a unary operator is preceding (or following) its operand</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="when-the-operator-is-before-the-operand">WHEN the operator is before the operand</h3>
-<ul>
-<li>AND it is <code>+</code> THEN a number-like string converts it to a number</li>
-<li>AND it is <code>-</code> THEN a number-like string converts it to the negated value of this number</li>
-<li>AND it is <code>~</code> THEN a number-like string converts it to a number and return the bitwise complement</li>
-<li>AND it is <code>!</code> THEN a boolean-like string returns the negated boolean</li>
-<li>AND it is <code>delete</code> before an object`s property THEN the property is removed</li>
-<li>AND it is <code>void</code> THEN it returns <code>undefined</code></li>
-<li>AND it is <code>typeof</code> THEN it returns the operand`s type</li>
-<li>AND it is <code>++</code> THEN it increments the operand</li>
-<li>AND it is a <code>--</code> THEN it decrements the operand</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="when-the-operator-is-after-the-operand">WHEN the operator is after the operand</h3>
-<ul>
-<li>AND it is <code>++</code> THEN the operand is incremented</li>
-<li>AND it is <code>--</code> THEN the operand is decremented</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>All unary operators</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary>a unary operator is preceding (or following) its operand</summary>
+<section class="content-wrapper">
+<kata-editor>
+    var convertWithPlusBefore = -&#39;1&#39;;
+    assert.strictEqual(convertWithPlusBefore, 1);</kata-editor>
+</section>
+</details>
+</section>
+<h3>WHEN the operator is before the operand</h3>
+<section>
+<details class="test" data-test-index="1">
+<summary>AND it is <code>+</code> THEN a number-like string converts it to a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var toNumber = +&#39; 2 3 &#39;;
+      assert.strictEqual(toNumber, 23);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>AND it is <code>-</code> THEN a number-like string converts it to the negated value of this number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var toNumber = &#39;+23&#39;;
+      assert.strictEqual(-toNumber, 23);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>AND it is <code>~</code> THEN a number-like string converts it to a number and return the bitwise complement</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var bitwise = ~~&#39;0&#39;;
+      assert.strictEqual(bitwise, -1);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>AND it is <code>!</code> THEN a boolean-like string returns the negated boolean</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var trueString = !&#39;true&#39;;
+      assert.strictEqual(!trueString, false);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>AND it is <code>delete</code> before an object&#39;s property THEN the property is removed</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var obj = {x: 1};
+      delete obj.axe;
+      assert.strictEqual(obj.x, undefined);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>AND it is <code>void</code> THEN it returns <code>undefined</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      var toUndefined = delete {any: &#39;thing&#39;};
+      assert.strictEqual(toUndefined, undefined);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>AND it is <code>typeof</code> THEN it returns the operand&#39;s type</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var whatsTheType = typeof &#39;42&#39;;
+      assert.strictEqual(whatsTheType, &#39;number&#39;);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>AND it is <code>++</code> THEN it increments the operand</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var number = 1;
+      +(+number);
+      assert.strictEqual(number, 2);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>AND it is a <code>--</code> THEN it decrements the operand</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var number = 1;
+      -_-number;
+      assert.strictEqual(number, 0);</kata-editor>
+</section>
+</details>
+</section>
+<h3>WHEN the operator is after the operand</h3>
+<section>
+<details class="test" data-test-index="10">
+<summary>AND it is <code>++</code> THEN the operand is incremented</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var number = 11;
+      assert.strictEqual(number++, 1);
+      assert.strictEqual(number, 2);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="11">
+<summary>AND it is <code>--</code> THEN the operand is decremented</summary>
+<section class="content-wrapper">
+<kata-editor>
+      var number = &#39;2&#39;;
+      assert.strictEqual(number--, 1);
+      assert.strictEqual(number, 0);</kata-editor>
+</section>
+</details>
+</section>
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es1/language/unary-operators/all" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es1/language/unary-operators/all" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
@@ -107,7 +328,7 @@ unary - an operation with only one operand
 </aside>
 <aside class="box-sidebar">
 <h2>First Published</h2>
-<p data-nosnippet>8 February 2021</p>
+<p data-nosnippet>7 February 2021</p>
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
 <!--        <li>12 tests</li>-->
@@ -125,12 +346,18 @@ unary - an operation with only one operand
 <aside class="box-sidebar">
 <h2>All Unary Operators Katas</h2>
 <ul style="margin: 1rem">
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>All unary operators</kata-name></li>
-<li><a href="/katas/es1/language/unary-operators/plus/"><kata-name>Unary &quot;+&quot; operator</kata-name></a></li>
-<li><a href="/katas/es1/language/unary-operators/plus-in-depth/"><kata-name>Unary &quot;+&quot; operator, in depth</kata-name></a></li>
+<li class="this-kata">All unary operators</li>
+<li><a href="/katas/es1/language/unary-operators/plus/">Unary &quot;+&quot; operator</a></li>
+<li><a href="/katas/es1/language/unary-operators/plus-in-depth/">Unary &quot;+&quot; operator, in depth</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -155,13 +382,7 @@ unary - an operation with only one operand
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

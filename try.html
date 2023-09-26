@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="jskatas.org | JavaScript Katas | Continuously Learn JavaScript. Your Way.">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="preload" href="/components/kata-name.js" as="script">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script src="/components/kata-name.js" type="module"></script>
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="Try">
+<meta property="og:title" content="Try">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org"> <title>JavaScript Katas | Continuously Learn JavaScript. Your Way.</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/katas.css" type="text/css">
+</head>
+<body class="page-home">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<section class="intro">
+<h1>JavaScript - Learn with Katas</h1>
+<details style="text-align: center">
+<summary style="margin: 1rem; margin-bottom: 2rem;">
+Learn and re-learn (all of) JavaScript, at your level and at your speed.
+</summary>
+<p>
+No matter if you are beginner or an expert, a slow or fast learner. The site jskatas aims to allow anyone to discover and learn unknown or new parts of JavaScript. You can also consolidate your JavaScript knowledge or extend your skills and sharpen them.
+</p>
+<p>
+Learning with jskatas requires you to actively work with and on the language. There is no lean-back content to "just consume" and hope to have acquired knowledge, this is NOT what jskatas offers, and also does not want to offer.
+</p>
+</details>
+</section>
+<div>
+<main>
+<div class="box-main-content">
+<h2>
+<a href="#categories" id="categories">Categories</a>
+<span class="stats">112 katas</span>
+</h2>
+<div class="group">
+<h3>Array API</h3>
+<div class="kata">
+<a href="/katas/es1/language/array-api/sort-basics/"><kata-name>`array.sort()` basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/array-api/sort-with-function/"><kata-name>`array.sort()` can take a compare function</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/from/"><kata-name>`Array.from()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/of/"><kata-name>`Array.of()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/fill/"><kata-name>`array.fill()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/find/"><kata-name>`array.find()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/findIndex/"><kata-name>`array.findIndex()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/entries/"><kata-name>`array.entries()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/keys/"><kata-name>`array.keys()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/array-api/values/"><kata-name>`array.values()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es7/language/array-api/includes/"><kata-name>`array.includes()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/array-api/flat/"><kata-name>`array.flat()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/array-api/flatMap/"><kata-name>`array.flatMap()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/array-api/sort/"><kata-name>stable `array.sort()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>String API</h3>
+<div class="kata">
+<a href="/katas/es6/language/string-api/includes/"><kata-name>`string.includes()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/string-api/repeat/"><kata-name>`string.repeat(count)`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/string-api/startswith/"><kata-name>`string.startsWith()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/string-api/endswith/"><kata-name>`string.endsWith()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/string-api/trimStart/"><kata-name>`string.trimStart()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/string-api/trimEnd/"><kata-name>`string.trimEnd()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+<a href="/katas/es11/language/string-api/matchAll/"><kata-name>`string.matchAll()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es11/language/string-api/matchAll-in-depth/"><kata-name>`string.matchAll()` in depth</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>Class</h3>
+<div class="kata">
+<a href="/katas/es6/language/class/creation/"><kata-name>creation</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/class/accessors/"><kata-name>accessors</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/class/static/"><kata-name>static</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/class/extends/"><kata-name>extends</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/class/more-extends/"><kata-name>more extends</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/class/super-in-method/"><kata-name>super in method</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/class/super-in-constructor/"><kata-name>super in constructor</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Destructuring</h3>
+<div class="kata">
+<a href="/katas/es6/language/destructuring/array/"><kata-name>array</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/destructuring/string/"><kata-name>string</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/destructuring/object/"><kata-name>object</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/destructuring/defaults/"><kata-name>defaults</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/destructuring/parameters/"><kata-name>parameters</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/destructuring/rename/"><kata-name>assign</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Generator</h3>
+<div class="kata">
+<a href="/katas/es6/language/generator/creation/"><kata-name>creation</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/generator/iterator/"><kata-name>iterator</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/generator/yield/"><kata-name>yield expressions</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/generator/send-value/"><kata-name>send value to a generator</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/generator/send-function/"><kata-name>send function to a generator</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/generator/return/"><kata-name>`return` inside a generator function</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Object API</h3>
+<div class="kata">
+<a href="/katas/es6/language/object-api/is/"><kata-name>`Object.is()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es8/language/object-api/entries/"><kata-name>`Object.entries()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+<a href="/katas/es8/language/object-api/values/"><kata-name>`Object.values()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/object-api/fromEntries/"><kata-name>`Object.fromEntries()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es10/language/object-api/fromEntries-in-depth/"><kata-name>`Object.fromEntries()` in depth</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Map</h3>
+<div class="kata">
+<a href="/katas/es6/language/map/basics/"><kata-name>Basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/map/get/"><kata-name>`map.get()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/map/set/"><kata-name>`map.set()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/map/initialize/"><kata-name>initialize</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/map/has/"><kata-name>`map.has()`</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Set</h3>
+<div class="kata">
+<a href="/katas/es6/language/set/basics/"><kata-name>basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/set/add/"><kata-name>`set.add()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/set/delete/"><kata-name>`set.delete()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/set/api/"><kata-name>the API</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/set/clear/"><kata-name>`set.clear()`</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Reflect</h3>
+<div class="kata">
+<a href="/katas/es6/language/reflect/basics/"><kata-name>Basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/reflect/apply/"><kata-name>`Reflect.apply()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/reflect/getprototypeof/"><kata-name>`Reflect.getPrototypeOf()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/reflect/construct/"><kata-name>`Reflect.construct()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/reflect/defineproperty/"><kata-name>`Reflect.defineProperty()`</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Promise</h3>
+<div class="kata">
+<a href="/katas/es6/language/promise/basics/"><kata-name>basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/promise/creation/"><kata-name>creation</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/promise/chaining-then/"><kata-name>chaining `then()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/promise/api/"><kata-name>the API</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/promise/catch/"><kata-name>`promise.catch()`</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Template strings</h3>
+<div class="kata">
+<a href="/katas/es6/language/template-strings/basics/"><kata-name>basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/template-strings/multiline/"><kata-name>multiline</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/template-strings/tagged/"><kata-name>tagged template strings</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/template-strings/raw/"><kata-name>`raw` property</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Object literal</h3>
+<div class="kata">
+<a href="/katas/es6/language/object-literal/basics/"><kata-name>basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/object-literal/computed-properties/"><kata-name>computed properties</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/object-literal/getter/"><kata-name>getter</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/object-literal/setter/"><kata-name>setter</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Iterator</h3>
+<div class="kata">
+<a href="/katas/es6/language/iterator/array/"><kata-name>array</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/iterator/string/"><kata-name>string</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/iterator/protocol/"><kata-name>protocol</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/iterator/usages/"><kata-name>usage</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Symbol</h3>
+<div class="kata">
+<a href="/katas/es6/language/symbol/basics/"><kata-name>basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/symbol/for/"><kata-name>`Symbol.for()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/symbol/keyFor/"><kata-name>`Symbol.keyFor()`</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Number API</h3>
+<div class="kata">
+<a href="/katas/es6/language/number-api/isinteger/"><kata-name>`Number.isInteger()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/number-api/isnan/"><kata-name>`Number.isNaN()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/number-api/parseInt/"><kata-name>`Number.parseInt()`</kata-name></a>
+</div>
+<div class="kata">
+📕&nbsp;<a href="/blog/2021/01/11-building-the-parseint-kata/">Building the parseInt() Katas</a>
+</div>
+</div>
+<div class="group">
+<h3>Unary Operators</h3>
+<div class="kata">
+<a href="/katas/es1/language/unary-operators/all/"><kata-name>All unary operators</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/unary-operators/plus/"><kata-name>Unary &quot;+&quot; operator</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/unary-operators/plus-in-depth/"><kata-name>Unary &quot;+&quot; operator, in depth</kata-name></a>
+</div>
+<div class="kata">
+📕&nbsp;<a href="/blog/2021/02/06-what-is-a-unary-operator/">What&#39;s an &quot;Unary&quot; Operator?</a>
+</div>
+</div>
+<div class="group">
+<h3>Bitwise Shift Operators</h3>
+<div class="kata">
+<a href="/katas/es1/language/bitwise-shift-operators/left-shift/"><kata-name>Left Shift &quot;&lt;&lt;&quot;</kata-name></a>
+<span class="notification-bubble new">#new</span>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/bitwise-shift-operators/right-shift/"><kata-name>Right Shift &quot;&gt;&gt;&quot;</kata-name></a>
+<span class="notification-bubble new">#new</span>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/bitwise-shift-operators/all/"><kata-name>All bitwise shift operators</kata-name></a>
+<span class="notification-bubble new">#new</span>
+</div>
+</div>
+<div class="group">
+<h3>Arrow functions</h3>
+<div class="kata">
+<a href="/katas/es6/language/arrow-functions/basics/"><kata-name>basics</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/arrow-functions/binding/"><kata-name>function binding</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Block scope</h3>
+<div class="kata">
+<a href="/katas/es6/language/block-scoping/let/"><kata-name>`let` declaration</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/block-scoping/const/"><kata-name>`const` declaration</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Rest operator</h3>
+<div class="kata">
+<a href="/katas/es6/language/rest/as-parameter/"><kata-name>as parameter</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/rest/with-destructuring/"><kata-name>with destructuring</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Spread operator</h3>
+<div class="kata">
+<a href="/katas/es6/language/spread/with-arrays/"><kata-name>with arrays</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/spread/with-strings/"><kata-name>with strings</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Global Object API</h3>
+<div class="kata">
+<a href="/katas/es1/language/global-api/parseInt/"><kata-name>`parseInt()`</kata-name></a>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/global-api/parseInt-in-depth/"><kata-name>`parseInt()` in depth</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+📕&nbsp;<a href="/blog/2021/01/11-building-the-parseint-kata/">Building the parseInt() Katas</a>
+</div>
+</div>
+<div class="group">
+<h3>Type conversion</h3>
+<div class="kata">
+<a href="/katas/es1/language/type-conversion/to-boolean/"><kata-name>to boolean</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+<div class="kata">
+<a href="/katas/es1/language/type-conversion/to-number/"><kata-name>to number</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>BigInt</h3>
+<div class="kata">
+<a href="/katas/es11/language/bigint/basics/"><kata-name>Basics</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Function API</h3>
+<div class="kata">
+<a href="/katas/es10/language/function-api/toString/"><kata-name>`function.toString()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>JSON API</h3>
+<div class="kata">
+<a href="/katas/es10/language/json-api/stringify/"><kata-name>well-formed `JSON.stringify()`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>JSON superset</h3>
+<div class="kata">
+<a href="/katas/es10/language/json-superset/basics/"><kata-name>JSON superset basics</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>Symbol API</h3>
+<div class="kata">
+<a href="/katas/es10/language/symbol-api/description/"><kata-name>`symbol.description`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>try-catch</h3>
+<div class="kata">
+<a href="/katas/es10/language/try-catch/catch/"><kata-name>unbinded `catch`</kata-name></a>
+<span class="notification-bubble unpublished">#planned</span>
+</div>
+</div>
+<div class="group">
+<h3>Async Function</h3>
+<div class="kata">
+<a href="/katas/es8/language/async-functions/basics/"><kata-name>basics</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Unicode</h3>
+<div class="kata">
+<a href="/katas/es6/language/unicode/in-strings/"><kata-name>in strings</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Default parameters</h3>
+<div class="kata">
+<a href="/katas/es6/language/default-parameters/basics/"><kata-name>Basics</kata-name></a>
+</div>
+</div>
+<div class="group">
+<h3>Modules</h3>
+<div class="kata">
+<a href="/katas/es6/language/modules/import/"><kata-name>`import` statement</kata-name></a>
+</div>
+</div>
+</div>
+</main>
+<nav class="katas">
+<a href="/katas/groups/all/" class="groups plausible-event-name=Click+Group">Categories</a>
+<a href="/katas/versions/popular/" class="versions plausible-event-name=Click+Group">JS Versions</a>
+<a href="/random/" class="random plausible-event-name=Click+Group">Random Kata</a>
+</nav>
+<nav class="katas sublevel">
+<a href="/katas/groups/all/" class="all plausible-event-name=Click+Subgroup">all</a>
+<a href="/katas/groups/level-easy/" class="easy plausible-event-name=Click+Subgroup">easy</a>
+<a href="/katas/groups/level-medium/" class="medium plausible-event-name=Click+Subgroup">medium</a>
+<a href="/katas/groups/level-hard/" class="hard plausible-event-name=Click+Subgroup">hard</a>
+</nav>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
+</ul>
+</div>
+<div>
+<h2>Statistics</h2>
+<ul>
+<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>

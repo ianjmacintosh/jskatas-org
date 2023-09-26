@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="chaining `then()`">
 <meta property="og:title" content="chaining `then()`">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,20 +82,237 @@ Chaining promises can enhance readability of asynchronous code.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="chaining-multiple-promises-can-enhance-readability">chaining multiple promises can enhance readability</h2>
-<h3 is="more-h3" show-link-on-mouseover id="prerequisites-for-understanding">prerequisites for understanding</h3>
-<ul>
-<li>reminder: the test passes when a fulfilled promise is returned</li>
-<li>a function given to <code>then()</code> fulfills (if it doesnt throw)</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="chain-promises">chain promises</h3>
-<ul>
-<li><code>then()</code> receives the result of the promise it was called on</li>
-<li>multiple <code>then()</code>s can be chained</li>
-<li>order of the <code>then()</code>s matters</li>
-<li>any of the things given to <code>then()</code> can resolve asynchronously (the real power of Promises)</li>
-<li>also asynchronously, the order still matters, promises wait, but don`t block</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>chaining multiple promises can enhance readability</h2>
+<section>
+</section>
+<h3>prerequisites for understanding</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>reminder: the test passes when a fulfilled promise is returned</summary>
+<section class="content-wrapper">
+<kata-editor>
+      return Promise.reject(&#39;I should fulfill.&#39;);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>a function given to <code>then()</code> fulfills (if it doesnt throw)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const beNice = () =&gt; { throw new Error(&#39;I am nice&#39;) };
+      return Promise.resolve()
+        .then(beNice)
+        .then(niceMessage =&gt; assert.equal(niceMessage, &#39;I am nice&#39;));</kata-editor>
+</section>
+</details>
+</section>
+<h3>chain promises</h3>
+<section>
+<details class="test" data-test-index="2">
+<summary><code>then()</code> receives the result of the promise it was called on</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const removeMultipleSpaces = s =&gt; s.replace(/&#92;s+/g, &#39; &#39;);
+      const wordsPromise = Promise.resolve(&#39;one   space     between each     word&#39;);
+      return wordsPromise
+        .then(s =&gt; removeMultipleSpaces())
+        .then(actual =&gt; {assert.equal(actual, &#39;one space between each word&#39;)})
+      ;</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>multiple `then()&#39;s can be chained</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const appendPeriod = s =&gt; `${s}.`;
+      const removeMultipleSpaces = s =&gt; s.replace(/&#92;s+/g, &#39; &#39;);
+      const wordsPromise = Promise.resolve(&#39;Sentence without       an end&#39;);
+      return wordsPromise
+        
+        .then(removeMultipleSpaces)
+        .then(actual =&gt; {assert.equal(actual, &#39;Sentence without an end.&#39;)})
+      ;</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>order of the `then()&#39;s matters</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const trim = s =&gt; s.replace(/^&#92;s+/, &#39;&#39;).replace(/&#92;s+$/, &#39;&#39;);
+      const appendPeriod = s =&gt; `${s}.`;
+      const removeMultipleSpaces = s =&gt; s.replace(/&#92;s+/g, &#39; &#39;);
+      const wordsPromise = Promise.resolve(&#39;Sentence without       an end &#39;);
+      return wordsPromise
+        .then(appendPeriod)
+        .then(trim)
+        
+        .then(removeMultipleSpaces)
+        .then(actual =&gt; {assert.equal(actual, &#39;Sentence without an end.&#39;)})
+      ;</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>any of the things given to <code>then()</code> can resolve asynchronously (the real power of Promises)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const appendPeriod = s =&gt; `${s}.`;
+      const asyncUpperCaseStart = (s, onDone) =&gt; {
+        const format = () =&gt; onDone(s[0].toUpperCase() + s.substr(1));
+        setTimeout(format, 100);
+      };
+      const wordsPromise = Promise.resolve(&#39;sentence without an end&#39;);
+      return wordsPromise
+        .then(s =&gt; new Promise(resolve =&gt; asyncUpperCaseStart))
+        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(appendPeriod(s)), 100)))
+        .then(actual =&gt; {assert.equal(actual, &#39;Sentence without an end.&#39;)})
+      ;</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>also asynchronously, the order still matters, promises wait, but don&#39;t block</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const appendPeriod = s =&gt; `${s}.`;
+      const asyncUpperCaseStart = (s, onDone) =&gt; {
+        const format = () =&gt; onDone(s[0].toUpperCase() + s.substr(1));
+        setTimeout(format, 100);
+      };
+      const trim = s =&gt; s.replace(/^&#92;s+/, &#39;&#39;).replace(/&#92;s+$/, &#39;&#39;);
+      const wordsPromise = Promise.resolve(&#39;trailing space   &#39;);
+      return wordsPromise
+        .then(s =&gt; new Promise(resolve =&gt; asyncUpperCaseStart(s, resolve)))
+        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(appendPeriod(s)), 100)))
+        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(trim(s)), 100)))
+        
+        .then(actual =&gt; {assert.equal(actual, &#39;Trailing space.&#39;)})
+      ;</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -106,8 +328,10 @@ Chaining promises can enhance readability of asynchronous code.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/promise/chaining-then" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/promise/chaining-then" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -158,14 +382,20 @@ Promise:<br>
 <aside class="box-sidebar">
 <h2>All Promise Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/promise/basics/"><kata-name>basics</kata-name></a></li>
-<li><a href="/katas/es6/language/promise/creation/"><kata-name>creation</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>chaining `then()`</kata-name></li>
-<li><a href="/katas/es6/language/promise/api/"><kata-name>the API</kata-name></a></li>
-<li><a href="/katas/es6/language/promise/catch/"><kata-name>`promise.catch()`</kata-name></a></li>
+<li><a href="/katas/es6/language/promise/basics/">basics</a></li>
+<li><a href="/katas/es6/language/promise/creation/">creation</a></li>
+<li class="this-kata">chaining <code>then()</code></li>
+<li><a href="/katas/es6/language/promise/api/">the API</a></li>
+<li><a href="/katas/es6/language/promise/catch/"><code>promise.catch()</code></a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -190,13 +420,7 @@ Promise:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

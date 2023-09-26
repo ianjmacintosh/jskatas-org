@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`map.get()`">
 <meta property="og:title" content="`map.get()`">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,19 +82,191 @@ Continuously Learn JavaScript. Your Way.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="mapprototypeget-returns-the-element-from-the-map-for-a-key"><code>Map.prototype.get</code> returns the element from the map for a key</h2>
-<ul>
-<li><code>get(key)</code> returns the value stored for this key</li>
-<li>multiple calls still return the same value</li>
-<li>requires exactly the value as passed to <code>set()</code></li>
-<li>leave out the key, and you get the value set for the key <code>undefined</code> (void 0)</li>
-<li>returns undefined for an unknown key</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>Map.prototype.get</code> returns the element from the map for a key</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary><code>get(key)</code> returns the value stored for this key</summary>
+<section class="content-wrapper">
+<kata-editor>
+    let map = new Map();
+    map.set(&#39;key&#39;, &#39;value&#39;);
+    const value = map.get;
+    assert.equal(value, &#39;value&#39;);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>multiple calls still return the same value</summary>
+<section class="content-wrapper">
+<kata-editor>
+    let map = new Map();
+    map.set(&#39;value&#39;, &#39;value&#39;);
+    var value = map.get(map.get(map.get()));
+    assert.equal(value, &#39;value&#39;);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>requires exactly the value as passed to <code>set()</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+    let map = new Map();
+    const obj = {};
+    map.set({}, &#39;object is key&#39;);
+    assert.equal(map.get(obj), &#39;object is key&#39;);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>leave out the key, and you get the value set for the key <code>undefined</code> (void 0)</summary>
+<section class="content-wrapper">
+<kata-editor>
+    let map = new Map();
+    map.set(void 0, &#39;yo&#39;);
+    const value = map.get(___);
+    assert.equal(value, &#39;yo&#39;);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>returns undefined for an unknown key</summary>
+<section class="content-wrapper">
+<kata-editor>
+    let map = new Map();
+    map.set(void 0, 1);
+    const value = map.get();
+    assert.equal(value, void 0);</kata-editor>
+</section>
+</details>
+</section>
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/map/get" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/map/get" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -124,14 +301,20 @@ Iterator:<br>
 <aside class="box-sidebar">
 <h2>All Map Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/map/basics/"><kata-name>Basics</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`map.get()`</kata-name></li>
-<li><a href="/katas/es6/language/map/set/"><kata-name>`map.set()`</kata-name></a></li>
-<li><a href="/katas/es6/language/map/initialize/"><kata-name>initialize</kata-name></a></li>
-<li><a href="/katas/es6/language/map/has/"><kata-name>`map.has()`</kata-name></a></li>
+<li><a href="/katas/es6/language/map/basics/">Basics</a></li>
+<li class="this-kata"><code>map.get()</code></li>
+<li><a href="/katas/es6/language/map/set/"><code>map.set()</code></a></li>
+<li><a href="/katas/es6/language/map/initialize/">initialize</a></li>
+<li><a href="/katas/es6/language/map/has/"><code>map.has()</code></a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -156,13 +339,7 @@ Iterator:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

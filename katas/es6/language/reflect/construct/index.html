@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`Reflect.construct()`">
 <meta property="og:title" content="`Reflect.construct()`">
@@ -41,6 +39,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -74,37 +79,259 @@ The <code>new</code> operator as a function.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="reflectconstruct-is-the-new-operator-as-a-function"><code>Reflect.construct</code> is the <code>new</code> operator as a function</h2>
-<h3 is="more-h3" show-link-on-mouseover id="the-function-itself">the function itself</h3>
-<ul>
-<li>is static on the <code>Reflect</code> object</li>
-<li>is of type <code>function</code></li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="the-1st-parameter-is-the-constructor-to-be-invoked">the 1st parameter is the constructor to be invoked</h3>
-<ul>
-<li>fails when given a number as constructor</li>
-<li>works given a function that can be instanciated</li>
-<li>works given a class</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="the-2nd-parameter-is-a-list-of-arguments-that-will-be-passed-to-the-constructor">the 2nd parameter is a list of arguments, that will be passed to the constructor</h3>
-<ul>
-<li>fails when it`s not an array(-like), e.g. a number</li>
-<li>works with an array-like object (the <code>length</code> property look up should not throw)</li>
-<li>works with a real array</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="in-use">in use</h3>
-<ul>
-<li>giving it a class it returns an instance of this class</li>
-</ul>
-<h4 is="more-h4" show-link-on-mouseover id="the-list-of-arguments-are-passed-to-the-constructor-as-given">the list of arguments are passed to the constructor as given</h4>
-<ul>
-<li>if none given, nothing is passed</li>
-<li>passing an array, all args of any type are passed</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="the-length-property">the length property</h3>
-<ul>
-<li>of <code>Reflect.construct</code> is 2</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>Reflect.construct</code> is the <code>new</code> operator as a function</h2>
+<section>
+</section>
+<h3>the function itself</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>is static on the <code>Reflect</code> object</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const name = &#39;konstructor&#39;;
+      assert.equal(name in Reflect, true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>is of type <code>function</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const actualType = &#39;???&#39;;
+      assert.equal(actualType, typeof Reflect.construct)</kata-editor>
+</section>
+</details>
+</section>
+<h3>the 1st parameter is the constructor to be invoked</h3>
+<section>
+<details class="test" data-test-index="2">
+<summary>fails when given a number as constructor</summary>
+<section class="content-wrapper">
+<kata-editor>
+      let aNumber = class {};
+      assert.throws(() =&gt; { Reflect.construct(aNumber, []) }, TypeError);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>works given a function that can be instanciated</summary>
+<section class="content-wrapper">
+<kata-editor>
+      let aFunction;
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aFunction, []) });</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>works given a class</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const aClass = {};
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, []) });</kata-editor>
+</section>
+</details>
+</section>
+<h3>the 2nd parameter is a list of arguments, that will be passed to the constructor</h3>
+<section>
+<details class="test" data-test-index="5">
+<summary>fails when it&#39;s not an array(-like), e.g. a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const aClass = class {};
+      let aNumber = [];
+      assert.throws(() =&gt; { Reflect.construct(aClass, aNumber) }, TypeError);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>works with an array-like object (the <code>length</code> property look up should not throw)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const aClass = class {};
+      let arrayLike = {get length() { throw new Error(); }};
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, arrayLike) });</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>works with a real array</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const aClass = class {};
+      let realArray = &#39;&#39;;
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, realArray) });</kata-editor>
+</section>
+</details>
+</section>
+<h3>in use</h3>
+<section>
+<details class="test" data-test-index="8">
+<summary>giving it a class it returns an instance of this class</summary>
+<section class="content-wrapper">
+<kata-editor>
+      class Constructable {}
+      let instance = Reflect.construct; // use Reflect.construct here!!!
+      assert.equal(instance instanceof Constructable, true);</kata-editor>
+</section>
+</details>
+</section>
+<h4>the list of arguments are passed to the constructor as given</h4>
+<section>
+<details class="test" data-test-index="9">
+<summary>if none given, nothing is passed</summary>
+<section class="content-wrapper">
+<kata-editor>
+        class Constructable {
+          constructor(...args) { this.args = args; }
+        }
+        let instance = Reflect.construct(Constructable, [1]);
+        assert.deepEqual(instance.args, []);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>passing an array, all args of any type are passed</summary>
+<section class="content-wrapper">
+<kata-editor>
+        class Constructable {
+          constructor(...args) { this.args = args; }
+        }
+        const argumentsList = [&#39;arg1&#39;, [&#39;arg2.1&#39;, &#39;arg2.2&#39;], {arg: 3}];
+        let instance = Reflect.construct;
+        assert.deepEqual(instance.args, argumentsList);</kata-editor>
+</section>
+</details>
+</section>
+<h3>the length property</h3>
+<section>
+<details class="test" data-test-index="11">
+<summary>of <code>Reflect.construct</code> is 2</summary>
+<section class="content-wrapper">
+<kata-editor>
+      let actual;
+      assert.equal(actual, Reflect.construct.length);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -128,8 +355,10 @@ The <code>new</code> operator as a function.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/reflect/construct" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/reflect/construct" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
@@ -155,14 +384,20 @@ The <code>new</code> operator as a function.
 <aside class="box-sidebar">
 <h2>All Reflect Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/reflect/basics/"><kata-name>Basics</kata-name></a></li>
-<li><a href="/katas/es6/language/reflect/apply/"><kata-name>`Reflect.apply()`</kata-name></a></li>
-<li><a href="/katas/es6/language/reflect/getprototypeof/"><kata-name>`Reflect.getPrototypeOf()`</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`Reflect.construct()`</kata-name></li>
-<li><a href="/katas/es6/language/reflect/defineproperty/"><kata-name>`Reflect.defineProperty()`</kata-name></a></li>
+<li><a href="/katas/es6/language/reflect/basics/">Basics</a></li>
+<li><a href="/katas/es6/language/reflect/apply/"><code>Reflect.apply()</code></a></li>
+<li><a href="/katas/es6/language/reflect/getprototypeof/"><code>Reflect.getPrototypeOf()</code></a></li>
+<li class="this-kata"><code>Reflect.construct()</code></li>
+<li><a href="/katas/es6/language/reflect/defineproperty/"><code>Reflect.defineProperty()</code></a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -187,13 +422,7 @@ The <code>new</code> operator as a function.
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

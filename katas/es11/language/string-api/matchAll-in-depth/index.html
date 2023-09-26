@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`string.matchAll()` in depth">
 <meta property="og:title" content="`string.matchAll()` in depth">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,30 +82,258 @@ Returns all results matching a string or regular expression.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="the-function-stringmatchall---in-depth">The function <code>string.matchAll() - in depth</code></h2>
-<ul>
-<li>matchAll() is lazy</li>
-<li>check all array`s object properties</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="is-intentionally-generic-it-does-not-require-that-its-this-value-be-a-string-object">is intentionally generic, it does not require that its this value be a String object</h3>
-<ul>
-<li>pass it an array, it gets casted to a string</li>
-<li>an object</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="returns-an-array-with-custom-properties">returns an Array with custom properties</h3>
-<ul>
-<li>it is an array</li>
-<li>but it is not a pure array</li>
-<li>it must be converted to be a pure array (without custom properties)</li>
-<li>one property is <code>groups</code></li>
-<li>another property is <code>index</code>, which is the position of the first capture group</li>
-<li>another property is <code>input</code>, which is the actual string to search in</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>The function <code>string.matchAll() - in depth</code></h2>
+<section>
+<details class="test" data-test-index="0">
+<summary>matchAll() is lazy</summary>
+<section class="content-wrapper">
+<kata-editor></kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>check all array&#39;s object properties</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const str = &#39;test&#39;;
+    const regexp = /test/g;
+    const array = [...str.matchAll(regexp)];
+    const expectedArr = [&#39;test&#39;];
+    expectedArr.groups = undefined;
+    expectedArr.index = 0;
+    expectedArr.input = &#39;test&#39;;
+    assert.deepEqual(array[0], expectedArr);</kata-editor>
+</section>
+</details>
+</section>
+<h3>is intentionally generic, it does not require that its this value be a String object</h3>
+<section>
+<details class="test" data-test-index="2">
+<summary>pass it an array, it gets casted to a string</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const results = Array.from(String.prototype.matchAll.bind([&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;10&#39;])(/1/g));
+      assert.deepStrictEqual(results.flat(), [&#39;1&#39;, &#39;1&#39;]);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>an object</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const results = Array.from(String.prototype.matchAll.bind({})(/OBJECT/gi))
+      assert.deepStrictEqual(results.flat(), [&#39;object&#39;, &#39;Object&#39;]);</kata-editor>
+</section>
+</details>
+</section>
+<h3>returns an Array with custom properties</h3>
+<section>
+<details class="test" data-test-index="4">
+<summary>it is an array</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const matchAll = () =&gt; {
+        const str = &#39;test&#39;;
+        const regexp = /test/g;
+        const iter = str.matchAll(regexp);
+        const {value} = iter.next();
+        return value;
+      };
+      assert(Array.isArray(matchAll()));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>but it is not a pure array</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const matchAll = () =&gt; {
+        const str = &#39;test&#39;;
+        const regexp = /test/g;
+        const iter = str.matchAll(regexp);
+        const {value} = iter.next();
+        return value;
+      };</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>it must be converted to be a pure array (without custom properties)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const matchAll = () =&gt; {
+        const str = &#39;test&#39;;
+        const regexp = /test/g;
+        const iter = str.matchAll(regexp);
+        const {value} = iter.next();
+        return value;
+      };
+      assert.deepEqual(Array.from(matchAll()), [&#39;test&#39;]);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>one property is <code>groups</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const matchAll = () =&gt; {
+        const str = &#39;test&#39;;
+        const regexp = /test/g;
+        const iter = str.matchAll(regexp);
+        const {value} = iter.next();
+        return value;
+      };
+      assert(matchAll().hasOwnProperty(&#39;groups&#39;));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>another property is `index&#39;, which is the position of the first capture group</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const matchAll = () =&gt; {
+        const str = &#39;test&#39;;
+        const regexp = /test/g;
+        const iter = str.matchAll(regexp);
+        const {value} = iter.next();
+        return value;
+      };
+      assert.equal(matchAll().index, 0);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>another property is `input&#39;, which is the actual string to search in</summary>
+<section class="content-wrapper">
+<kata-editor></kata-editor>
+</section>
+</details>
+</section>
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es11/language/string-api/matchAll-in-depth" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es11/language/string-api/matchAll-in-depth" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -133,17 +366,23 @@ String API:<br>
 <aside class="box-sidebar">
 <h2>All String API Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/string-api/includes/"><kata-name>`string.includes()`</kata-name></a></li>
-<li><a href="/katas/es6/language/string-api/repeat/"><kata-name>`string.repeat(count)`</kata-name></a></li>
-<li><a href="/katas/es6/language/string-api/startswith/"><kata-name>`string.startsWith()`</kata-name></a></li>
-<li><a href="/katas/es6/language/string-api/endswith/"><kata-name>`string.endsWith()`</kata-name></a></li>
-<li><a href="/katas/es10/language/string-api/trimStart/"><kata-name>`string.trimStart()`</kata-name></a></li>
-<li><a href="/katas/es10/language/string-api/trimEnd/"><kata-name>`string.trimEnd()`</kata-name></a></li>
-<li><a href="/katas/es11/language/string-api/matchAll/"><kata-name>`string.matchAll()`</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`string.matchAll()` in depth</kata-name></li>
+<li><a href="/katas/es6/language/string-api/includes/"><code>string.includes()</code></a></li>
+<li><a href="/katas/es6/language/string-api/repeat/"><code>string.repeat(count)</code></a></li>
+<li><a href="/katas/es6/language/string-api/startswith/"><code>string.startsWith()</code></a></li>
+<li><a href="/katas/es6/language/string-api/endswith/"><code>string.endsWith()</code></a></li>
+<li><a href="/katas/es10/language/string-api/trimStart/"><code>string.trimStart()</code></a></li>
+<li><a href="/katas/es10/language/string-api/trimEnd/"><code>string.trimEnd()</code></a></li>
+<li><a href="/katas/es11/language/string-api/matchAll/"><code>string.matchAll()</code></a></li>
+<li class="this-kata"><code>string.matchAll()</code> in depth</li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -168,13 +407,7 @@ String API:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

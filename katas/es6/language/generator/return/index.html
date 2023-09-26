@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`return` inside a generator function">
 <meta property="og:title" content="`return` inside a generator function">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,22 +82,241 @@ Return statement in a generator function is special.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="return-in-a-generator-function-is-special"><code>return</code> in a generator function is special</h2>
-<h3 is="more-h3" show-link-on-mouseover id="the-returned-value-is-an-iteratorresult-just-like-any-value-returned-via-yield">the returned value is an IteratorResult (just like any value returned via <code>yield</code>)</h3>
-<ul>
-<li>returns an IteratorResult (an object with the properties <code>value</code> and <code>done</code>)</li>
-<li>the property <code>value</code> is the returned value</li>
-<li>the property <code>done</code> is true</li>
-<li>NOTE: <code>yield</code> does not return <code>done=true</code> but <code>done=false</code>!</li>
-<li>a missing <code>return</code> returns <code>{value: undefined, done: true}</code></li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="mixing-return-and-yield">mixing <code>return</code> and <code>yield</code></h3>
-<ul>
-<li>is possible</li>
-<li>the mix behaves different to two <code>yield</code>s</li>
-<li>two <code>yield</code>s returning values</li>
-<li>return a yielded value by &quot;chaining&quot; <code>return</code> and <code>yield</code></li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>return</code> in a generator function is special</h2>
+<section>
+</section>
+<h3>the returned value is an IteratorResult (just like any value returned via `yield&#39;)</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>returns an IteratorResult (an object with the properties <code>value</code> and `done&#39;)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunction() { return 1; }
+      const returned = generatorFunction().next();
+      const propertyNames = [];
+      assert.deepEqual(propertyNames, Object.keys(returned));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>the property <code>value</code> is the returned value</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunction() { return; }
+      const {value} = generatorFunction().next();
+      assert.equal(value, 23);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>the property <code>done</code> is true</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunction() { yield 42; }
+      const {done} = generatorFunction().next();
+      assert.equal(done, true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>NOTE: <code>yield</code> does not return <code>done=true</code> but `done=false&#39;!</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunction() { return 1; }
+      const returned = generatorFunction().next();
+      assert.deepEqual(returned, {value: 1, done: false});</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>a missing <code>return</code> returns <code>{value: undefined, done: true}</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunction() { yield; }	
+      const returned = generatorFunction().next();
+      assert.deepEqual(returned, {value: void 0, done: true});</kata-editor>
+</section>
+</details>
+</section>
+<h3>mixing <code>return</code> and <code>yield</code></h3>
+<section>
+<details class="test" data-test-index="5">
+<summary>is possible</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunctionWithYieldAndReturn() {
+        yield 1;
+        
+      }
+      const iterator = generatorFunctionWithYieldAndReturn();
+      const values = [
+        iterator.next(),
+        iterator.next()
+      ];
+      assert.deepEqual(values, [{value: 1, done: false}, {value: 2, done: true}]);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>the mix behaves different to two `yield&#39;s</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunctionWithYieldAndReturn() {
+        yield 1;
+        
+      }
+      const iterator = generatorFunctionWithYieldAndReturn();
+      const values = [1, 2];
+      assert.deepEqual(values, Array.from(iterator));</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>two `yield&#39;s returning values</summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunctionWithTwoYields() {
+        
+	
+      }
+      assert.deepEqual(Array.from(generatorFunctionWithTwoYields()), [1, 2]);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>return a yielded value by &quot;chaining&quot; <code>return</code> and <code>yield</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      function* generatorFunction() {
+        return 1;
+      }
+      const iterator = generatorFunction();
+      const values = [
+        iterator.next().value,
+        iterator.next(2).value
+      ];
+      assert.deepEqual(values, [1, 2]);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -107,8 +331,10 @@ Return statement in a generator function is special.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/generator/return" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/generator/return" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -171,15 +397,21 @@ Generator:<br>
 <aside class="box-sidebar">
 <h2>All Generator Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/generator/creation/"><kata-name>creation</kata-name></a></li>
-<li><a href="/katas/es6/language/generator/iterator/"><kata-name>iterator</kata-name></a></li>
-<li><a href="/katas/es6/language/generator/yield/"><kata-name>yield expressions</kata-name></a></li>
-<li><a href="/katas/es6/language/generator/send-value/"><kata-name>send value to a generator</kata-name></a></li>
-<li><a href="/katas/es6/language/generator/send-function/"><kata-name>send function to a generator</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`return` inside a generator function</kata-name></li>
+<li><a href="/katas/es6/language/generator/creation/">creation</a></li>
+<li><a href="/katas/es6/language/generator/iterator/">iterator</a></li>
+<li><a href="/katas/es6/language/generator/yield/">yield expressions</a></li>
+<li><a href="/katas/es6/language/generator/send-value/">send value to a generator</a></li>
+<li><a href="/katas/es6/language/generator/send-function/">send function to a generator</a></li>
+<li class="this-kata"><code>return</code> inside a generator function</li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -204,13 +436,7 @@ Generator:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

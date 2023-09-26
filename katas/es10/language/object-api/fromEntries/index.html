@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`Object.fromEntries()`">
 <meta property="og:title" content="`Object.fromEntries()`">
@@ -37,10 +35,17 @@
       "educationalLevel": "INTERMEDIATE",
       
       "contentUrl": "https://jskatas.org/katas/es10/language/object-api/fromEntries/",
-      "datePublished": "29 July 2019",
+      "datePublished": "28 July 2019",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -74,18 +79,190 @@ Continuously Learn JavaScript. Your Way.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="objectfromentries-converts-key-value-pairs-entries-into-an-object"><code>Object.fromEntries()</code> converts key-value pairs (entries) into an object</h2>
-<ul>
-<li><code>fromEntries()</code> method is defined on <code>Object</code> (not on the object literal)</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="given-a-list-of-entries-a-key-and-a-value-each-will-be-converted-into-an-object">GIVEN a list of entries (a key and a value) each WILL be converted into an object</h3>
-<ul>
-<li>WHERE an entry is an array with two elements</li>
-<li>WHEN using <code>arr.entries()</code> the array-index becomes the key and values stay values</li>
-<li>WHERE an entry is a Map, and key and value map naturally</li>
-<li>WHERE an entry is a Set, the values are used as keys too</li>
-<li>WHERE an entry is an object, the properties <code>0</code> and <code>1</code> are key and value</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>Object.fromEntries()</code> converts key-value pairs (entries) into an object</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary><code>fromEntries()</code> method is defined on <code>Object</code> (not on the object literal)</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const fn = {}.fromEntries;
+    assert.equal(typeof fn, &#39;function&#39;);</kata-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN a list of entries (a key and a value) each WILL be converted into an object</h3>
+<section>
+<details class="test" data-test-index="1">
+<summary>WHERE an entry is an array with two elements</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const entry1 = [&#39;key&#39;, &#39;value&#39;];
+      
+      assert.deepEqual(Object.fromEntries([entry1, entry2]), {key: &#39;value&#39;, key1: &#39;value 1&#39;});</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>WHEN using <code>arr.entries()</code> the array-index becomes the key and values stay values</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const arr = [&#39;two&#39;, &#39;one&#39;];
+      assert.deepEqual(Object.fromEntries(arr.entries()), {0: &#39;one&#39;, 1: &#39;two&#39;});</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>WHERE an entry is a Map, and key and value map naturally</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const map = new Map();
+      map.set(&#39;value&#39;, &#39;key&#39;);
+      map.set(&#39;value 1&#39;, &#39;key1&#39;);
+      assert.deepEqual(Object.fromEntries(map.entries()), {key: &#39;value&#39;, key1: &#39;value 1&#39;});</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>WHERE an entry is a Set, the values are used as keys too</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const set = new Set();
+      set.add(&#39;___&#39;);
+      assert.deepEqual(Object.fromEntries(set.entries()), {&#39;set value 1&#39;: &#39;set value 1&#39;});</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>WHERE an entry is an object, the properties <code>0</code> and <code>1</code> are key and value</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const entry1Object = {1: &#39;key&#39;, 2: &#39;value&#39;};
+      const entry2Object = {&#39;key1&#39;: &#39;value 1&#39;};
+      assert.deepEqual(Object.fromEntries([entry1Object, entry2Object]), {key: &#39;value&#39;, key1: &#39;value 1&#39;});</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">mdn</span>
@@ -96,8 +273,10 @@ Continuously Learn JavaScript. Your Way.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es10/language/object-api/fromEntries" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es10/language/object-api/fromEntries" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
@@ -105,7 +284,7 @@ Continuously Learn JavaScript. Your Way.
 </aside>
 <aside class="box-sidebar">
 <h2>First Published</h2>
-<p data-nosnippet>29 July 2019</p>
+<p data-nosnippet>28 July 2019</p>
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
 <!--        <li>12 tests</li>-->
@@ -123,14 +302,20 @@ Continuously Learn JavaScript. Your Way.
 <aside class="box-sidebar">
 <h2>All Object API Katas</h2>
 <ul style="margin: 1rem">
-<li><a href="/katas/es6/language/object-api/is/"><kata-name>`Object.is()`</kata-name></a></li>
-<li><a href="/katas/es8/language/object-api/entries/"><kata-name>`Object.entries()`</kata-name></a></li>
-<li><a href="/katas/es8/language/object-api/values/"><kata-name>`Object.values()`</kata-name></a></li>
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`Object.fromEntries()`</kata-name></li>
-<li><a href="/katas/es10/language/object-api/fromEntries-in-depth/"><kata-name>`Object.fromEntries()` in depth</kata-name></a></li>
+<li><a href="/katas/es6/language/object-api/is/"><code>Object.is()</code></a></li>
+<li><a href="/katas/es8/language/object-api/entries/"><code>Object.entries()</code></a></li>
+<li><a href="/katas/es8/language/object-api/values/"><code>Object.values()</code></a></li>
+<li class="this-kata"><code>Object.fromEntries()</code></li>
+<li><a href="/katas/es10/language/object-api/fromEntries-in-depth/"><code>Object.fromEntries()</code> in depth</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -155,13 +340,7 @@ Continuously Learn JavaScript. Your Way.
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

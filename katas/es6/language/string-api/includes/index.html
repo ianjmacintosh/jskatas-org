@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="`string.includes()`">
 <meta property="og:title" content="`string.includes()`">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,44 +82,283 @@ Finds string within another string.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="stringincludes-determines-if-a-string-can-be-found-inside-another-one"><code>string.includes()</code> determines if a string can be found inside another one</h2>
-<h3 is="more-h3" show-link-on-mouseover id="finding-a-single-character">finding a single character</h3>
-<ul>
-<li>can be done (a character is also a string, in JS)</li>
-<li>reports false if character was not found</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="find-a-string">find a string</h3>
-<ul>
-<li>that matches exactly</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="search-for-an-empty-string-is-always-true">search for an empty string, is always true</h3>
-<ul>
-<li>in an empty string</li>
-<li>in <code>abc</code></li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="specialcorner-cases">special/corner cases</h3>
-<ul>
-<li>search for <code>undefined</code> in a string fails</li>
-<li>searches are case-sensitive</li>
-<li>must NOT be a regular expression</li>
-</ul>
-<h4 is="more-h4" show-link-on-mouseover id="coerces-the-searched-thing-into-a-string">coerces the searched &quot;thing&quot; into a string</h4>
-<ul>
-<li>e.g. from a number</li>
-<li>e.g. from an array</li>
-<li>e.g. from an object, with a <code>toString()</code> method</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="takes-a-position-from-where-to-start-searching">takes a position from where to start searching</h3>
-<ul>
-<li>does not find <code>a</code> after position 1 in <code>abc</code></li>
-<li>even the position gets coerced</li>
-</ul>
-<h4 is="more-h4" show-link-on-mouseover id="invalid-positions-get-converted-to-0">invalid positions get converted to 0</h4>
-<ul>
-<li>e.g. <code>undefined</code></li>
-<li>negative numbers</li>
-<li>NaN</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>string.includes()</code> determines if a string can be found inside another one</h2>
+<section>
+</section>
+<h3>finding a single character</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>can be done (a character is also a string, in JS)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const searchString = &#39;a&#39;;
+      assert.equal(&#39;xyz&#39;.includes(searchString), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>reports false if character was not found</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const actual = &#39;???&#39;;
+      assert.equal(actual, &#39;xyz&#39;.includes(&#39;abc&#39;));</kata-editor>
+</section>
+</details>
+</section>
+<h3>find a string</h3>
+<section>
+<details class="test" data-test-index="2">
+<summary>that matches exactly</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const findSome = findMe =&gt; &#39;xyz&#39;.includes;
+      assert.equal(findSome(&#39;xyz&#39;), true);</kata-editor>
+</section>
+</details>
+</section>
+<h3>search for an empty string, is always true</h3>
+<section>
+<details class="test" data-test-index="3">
+<summary>in an empty string</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const emptyString = &#39; &#39;;
+      assert.equal(&#39;&#39;.includes(emptyString), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>in <code>abc</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const actual = _.includes(&#39;&#39;);
+      assert.equal(actual, true);</kata-editor>
+</section>
+</details>
+</section>
+<h3>special/corner cases</h3>
+<section>
+<details class="test" data-test-index="5">
+<summary>search for <code>undefined</code> in a string fails</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const findInAbc = (what) =&gt; &#39;abc&#39;.includes;
+      assert.equal(findInAbc(undefined), false);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>searches are case-sensitive</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const findInAbc = (what) =&gt; &#39;abc&#39;.inkludez(what);
+      assert.equal(findInAbc(&#39;A&#39;), false);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>must NOT be a regular expression</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const regExp = &#39;&#39;;
+      assert.throws(() =&gt; {&#39;&#39;.includes(regExp)});</kata-editor>
+</section>
+</details>
+</section>
+<h4>coerces the searched &quot;thing&quot; into a string</h4>
+<section>
+<details class="test" data-test-index="8">
+<summary>e.g. from a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+        const actual = &#39;123&#39;.includes(4);
+        assert.equal(actual, true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>e.g. from an array</summary>
+<section class="content-wrapper">
+<kata-editor>
+        const actual = &#39;123&#39;.includes([1,2,3]);
+        assert.equal(actual, true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>e.g. from an object, with a <code>toString()</code> method</summary>
+<section class="content-wrapper">
+<kata-editor>
+        const objWithToString = {toString: 1};
+        assert.equal(&#39;123&#39;.includes(objWithToString), true);</kata-editor>
+</section>
+</details>
+</section>
+<h3>takes a position from where to start searching</h3>
+<section>
+<details class="test" data-test-index="11">
+<summary>does not find <code>a</code> after position 1 in <code>abc</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const position = 0;
+      assert.equal(&#39;abc&#39;.includes(&#39;a&#39;, position), false);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="12">
+<summary>even the position gets coerced</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const findAtPosition = position =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, pos);
+      assert.equal(findAtPosition(&#39;2&#39;), false);</kata-editor>
+</section>
+</details>
+</section>
+<h4>invalid positions get converted to 0</h4>
+<section>
+<details class="test" data-test-index="13">
+<summary>e.g. <code>undefined</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+        const findAtPosition = (pos=2) =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, pos);
+        assert.equal(findAtPosition(undefined), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="14">
+<summary>negative numbers</summary>
+<section class="content-wrapper">
+<kata-editor>
+        const findAtPosition = (pos) =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, -pos);
+        assert.equal(findAtPosition(-2), true);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="15">
+<summary>NaN</summary>
+<section class="content-wrapper">
+<kata-editor>
+        const findAtPosition = (pos) =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, 1);
+        assert.equal(findAtPosition(NaN), true);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -128,8 +372,10 @@ Finds string within another string.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/string-api/includes" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/string-api/includes" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -176,17 +422,23 @@ Default parameters:<br>
 <aside class="box-sidebar">
 <h2>All String API Katas</h2>
 <ul style="margin: 1rem">
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>`string.includes()`</kata-name></li>
-<li><a href="/katas/es6/language/string-api/repeat/"><kata-name>`string.repeat(count)`</kata-name></a></li>
-<li><a href="/katas/es6/language/string-api/startswith/"><kata-name>`string.startsWith()`</kata-name></a></li>
-<li><a href="/katas/es6/language/string-api/endswith/"><kata-name>`string.endsWith()`</kata-name></a></li>
-<li><a href="/katas/es10/language/string-api/trimStart/"><kata-name>`string.trimStart()`</kata-name></a></li>
-<li><a href="/katas/es10/language/string-api/trimEnd/"><kata-name>`string.trimEnd()`</kata-name></a></li>
-<li><a href="/katas/es11/language/string-api/matchAll/"><kata-name>`string.matchAll()`</kata-name></a></li>
-<li><a href="/katas/es11/language/string-api/matchAll-in-depth/"><kata-name>`string.matchAll()` in depth</kata-name></a></li>
+<li class="this-kata"><code>string.includes()</code></li>
+<li><a href="/katas/es6/language/string-api/repeat/"><code>string.repeat(count)</code></a></li>
+<li><a href="/katas/es6/language/string-api/startswith/"><code>string.startsWith()</code></a></li>
+<li><a href="/katas/es6/language/string-api/endswith/"><code>string.endsWith()</code></a></li>
+<li><a href="/katas/es10/language/string-api/trimStart/"><code>string.trimStart()</code></a></li>
+<li><a href="/katas/es10/language/string-api/trimEnd/"><code>string.trimEnd()</code></a></li>
+<li><a href="/katas/es11/language/string-api/matchAll/"><code>string.matchAll()</code></a></li>
+<li><a href="/katas/es11/language/string-api/matchAll-in-depth/"><code>string.matchAll()</code> in depth</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -211,13 +463,7 @@ Default parameters:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

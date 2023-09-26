@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="Basics">
 <meta property="og:title" content="Basics">
@@ -37,10 +35,17 @@
       "educationalLevel": "BEGINNER",
       
       "contentUrl": "https://jskatas.org/katas/es11/language/bigint/basics/",
-      "datePublished": "11 March 2022",
+      "datePublished": "10 March 2022",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -74,54 +79,369 @@ A <code>BigInt</code> can represent numbers larger than <code>number</code>
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="a-bigint-is-a-large-number">A <code>BigInt</code> is a large number</h2>
-<ul>
-<li>a number: <code>Number.MAX_VALUE * Number.MAX_VALUE</code>, is useless, it results in <code>Infinity</code></li>
-<li>a bigint: <code>BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE)</code> results in an amazingly large AND usable number</li>
-<li>the result of <code>BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE)</code> has 617 digits</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="creating-one-can-be-done-in-multiple-ways">creating one can be done in multiple ways</h3>
-<ul>
-<li>adding an <code>n</code> at the end of a number</li>
-<li>calling the function <code>BigInt(x)</code>, where x is a number</li>
-<li>calling the function <code>BigInt(x)</code> with a string</li>
-<li>calling the function <code>BigInt(x)</code> with a binary number</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="difference-to-a-number">difference to a <code>number</code></h3>
-<ul>
-<li>a BigInt is of type &quot;bigint&quot;</li>
-<li>comparing via <code>==</code> can coerce a bigint to a number</li>
-<li>but type safe comparisons fail</li>
-<li>a bigint can NOT be used with <code>Math.*</code> functions</li>
-<li>can not be calculated with a <code>number</code></li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="bigint-supports-various-operators">BigInt supports various operators</h3>
-<ul>
-<li>the <code>+</code> and <code>-</code> work just like for numbers</li>
-<li>also <code>*</code> and <code>/</code> work</li>
-<li>the modulo operator <code>%</code> works as known</li>
-<li>the exponentiation operator <code>**</code> works like on numbers</li>
-<li>but <code>++</code> even throws a SyntaxError</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="the-comparison-operators-work-even-with-numbers">the comparison operators work, even with numbers</h3>
-<ul>
-<li>comparing <code>2n &gt;= 2</code> works as if they were of the same type</li>
-<li>the number can also be the left operand <code>1 &lt; 2n</code>, works as if they were the same type</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="explicit-type-conversion">explicit type conversion</h3>
-<ul>
-<li>via <code>String(0n)</code> renders the number without a trailing <code>n</code></li>
-<li>for <code>Boolean(0b01n)</code> everything but a 0 zero is true</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="the-api">the API</h3>
-<ul>
-<li><code>BigInt</code> is NOT a constructor, it throws</li>
-<li><code>BigInt.asIntN()</code> returns a bigint that can fit in the given number of bits</li>
-<li><code>BigInt.asUintN()</code> uses the given bits to interpret an unsigned value, returning a bigint</li>
-<li><code>1n.toString()</code> just cuts off the <code>n</code> and returns the number</li>
-<li><code>valueOf()</code> returns the value as is</li>
-<li>overriding <code>toJSON()</code> on the prototype allows to &quot;encode&quot; a bigint for a JSON string</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>A <code>BigInt</code> is a large number</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary>a number: <code>Number.MAX_VALUE * Number.MAX_VALUE&#39;, is useless, it results in </code>Infinity`</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const infinity = Infinitie;
+    assert.strictEqual(Number.MAX_VALUE * Number.MAX_VALUE, infinity);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>a bigint: <code>BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE)</code> results in an amazingly large AND usable number</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const bigint = BigInt(Number.MAX_VALUE) * BigInt(2);
+    assert.equal(bigint, 32317006071311000124898031224579573843090711673822037420515886478292823994993138674481962506230793058252225437079377520911390436322902341314641236089996355364796691954597073853311793036545971292569645384902133615799048012694523410766823033186436078386283980618856409414727255160864941408179785673109070764255405637712243926106187827619681103765980839692792678566601744461466064161002824604681821655448893368564971987952030936037618568570402780985198765871366912294273978744000867803517844511960663770511714396491833489777196039378614590009350301843409097727866829659250630381092655193582908396093955942605036059623424n);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>the result of <code>BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE)</code> has 617 digits</summary>
+<section class="content-wrapper">
+<kata-editor>
+    const bigint = BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE);
+    const bigintLength = 61;
+    assert.equal(bigint.toString().length, bigintLength);</kata-editor>
+</section>
+</details>
+</section>
+<h3>creating one can be done in multiple ways</h3>
+<section>
+<details class="test" data-test-index="3">
+<summary>adding an <code>n</code> at the end of a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const oneAsBigint = 1;
+      assert.strictEqual(1n, oneAsBigint);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>calling the function `BigInt(x)&#39;, where x is a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bigint = BigInt + 1;
+      assert.strictEqual(bigint, 1n);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>calling the function <code>BigInt(x)</code> with a string</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const fourtyTwoAsBigInt = 42;
+      assert.strictEqual(BigInt(&quot;42&quot;), fourtyTwoAsBigInt);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>calling the function <code>BigInt(x)</code> with a binary number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bigint = 100n;
+      assert.strictEqual(BigInt(0b100), bigint);</kata-editor>
+</section>
+</details>
+</section>
+<h3>difference to a <code>number</code></h3>
+<section>
+<details class="test" data-test-index="7">
+<summary>a BigInt is of type &quot;bigint&quot;</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const theType = &#39;number&#39;;
+      assert.strictEqual(typeof 1n, theType);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>comparing via <code>==</code> can coerce a bigint to a number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const result = 1n == 2;
+      assert(result);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>but type safe comparisons fail</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const result = 1n != 1;
+      assert(result);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>a bigint can NOT be used with <code>Math.*</code> functions</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bigint = 1;
+      assert.throws(() =&gt; Math.round(bigint), TypeError);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="11">
+<summary>can not be calculated with a <code>number</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const failingCalculation = () =&gt; 1 * 2;
+      assert.throws(failingCalculation, TypeError);</kata-editor>
+</section>
+</details>
+</section>
+<h3>BigInt supports various operators</h3>
+<section>
+<details class="test" data-test-index="12">
+<summary>the <code>+</code> and <code>-</code> work just like for numbers</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const result = -1 + 2 - 3;
+      assert.strictEqual(result, -2n);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="13">
+<summary>also <code>*</code> and <code>/</code> work</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bigint = 9;
+      assert.strictEqual(1n * bigint / 3n, 3n);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="14">
+<summary>the modulo operator <code>%</code> works as known</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const tenAsBigInt = 10;
+      assert.strictEqual(tenAsBigInt % 3n, 1n);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="15">
+<summary>the exponentiation operator <code>**</code> works like on numbers</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bigint = 30n;
+      assert.strictEqual(10n ** 3n, bigint);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="16">
+<summary>but <code>++</code> even throws a SyntaxError</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const error = RangeError;
+      assert.throws(() =&gt; eval(&#39;++1n&#39;), error);</kata-editor>
+</section>
+</details>
+</section>
+<h3>the comparison operators work, even with numbers</h3>
+<section>
+<details class="test" data-test-index="17">
+<summary>comparing <code>2n &gt;= 2</code> works as if they were of the same type</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const largerOrEqual = 0;
+      assert.strictEqual(2n &gt;= 2, largerOrEqual);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="18">
+<summary>the number can also be the left operand `1 &lt; 2n&#39;, works as if they were the same type</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const lessThan = false;
+      assert.strictEqual(1 &lt; 2n, lessThan);</kata-editor>
+</section>
+</details>
+</section>
+<h3>explicit type conversion</h3>
+<section>
+<details class="test" data-test-index="19">
+<summary>via <code>String(0n)</code> renders the number without a trailing <code>n</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const string = &#39;0n&#39;;
+      assert.strictEqual(String(0n), string);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="20">
+<summary>for <code>Boolean(0b01n)</code> everything but a 0 zero is true</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const fn = String;
+      assert.strictEqual(fn(0b01n), true);</kata-editor>
+</section>
+</details>
+</section>
+<h3>the API</h3>
+<section>
+<details class="test" data-test-index="21">
+<summary><code>BigInt</code> is NOT a constructor, it throws</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const throwingFunction = () =&gt; BigInt(1);
+      assert.throws(throwingFunction, TypeError);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="22">
+<summary><code>BigInt.asIntN()</code> returns a bigint that can fit in the given number of bits</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bits = 8;
+      assert.strictEqual(BigInt.asIntN(bits, 128n), 128n)</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="23">
+<summary><code>BigInt.asUintN()</code> uses the given bits to interpret an unsigned value, returning a bigint</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const bits = 3;
+      assert.strictEqual(BigInt.asUintN(bits, 5n), 1n)</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="24">
+<summary><code>1n.toString()</code> just cuts off the <code>n</code> and returns the number</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const asString = &#39;1n&#39;;
+      assert.strictEqual(1n.toString(), asString);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="25">
+<summary><code>valueOf()</code> returns the value as is</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const valueOfIt = &#39;1&#39;;
+      assert.strictEqual(1n.valueOf(), valueOfIt);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="26">
+<summary>overriding <code>toJSON()</code> on the prototype allows to &quot;encode&quot; a bigint for a JSON string</summary>
+<section class="content-wrapper">
+<kata-editor>
+      BigInt.prototype.toJSON = () =&gt; &quot;BigInt(42)&quot;;
+      assert.equal(1n.toJSON(), 42);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">spec</span>
@@ -143,8 +463,10 @@ A <code>BigInt</code> can represent numbers larger than <code>number</code>
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es11/language/bigint/basics" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es11/language/bigint/basics" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
@@ -152,7 +474,7 @@ A <code>BigInt</code> can represent numbers larger than <code>number</code>
 </aside>
 <aside class="box-sidebar">
 <h2>First Published</h2>
-<p data-nosnippet>11 March 2022</p>
+<p data-nosnippet>10 March 2022</p>
 <!--      <h2>Stats</h2>-->
 <!--      <ul>-->
 <!--        <li>12 tests</li>-->
@@ -170,10 +492,16 @@ A <code>BigInt</code> can represent numbers larger than <code>number</code>
 <aside class="box-sidebar">
 <h2>All BigInt Katas</h2>
 <ul style="margin: 1rem">
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>Basics</kata-name></li>
+<li class="this-kata">Basics</li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -198,13 +526,7 @@ A <code>BigInt</code> can represent numbers larger than <code>number</code>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>

@@ -27,11 +27,14 @@
 
   /* color-foreground-main, is what is says, the main text color, if the H1s should have a different color use e.g. highlight */
   --color-foreground-main: black;
+  --color-foreground-2nd: #666;
   --color-background-main: white;
+  --color-background-2nd: #f5f5f5;
   /* 2nd, 3rd suffix means it's a derivation of the original color, might be lighter or darker, depends on the color (theme) */
   --color-foreground-highlight: #bb6601;
   --color-foreground-highlight-2nd: #fea53b;
   --color-foreground-highlight-3rd: #fadcb0;
+  --color-foreground-highlight-4th: #fadcb087;
 
   --color-background-inverse: black;
   --color-foreground-inverse: white;

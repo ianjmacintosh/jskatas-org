@@ -13,10 +13,8 @@
 <link rel="preload" href="/_global.css" as="style">
 <link rel="preload" href="/_header.css" as="style">
 <link rel="preload" href="/katas/katas.css" as="style">
-<link rel="preload" href="/components/kata-name.js" as="script">
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<script src="/components/kata-name.js" type="module"></script>
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
 <meta name="twitter:title" content="with arrays">
 <meta property="og:title" content="with arrays">
@@ -44,6 +42,13 @@
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/kata-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
 <body class="page-kata">
 <header>
@@ -77,26 +82,212 @@ Spread syntax in use with arrays.
 <div>
 <main>
 <div class="box-main-content">
-<h2 is="more-h2" show-link-on-mouseover id="spread-syntax-with-arrays">Spread syntax with arrays</h2>
-<h3 is="more-h3" show-link-on-mouseover id="basically">basically</h3>
-<ul>
-<li>expands the items of an array by prefixing it with <code>...</code></li>
-<li>an empty array expanded is no item</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="is-in-a-way-the-opposite-to-the-rest-syntax">is (in a way) the opposite to the rest syntax</h3>
-<ul>
-<li>both use <code>...</code> to either expand all items and collect them</li>
-<li>rest syntax must be last in an array, spread can be used in any place</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="used-as-function-parameter">used as function parameter</h3>
-<ul>
-<li>prefix with <code>...</code> to spread as function params</li>
-<li>pass an array of numbers to Math.max()</li>
-</ul>
-<h3 is="more-h3" show-link-on-mouseover id="used-as-constructor-parameter">used as constructor parameter</h3>
-<ul>
-<li>just like in a function call (is not possible using <code>apply</code>)</li>
-</ul>
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    window.Tracking = Tracking;
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+    let didConfettiShow = false;
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = $detailsNode.dataset.testIndex;
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('kata-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openAndFocusFirstKata, 1000);
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 1s ease-in-out;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s ease-in-out;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>Spread syntax with arrays</h2>
+<section>
+</section>
+<h3>basically</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>expands the items of an array by prefixing it with <code>...</code></summary>
+<section class="content-wrapper">
+<kata-editor>
+      const middle = [1, 2, 3];
+      const arr = [0, middle, 4];
+      assert.deepEqual(arr, [0, 1, 2, 3, 4]);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>an empty array expanded is no item</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const arr = [0, [], 1];
+      assert.deepEqual(arr, [0, 1]);</kata-editor>
+</section>
+</details>
+</section>
+<h3>is (in a way) the opposite to the rest syntax</h3>
+<section>
+<details class="test" data-test-index="2">
+<summary>both use <code>...</code> to either expand all items and collect them</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const [...rest] = [...[,1, 2, 3, 4, 5]];
+      assert.deepEqual(rest, [1, 2, 3, 4, 5]);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>rest syntax must be last in an array, spread can be used in any place</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const [a, b, ...rest] = [1, [2, 3], 4, 5];
+      assert.equal(a, 1);
+      assert.equal(b, 2);
+      assert.deepEqual(rest, [3, 4, 5]);</kata-editor>
+</section>
+</details>
+</section>
+<h3>used as function parameter</h3>
+<section>
+<details class="test" data-test-index="4">
+<summary>prefix with <code>...</code> to spread as function params</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const magicNumbers = [1, 2];
+      const fn = (magicA, magicB) =&gt; {
+        assert.deepEqual(magicA, magicNumbers[0]);
+        assert.deepEqual(magicB, magicNumbers[1]);
+      };
+      fn(magicNumbers);</kata-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>pass an array of numbers to Math.max()</summary>
+<section class="content-wrapper">
+<kata-editor>
+      const max = Math.max(...[23, 0, 42, 43]);
+      assert.equal(max, 42);</kata-editor>
+</section>
+</details>
+</section>
+<h3>used as constructor parameter</h3>
+<section>
+<details class="test" data-test-index="6">
+<summary>just like in a function call (is not possible using `apply&#39;)</summary>
+<section class="content-wrapper">
+<kata-editor>
+      class X {
+        constructor(a, b, c) { return [a, b, c]; }
+      }
+      const args = [1];
+      assert.deepEqual(new X(...args), [1, 2, 3]);</kata-editor>
+</section>
+</details>
+</section>
 <h2>Links</h2>
 <p>
 <span class="metadata tag">mdn</span>
@@ -107,8 +298,10 @@ Spread syntax in use with arrays.
 </div>
 </main>
 <aside class="box-sidebar-container">
-<aside class="box-sidebar">
-<a class="huge-link-as-button" href="https://tddbin.com/#?kata=es6/language/spread/with-arrays" target="_blank">Open Kata &#9658;️</a>
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/spread/with-arrays" target="_blank">Open kata in tddbin️.com</a>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -151,11 +344,17 @@ Rest operator:<br>
 <aside class="box-sidebar">
 <h2>All Spread operator Katas</h2>
 <ul style="margin: 1rem">
-<li style="background-color: var(--color-foreground-highlight-2nd); padding: var(--spacing-small);"><kata-name>with arrays</kata-name></li>
-<li><a href="/katas/es6/language/spread/with-strings/"><kata-name>with strings</kata-name></a></li>
+<li class="this-kata">with arrays</li>
+<li><a href="/katas/es6/language/spread/with-strings/">with strings</a></li>
 </ul>
 </aside>
 </aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+</style>
 </div>
 <footer>
 <div>
@@ -180,13 +379,7 @@ Rest operator:<br>
 <h2>Source Code</h2>
 <ul>
 <li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
-<li>Kata's at <a href="https://github.com/tddbin/katas">github (soon codeberg)</a></li>
-</ul>
-</div>
-<div>
-<h2>Statistics</h2>
-<ul>
-<li>Page stats on <a href="https://plausible.io/jskatas.org">plausible.io</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
 </ul>
 </div>
 </footer>
