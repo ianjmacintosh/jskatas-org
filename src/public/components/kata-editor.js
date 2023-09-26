@@ -141,11 +141,7 @@ class KataEditor extends HTMLElement {
   
   loadCodeAndFocus() {
     if (false === this._isLoaded) {
-      const lines = this.textContent.split('\n');
-      while (lines[0].trim() === '') lines.shift(); // remove empty lines at the beginning of the code
-      const startIndent = lines[0].match(/^\s*/)[0];
-      const code = lines.map(s => s.substring(startIndent.length)).join('\n');
-      
+      const code = cleanedSourceCode(this.textContent);
       this.editor.setValue(code);
       this._isLoaded = true;
       this.shadowRoot.querySelector('.result').style.display = 'block';
@@ -177,6 +173,17 @@ class KataEditor extends HTMLElement {
     this.isFocused = false;
   }
 }
+
+const cleanedSourceCode = (textContent) => {
+  const lines = textContent.split('\n');
+  while (lines.length && lines[0].trim() === '') lines.shift(); // remove empty lines at the beginning of the code
+  if (lines.length === 0) {
+    return '';
+  }
+  
+  const startIndent = lines[0].match(/^\s*/)[0];
+  return lines.map(s => s.substring(startIndent.length)).join('\n');
+};
 
 const updateEditorHeight = (editor) => {
   const lineCount = editor.session.getLength();
