@@ -56,8 +56,6 @@ kataEditorTemplate.innerHTML = `
   </section>
 `;
 
-const AsyncFunction = async function () {}.constructor;
-
 class KataEditor extends HTMLElement {
   
   _isLoaded = false;
@@ -98,7 +96,6 @@ class KataEditor extends HTMLElement {
     editor.session.on('change', () => updateEditorHeight(editor));
     updateEditorHeight(editor);
     editor.session.on('change', () => this.runTests());
-    this.runTests();
 
     // Make auto-completion show up right after the "." was typed.
     editor.commands.on("afterExec", function(e) {
@@ -115,7 +112,7 @@ class KataEditor extends HTMLElement {
   
   async runTests() {
     let $result = this._selectInShadowRoot('.result');
-    const result = await runTests(this.editor, $result);
+    const result = await runTests(this.editor);
     if (result.success) {
       const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
       this.dispatchEvent(evt);
@@ -189,10 +186,23 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
+const AsyncFunction = async function () {}.constructor;
 const runTests = async (editor) => {
+  const sourceCode = editor.session.doc.getAllLines().join('\n');
   try {
-    const f = new AsyncFunction(editor.session.doc.getAllLines().join('\n'));
-    await f();
+    const f = new AsyncFunction(sourceCode);
+    const maybePromise = f();
+    
+    // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
+    // If our `maybePromise` is faster it will just make this block terminate asap.
+    const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
+    await Promise.race([maybePromise, waitingPromise]);
+    
+    // Check if the actual result is still pending, if so we report it back as pending.
+    const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
+    if (isPendingPromise) {
+      return {success: false, message: 'Promise is pending'};
+    }
     return {success: true};
   } catch (e) {
     return {success: false, message: e.message};
