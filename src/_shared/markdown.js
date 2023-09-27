@@ -60,10 +60,6 @@ export const trimSpaceTokenFromEnd = (tokens) => {
 }
 
 export const markdownToHtml = (markdown) => {
-  // find backticks used as apostrophes, like in "many`s people `source code`"
-  // then ONLY the backticks around `source code` should be interpreted as code
-  const irregularBackticksFixed = markdown.replace(/([^\s])`([^\s])/g, "$1'$2");
-  
-  const tokens = marked.lexer(irregularBackticksFixed);
+  const tokens = marked.lexer(markdown);
   return removeEnclosingPTag(tokensToHtml(tokens));
 }

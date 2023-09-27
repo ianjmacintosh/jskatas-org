@@ -14,10 +14,8 @@ describe('Provide `markdownToHtml` so it can be used in a nunjucks filter', () =
   it('WHEN mixing `source code` and *emphasis* THEN it is enclosed in <code> and <em>', () => {
     assertThat(markdownToHtml('`source code` and *emphasis*'), '<code>source code</code> and <em>emphasis</em>');
   });
-  it('WHEN using a ` as apostrophe THEN it is not enclosed in <code>', () => {
-    assertThat(markdownToHtml('don`t'), 'don&#39;t');
-  });
-  it('WHEN using many`s and `source code` THEN only `source code` gets enclosed in <code>', () => { 
-    assertThat(markdownToHtml('many`s and `source code`'), 'many&#39;s and <code>source code</code>');
+  it('WHEN wrapping a backtick in backticks THEN wrap this one backtick in <code>', () => {
+    // This is default markdown behaviour. Basically just documenting it here.
+    assertThat(markdownToHtml('`` ` ``'), '<code>`</code>');
   });
 });
