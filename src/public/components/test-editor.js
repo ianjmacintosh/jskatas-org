@@ -56,7 +56,7 @@ kataEditorTemplate.innerHTML = `
   </section>
 `;
 
-class KataEditor extends HTMLElement {
+class TestEditor extends HTMLElement {
   
   _isLoaded = false;
 
@@ -235,4 +235,4 @@ const successMessages = [
 ];
 const randomSuccessMessage = () => successMessages[Math.floor(Math.random() * successMessages.length)];
 
-customElements.define('kata-editor', KataEditor);
+customElements.define('jskatas-test-editor', TestEditor);

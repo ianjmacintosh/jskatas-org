@@ -32,7 +32,7 @@
   <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
   <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
   <script src="/assert.js" type="text/javascript" charset="utf-8"></script> 
-  <script src="/components/kata-editor.js" ></script>
+  <script src="/components/test-editor.js" ></script>
   <script defer data-domain="{{ site.domain }}" src="https://plausible.io/js/script.js"></script>
   <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 {% endblock %}
@@ -118,12 +118,12 @@
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -198,7 +198,7 @@
         <details class="test" data-test-index="{{ testIndex }}">
           <summary>{{ test.name | mdToHtml | safe }}</summary>
           <section class="content-wrapper">
-            <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
+            <jskatas-test-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></jskatas-test-editor>
           </section>
         </details>
       {% endfor %}
@@ -213,7 +213,7 @@
           <details class="test" data-test-index="{{ testIndex }}">
             <summary>{{ test.name | mdToHtml | safe }}</summary>
             <section class="content-wrapper">
-              <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
+              <jskatas-test-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></jskatas-test-editor>
             </section>
           </details>
         {% endfor %}
@@ -228,7 +228,7 @@
             <details class="test" data-test-index="{{ testIndex }}">
               <summary>{{ test.name | mdToHtml | safe }}</summary>
               <section class="content-wrapper">
-                <kata-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></kata-editor>
+                <jskatas-test-editor><!-- htmlmin:ignore -->{{ test.sourceCode }}<!-- htmlmin:ignore --></jskatas-test-editor>
               </section>
             </details>
           {% endfor %}

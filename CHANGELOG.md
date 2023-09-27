@@ -14,7 +14,7 @@
 
 - [x] Interactive Coding Environment
   - [x] make all katas work in the kata-editor
-  - [ ] track how many katas have been opened, made pass
+  - [x] track how many katas have been opened, made pass
   - [x] open the first kata on page load
 
 # v3
