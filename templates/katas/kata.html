@@ -63,7 +63,6 @@
 {% block main %}
   <script type="module">
     import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
     
     const tracking = new Tracking({track: plausible});
     const tests = [];
