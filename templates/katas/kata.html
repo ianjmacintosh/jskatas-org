@@ -63,6 +63,10 @@
 {% block main %}
   <script type="module">
     import {Tracking} from '/Tracking.js';
+    const pageConfig = {
+      autoOpenFirstKataOnPageLoad: true,
+      openNextKataOnTestPass: true,
+    };
     
     let didConfettiShow = false;
     const showConfettiOnceWhenAllTestsPass = () => {
@@ -75,6 +79,10 @@
     };
     
     const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.openNextKataOnTestPass === false) {
+        return;
+      }
+      
       const $detailsNodes = document.querySelectorAll('details.test');
       const $nextTest = $detailsNodes?.[testIndex + 1];
       if (!$nextTest) {
@@ -169,7 +177,9 @@
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.autoOpenFirstKataOnPageLoad) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
