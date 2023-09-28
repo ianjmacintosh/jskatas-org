@@ -63,11 +63,40 @@
 {% block main %}
   <script type="module">
     import {Tracking} from '/Tracking.js';
+    
+    //
+    // Page Config
+    //
     const pageConfig = {
       autoOpenFirstKataOnPageLoad: true,
-      openNextKataOnTestPass: true,
+      autoOpenNextKataOnTestPass: true,
     };
+    let pageConfigFromLocalStorage = {}; 
+    try {
+      pageConfigFromLocalStorage = JSON.parse(localStorage.getItem('pageConfig')) ?? {};
+    } catch {
+      // ignore if there is a JSON decode error, the default value is just empty object then
+    }
+    Object.keys(pageConfig).forEach((configName) => {
+      pageConfig[configName] = Boolean(pageConfigFromLocalStorage[configName]); // currently they are all booleans
+    });
     
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = pageConfig[el.dataset.configName];
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          pageConfig[configName] = $checkbox.checked;
+          localStorage.setItem('pageConfig', JSON.stringify(pageConfig));
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
     const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
@@ -79,7 +108,7 @@
     };
     
     const openAndFocusNextTest = (testIndex) => {
-      if (pageConfig.openNextKataOnTestPass === false) {
+      if (pageConfig.autoOpenNextKataOnTestPass === false) {
         return;
       }
       
@@ -326,6 +355,19 @@
 <!--      </ul>-->
 <!--    </aside>-->
     
+    <aside class="box-sidebar">
+      <h2>Customize Site</h2>
+      <ul class="page-config">
+        <li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKataOnPageLoad">
+          <label for="config-auto-open">Auto-open 1st test?
+            <span class="hint">Will have an effect when opening the next kata page.</span>
+          </label>
+        </li>
+        <li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKataOnTestPass">
+          <label for="config-auto-open-next-test">Open next test on green?</label></li>
+      </ul>
+    </aside>
+    
     {% if allKatasInGroup.length %}
       <aside class="box-sidebar">
         <h2>All {{ kataData.groupName }} Katas</h2>
@@ -346,6 +388,24 @@
     .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
   </style>
 {% endblock %}
