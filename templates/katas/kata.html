@@ -356,15 +356,17 @@
 <!--    </aside>-->
     
     <aside class="box-sidebar">
-      <h2>Customize Site</h2>
+      <h2>Settings</h2>
       <ul class="page-config">
         <li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKataOnPageLoad">
-          <label for="config-auto-open">Auto-open 1st test?
+          <label for="config-auto-open">Open 1st test on page load?
             <span class="hint">Will have an effect when opening the next kata page.</span>
           </label>
         </li>
         <li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKataOnTestPass">
-          <label for="config-auto-open-next-test">Open next test on green?</label></li>
+          <label for="config-auto-open-next-test">Open next test on green?
+            <span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+          </label></li>
       </ul>
     </aside>
     
@@ -398,6 +400,7 @@
     .page-config li {
       display: flex;
       align-items: flex-start;
+      margin-bottom: var(--spacing-small);
     }
     .page-config li > * {
       padding-left: var(--spacing-small);
