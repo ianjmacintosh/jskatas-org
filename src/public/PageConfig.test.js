@@ -18,33 +18,51 @@ const defaultValues = new Map([
 
 describe('Page configuration', () => {
   describe('WHEN loading the PageConfig from a storage', () => {
-    it('AND storage has no values yet THEN set it to the default values', () => {
-      storage.getItem = () => null;
-      const pageConfig = new PageConfig({storage});
-      assertThat(pageConfig.values, defaultValues);
-    });
-    it('AND storage has an empty object THEN use the defaults', () => {
-      storage.getItem = () => ('{}');
-      const pageConfig = new PageConfig({storage});
-      assertThat(pageConfig.values, defaultValues);
-    });
-    it('AND storage is NOT a valid object (e.g. someone "hacked it") THEN use the defaults', () => {
-      storage.getItem = () => '0';
-      const pageConfig = new PageConfig({storage});
-      assertThat(pageConfig.values, defaultValues);
-    });
-    it('AND the storage provides other values as needed THEN ignore them', () => {
-      storage.getItem = () => ('{"randomValue": "random value"}');
-      const pageConfig = new PageConfig({storage});
-      assertThat(pageConfig.values, defaultValues);
+    describe('AND the storage values are not "usable"', () => {
+      it('AND storage has no values yet THEN set it to the default values', () => {
+        storage.getItem = () => null;
+        const pageConfig = new PageConfig({storage});
+        assertThat(pageConfig.values, defaultValues);
+      });
+      it('AND storage has an empty object THEN use the defaults', () => {
+        storage.getItem = () => ('{}');
+        const pageConfig = new PageConfig({storage});
+        assertThat(pageConfig.values, defaultValues);
+      });
+      it('AND storage is NOT a valid object (e.g. someone "hacked it") THEN use the defaults', () => {
+        storage.getItem = () => '0';
+        const pageConfig = new PageConfig({storage});
+        assertThat(pageConfig.values, defaultValues);
+      });
+      it('AND the storage provides other values as needed THEN ignore them', () => {
+        storage.getItem = () => ('{"randomValue": "random value"}');
+        const pageConfig = new PageConfig({storage});
+        assertThat(pageConfig.values, defaultValues);
+      });
+      it('AND the storage provides invalid JSON THEN return the defaults', () => {
+        storage.getItem = () => ('invalid JSON');
+        const pageConfig = new PageConfig({storage});
+        assertThat(pageConfig.values, defaultValues);
+      });
     });
 
-    it('AND only one of the known values is provided THEN use it and default for the rest', () => {
-      storage.getItem = () => JSON.stringify({autoOpenFirstKata: false});
-      const pageConfig = new PageConfig({storage});
-      const mergedValues = new Map(defaultValues);
-      mergedValues.set('autoOpenFirstKata', false);
-      assertThat(pageConfig.values, mergedValues);
+    describe('AND the storage values are "usable"', () => {
+      it('AND only one of the known values is provided THEN use it and default for the rest', () => {
+        storage.getItem = () => JSON.stringify({autoOpenFirstKata: false});
+        const pageConfig = new PageConfig({storage});
+        const mergedValues = new Map(defaultValues);
+        mergedValues.set('autoOpenFirstKata', false);
+        assertThat(pageConfig.values, mergedValues);
+      });
+      it('AND if all values are provided THEN use them', () => {
+        storage.getItem = () => JSON.stringify({autoOpenFirstKata: false, autoOpenNextKata: false});
+        const pageConfig = new PageConfig({storage});
+
+        const expected = new Map();
+        expected.set('autoOpenFirstKata', false);
+        expected.set('autoOpenNextKata', false);
+        assertThat(pageConfig.values, expected);
+      });
     });
   });
 });

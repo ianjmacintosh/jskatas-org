@@ -24,7 +24,7 @@ export class PageConfig {
       return this.#defaultValues;
     }
     
-    const storedValues = JSON.parse(rawStoredValues);
+    const storedValues = safeJsonParse(rawStoredValues);
     if (typeof storedValues !== 'object') {
       return this.#defaultValues;
     }
@@ -37,5 +37,13 @@ export class PageConfig {
     });
     
     return values;
+  }
+}
+
+const safeJsonParse = (maybeJson) => {
+  try {
+    return JSON.parse(maybeJson);
+  } catch (e) {
+    return {};
   }
 }
