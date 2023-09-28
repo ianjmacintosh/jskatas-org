@@ -65,4 +65,15 @@ describe('Page configuration', () => {
       });
     });
   });
+  
+  xdescribe('GIVEN setting a page-config value', () => {
+    it('WHEN setting a valid value THEN store it AND provide it as new value', () => {
+      const setCalls = [];
+      storage.setItem = (...args) => setCalls.push(...args);
+      const pageConfig = new PageConfig({storage});
+      
+      pageConfig.setValue('autoOpenFirstKata', false);
+      assertThat(setCalls[0], ['pageConfig', JSON.stringify({autoOpenFirstKata: false, autoOpenNextKata: true})]);
+    });
+  });
 });

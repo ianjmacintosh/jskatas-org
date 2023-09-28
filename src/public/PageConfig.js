@@ -5,6 +5,7 @@ const STORAGE_KEY = 'pageConfig';
  */
 
 export class PageConfig {
+  #values = new Map();
   #storage;
   #defaultValues = new Map([
     ['autoOpenFirstKata', true],
@@ -16,27 +17,35 @@ export class PageConfig {
    */
   constructor({storage}) {
     this.#storage = storage;
+    this.#initValuesFromStorage();
   }
 
-  get values() {
+  #initValuesFromStorage() {
+    this.#values = this.#defaultValues;
+    
     const rawStoredValues = this.#storage.getItem(STORAGE_KEY);
     if (rawStoredValues === null) {
-      return this.#defaultValues;
+      return;
     }
     
     const storedValues = safeJsonParse(rawStoredValues);
     if (typeof storedValues !== 'object') {
-      return this.#defaultValues;
+      return;
     }
     
-    const values = new Map(this.#defaultValues);
     this.#defaultValues.forEach((_, key) => {
       if (key in storedValues) {
-        values.set(key, storedValues[key]);
+        this.#values.set(key, storedValues[key]);
       }
     });
-    
-    return values;
+  }
+  
+  get values() {
+    return this.#values;
+  }
+  
+  setValue(key, value) {
+    this.#storage.setItem(Object.fromEntries(this.#values));
   }
 }
 
