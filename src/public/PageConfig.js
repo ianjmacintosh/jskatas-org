@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'pageConfig';
 
 /**
- * @typedef {{getItem: (key: string) => unknown, setItem: (item: unknown) => void}} IStorage 
+ * @typedef {{getItem: (key: string) => string | null, setItem: (item: unknown) => void}} IStorage 
  */
 
 export class PageConfig {
@@ -19,12 +19,23 @@ export class PageConfig {
   }
 
   get values() {
-    const storedValues = this.#storage.getItem(STORAGE_KEY);
-    const areValidValues = storedValues && typeof storedValues === 'object';
-    if (false === areValidValues) {
-      return Object.fromEntries(this.#defaultValues);
+    const rawStoredValues = this.#storage.getItem(STORAGE_KEY);
+    if (rawStoredValues === null) {
+      return this.#defaultValues;
     }
     
-    return Object.fromEntries(this.#defaultValues);
+    const storedValues = JSON.parse(rawStoredValues);
+    if (typeof storedValues !== 'object') {
+      return this.#defaultValues;
+    }
+    
+    const values = new Map(this.#defaultValues);
+    this.#defaultValues.forEach((_, key) => {
+      if (key in storedValues) {
+        values.set(key, storedValues[key]);
+      }
+    });
+    
+    return values;
   }
 }
