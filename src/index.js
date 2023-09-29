@@ -65,7 +65,9 @@ const generateAboutPages = async () => {
 const generateRandomPage = async ({ bundles, kataRoot }) => {
   const katas = [];
   bundles.forEach((bundle) => {
-    bundle.katas.forEach((kata) => katas.push(kata));
+    bundle.katas.forEach((kata) => {
+      if (kata.level === 'BEGINNER') katas.push(kata);
+    });
   });
 
   const renderedFile = await renderTemplate('random.html', {...defaultRenderParams, pageTitlePrefix: 'Random', katas});
