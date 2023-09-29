@@ -19,7 +19,7 @@
     "build:assert-lib": "parcel build src/public/assert.js -d _output --no-source-maps --no-cache",
     "typecheck": "tsc",
     "typecheck:watch": "npm run typecheck -- --watch",
-    "deploy": "npm run build && git clone --branch=pages `git remote get-url origin` _deploy 2>/dev/null; cd _deploy && git pull && cp -r ../_output/* . && git add --all . && git commit -m \"Deployed - `date`\";"
+    "deploy": "git clone --branch=pages `git remote get-url origin` _deploy 2>/dev/null; cd _deploy && git pull && cp -r ../_output/* . && git add --all . && git commit -m \"Deployed - `date`\";"
   },
   "keywords": [
     "jskatas",
