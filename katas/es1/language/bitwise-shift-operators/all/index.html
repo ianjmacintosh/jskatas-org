@@ -145,8 +145,10 @@ import {Tracking} from '/Tracking.js';
     const markTestAsPassed = (testIndex) => {
       tests[testIndex].passed = true;
       tracking.trackTestProgress(tests);
-      showConfettiOnceWhenAllTestsPass();
-      setTimeout(() => openAndFocusNextTest(testIndex), 1000);
+      setTimeout(() => {
+        showConfettiOnceWhenAllTestsPass();
+        openAndFocusNextTest(testIndex);
+      }, 1000);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
