@@ -41,7 +41,7 @@ const buildAssets = async () => {
     $`cp -R src/public/components/* _output/components`,
     
     // pure js files
-    $`cp -R src/public/Tracking.js _output`,
+    $`cp -R src/public/{Tracking,PageConfig}.js _output`,
   ]);
 };
 

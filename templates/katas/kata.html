@@ -63,33 +63,20 @@
 {% block main %}
   <script type="module">
     import {Tracking} from '/Tracking.js';
+    import {PageConfig} from '/PageConfig.js';
     
     //
     // Page Config
     //
-    const pageConfig = {
-      autoOpenFirstKataOnPageLoad: true,
-      autoOpenNextKataOnTestPass: true,
-    };
-    let pageConfigFromLocalStorage = {}; 
-    try {
-      pageConfigFromLocalStorage = JSON.parse(localStorage.getItem('pageConfig')) ?? {};
-    } catch {
-      // ignore if there is a JSON decode error, the default value is just empty object then
-    }
-    Object.keys(pageConfig).forEach((configName) => {
-      pageConfig[configName] = Boolean(pageConfigFromLocalStorage[configName]); // currently they are all booleans
-    });
-    
+    const pageConfig = new PageConfig({storage: localStorage});
     document.addEventListener('DOMContentLoaded', () => {
       const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
       $pageConfigCheckboxes.forEach((el) => {
-        el.checked = pageConfig[el.dataset.configName];
+        el.checked = pageConfig.values.get(el.dataset.configName) ?? false;
         el.addEventListener('change', (event) => {
           const $checkbox = event.target;
           const configName = $checkbox.dataset.configName;
-          pageConfig[configName] = $checkbox.checked;
-          localStorage.setItem('pageConfig', JSON.stringify(pageConfig));
+          pageConfig.setValue(configName, $checkbox.checked);
         });
       });
     });
@@ -108,7 +95,7 @@
     };
     
     const openAndFocusNextTest = (testIndex) => {
-      if (pageConfig.autoOpenNextKataOnTestPass === false) {
+      if (pageConfig.values.get('autoOpenNextKata') === false) {
         return;
       }
       
@@ -206,7 +193,7 @@
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      if (pageConfig.autoOpenFirstKataOnPageLoad) {
+      if (pageConfig.values.get('autoOpenFirstKata') === true) {
         setTimeout(openAndFocusFirstKata, 1000);
       }
       
@@ -358,12 +345,12 @@
     <aside class="box-sidebar">
       <h2>Settings</h2>
       <ul class="page-config">
-        <li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKataOnPageLoad">
+        <li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
           <label for="config-auto-open">Open 1st test on page load?
             <span class="hint">Will have an effect when opening the next kata page.</span>
           </label>
         </li>
-        <li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKataOnTestPass">
+        <li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
           <label for="config-auto-open-next-test">Open next test on green?
             <span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
           </label></li>
