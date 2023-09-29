@@ -113,7 +113,7 @@ await runAndTimeIt('About pages', () => generateAboutPages());
 await runAndTimeIt('Random page', () => generateRandomPage({ bundles, kataRoot }));
 
 await runAndTimeIt(`Home page`, () => generateHomePage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
-await runAndTimeIt(`Try page`, () => generateTryPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
+// await runAndTimeIt(`Try page`, () => generateTryPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Kata groups`, () => generateKatasByGroupOverviewPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Kata pages (${numKatas})`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Blog pages`, () => generateBlogPosts({ pageParams: defaultRenderParams }));

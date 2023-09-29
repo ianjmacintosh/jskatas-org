@@ -12,14 +12,14 @@
     "dev:start": "npm run build --silent && (npm run serve & ./run-on-file-change.sh npm run build --silent)",
     "test:watch": "npm run test -- --parallel --watch --bail --reporter=min --watch-extension=js",
     "test": "mocha src/{,*/}*test.js",
-    "build": "npm run build:assert-lib && npm run build:sites && npm run build:assets && touch _output/.nojekyll",
+    "build": "npm run build:assert-lib && npm run build:sites && npm run build:assets",
     "build:for-offline": "npm run build && ./scripts/build-for-offline.sh",
     "build:sites": "mkdir -p _output/; node src/index.js",
     "build:assets": "zx scripts/build-assets.js",
     "build:assert-lib": "parcel build src/public/assert.js -d _output --no-source-maps --no-cache",
     "typecheck": "tsc",
     "typecheck:watch": "npm run typecheck -- --watch",
-    "deploy": "git clone --branch=pages `git remote get-url origin` _deploy 2>/dev/null; cd _deploy && git pull && cp -r ../_output/* . && git add --all . && git commit -m \"Deployed - `date`\";"
+    "deploy": "git clone --branch=pages `git remote get-url origin` _deploy 2>/dev/null; cd _deploy && git pull && cp -r ../_output/* . && cp -r ../_output/.domains . && git add --all . && git commit -m \"Deployed - `date`\";"
   },
   "keywords": [
     "jskatas",

@@ -37,8 +37,7 @@ const buildAssets = async () => {
     // favicon
     $`cp templates/*.ico _output/`,
     // components
-    $`mkdir -p _output/components`,
-    $`cp -R src/public/components/* _output/components`,
+    $`mkdir -p _output/components && cp -R src/public/components/* _output/components`,
     
     // pure js files
     $`cp -R src/public/{Tracking,PageConfig}.js _output`,
