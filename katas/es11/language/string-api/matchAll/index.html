@@ -137,7 +137,9 @@ import {Tracking} from '/Tracking.js';
       }
       handleKataClick($nextTest, undefined, {forceFocus: true});
       $nextTest.open = true;
-      $nextTest.scrollIntoView({behavior: 'smooth'});
+      setTimeout(() => {
+        $nextTest.scrollIntoView({behavior: 'smooth', block: 'center', inline: 'center'});
+      }, 1000);
     };
     
     const tracking = new Tracking({track: plausible});
@@ -240,13 +242,13 @@ import {Tracking} from '/Tracking.js';
 <style>
 details[open] .content-wrapper {
       max-height: 100vh;
-      transition: max-height 1s ease-in-out;
+      transition: max-height 2s ease-in;
     }
     
     .content-wrapper {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 1s ease-in-out;
+      transition: max-height 2s ease-in;
       margin-left: var(--spacing-medium); 
       padding: var(--spacing-medium) 0;
     }
@@ -414,7 +416,8 @@ Iterator:<br>
 </li>
 <li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
 <label for="config-auto-open-next-test">Open next test on green?
-<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
+</span>
 </label></li>
 </ul>
 </aside>
