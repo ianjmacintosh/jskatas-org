@@ -40,19 +40,26 @@ export class PageConfig {
     });
   }
 
-  /**
-   * @returns {Map<string, unknown>}
-   */
-  get values() {
-    return this.#values;
-  }
-  
-  setValue(key, value) {
+  #setValue(key, value) {
     if (false === this.#defaultValues.has(key)) {
       return;
     }
     this.#values.set(key, value);
     this.#storage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(this.#values)));
+  }
+  
+  get isAutoOpenFirstKataOn() {
+    return this.#values.get('autoOpenFirstKata');
+  }
+  set isAutoOpenFirstKataOn(newValue) {
+    this.#setValue('autoOpenFirstKata', Boolean(newValue));
+  }
+  
+  get isAutoOpenNextKataOn() {
+    return this.#values.get('autoOpenNextKata');
+  }
+  set isAutoOpenNextKataOn(newValue) {
+    this.#setValue('autoOpenNextKata', Boolean(newValue));
   }
 }
 
