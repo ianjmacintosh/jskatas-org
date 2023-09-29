@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ A promise can be created in multiple ways, learn them all here.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -215,29 +266,29 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>using <code>Promise</code> as a function</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       function callPromiseAsFunction() { 
         Promise;
       }
-      assert.throws(callPromiseAsFunction);</kata-editor>
+      assert.throws(callPromiseAsFunction);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
 <summary>no parameter is passed</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       function promiseWithoutParams() {
         new Promise(() =&gt; {});
       }
-      assert.throws(promiseWithoutParams);</kata-editor>
+      assert.throws(promiseWithoutParams);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>passing a non-callable throws too</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const notAFunction = () =&gt; {};
-      assert.throws(() =&gt; { new Promise(notAFunction); });</kata-editor>
+      assert.throws(() =&gt; { new Promise(notAFunction); });</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -246,17 +297,17 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="3">
 <summary>by passing a resolve function to it</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = new Promise(() =&gt; resolve());
-      return promise;</kata-editor>
+      return promise;</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>by passing a reject function to it</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = new Promise((resolve, reject) =&gt; resolve());
-      assert.rejects(promise);</kata-editor>
+      assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -265,20 +316,20 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="5">
 <summary>using <code>class X extends Promise{}</code> is possible</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       class MyPromise {}
       const promise = new MyPromise(resolve =&gt; resolve());
-      assert.doesNotReject(promise);</kata-editor>
+      assert.doesNotReject(promise);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>must call <code>super()</code> in the constructor if it wants to inherit/specialize the behavior</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       class ResolvingPromise extends Promise {
         
       }
-      return new ResolvingPromise(resolve =&gt; resolve());</kata-editor>
+      return new ResolvingPromise(resolve =&gt; resolve());</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -287,22 +338,22 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="7">
 <summary>returns all results</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.all([
         new Promise(resolve =&gt; resolve(1)),new Promise(resolve =&gt; resolve(2)),new Promise(resolve =&gt; resolve(3))
       ]);
       await assert.doesNotReject(promise);
-      assert.deepEqual(await promise, [1, 2]);</kata-editor>
+      assert.deepEqual(await promise, [1, 2]);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>is rejected if one rejects</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.all([
         new Promise(resolve =&gt; resolve(1))
       ]);
-      assert.rejects(promise);</kata-editor>
+      assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -311,22 +362,22 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="9">
 <summary>if it resolves first, the promises resolves</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const lateRejectedPromise = new Promise((resolve, reject) =&gt; setTimeout(reject, 100));
       const earlyResolvingPromise = new Promise(resolve =&gt; resolve(&#39;1st :)&#39;));
       const promise = Promise.race([lateRejectedPromise]);
       assert.doesNotReject(promise);
-      assert.deepEqual(await promise, &#39;1st :)&#39;);</kata-editor>
+      assert.deepEqual(await promise, &#39;1st :)&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>if one of the given promises rejects first, the returned promise is rejected</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const earlyRejectedPromise = new Promise((resolve, reject) =&gt; reject(&#39;I am a REJECTOR&#39;));
       const lateResolvingPromise = new Promise(resolve =&gt; setTimeout(resolve, 10));
       const promise = Promise.race([earlyRejectedPromise, lateResolvingPromise]);
-      await assert.rejects(promise, {message: &#39;I am a rejector&#39;});</kata-editor>
+      await assert.rejects(promise, {message: &#39;I am a rejector&#39;});</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -335,19 +386,19 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="11">
 <summary>if no value given, it resolves with <code>undefined</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.resolve;
       assert.doesNotReject(promise);
-      assert.deepEqual(await promise, void 0);</kata-editor>
+      assert.deepEqual(await promise, void 0);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="12">
 <summary>resolves with the given value</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.resolve();
       assert.doesNotReject(promise);
-      assert.equal(await promise, &#39;quick resolve&#39;);</kata-editor>
+      assert.equal(await promise, &#39;quick resolve&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -356,23 +407,23 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="13">
 <summary>if no value given, it rejects with <code>undefined</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       try {
         await Promise.resolve();
       } catch(e) {
         assert.deepEqual(e, void 0);
-      }</kata-editor>
+      }</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="14">
 <summary>the parameter passed to <code>reject()</code> can be used in the <code>.catch()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       try {
         await Promise();
       } catch (e) {
         assert.deepEqual(e, &#39;quick reject&#39;);
-      }</kata-editor>
+      }</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -461,6 +512,20 @@ Promise:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Promise Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/promise/basics/">basics</a></li>
@@ -475,6 +540,25 @@ Promise:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

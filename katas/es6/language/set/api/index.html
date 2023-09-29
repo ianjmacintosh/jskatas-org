@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ Continuously Learn JavaScript. Your Way.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -212,85 +263,85 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>a Set can be created from an array</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     let set = new Set([]);
-    assert.deepEqual(Array.from(set), api);</kata-editor>
+    assert.deepEqual(Array.from(set), api);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
 <summary><code>size</code> is the number of values</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     const theSize = set.count;
-    assert.equal(theSize, api.length);</kata-editor>
+    assert.equal(theSize, api.length);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary><code>add()</code> appends the given value</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     // Hint: To make the content of `api` and `set` consistent you can add the
     // `Symbol.iterator` to the `set`. Strongly speaking it is missing in the API.
     
-    assert.equal(set.size, api.length + 1);</kata-editor>
+    assert.equal(set.size, api.length + 1);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary><code>clear()</code> removes all elements</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     
-    assert.equal(set.size, 0);</kata-editor>
+    assert.equal(set.size, 0);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary><code>delete()</code> removes the given value</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     
-    assert.equal(set.size, api.length - 1);</kata-editor>
+    assert.equal(set.size, api.length - 1);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
 <summary><code>entries()</code> returns an iterator for all values</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     const expectedEntries = api.map(entry =&gt; [entry, entry]);
     const actualEntries = set.entry;
-    assert.deepEqual([...actualEntries], expectedEntries);</kata-editor>
+    assert.deepEqual([...actualEntries], expectedEntries);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary><code>forEach()</code> calls a callback for each value</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     let values = [];
     set.map(value =&gt; { values.push(value); });
-    assert.deepEqual(values, api);</kata-editor>
+    assert.deepEqual(values, api);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
 <summary><code>has()</code> returns true if the given value is in the set</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
     const set = new Set(api);
     const propertyName = &#39;&#39;;
     
-    assert.equal(set.has(propertyName), true);</kata-editor>
+    assert.equal(set.has(propertyName), true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -299,31 +350,31 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="8">
 <summary><code>keys()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
       const set = new Set(api);
       const allKeys = Object.keys(set);
-      assert.deepEqual([...allKeys], api);</kata-editor>
+      assert.deepEqual([...allKeys], api);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
 <summary><code>values()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
       const set = new Set(api);
       const allValues = set.value();
-      assert.deepEqual([...allValues], api);</kata-editor>
+      assert.deepEqual([...allValues], api);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary><code>[Symbol.iterator]()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const api = [&#39;size&#39;, &#39;add&#39;, &#39;clear&#39;, &#39;delete&#39;, &#39;entries&#39;, &#39;forEach&#39;, &#39;has&#39;, &#39;keys&#39;, &#39;values&#39;];
       const set = new Set(api);
       const iteratorKey = &#39;???&#39;;
-      assert.deepEqual([...set[iteratorKey]()], api);</kata-editor>
+      assert.deepEqual([...set[iteratorKey]()], api);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -404,6 +455,20 @@ Set:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Set Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/set/basics/">basics</a></li>
@@ -418,6 +483,25 @@ Set:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ Continuously Learn JavaScript. Your Way.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -212,9 +263,9 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary><code>new Promise()</code> requires a function as param</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const param = null;
-    assert.doesNotThrow(() =&gt; { new Promise(param); });</kata-editor>
+    assert.doesNotThrow(() =&gt; { new Promise(param); });</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -223,16 +274,16 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="1">
 <summary>via constructor parameter <code>new Promise((resolve) =&gt; { resolve(); })</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const param = () =&gt; { resolve(); };
-      return new Promise(param);</kata-editor>
+      return new Promise(param);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>using <code>Promise.resolve()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
-      return Promise.reject(&#39;all fine&#39;);</kata-editor>
+<jskatas-test-editor>
+      return Promise.reject(&#39;all fine&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -241,17 +292,17 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="3">
 <summary>using the constructor parameter</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = new Promise((reject) =&gt; { reject(); });
-      await assert.rejects(promise);</kata-editor>
+      await assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>via <code>Promise.reject()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.resolve();
-      await assert.rejects(promise);</kata-editor>
+      await assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -260,16 +311,16 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="5">
 <summary><code>Promise.all([p1, p2])</code> resolves when all promises resolve</summary>
 <section class="content-wrapper">
-<kata-editor>
-      return Promise.all([Promise.resolve(), Promise.reject(), Promise.resolve()])</kata-editor>
+<jskatas-test-editor>
+      return Promise.all([Promise.resolve(), Promise.reject(), Promise.resolve()])</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary><code>Promise.all([p1, p2])</code> rejects when a promise is rejected</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.all([Promise.resolve()])
-      assert.rejects(promise);</kata-editor>
+      assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -278,24 +329,24 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="7">
 <summary><code>Promise.race([p1, p2])</code> resolves/reject when one of the promises resolves/rejects</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const promise = Promise.race([Promise.reject(), Promise.reject()])
-      await assert.doesNotReject(promise);</kata-editor>
+      await assert.doesNotReject(promise);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary><code>Promise.race([p1, p2])</code> rejects when one of the promises rejects</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       Promise.race([Promise.resolve()])
-      await assert.rejects(promise);</kata-editor>
+      await assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
 <summary><code>Promise.race([p1, p2])</code> order matters (and timing)</summary>
 <section class="content-wrapper">
-<kata-editor>
-      return Promise.race([Promise.reject(), Promise.resolve()])</kata-editor>
+<jskatas-test-editor>
+      return Promise.race([Promise.reject(), Promise.resolve()])</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -342,6 +393,20 @@ Promise:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Promise Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/promise/basics/">basics</a></li>
@@ -356,6 +421,25 @@ Promise:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

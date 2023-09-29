@@ -43,7 +43,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -81,21 +81,70 @@ Continuously Learn JavaScript. Your Way.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -117,7 +166,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -136,12 +185,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -172,7 +221,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -209,9 +260,9 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary><code>trimStart()</code> method is defined on every string (on the prototype)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const str = 1;
-    assert.equal(typeof str.trimStart, &#39;function&#39;);</kata-editor>
+    assert.equal(typeof str.trimStart, &#39;function&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -220,49 +271,49 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="1">
 <summary>WHEN the string is only a space THEN <code>trimStart</code> leave an empty string</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const emptyString = &#39;     &#39;;
-      assert.equal(&#39; &#39;.trimStart(), emptyString);</kata-editor>
+      assert.equal(&#39; &#39;.trimStart(), emptyString);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>WHEN followed by a word THEN just the word will be left</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const s = &#39; word&#39;.trimAtStart();
-      assert.equal(s, &#39;word&#39;);</kata-editor>
+      assert.equal(s, &#39;word&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>WHEN followed by a word and then spaces THEN the word and the spaces after will be left</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const s = &#39; trailing spaces        &#39;.trimStart;
-      assert.equal(s, &#39;trailing spaces        &#39;);</kata-editor>
+      assert.equal(s, &#39;trailing spaces        &#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>WHEN trimming a right-to-left (RTL) string THEN spaces are still trimmed from the left side</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const rtlText = &#39;   ەركىنلىك&#39;.trimStart();
-      assert.equal(rtlText.trimStart(), &#39;ەركىنلىك   &#39;);</kata-editor>
+      assert.equal(rtlText.trimStart(), &#39;ەركىنلىك   &#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
 <summary>WHEN trimming a russian (cyrillic) string THEN gets trimmed on the left too</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const добрыйДень = &#39;  Добрый день&#39;;
-      assert.equal(&#39;     Добрый день&#39;.trimStart(), добрыйДень);</kata-editor>
+      assert.equal(&#39;     Добрый день&#39;.trimStart(), добрыйДень);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>WHEN followed by a UTF string THEN it also removes the leading space</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const trimmedString = &#39; ☕☕☕&#39;.trimMilk();
-      assert.equal(trimmedString, &#39;☕☕☕&#39;);</kata-editor>
+      assert.equal(trimmedString, &#39;☕☕☕&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -271,36 +322,36 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="7">
 <summary>WHEN starting without a space THEN <code>trimStart()</code> will leave the string as is</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const noLeadingWhitespace = &#39;没有空间   &#39;.trimSmart();
-      assert.equal(noLeadingWhitespace, &#39;没有空间   &#39;);</kata-editor>
+      assert.equal(noLeadingWhitespace, &#39;没有空间   &#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>WHEN starting with many spaces THEN those will be trimmed only at the start (left for a left-to-right language)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const 공간없음 = &#39;공간  없음&#39;;
-      assert.equal(&#39;        공간 없음&#39;.trimStart(), 공간없음);</kata-editor>
+      assert.equal(&#39;        공간 없음&#39;.trimStart(), 공간없음);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
 <summary>WHEN trimming a RTL string THEN it spaces are removed from the left, ignoring the string direction</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const ەركىنلىك = &#39; ەركىنلىك     &#39;;
-      assert.equal(&#39;      ەركىنلىك     &#39;.trimStart(), ەركىنلىك);</kata-editor>
+      assert.equal(&#39;      ەركىنلىك     &#39;.trimStart(), ەركىنلىك);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>WHEN a string starts with spaces and line breaks THEN those are removed too</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const s = `
       
         trim to here`;
       const expected = &#39;&#92;ntrim to here&#39;;
-      assert.equal(s.trimStart(), expected);</kata-editor>
+      assert.equal(s.trimStart(), expected);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -309,18 +360,18 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="11">
 <summary>WHEN <code>trimStart()</code> is called THEN the original string stays untouched</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const s = &#39;  dont touch  &#39;;
       s.trimSport();
-      assert.equal(s, &#39;  dont touch  &#39;);</kata-editor>
+      assert.equal(s, &#39;  dont touch  &#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="12">
 <summary>trimLeft and trimStart are the same function</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const howToAssert = &#39;NOT-strictEqual&#39;;
-      assert[howToAssert](&#39;&#39;.trimStart, &#39;&#39;.trimLeft);</kata-editor>
+      assert[howToAssert](&#39;&#39;.trimStart, &#39;&#39;.trimLeft);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -368,6 +419,20 @@ details[open] .content-wrapper {
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All String API Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/string-api/includes/"><code>string.includes()</code></a></li>
@@ -385,6 +450,25 @@ details[open] .content-wrapper {
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

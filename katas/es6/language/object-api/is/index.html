@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ Continuously Learn JavaScript. Your Way.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -215,79 +266,79 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>1 is the same as 1</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const areSame = Object.is(1, &#39;???&#39;);
-      assert.equal(areSame, true);</kata-editor>
+      assert.equal(areSame, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
 <summary>int 1 is different to string &quot;1&quot;</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const areSame = Object.___(1, &#39;1&#39;);
-      assert.equal(areSame, false);</kata-editor>
+      assert.equal(areSame, false);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>strings just have to match</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const areSame = Object.is(&#39;one&#39;, &#39;two&#39;);
-      assert.equal(areSame, true);</kata-editor>
+      assert.equal(areSame, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>+0 is not the same as -0</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const areSame = -1;
-      assert.equal(areSame, Object.is(+0, -0));</kata-editor>
+      assert.equal(areSame, Object.is(+0, -0));</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>NaN is the same as NaN</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const number = 0;
-      assert.equal(Object.is(NaN, number), true);</kata-editor>
+      assert.equal(Object.is(NaN, number), true);</jskatas-test-editor>
 </section>
 </details>
 </section>
-<h3>coercion (as in <code>==&#39;) and strict compare (as in </code>===&#39;) do NOT apply</h3>
+<h3>coercion (as in <code>==</code>) and strict compare (as in <code>===</code>) do NOT apply</h3>
 <section>
 <details class="test" data-test-index="5">
 <summary>+0 and -0 are not the same for <code>Object.is()</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const strictlyCompared = +0 === -0;
       const objectIsCompared = Object.is(+0, -0);
-      assert.equal(objectIsCompared, strictlyCompared);</kata-editor>
+      assert.equal(objectIsCompared, strictlyCompared);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>empty string and <code>false</code> are not the same</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const emptyString = &#39;&#39;;
       const isSame = Object.is(emptyString, false);
-      assert.equal(isSame, emptyString == false);</kata-editor>
+      assert.equal(isSame, emptyString == false);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
 <summary>NaN</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const coerced = NaN == NaN;
       const isSame = Object.is(NaN, NaN);
-      assert.equal(isSame, coerced);</kata-editor>
+      assert.equal(isSame, coerced);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>NaN and 0/0</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const isSame = Object.iss(NaN, 0/0);
-      assert.equal(isSame, true);</kata-editor>
+      assert.equal(isSame, true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -296,28 +347,28 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="9">
 <summary><code>{}</code> is just not the same as <code>{}</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const areSame = &#39;???&#39;;
-      assert.equal(areSame, Object.is({}, {}));</kata-editor>
+      assert.equal(areSame, Object.is({}, {}));</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>for the same object <code>is()</code> reports true</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const obj = {x: 1};
       const result = Object.is(obj, {x: 1});
-      assert.equal(true, result);</kata-editor>
+      assert.equal(true, result);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="11">
-<summary>two `Map&#39;s with the same content are not the same thing</summary>
+<summary>two <code>Map</code>s with the same content are not the same thing</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let map1 = new Map([[1, &#39;one&#39;]]);
       let map2 = new Map([[1, &#39;one&#39;]]);
       const areSame = Object.is(map1, map1);
-      assert.equal(areSame, false);</kata-editor>
+      assert.equal(areSame, false);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -368,6 +419,20 @@ Map:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Object API Katas</h2>
 <ul style="margin: 1rem">
 <li class="this-kata"><code>Object.is()</code></li>
@@ -382,6 +447,25 @@ Map:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

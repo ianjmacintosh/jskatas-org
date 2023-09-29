@@ -1,0 +1,238 @@
+const kataEditorTemplate = document.createElement('template');
+kataEditorTemplate.innerHTML = `
+  <style>
+    .container {
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: var(--spacing-small);
+    }
+    .container.focus {
+      background: var(--color-background-2nd);
+      border-color: var(--color-foreground-2nd);
+      box-shadow: 0 4px 8px var(--color-foreground-2nd);
+    }
+    .focus #editor {
+      background: var(--color-background-2nd);
+    }
+    
+    .container.focus.success {
+      border-color: lightgreen;
+    }
+    .success #editor,
+    .container.success {
+      background: #EEFFEE;
+    }
+    .container.error {
+      border-color: var(--color-foreground-highlight-2nd);
+    }
+    #editor {
+      height: 4rem;
+      line-height: 1.1rem;
+      margin: 0;
+      font-family: var(--font-family-main);
+      font-size: var(--font-size-small);
+    }
+    
+    .result {
+      display: none;
+      margin-bottom: 0;
+      background: var(--color-background-main);
+      padding: var(--spacing-small);
+    }
+    .result.errors {
+      color: red;
+    }
+    .result.success {
+      color: green;
+    }
+    #editor .ace_scrollbar {
+      scrollbar-width: none;
+    }
+  </style>
+    
+  <section class="container">
+    <pre id="editor"></pre>
+    <p class="result"></p>
+  </section>
+`;
+
+class TestEditor extends HTMLElement {
+  
+  _isLoaded = false;
+
+  static get observedAttributes() {
+    return [];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({mode: 'open'});
+  }
+
+  _selectInShadowRoot(selector) {
+    return this.shadowRoot && this.shadowRoot.querySelector(selector);
+  }
+
+  connectedCallback() {
+    this.shadowRoot.appendChild(kataEditorTemplate.content.cloneNode(true));
+    this.$container = this._selectInShadowRoot('.container');
+    const $editor = this._selectInShadowRoot('#editor');
+    
+    ace.require("ace/ext/language_tools");
+    const editor = ace.edit($editor, {
+      mode: "ace/mode/javascript",
+      selectionStyle: "text",
+      enableBasicAutocompletion: true,
+      enableLiveAutocompletion: true,
+      // Remove most of the UI stuff, so the pure editor is seen.
+      showLineNumbers: false,
+      showGutter: false,
+      showPrintMargin: false,
+    });
+    editor.renderer.attachToShadowRoot();
+    editor.setTheme("ace/theme/chrome");
+    editor.session.setMode("ace/mode/javascript");
+
+    editor.session.on('change', () => updateEditorHeight(editor));
+    updateEditorHeight(editor);
+    editor.session.on('change', () => this.runTests());
+
+    // Make auto-completion show up right after the "." was typed.
+    editor.commands.on("afterExec", function(e) {
+      if (e.command.name === "insertstring" && e.args === ".") {
+        editor.execCommand("startAutocomplete");
+      }
+    });
+    this.editor = editor;
+    this._successMessage = randomSuccessMessage();
+    
+    this.$container.addEventListener('blur', () => this.blur(), true);
+    this.$container.addEventListener('focus', () => this.focus(), true);
+  }
+  
+  async runTests() {
+    let $result = this._selectInShadowRoot('.result');
+    const result = await runTests(this.editor);
+    if (result.success) {
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
+      this.dispatchEvent(evt);
+
+      $result.classList.remove('errors');
+      $result.classList.add('success');
+      $result.innerHTML = this._successMessage;
+      this.$container.classList.remove('error');
+      this.$container.classList.add('success');
+    } else {
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false}});
+      this.dispatchEvent(evt);
+
+      $result.classList.add('errors');
+      $result.classList.remove('success');
+      $result.innerHTML = result.message;
+      this.$container.classList.add('error');
+      this.$container.classList.remove('success');
+    }
+  }
+  
+  disconnectedCallback() {
+    this.$container.removeEventListener('blur', () => this.blur(), true);
+    this.$container.removeEventListener('focus', () => this.focus(), true);
+  }
+  
+  loadCodeAndFocus() {
+    if (false === this._isLoaded) {
+      const code = cleanedSourceCode(this.textContent);
+      this.editor.setValue(code);
+      this._isLoaded = true;
+      this.shadowRoot.querySelector('.result').style.display = 'block';
+    }
+    this.editor.clearSelection();
+    this.editor.selection.moveCursorTo(0, 0);
+    this.delayedFocus();
+  }
+  
+  delayedFocus() {
+    this.editor.focus(); // if this works right away, cool, the backup with the delay is done below. 
+    
+    // Let the fading in and showing up finish, then focus it.
+    setTimeout(() => this.editor.focus(), 1000);
+  }
+  
+  focus() {
+    // Prevent multiple focus handlings, when not needed.
+    if (this.isFocused) return;
+    this.isFocused = true;
+    
+    this.editor.focus();
+    this.$container.classList.add('focus');
+  }
+  
+  blur() {
+    this.editor.textInput.getElement().blur();
+    this.$container.classList.remove('focus');
+    this.isFocused = false;
+  }
+}
+
+const cleanedSourceCode = (textContent) => {
+  const lines = textContent.split('\n');
+  while (lines.length && lines[0].trim() === '') lines.shift(); // remove empty lines at the beginning of the code
+  if (lines.length === 0) {
+    return '';
+  }
+  
+  const startIndent = lines[0].match(/^\s*/)[0];
+  return lines.map(s => s.substring(startIndent.length)).join('\n');
+};
+
+const updateEditorHeight = (editor) => {
+  const lineCount = editor.session.getLength();
+  const lineHeight = 1.1;
+  const preventEditorBoxFromJumping = 0.1;
+  editor.container.style.height = `${lineCount * lineHeight + preventEditorBoxFromJumping}rem`;
+  editor.resize();
+}
+
+const AsyncFunction = async function () {}.constructor;
+const runTests = async (editor) => {
+  const sourceCode = editor.session.doc.getAllLines().join('\n');
+  try {
+    const f = new AsyncFunction(sourceCode);
+    const maybePromise = f();
+    
+    // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
+    // If our `maybePromise` is faster it will just make this block terminate asap.
+    const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
+    await Promise.race([maybePromise, waitingPromise]);
+    
+    // Check if the actual result is still pending, if so we report it back as pending.
+    const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
+    if (isPendingPromise) {
+      return {success: false, message: 'Promise is pending'};
+    }
+    return {success: true};
+  } catch (e) {
+    return {success: false, message: e.message};
+  }
+}
+
+const successMessages = [
+  "🌟 Brilliant! Every bit counts, new or familiar.",
+  "🎈 Mastery in every glimpse, first or revisited.",
+  "💡 A fresh spark or a known glow, well done!",
+  "🌱 Growth is constant, new seeds or old roots.",
+  "📖 Every chapter counts, new or beloved.",
+  "🔥 New flames or old fires, you're on fire!",
+  "🌉 Every step strengthens your knowledge.",
+  "🍀 A new find or treasured gem, cherish it!",
+  "🏆 Fresh conquest or celebrated return, win!",
+  "🍪 Savor learning, new treat or favorite snack.",
+  "🎊 Celebrate each bit, new friend or old.",
+  "🎓 New discovery or cherished memory, kudos!",
+  "🚀 Maiden voyage or return trip, soar high!",
+  "💪 New hurdle or familiar obstacle, you've got this!",
+  "🎁 Every gift is special, surprise or keepsake.",
+];
+const randomSuccessMessage = () => successMessages[Math.floor(Math.random() * successMessages.length)];
+
+customElements.define('jskatas-test-editor', TestEditor);

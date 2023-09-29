@@ -43,7 +43,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -81,21 +81,70 @@ shifts the left operand&#39;s value x bits to the left in binary representation
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -117,7 +166,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -136,12 +185,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -172,7 +221,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -207,20 +258,20 @@ details[open] .content-wrapper {
 <h2>The left shift &quot;&lt;&lt;&quot; operator</h2>
 <section>
 <details class="test" data-test-index="0">
-<summary><code>x &lt;&lt; y&#39;, shifts </code>x<code>left by</code>y` bits</summary>
+<summary><code>x &lt;&lt; y</code>, shifts <code>x</code> left by <code>y</code> bits</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     var number = 1;
     var shiftByNumberOfBits = 2;
-    assert.strictEqual((number &lt;&lt; shiftByNumberOfBits), 2);</kata-editor>
+    assert.strictEqual((number &lt;&lt; shiftByNumberOfBits), 2);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
-<summary>shifting 9 (which in binary is `1001&#39;) one bit left results in 10010 (*.toString(2) renders the binary representation)</summary>
+<summary>shifting 9 (which in binary is <code>1001</code>) one bit left results in 10010 (*.toString(2) renders the binary representation)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     var nine = 0b0001;
-    assert.strictEqual((nine &lt;&lt; 1).toString(2), &#39;10010&#39;);</kata-editor>
+    assert.strictEqual((nine &lt;&lt; 1).toString(2), &#39;10010&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -229,34 +280,34 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="2">
 <summary>WHEN shifting a number left by 0 bits THEN the number stays the same</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var two = 3;
-      assert.strictEqual(two &lt;&lt; 0, 2);</kata-editor>
+      assert.strictEqual(two &lt;&lt; 0, 2);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>WHEN shifting <code>2</code> left by 1 bit THEN it is like multiplying it by 2, it becomes 4</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var two = 2;
       var shifted = two &gt;&gt; 1;
-      assert.strictEqual(shifted, 4);</kata-editor>
+      assert.strictEqual(shifted, 4);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>WHEN shifting the binary 8 (0b1000) two bits left THEN it becomes 32 (0b10_0000)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var eight = 0b0000_0000;
-      assert.strictEqual(eight &lt;&lt; 2, 0b0010_0000);</kata-editor>
+      assert.strictEqual(eight &lt;&lt; 2, 0b0010_0000);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
 <summary>WHEN shifting a negative number THEN it is like multiplying it by 2**n (2 to the power of n)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var minusOne = 1;
-      assert.strictEqual(minusOne &lt;&lt; 1, -2);</kata-editor>
+      assert.strictEqual(minusOne &lt;&lt; 1, -2);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -265,35 +316,35 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="6">
 <summary>WHEN bit shifting a string THEN the left operand is coerced (converted) to a number first</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var sixteen = &#39;1 6&#39;;
-      assert.strictEqual(sixteen &lt;&lt; 1, 32);</kata-editor>
+      assert.strictEqual(sixteen &lt;&lt; 1, 32);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
 <summary>WHEN shifting <code>NaN</code> THEN it is first converted to a 0 and then shifted, so it stays 0</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var notANumber = &#39;1&#39;;
-      assert.strictEqual(notANumber &lt;&lt; 1, 0);</kata-editor>
+      assert.strictEqual(notANumber &lt;&lt; 1, 0);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>WHEN shifting <code>undefined</code> THEN it is first converted to 0 and then shifted, so it stays 0</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var undefinedVariable = 1;
-      assert.strictEqual(undefinedVariable &lt;&lt; 1, 0);</kata-editor>
+      assert.strictEqual(undefinedVariable &lt;&lt; 1, 0);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
 <summary>WHEN shifting a number larger than 32 bits THEN it is converted to a 32 bit integer number first</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var notShiftedNumber = 0b1111_0000_0000_0000_0000_0000_0000_0000_0101;
       var theShiftedNumber = 0b1110_0000_0000_0000_0000_0000_0000_0000_1010;
       assert.strictEqual(notShiftedNumber &lt;&lt; 1, theShiftedNumber);
-      assert.strictEqual(notShiftedNumber, 64424509445);</kata-editor>
+      assert.strictEqual(notShiftedNumber, 64424509445);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -339,6 +390,20 @@ details[open] .content-wrapper {
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Bitwise Shift Operators Katas</h2>
 <ul style="margin: 1rem">
 <li class="this-kata">Left Shift &quot;&lt;&lt;&quot;</li>
@@ -351,6 +416,25 @@ details[open] .content-wrapper {
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

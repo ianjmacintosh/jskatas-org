@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ Continuously Learn JavaScript. Your Way.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -212,9 +263,9 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>it is a static function defined on <code>Object</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const fn = Object.entries;
-    assert(Object.is(Object.fromEntries, fn));</kata-editor>
+    assert(Object.is(Object.fromEntries, fn));</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -223,80 +274,80 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="1">
 <summary>a simple array, with (at least) two values</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const keyValuePair = [&#39;zero&#39;, &#39;one&#39;, &#39;two&#39;];
-      assert.deepEqual(Object.fromEntries([keyValuePair]), {one: &#39;two&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries([keyValuePair]), {one: &#39;two&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>a simple array, with multiple key-value pairs</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const keyValuePair1 = [&#39;one&#39;, &#39;two&#39;];
       const keyValuePair2 = [&#39;3&#39;, &#39;Four&#39;];
-      assert.deepEqual(Object.fromEntries([keyValuePair1, keyValuePair2]), {one: &#39;two&#39;, three: &#39;four&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries([keyValuePair1, keyValuePair2]), {one: &#39;two&#39;, three: &#39;four&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>a simple array, with duplicate keys override their predecessor</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const keyValuePair1 = [&#39;one&#39;, &#39;two&#39;];
       const keyValuePair2 = [&#39;ONE&#39;, &#39;four&#39;];
-      assert.deepEqual(Object.fromEntries([keyValuePair1, keyValuePair2]), {one: &#39;four&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries([keyValuePair1, keyValuePair2]), {one: &#39;four&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>an object, with properties <code>0</code> and <code>1</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const keyValuePair = {key: &#39;key&#39;, 1: &#39;value&#39;};
-      assert.deepEqual(Object.fromEntries([keyValuePair]), {key: &#39;value&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries([keyValuePair]), {key: &#39;value&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
 <summary>an object, without a property <code>0</code> results in an object using <code>undefined</code> as key</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const keyValuePair = {0: &#39;key&#39;, 1: &#39;value&#39;};
-      assert.deepEqual(Object.fromEntries([keyValuePair]), {[undefined]: &#39;value&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries([keyValuePair]), {[undefined]: &#39;value&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
-<summary>many objects, with the same property <code>0</code> override each other&#39;s values</summary>
+<summary>many objects, with the same property <code>0</code> override each other`s values</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const pair1 = {0: &#39;key&#39;, 1: &#39;value 1&#39;};
       const pair2 = {0: &#39;key1&#39;, 1: &#39;value 2&#39;};
-      assert.deepEqual(Object.fromEntries([pair1, pair2]), {key: &#39;value 2&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries([pair1, pair2]), {key: &#39;value 2&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
-<summary>a `Map&#39;, which maps naturally to object key+value</summary>
+<summary>a <code>Map</code>, which maps naturally to object key+value</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const map = new Map([[&#39;key&#39;, &#39;value&#39;]]);
       map.set(&#39;key1&#39;, &#39;value1&#39;);
       const object = Object.entries(map);
-      assert.deepEqual(object, {key: &#39;value&#39;, key1: &#39;value1&#39;});</kata-editor>
+      assert.deepEqual(object, {key: &#39;value&#39;, key1: &#39;value1&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
-<summary>an empty `Map&#39;, results in an empty object</summary>
+<summary>an empty <code>Map</code>, results in an empty object</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const object = Object.fromEntries(new Map([[]]));
-      assert.deepEqual(object, {});</kata-editor>
+      assert.deepEqual(object, {});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
-<summary>a <code>Set&#39;, used with </code>set.entires()&#39;, returns an object with key=value</summary>
+<summary>a <code>Set</code>, used with <code>set.entires()</code>, returns an object with key=value</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const set = new Set();
       
       set.add(&#39;value1&#39;);
-      assert.deepEqual(Object.fromEntries(set.entries()), {value0: &#39;value0&#39;, value1: &#39;value1&#39;});</kata-editor>
+      assert.deepEqual(Object.fromEntries(set.entries()), {value0: &#39;value0&#39;, value1: &#39;value1&#39;});</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -308,15 +359,15 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="10">
 <summary>like an array</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const anArray = &#39; &#39;;
-        assert.doesNotThrow(() =&gt; Object.fromEntries(anArray));</kata-editor>
+        assert.doesNotThrow(() =&gt; Object.fromEntries(anArray));</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="11">
 <summary>a self-made iterable</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         let cnt = -1;
         const iterable = {
           [Symbol.iterator]() {
@@ -329,7 +380,7 @@ details[open] .content-wrapper {
             }
           }
         };
-        assert.deepEqual(Object.fromEntries(iterable), {key: 42});</kata-editor>
+        assert.deepEqual(Object.fromEntries(iterable), {key: 42});</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -338,43 +389,43 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="12">
 <summary>like an object with these explicit properties</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const obj = {&#39;00&#39;: &#39;key&#39;, 11: &#39;value&#39;};
-        assert.deepEqual(Object.fromEntries([obj]), {key: &#39;value&#39;});</kata-editor>
+        assert.deepEqual(Object.fromEntries([obj]), {key: &#39;value&#39;});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="13">
 <summary>if any (or both) are missing, <code>undefined</code> is used</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const obj = {0: &#39;key&#39;, 10: &#39;no key&#39;, 20: &#39;no value&#39;};
-        assert.deepEqual(Object.fromEntries([obj]), {[undefined]: undefined});</kata-editor>
+        assert.deepEqual(Object.fromEntries([obj]), {[undefined]: undefined});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="14">
 <summary>if an empty array is given, both are undefined too</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const emptyArray = [1, 2];
-        assert.deepEqual(Object.fromEntries([emptyArray]), {[undefined]: undefined});</kata-editor>
+        assert.deepEqual(Object.fromEntries([emptyArray]), {[undefined]: undefined});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="15">
 <summary>toString-ables can be keys</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const s = new class { toString() { return &#39;value&#39;; }  };
-        assert.deepEqual(Object.fromEntries([[s, 42]]), {key: 42});</kata-editor>
+        assert.deepEqual(Object.fromEntries([[s, 42]]), {key: 42});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="16">
-<summary>iterables (like a `Map&#39;) are NOT expected, and not used</summary>
+<summary>iterables (like a <code>Map</code>) are NOT expected, and not used</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const map = new Map([[&#39;key&#39;, &#39;value&#39;]]);
         assert.deepEqual(Object.fromEntries([map]), {[undefined]: undefined});
         map.key = 23;
-        assert.deepEqual(Object.fromEntries([map]), {23: undefined});</kata-editor>
+        assert.deepEqual(Object.fromEntries([map]), {23: undefined});</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -383,41 +434,41 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="17">
 <summary>if missing</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const fn = () =&gt; Object.fromEntries(&#39;&#39;);
-        assert.throws(fn, TypeError);</kata-editor>
+        assert.throws(fn, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="18">
 <summary>if <code>undefined</code> (which is not an iterable)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const fn = () =&gt; { Object.fromEntries(&#39;&#39;); };
-        assert.throws(fn, TypeError);</kata-editor>
+        assert.throws(fn, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="19">
 <summary>if <code>null</code> (which is not an iterable)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const nullValue = &#39;&#39;;
-        assert.throws(() =&gt; { Object.fromEntries(nullValue); }, TypeError);</kata-editor>
+        assert.throws(() =&gt; { Object.fromEntries(nullValue); }, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="20">
 <summary>if boolean (which is not an iterable)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const aBool = [];
-        assert.throws(() =&gt; { Object.fromEntries(aBool); }, TypeError);</kata-editor>
+        assert.throws(() =&gt; { Object.fromEntries(aBool); }, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="21">
 <summary>if a Symbol (which is not an iterable)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const fn = () =&gt; { Object.fromEntries(SyMbOl(&#39;some&#39;)); };
-        assert.throws(fn, TypeError);</kata-editor>
+        assert.throws(fn, TypeError);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -426,26 +477,26 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="22">
 <summary>can be used to map data</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const people = [{name: &#39;Alex&#39;, age: 21}, {name: &#39;Anna&#39;, age: 21}];
       const peoplesAge = Object.entries(people.map(({name, age}) =&gt; [name, age]));
-      assert.deepEqual({Alex: 21, Anna:21}, peoplesAge);</kata-editor>
+      assert.deepEqual({Alex: 21, Anna:21}, peoplesAge);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="23">
 <summary>an empty string, returns an empty object</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const emptyString = &#39; &#39;;
-      assert.deepEqual(Object.fromEntries(emptyString), {});</kata-editor>
+      assert.deepEqual(Object.fromEntries(emptyString), {});</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="24">
 <summary>a single-space string, throws</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const singleSpace = &#39;&#39;;
-      assert.throws(() =&gt; Object.fromEntries(singleSpace), TypeError);</kata-editor>
+      assert.throws(() =&gt; Object.fromEntries(singleSpace), TypeError);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -454,13 +505,13 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="25">
 <summary>allows Symbols as keys, while <code>Object.entries()</code> does not report them</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         const sym = Symbol();
         const fromEntries = Object.fromEntries([[sym, 42]]);
         const entries = [sym, 42];
 
         assert.deepEqual(fromEntries, {[sym]: 42});
-        assert.deepEqual(Object.entries(fromEntries), entries);</kata-editor>
+        assert.deepEqual(Object.entries(fromEntries), entries);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -541,6 +592,20 @@ Object API:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Object API Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/object-api/is/"><code>Object.is()</code></a></li>
@@ -555,6 +620,25 @@ Object API:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

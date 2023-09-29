@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ Returns all results matching a string or regular expression.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -212,10 +263,10 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>searches for a string in another string</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const searchResult = &#39;Find one word!&#39;._____(&#39;word&#39;);
     const found = Array.from(searchResult);
-    assert.equal(found[0], &#39;word&#39;);</kata-editor>
+    assert.equal(found[0], &#39;word&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -224,37 +275,37 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="1">
 <summary>also searches using a regexp</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const regexp = &#39;/v..i/g&#39;;
       const found = Array.from(&#39;veni vidi vici&#39;.matchAll(regexp));
-      assert.deepEqual(found.flat(), [&#39;veni&#39;, &#39;vidi&#39;, &#39;vici&#39;]);</kata-editor>
+      assert.deepEqual(found.flat(), [&#39;veni&#39;, &#39;vidi&#39;, &#39;vici&#39;]);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>the regexp MUST use the global flag /g</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const regexp = /b/;
       const results = Array.from(&#39;baba&#39;.matchAll(regexp));
-      assert.deepEqual(results.flat(), [&#39;b&#39;, &#39;b&#39;]);</kata-editor>
+      assert.deepEqual(results.flat(), [&#39;b&#39;, &#39;b&#39;]);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>finds any number of occurrences</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const stringToSearchIn = &#39;Find a word, another word and even this world!&#39;;
       const found = Array.from(stringToSearchIn.matchAll(/word/g));
-      assert.equal(found.length, 3);</kata-editor>
+      assert.equal(found.length, 3);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>finds all matches, of all capture groups</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const fourtyTwo = &#39;fourty t0o&#39;;
       const results = Array.from(fourtyTwo.matchAll(/f.*(t(.*))/g));
-      assert.deepEqual(results.flat(), [&#39;fourty two&#39;, &#39;two&#39;, &#39;wo&#39;]);</kata-editor>
+      assert.deepEqual(results.flat(), [&#39;fourty two&#39;, &#39;two&#39;, &#39;wo&#39;]);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -263,21 +314,21 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="5">
 <summary>the iterator has a key <code>Symbol.iterator</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const iterator = &#39;&#39;.includes(&#39;&#39;);
-      assert.deepEqual(Symbol.iterator in iterator, true);</kata-editor>
+      assert.deepEqual(Symbol.iterator in iterator, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>the result can be looped over using for-of</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const iterator = &#39;or more door&#39;.matchAll(/or/g);
       const results = [];
       for (const r in iterator) {
         results.push(r);
       }
-      assert.deepEqual(results.length, 3);</kata-editor>
+      assert.deepEqual(results.length, 3);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -354,6 +405,20 @@ Iterator:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All String API Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/string-api/includes/"><code>string.includes()</code></a></li>
@@ -371,6 +436,25 @@ Iterator:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

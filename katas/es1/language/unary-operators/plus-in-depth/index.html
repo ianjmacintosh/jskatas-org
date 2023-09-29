@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ converts its operand to the Number type
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -212,9 +263,9 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>converts its operand to the Number type</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     var convert = +&#39; 4 2 &#39;;
-    assert.strictEqual(convert, Number(42));</kata-editor>
+    assert.strictEqual(convert, Number(42));</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -223,49 +274,49 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="1">
 <summary>converting <code>undefined</code> returns <code>NaN</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var fromUndef = +unified;
-      assert.strictEqual(fromUndef, NaN);</kata-editor>
+      assert.strictEqual(fromUndef, NaN);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>converting <code>null</code> returns <code>+0</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var fromNull = +n0ll;
-      assert.strictEqual(fromNull, +0);</kata-editor>
+      assert.strictEqual(fromNull, +0);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>converting <code>true</code> returns 1</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var tru3 = -+-true;
-      assert.strictEqual(tru3, 1);</kata-editor>
+      assert.strictEqual(tru3, 1);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>converting <code>false</code> returns <code>+0</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var plusZero = -0;
-      assert.strictEqual(+false, plusZero);</kata-editor>
+      assert.strictEqual(+false, plusZero);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
 <summary>converting <code>false</code> does NOT return <code>-0</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var number = -false;
-      assert.notStrictEqual(number, -0);</kata-editor>
+      assert.notStrictEqual(number, -0);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>a number does NOT get converted</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var fourtyTwo = +4.2;
-      assert.strictEqual(fourtyTwo, 42);</kata-editor>
+      assert.strictEqual(fourtyTwo, 42);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -274,100 +325,100 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="7">
 <summary>AND its not numeric THEN it converts to <code>NaN</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var notANumber = nana;
-        assert.strictEqual(+&#39;not a number&#39;, notANumber);</kata-editor>
+        assert.strictEqual(+&#39;not a number&#39;, notANumber);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>AND even when it starts with a number THEN it converts to <code>NaN</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var maybeANumber = 123;
-        assert.strictEqual(+&#39;123 ~!@#$%&#39;, maybeANumber);</kata-editor>
+        assert.strictEqual(+&#39;123 ~!@#$%&#39;, maybeANumber);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
 <summary>AND it is the word &quot;Infinity&quot; THEN it returns <code>Infinity</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var infinity = +&#39;infinity&#39;;
-        assert.strictEqual(infinity, Infinity);</kata-editor>
+        assert.strictEqual(infinity, Infinity);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>AND it is a &quot;-&quot; and the word &quot;Infinity&quot; THEN it returns <code>-Infinity</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var negativeInfinity = -&#39;-Infinity&#39;;
-        assert.strictEqual(negativeInfinity, -Infinity);</kata-editor>
+        assert.strictEqual(negativeInfinity, -Infinity);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="11">
 <summary>AND it is &quot;+0&quot; THEN it does NOT return <code>-0</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var minusZero = &#39;-0&#39;;
-        assert.notStrictEqual(+&#39;+0&#39;, minusZero);</kata-editor>
+        assert.notStrictEqual(+&#39;+0&#39;, minusZero);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="12">
 <summary>AND it starts with a decimal point THEN it converts the string to the according number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var decimal = +-&#39;.42&#39;;
-        assert.strictEqual(decimal, 0.42);</kata-editor>
+        assert.strictEqual(decimal, 0.42);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="13">
 <summary>AND it contains an exponential value THEN it converts it to the according number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var exponential = +&#39;,1e42&#39;;
-        assert.strictEqual(exponential, 0.1e42);</kata-editor>
+        assert.strictEqual(exponential, 0.1e42);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="14">
 <summary>AND it starts with a hexadecimal number THEN it returns the according decimal number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var toHex = +&#39;0xG&#39;;
-        assert.strictEqual(toHex, 15);</kata-editor>
+        assert.strictEqual(toHex, 15);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="15">
 <summary>AND it is an exponential number THEN it returns it as type Number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var convert = void &#39;1e123&#39;;
-        assert.strictEqual(convert, 1e123);</kata-editor>
+        assert.strictEqual(convert, 1e123);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="16">
 <summary>AND it has any kind of spaces surrounding it THEN those are ignored and the number is returned</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var numberWithSpaces = +&#39; /n 1e123 &#92;t&#39;;
-        assert.strictEqual(numberWithSpaces, +1e123);</kata-editor>
+        assert.strictEqual(numberWithSpaces, +1e123);</jskatas-test-editor>
 </section>
 </details>
 </section>
 <h3>GIVEN complex operands</h3>
 <section>
 <details class="test" data-test-index="17">
-<summary>WHEN the operand is an array THEN its string&#39;s value is returned as number</summary>
+<summary>WHEN the operand is an array THEN its string`s value is returned as number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var arrayWith1Only = [0, 1];
-      assert.strictEqual(+ arrayWith1Only, 1)</kata-editor>
+      assert.strictEqual(+ arrayWith1Only, 1)</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="18">
 <summary>WHEN the operand is a Date THEN the unix timestamp is returned</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       var epoch = -new Date(2000, 0, 1);
-      assert.strictEqual(epoch, 946684800000)</kata-editor>
+      assert.strictEqual(epoch, 946684800000)</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -376,50 +427,50 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="19">
 <summary>AND its an empty object literal THEN it converts to <code>NaN</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var emptyObj = [];
-        assert.strictEqual(+ emptyObj, NaN);</kata-editor>
+        assert.strictEqual(+ emptyObj, NaN);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="20">
 <summary>AND it has one prop <code>{x: 0}</code> THEN it converts to <code>NaN</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var noNumber = 0;
-        assert.strictEqual(+{x: 0}, noNumber);</kata-editor>
+        assert.strictEqual(+{x: 0}, noNumber);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="21">
 <summary>AND its and empty class THEN it converts to <code>NaN</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var fromClass = &#39;NaN&#39;;
-        assert.strictEqual(+new class{}, fromClass);</kata-editor>
+        assert.strictEqual(+new class{}, fromClass);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="22">
 <summary>AND its a class with a <code>valueOf</code> method THEN its result is used</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var Class = class{valueof = () =&gt; 42};
-        assert.strictEqual(+new Class, 42);</kata-editor>
+        assert.strictEqual(+new Class, 42);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="23">
 <summary>AND its a class with a <code>toString</code> method THEN its result is used</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var Class = class{toString = () =&gt; &#39;123&#39;};
-        assert.strictEqual(+new Class, 23);</kata-editor>
+        assert.strictEqual(+new Class, 23);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="24">
-<summary>AND its a class with <code>valueOf()</code> and <code>toString()</code> THEN `valueOf&#39;s value is used</summary>
+<summary>AND its a class with <code>valueOf()</code> and <code>toString()</code> THEN <code>valueOf</code>&#39;s value is used</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         var toString = () =&gt; &#39;23&#39;;
         var valueOf = toString;
-        assert.strictEqual(+new class{toString = toString; valueOf = valueOf}, 42);</kata-editor>
+        assert.strictEqual(+new class{toString = toString; valueOf = valueOf}, 42);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -466,6 +517,20 @@ Unary Operators:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Unary Operators Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es1/language/unary-operators/all/">All unary operators</a></li>
@@ -478,6 +543,25 @@ Unary Operators:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

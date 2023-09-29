@@ -43,7 +43,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -81,21 +81,70 @@ The <code>new</code> operator as a function.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -117,7 +166,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -136,12 +185,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -172,7 +221,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -212,17 +263,17 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>is static on the <code>Reflect</code> object</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const name = &#39;konstructor&#39;;
-      assert.equal(name in Reflect, true);</kata-editor>
+      assert.equal(name in Reflect, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
 <summary>is of type <code>function</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const actualType = &#39;???&#39;;
-      assert.equal(actualType, typeof Reflect.construct)</kata-editor>
+      assert.equal(actualType, typeof Reflect.construct)</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -231,55 +282,55 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="2">
 <summary>fails when given a number as constructor</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let aNumber = class {};
-      assert.throws(() =&gt; { Reflect.construct(aNumber, []) }, TypeError);</kata-editor>
+      assert.throws(() =&gt; { Reflect.construct(aNumber, []) }, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>works given a function that can be instanciated</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let aFunction;
-      assert.doesNotThrow(() =&gt; { Reflect.construct(aFunction, []) });</kata-editor>
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aFunction, []) });</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>works given a class</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const aClass = {};
-      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, []) });</kata-editor>
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, []) });</jskatas-test-editor>
 </section>
 </details>
 </section>
 <h3>the 2nd parameter is a list of arguments, that will be passed to the constructor</h3>
 <section>
 <details class="test" data-test-index="5">
-<summary>fails when it&#39;s not an array(-like), e.g. a number</summary>
+<summary>fails when it`s not an array(-like), e.g. a number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const aClass = class {};
       let aNumber = [];
-      assert.throws(() =&gt; { Reflect.construct(aClass, aNumber) }, TypeError);</kata-editor>
+      assert.throws(() =&gt; { Reflect.construct(aClass, aNumber) }, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>works with an array-like object (the <code>length</code> property look up should not throw)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const aClass = class {};
       let arrayLike = {get length() { throw new Error(); }};
-      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, arrayLike) });</kata-editor>
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, arrayLike) });</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
 <summary>works with a real array</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const aClass = class {};
       let realArray = &#39;&#39;;
-      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, realArray) });</kata-editor>
+      assert.doesNotThrow(() =&gt; { Reflect.construct(aClass, realArray) });</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -288,10 +339,10 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="8">
 <summary>giving it a class it returns an instance of this class</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       class Constructable {}
       let instance = Reflect.construct; // use Reflect.construct here!!!
-      assert.equal(instance instanceof Constructable, true);</kata-editor>
+      assert.equal(instance instanceof Constructable, true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -300,24 +351,24 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="9">
 <summary>if none given, nothing is passed</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         class Constructable {
           constructor(...args) { this.args = args; }
         }
         let instance = Reflect.construct(Constructable, [1]);
-        assert.deepEqual(instance.args, []);</kata-editor>
+        assert.deepEqual(instance.args, []);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>passing an array, all args of any type are passed</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         class Constructable {
           constructor(...args) { this.args = args; }
         }
         const argumentsList = [&#39;arg1&#39;, [&#39;arg2.1&#39;, &#39;arg2.2&#39;], {arg: 3}];
         let instance = Reflect.construct;
-        assert.deepEqual(instance.args, argumentsList);</kata-editor>
+        assert.deepEqual(instance.args, argumentsList);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -326,9 +377,9 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="11">
 <summary>of <code>Reflect.construct</code> is 2</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let actual;
-      assert.equal(actual, Reflect.construct.length);</kata-editor>
+      assert.equal(actual, Reflect.construct.length);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -382,6 +433,20 @@ details[open] .content-wrapper {
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Reflect Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/reflect/basics/">Basics</a></li>
@@ -396,6 +461,25 @@ details[open] .content-wrapper {
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

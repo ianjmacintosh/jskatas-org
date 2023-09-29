@@ -46,7 +46,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -84,21 +84,70 @@ Defines a property on a given object.
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -120,7 +169,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -139,12 +188,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -175,7 +224,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -215,17 +266,17 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="0">
 <summary>is static on the <code>Reflect</code> object</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const name = &#39;what`s the functions name again? :)&#39;;
-      assert.equal(name in Reflect, true);</kata-editor>
+      assert.equal(name in Reflect, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
 <summary>is of type <code>function</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const actualType = &#39;&#39;;
-      assert.equal(actualType, typeof Reflect.defineProperty)</kata-editor>
+      assert.equal(actualType, typeof Reflect.defineProperty)</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -234,25 +285,25 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="2">
 <summary>fails if it is not an object</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let noObj = {};
-      assert.throws(() =&gt; { Reflect.defineProperty(noObj, &#39;property&#39;, {value: &#39;value&#39;}); });</kata-editor>
+      assert.throws(() =&gt; { Reflect.defineProperty(noObj, &#39;property&#39;, {value: &#39;value&#39;}); });</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
 <summary>accepts an object</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = &#39;&#39;;
-      assert.doesNotThrow(() =&gt; { Reflect.defineProperty(obj, &#39;property&#39;, {value: &#39;value&#39;}); });</kata-editor>
+      assert.doesNotThrow(() =&gt; { Reflect.defineProperty(obj, &#39;property&#39;, {value: &#39;value&#39;}); });</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
 <summary>accepts an instance (of a class)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let instance;
-      assert.doesNotThrow(() =&gt; { Reflect.defineProperty(instance, &#39;property&#39;, {value: &#39;value&#39;}); });</kata-editor>
+      assert.doesNotThrow(() =&gt; { Reflect.defineProperty(instance, &#39;property&#39;, {value: &#39;value&#39;}); });</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -261,39 +312,39 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="5">
 <summary>works with a <code>normal</code> string</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = {};
       Reflect.defineProperty(obj, &#39;&#39;, {});
-      assert.equal(&#39;prop&#39; in obj, true);</kata-editor>
+      assert.equal(&#39;prop&#39; in obj, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>a number gets converted into a string</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = {};
       Reflect.defineProperty(obj, 2, {});
-      assert.equal(&#39;1&#39; in obj, true);</kata-editor>
+      assert.equal(&#39;1&#39; in obj, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
 <summary><code>undefined</code> also gets converted into a string (watch out!)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = {};
       let undef = 1;
       Reflect.defineProperty(obj, undef, {});
-      assert.equal(&#39;undefined&#39; in obj, true);</kata-editor>
+      assert.equal(&#39;undefined&#39; in obj, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>it can be a symbol</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = {};
       const sym = Symbol.for(&#39;prop&#39;);
       Reflect.defineProperty(obj, &#39;prop&#39;, {});
-      assert.equal(sym in obj, true);</kata-editor>
+      assert.equal(sym in obj, true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -302,19 +353,19 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="9">
 <summary>contains the initial value of the property, as an object in the property <code>value</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = {};
       Reflect.defineProperty(obj, &#39;prop&#39;);
-      assert.equal(obj.prop, &#39;property value&#39;);</kata-editor>
+      assert.equal(obj.prop, &#39;property value&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>can be of any type (even itself)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       let obj = {};
       Reflect.defineProperty(obj, &#39;prop&#39;);
-      assert.equal(obj.prop, obj);</kata-editor>
+      assert.equal(obj.prop, obj);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -326,19 +377,19 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="11">
 <summary>when the property was created (which requires the 3rd parameter too!!!)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         let instance = new class {};
         const wasPropertyDefined = Reflect.defineProperty();
-        assert.equal(wasPropertyDefined, true);</kata-editor>
+        assert.equal(wasPropertyDefined, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="12">
-<summary>no matter what the value of the property is (just the 3rd param has to exist as `{}&#39;)</summary>
+<summary>no matter what the value of the property is (just the 3rd param has to exist as <code>{}</code>)</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         let instance = new class {};
         const wasPropertyDefined = Reflect.defineProperty(instance);
-        assert.equal(wasPropertyDefined, true);</kata-editor>
+        assert.equal(wasPropertyDefined, true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -347,21 +398,21 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="13">
 <summary>when a non-configurable property wants to be changed to configurable=true</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         let obj = {};
         Reflect.defineProperty(obj, &#39;x&#39;, {configurable: false});
         const wasPropertyDefined = Reflect.defineProperty;
-        assert.equal(wasPropertyDefined, false);</kata-editor>
+        assert.equal(wasPropertyDefined, false);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="14">
 <summary>when the object we want to add a property to is frozen</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
         let instance = new class {};
         Object.freeze(instance);
         const wasPropertyDefined = Reflect.defineProperty({}, &#39;prop&#39;, {value: 1});
-        assert.equal(wasPropertyDefined, false);</kata-editor>
+        assert.equal(wasPropertyDefined, false);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -433,6 +484,20 @@ Symbol:<br>
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All Reflect Katas</h2>
 <ul style="margin: 1rem">
 <li><a href="/katas/es6/language/reflect/basics/">Basics</a></li>
@@ -447,6 +512,25 @@ Symbol:<br>
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>

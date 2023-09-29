@@ -43,7 +43,7 @@
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script>
-<script src="/components/kata-editor.js"></script>
+<script src="/components/test-editor.js"></script>
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
 <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 </head>
@@ -81,21 +81,70 @@ A <code>BigInt</code> can represent numbers larger than <code>number</code>
 <div class="box-main-content">
 <script type="module">
 import {Tracking} from '/Tracking.js';
-    window.Tracking = Tracking;
+    import {PageConfig} from '/PageConfig.js';
     
-    const tracking = new Tracking({track: plausible});
-    const tests = [];
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
     let didConfettiShow = false;
-    const markTestAsPassed = (testIndex) => {
-      tests[testIndex].passed = true;
-      tracking.trackTestProgress(tests);
-      
+    const showConfettiOnceWhenAllTestsPass = () => {
       const allTestsPassed = tests.every((test) => test.passed);
       if (allTestsPassed && false === didConfettiShow) {
         import('/components/confetti.js');
         document.body.append(document.createElement('jskatas-confetti'));
         didConfettiShow = true;
       }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      $nextTest.scrollIntoView({behavior: 'smooth'});
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      showConfettiOnceWhenAllTestsPass();
+      openAndFocusNextTest(testIndex);
     }
     const markTestAsFailed = (testIndex) => {
       tests[testIndex].passed = false;
@@ -117,7 +166,7 @@ import {Tracking} from '/Tracking.js';
 
     const initTheKataEditor = (editor, $detailsNode) => {
       editor.loadCodeAndFocus();
-      const testIndex = $detailsNode.dataset.testIndex;
+      const testIndex = Number($detailsNode.dataset.testIndex);
       const $summary = $detailsNode.querySelector('summary');
       
       const onTestCodeChange = (testIndex) => (event) => {
@@ -136,12 +185,12 @@ import {Tracking} from '/Tracking.js';
 
     const loadedKataEditors = new Map();
     const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
-      const editor = $detailsNode.querySelector('kata-editor');
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
       
       if (options.forceFocus) {
         editor.focus();
       }
-      if (String($clickedNode?.tagName).toLowerCase() === 'kata-editor') {
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
         editor.focus();
         return;
       }
@@ -172,7 +221,9 @@ import {Tracking} from '/Tracking.js';
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(openAndFocusFirstKata, 1000);
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
       
       const $detailsNodes = document.querySelectorAll('details.test');
       $detailsNodes.forEach(($detailsNode) => {
@@ -207,28 +258,28 @@ details[open] .content-wrapper {
 <h2>A <code>BigInt</code> is a large number</h2>
 <section>
 <details class="test" data-test-index="0">
-<summary>a number: <code>Number.MAX_VALUE * Number.MAX_VALUE&#39;, is useless, it results in </code>Infinity`</summary>
+<summary>a number: <code>Number.MAX_VALUE * Number.MAX_VALUE</code>, is useless, it results in <code>Infinity</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const infinity = Infinitie;
-    assert.strictEqual(Number.MAX_VALUE * Number.MAX_VALUE, infinity);</kata-editor>
+    assert.strictEqual(Number.MAX_VALUE * Number.MAX_VALUE, infinity);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
 <summary>a bigint: <code>BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE)</code> results in an amazingly large AND usable number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const bigint = BigInt(Number.MAX_VALUE) * BigInt(2);
-    assert.equal(bigint, 32317006071311000124898031224579573843090711673822037420515886478292823994993138674481962506230793058252225437079377520911390436322902341314641236089996355364796691954597073853311793036545971292569645384902133615799048012694523410766823033186436078386283980618856409414727255160864941408179785673109070764255405637712243926106187827619681103765980839692792678566601744461466064161002824604681821655448893368564971987952030936037618568570402780985198765871366912294273978744000867803517844511960663770511714396491833489777196039378614590009350301843409097727866829659250630381092655193582908396093955942605036059623424n);</kata-editor>
+    assert.equal(bigint, 32317006071311000124898031224579573843090711673822037420515886478292823994993138674481962506230793058252225437079377520911390436322902341314641236089996355364796691954597073853311793036545971292569645384902133615799048012694523410766823033186436078386283980618856409414727255160864941408179785673109070764255405637712243926106187827619681103765980839692792678566601744461466064161002824604681821655448893368564971987952030936037618568570402780985198765871366912294273978744000867803517844511960663770511714396491833489777196039378614590009350301843409097727866829659250630381092655193582908396093955942605036059623424n);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="2">
 <summary>the result of <code>BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE)</code> has 617 digits</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
     const bigint = BigInt(Number.MAX_VALUE) * BigInt(Number.MAX_VALUE);
     const bigintLength = 61;
-    assert.equal(bigint.toString().length, bigintLength);</kata-editor>
+    assert.equal(bigint.toString().length, bigintLength);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -237,33 +288,33 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="3">
 <summary>adding an <code>n</code> at the end of a number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const oneAsBigint = 1;
-      assert.strictEqual(1n, oneAsBigint);</kata-editor>
+      assert.strictEqual(1n, oneAsBigint);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
-<summary>calling the function `BigInt(x)&#39;, where x is a number</summary>
+<summary>calling the function <code>BigInt(x)</code>, where x is a number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bigint = BigInt + 1;
-      assert.strictEqual(bigint, 1n);</kata-editor>
+      assert.strictEqual(bigint, 1n);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
 <summary>calling the function <code>BigInt(x)</code> with a string</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const fourtyTwoAsBigInt = 42;
-      assert.strictEqual(BigInt(&quot;42&quot;), fourtyTwoAsBigInt);</kata-editor>
+      assert.strictEqual(BigInt(&quot;42&quot;), fourtyTwoAsBigInt);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
 <summary>calling the function <code>BigInt(x)</code> with a binary number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bigint = 100n;
-      assert.strictEqual(BigInt(0b100), bigint);</kata-editor>
+      assert.strictEqual(BigInt(0b100), bigint);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -272,41 +323,41 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="7">
 <summary>a BigInt is of type &quot;bigint&quot;</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const theType = &#39;number&#39;;
-      assert.strictEqual(typeof 1n, theType);</kata-editor>
+      assert.strictEqual(typeof 1n, theType);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
 <summary>comparing via <code>==</code> can coerce a bigint to a number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const result = 1n == 2;
-      assert(result);</kata-editor>
+      assert(result);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="9">
 <summary>but type safe comparisons fail</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const result = 1n != 1;
-      assert(result);</kata-editor>
+      assert(result);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
 <summary>a bigint can NOT be used with <code>Math.*</code> functions</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bigint = 1;
-      assert.throws(() =&gt; Math.round(bigint), TypeError);</kata-editor>
+      assert.throws(() =&gt; Math.round(bigint), TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="11">
 <summary>can not be calculated with a <code>number</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const failingCalculation = () =&gt; 1 * 2;
-      assert.throws(failingCalculation, TypeError);</kata-editor>
+      assert.throws(failingCalculation, TypeError);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -315,41 +366,41 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="12">
 <summary>the <code>+</code> and <code>-</code> work just like for numbers</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const result = -1 + 2 - 3;
-      assert.strictEqual(result, -2n);</kata-editor>
+      assert.strictEqual(result, -2n);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="13">
 <summary>also <code>*</code> and <code>/</code> work</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bigint = 9;
-      assert.strictEqual(1n * bigint / 3n, 3n);</kata-editor>
+      assert.strictEqual(1n * bigint / 3n, 3n);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="14">
 <summary>the modulo operator <code>%</code> works as known</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const tenAsBigInt = 10;
-      assert.strictEqual(tenAsBigInt % 3n, 1n);</kata-editor>
+      assert.strictEqual(tenAsBigInt % 3n, 1n);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="15">
 <summary>the exponentiation operator <code>**</code> works like on numbers</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bigint = 30n;
-      assert.strictEqual(10n ** 3n, bigint);</kata-editor>
+      assert.strictEqual(10n ** 3n, bigint);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="16">
 <summary>but <code>++</code> even throws a SyntaxError</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const error = RangeError;
-      assert.throws(() =&gt; eval(&#39;++1n&#39;), error);</kata-editor>
+      assert.throws(() =&gt; eval(&#39;++1n&#39;), error);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -358,17 +409,17 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="17">
 <summary>comparing <code>2n &gt;= 2</code> works as if they were of the same type</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const largerOrEqual = 0;
-      assert.strictEqual(2n &gt;= 2, largerOrEqual);</kata-editor>
+      assert.strictEqual(2n &gt;= 2, largerOrEqual);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="18">
-<summary>the number can also be the left operand `1 &lt; 2n&#39;, works as if they were the same type</summary>
+<summary>the number can also be the left operand <code>1 &lt; 2n</code>, works as if they were the same type</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const lessThan = false;
-      assert.strictEqual(1 &lt; 2n, lessThan);</kata-editor>
+      assert.strictEqual(1 &lt; 2n, lessThan);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -377,17 +428,17 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="19">
 <summary>via <code>String(0n)</code> renders the number without a trailing <code>n</code></summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const string = &#39;0n&#39;;
-      assert.strictEqual(String(0n), string);</kata-editor>
+      assert.strictEqual(String(0n), string);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="20">
 <summary>for <code>Boolean(0b01n)</code> everything but a 0 zero is true</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const fn = String;
-      assert.strictEqual(fn(0b01n), true);</kata-editor>
+      assert.strictEqual(fn(0b01n), true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -396,49 +447,49 @@ details[open] .content-wrapper {
 <details class="test" data-test-index="21">
 <summary><code>BigInt</code> is NOT a constructor, it throws</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const throwingFunction = () =&gt; BigInt(1);
-      assert.throws(throwingFunction, TypeError);</kata-editor>
+      assert.throws(throwingFunction, TypeError);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="22">
 <summary><code>BigInt.asIntN()</code> returns a bigint that can fit in the given number of bits</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bits = 8;
-      assert.strictEqual(BigInt.asIntN(bits, 128n), 128n)</kata-editor>
+      assert.strictEqual(BigInt.asIntN(bits, 128n), 128n)</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="23">
 <summary><code>BigInt.asUintN()</code> uses the given bits to interpret an unsigned value, returning a bigint</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const bits = 3;
-      assert.strictEqual(BigInt.asUintN(bits, 5n), 1n)</kata-editor>
+      assert.strictEqual(BigInt.asUintN(bits, 5n), 1n)</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="24">
 <summary><code>1n.toString()</code> just cuts off the <code>n</code> and returns the number</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const asString = &#39;1n&#39;;
-      assert.strictEqual(1n.toString(), asString);</kata-editor>
+      assert.strictEqual(1n.toString(), asString);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="25">
 <summary><code>valueOf()</code> returns the value as is</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       const valueOfIt = &#39;1&#39;;
-      assert.strictEqual(1n.valueOf(), valueOfIt);</kata-editor>
+      assert.strictEqual(1n.valueOf(), valueOfIt);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="26">
 <summary>overriding <code>toJSON()</code> on the prototype allows to &quot;encode&quot; a bigint for a JSON string</summary>
 <section class="content-wrapper">
-<kata-editor>
+<jskatas-test-editor>
       BigInt.prototype.toJSON = () =&gt; &quot;BigInt(42)&quot;;
-      assert.equal(1n.toJSON(), 42);</kata-editor>
+      assert.equal(1n.toJSON(), 42);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -490,6 +541,20 @@ details[open] .content-wrapper {
 <!--      </ul>-->
 <!--    </aside>-->
 <aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green).</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
 <h2>All BigInt Katas</h2>
 <ul style="margin: 1rem">
 <li class="this-kata">Basics</li>
@@ -500,6 +565,25 @@ details[open] .content-wrapper {
 .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
     }
 </style>
 </div>
