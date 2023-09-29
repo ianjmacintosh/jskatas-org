@@ -68,15 +68,25 @@
     //
     // Page Config
     //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
     const pageConfig = new PageConfig({storage: localStorage});
     document.addEventListener('DOMContentLoaded', () => {
       const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
       $pageConfigCheckboxes.forEach((el) => {
-        el.checked = pageConfig.values.get(el.dataset.configName) ?? false;
+        el.checked = isOn(el.dataset.configName)
         el.addEventListener('change', (event) => {
           const $checkbox = event.target;
           const configName = $checkbox.dataset.configName;
-          pageConfig.setValue(configName, $checkbox.checked);
+          set(configName, $checkbox.checked);
         });
       });
     });
@@ -95,7 +105,7 @@
     };
     
     const openAndFocusNextTest = (testIndex) => {
-      if (pageConfig.values.get('autoOpenNextKata') === false) {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
         return;
       }
       
@@ -193,7 +203,7 @@
     
     // open first kata when the site is loaded and done rendering, delay it by 1 sec
     document.addEventListener('DOMContentLoaded', () => {
-      if (pageConfig.values.get('autoOpenFirstKata') === true) {
+      if (pageConfig.isAutoOpenFirstKataOn) {
         setTimeout(openAndFocusFirstKata, 1000);
       }
       
