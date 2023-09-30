@@ -33,7 +33,7 @@ assert(Array.isArray(queue) === true);</jskatas-test-editor>
 {
     const output = document.querySelector('#test-1');
     const renderArray = () => {
-        output.innerHTML = `[${queue.join(', ')}]`;
+        output.innerHTML = JSON.stringify(queue);
     };
 
     const editor = document.querySelector('jskatas-test-editor');
