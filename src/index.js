@@ -66,7 +66,7 @@ const generateRandomPage = async ({ bundles, kataRoot }) => {
   const katas = [];
   bundles.forEach((bundle) => {
     bundle.katas.forEach((kata) => {
-      if (kata.level === 'BEGINNER') katas.push(kata);
+      if (kata.level === 'BEGINNER' && kata.isPublished) katas.push(kata);
     });
   });
 
