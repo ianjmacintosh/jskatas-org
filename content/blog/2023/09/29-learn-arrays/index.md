@@ -26,6 +26,11 @@ This article starts with a queue to teach arrays. A queue where people are waiti
 processed. I will try to use examples that allow to make sense of the things to learn. If there are ideas
 for improving it I am all up for input.
 
+This article has two goals. First, we'll use a test-first approach. Why? If you can't describe what you want to do, you can't achieve it. 
+Writing a test helps clarify your goal. Some people say, "I like to learn playfully," but that doesn't rule out testing. 
+If you're on board, keep reading. Second, we'll focus on real-world examples. We're starting with a queue to teach arrays. 
+A queue where items wait their turn. I'll use examples that make the learning relevant. Suggestions for improvement are welcome.
+
 <!-- htmlmin:ignore -->
 <jskatas-test-editor>
 const queue = [];
