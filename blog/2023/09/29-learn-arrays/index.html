@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learning JavaScript Arrays">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="Learning JavaScript Arrays">
+<meta property="og:title" content="Learning JavaScript Arrays">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/blog/2023/09/29-learn-arrays/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/blog/2023/09/29-learn-arrays/"> <title>Learning JavaScript Arrays | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/blog/blog.css" type="text/css">
+<meta property="article:type" content="article">
+<meta property="article:tag" content="learning">
+<meta property="article:tag" content="arrays">
+<meta property="article:tag" content="JavaScript">
+<meta property="article:tag" content="beginners">
+<meta property="og:description" content="An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. An empty array, like a queue with no one in it, is written in JavaScript as `[]`. The `[` and `]` are the start and end markers, and items inside are separated by commas.For example, to make an array with the numbers 0 to 3, you write `[0, 1, 2, 3]`.">
+<meta property="article:description" content="An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. An empty array, like a queue with no one in it, is written in JavaScript as `[]`. The `[` and `]` are the start and end markers, and items inside are separated by commas.For example, to make an array with the numbers 0 to 3, you write `[0, 1, 2, 3]`.">
+<meta name="twitter:description" content="An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. An empty array, like a queue with no one in it, is written in JavaScript as `[]`. The `[` and `]` are the start and end markers, and items inside are separated by commas.For example, to make an array with the numbers 0 to 3, you write `[0, 1, 2, 3]`.">
+<meta property="og:image" content="https://jskatas.org/blog/2023/09/29-learn-arrays/">
+<meta property="og:image:url" content="https://jskatas.org/blog/2023/09/29-learn-arrays/">
+<meta name="twitter:image" content="https://jskatas.org/blog/2023/09/29-learn-arrays/">
+</head>
+<body class="page-blog">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<div>
+<main>
+<div class="box-main-content">
+<article class="">
+<header>
+<h1 id="learn-arrays" is="more-h1" show-link-on-mouseover>
+Learning JavaScript Arrays
+</h1>
+<div class="metadata">
+Wolfram Kriesing - September 29, 2023
+<br>
+#learning #arrays #JavaScript #beginners </div>
+</header>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/test-editor.js"></script>
+<style>
+jskatas-test-editor ~ * { /* seems the web-component ignores style, should be fixed, imho */
+    margin-top: var(--spacing-medium);
+  }
+</style>
+<p>An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. An empty array, like a queue with no one in it, is written in JavaScript as <code>[]</code>. The <code>[</code> and <code>]</code> are the start and end markers, and items inside are separated by commas. For example, to make an array with the numbers 0 to 3, you write <code>[0, 1, 2, 3]</code>.</p>
+<p>Let&#39;s start to build a queue in JavaScript, using an array. But before we get started, let me set the stage.</p>
+<h2 is="more-h2" show-link-on-mouseover id="how-do-we-work">How do we work?</h2>
+<p>This article has two non-negotiable goals. </p>
+<h3 is="more-h3" show-link-on-mouseover id="two-goals">Two Goals</h3>
+<p>First, it employs a <strong>test-first</strong> approach, a method often sidelined in software engineering. If you can&#39;t define your goal, you can&#39;t achieve it, and writing a test is a way to do that. This might feel strange because test-writing isn&#39;t common. If you&#39;re not willing to embrace this, this article isn&#39;t for you. Second, we <strong>use real-world examples</strong>, as you&#39;ve seen, we&#39;re starting with a queue to learn arrays. We&#39;ll focus on practical scenarios for example, where items &quot;wait&quot; in line.</p>
+<h3 is="more-h3" show-link-on-mouseover id="first-test">First Test</h3>
+<p>Let&#39;s get to work. Below is a small JavaScript code editor. The <code>assert(...)</code> function takes any expression — simply put, some code — in place of the <code>...</code>, and tells us if the expression is valid. For example, <code>assert(1)</code> will turn the editor green (try it), while <code>assert(false)</code> will cause the editor to complain and the test is red (an expression commonly used whe working with tests). </p>
+<p>Let&#39;s try, here are your tasks:<br>🛠️ Make it green! Try what makes it green, maybe <code>0</code>, <code>1</code>, <code>&quot;&quot;</code> or something else instead of the <code>...</code>.<br>🛠️ Try out if an empty array (<code>[]</code>) will be ok!</p>
+
+<jskatas-test-editor autocompletion="off" class="learn-assert">
+assert(...)</jskatas-test-editor>
+
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.learn-assert');
+    editor.loadCodeAndFocus();
+}
+</script>
+<h2 is="more-h2" show-link-on-mouseover id="creating-an-array">Creating an Array</h2>
+<p>There are many ways to create an array, let&#39;s explore the most used one and some exotic ones.</p>
+<h3 is="more-h3" show-link-on-mouseover id="the-literal---">The Literal - <code>[]</code></h3>
+<p>In programming languages there are many <a href="https://en.wikipedia.org/wiki/Literal_(computer_programming)">literals</a>, which shall make using certain programming constructs easier or less code to write, but they also come with a learning curve. One simply has to learn that <code>[</code> starts an array and <code>]</code> ends it.<br>⚠️ This is not the only use of the brackets (that&#39;s what they are called) in JavaScript (and many other programming languages), but let&#39;s ignore the other uses here.</p>
+<p>🛠️ Your task is to make <code>emptyArray</code> be a valid empty array.<br>The lines starting with <code>assert</code> are testing if you fulfill this task, so please do not change them!</p>
+
+<div><!-- the <div> is known by markdown (<jskatas-test-editor> NOT), so all enclosed in this div is not parsed by markdown -->
+<jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
+assert(Array.isArray(emptyArray), '`emptyArray` is no array (yet)');
+assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.length} items, not 0 as expected`);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.empty-array');
+    editor.loadCodeAndFocus();
+}
+</script>
+
+<h3 is="more-h3" show-link-on-mouseover id="the-array-constructor-and-function">The Array Constructor and Function</h3>
+<p><code>Array()</code> vs. <code>new Array()</code></p>
+<h3 is="more-h3" show-link-on-mouseover id="other-ways">Other ways</h3>
+<p><code>&#39;abc&#39;.split(&#39;&#39;)</code>
+<code>Array.from(&#39;&#39;)</code></p>
+<h2 is="more-h2" show-link-on-mouseover id="empty-arrays">Empty Arrays</h2>
+<p>many ways to create one</p>
+<h2 is="more-h2" show-link-on-mouseover id="filling-an-array">Filling an Array</h2>
+<h2 is="more-h2" show-link-on-mouseover id="cloning-vs-referencing">Cloning vs. Referencing</h2>
+<p><span style="font-size: 2rem;" id="test-1">[0, 1, 2, 3]</span></p>
+
+<jskatas-test-editor autocompletion="off">
+queue = [];
+assert(Array.isArray(queue) === true);</jskatas-test-editor>
+
+<script>
+{
+    const output = document.querySelector('#test-1');
+    const renderArray = () => {
+        output.innerHTML = JSON.stringify(queue);
+    };
+
+    const editor = document.querySelector('jskatas-test-editor');
+    editor.loadCodeAndFocus();
+    editor.addEventListener('change', renderArray);
+}
+</script>
+<p><span style="font-size: 2rem;">&#x25A2; &#x25A3; &#x25A4; &#x25A5; &#x25A6; &#x25A7; &#x25A8; &#x25A9;</span>
+<br>
+<span style="font-size: 2rem;">&#x25B3; &#x25EF;</span>
+<br>
+<span style="font-size: 2rem;">&#x31; &#x1bc;</span></p>
+</article>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>Other Posts</h2>
+<ul style="margin: 1rem">
+<li><a href="/blog/2023/09/29-learn-arrays/">Learning JavaScript Arrays</a>
+</li><li><a href="/blog/2021/02/06-what-is-a-unary-operator/">What&#39;s an &quot;Unary&quot; Operator?</a>
+</li><li><a href="/blog/2021/01/11-building-the-parseint-kata/">Building the <code>parseInt()</code> Katas</a>
+</li><li><a href="/blog/2021/01/09-jskatas-explained/">JSKatas - Explained</a>
+</li></ul>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>
