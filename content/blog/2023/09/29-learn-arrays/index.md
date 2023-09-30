@@ -14,12 +14,93 @@ An empty array, like a queue with no one in it, is written in JavaScript as `[]`
 start and end markers, and items inside are separated by commas.
 For example, to make an array with the numbers 0 to 3, you write `[0, 1, 2, 3]`.
 
-This article has two non-negotiable goals. First, it employs a **test-first** approach, 
+Let's start to build a queue in JavaScript, using an array. But before we get started, let me set the stage.
+
+## How do we work?
+
+This article has two non-negotiable goals. 
+
+### Two Goals
+
+First, it employs a **test-first** approach, 
 a method often sidelined in software engineering. If you can't define your goal, you can't achieve it, 
-and writing a test is the way to do that. This might feel strange because test-writing isn't common. 
+and writing a test is a way to do that. This might feel strange because test-writing isn't common. 
 If you're not willing to embrace this, this article isn't for you. Second, we **use real-world examples**, 
-as you read before starting with a queue to teach arrays. 
-We'll focus on practical scenarios for example, where items or people wait in line.
+as you've seen, we're starting with a queue to learn arrays. 
+We'll focus on practical scenarios for example, where items "wait" in line.
+
+### First Test
+
+Let's get to work. Below is a small JavaScript code editor. 
+The `assert(...)` function takes any expression — simply put, some code — in place of the `...`, and tells us if the expression is valid.
+For example, `assert(1)` will turn the editor green (try it), while `assert(false)` will cause the editor to complain and the test is red 
+(an expression commonly used whe working with tests).  
+
+Let's try, here are your tasks:  
+🛠️ Make it green! Try what makes it green, maybe `0`, `1`, `""` or something else instead of the `...`.  
+🛠️ Try out if an empty array (`[]`) will be ok!
+
+<!-- htmlmin:ignore -->
+<jskatas-test-editor autocompletion="off" class="learn-assert">
+assert(...)</jskatas-test-editor>
+<!-- htmlmin:ignore -->
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.learn-assert');
+    editor.loadCodeAndFocus();
+}
+</script>
+
+
+## Creating an Array
+
+There are many ways to create an array, let's explore the most used one and some exotic ones.
+
+### The Literal
+
+In programming languages there are many [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)), 
+which shall make using certain programming constructs easier or less code to write, but 
+they also come with a learning curve. One simply has to learn that `[` starts an array and `]` ends
+it.  
+⚠️ This is not the only use of the brackets (that's what they are called) in JavaScript 
+(and many other programming languages), but let's ignore the other uses here.
+
+🛠️ Your task is to make `emptyArray` be a valid empty array.  
+The lines starting with `assert` are testing if you fulfill this task, so please do not change them!
+
+<!-- htmlmin:ignore -->
+<jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
+assert(Array.isArray(emptyArray), '`emptyArray` is no array (yet)');
+assert(emptyArray.length === 0, '`emptyArray` seems not to have 0 items');</jskatas-test-editor>
+<!-- htmlmin:ignore -->
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.empty-array');
+    editor.loadCodeAndFocus();
+}
+</script>
+
+
+## Empty Arrays
+
+many ways to create one
+
+## Filling an Array
+
+## Cloning vs. Referencing
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <span style="font-size: 2rem;" id="test-1">[0, 1, 2, 3]</span>
 
