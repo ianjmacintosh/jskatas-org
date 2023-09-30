@@ -86,6 +86,7 @@ class TestEditor extends HTMLElement {
       selectionStyle: "text",
       enableBasicAutocompletion: autoCompletion,
       enableLiveAutocompletion: autoCompletion,
+      behavioursEnabled: autoCompletion,
       // Remove most of the UI stuff, so the pure editor is seen.
       showLineNumbers: false,
       showGutter: false,
