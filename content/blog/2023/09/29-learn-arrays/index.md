@@ -9,34 +9,42 @@ tags: learning, arrays, JavaScript, beginners
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script> 
 <script src="/components/test-editor.js" ></script>
 
-An array is like a queue where you can have zero or many values. The first value is at index 0, and others follow. 
+An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. 
 An empty array, like a queue with no one in it, is written in JavaScript as `[]`. The `[` and `]` are the 
-start and end markers, and items inside are separated by commas. 
-For example, to make an array with the numbers 0 to 3, you write [0, 1, 2, 3].
+start and end markers, and items inside are separated by commas.
+For example, to make an array with the numbers 0 to 3, you write `[0, 1, 2, 3]`.
 
-Let's take the queue and build one, using an array. But before we code anything, there are two goals this site
-and also this article have. 
-The first one is **learning with test first**. Why test first? Because this is a natural
-thing, if we don't know what to do, if we can't describe it, we won't be able to complete and accompilsh a task.
-And in programming and basic software engineering this can be done writing a test. Yes, this is not a very common 
-approach and a lot of times I heard "I like to learn in a playful way", this comes next and does not exclude writing tests.
-If you are up for it, you are invited to continue.
-The second goal is to **use real use cases** that can be solved by using the knowledge the article wants to teach.
-This article starts with a queue to teach arrays. A queue where people are waiting, where things "wait" in line to be
-processed. I will try to use examples that allow to make sense of the things to learn. If there are ideas
-for improving it I am all up for input.
+This article has two non-negotiable goals. First, it employs a **test-first** approach, 
+a method often sidelined in software engineering. If you can't define your goal, you can't achieve it, 
+and writing a test is the way to do that. This might feel strange because test-writing isn't common. 
+If you're not willing to embrace this, this article isn't for you. Second, we **use real-world examples**, 
+as you read before starting with a queue to teach arrays. 
+We'll focus on practical scenarios for example, where items or people wait in line.
 
-This article has two goals. First, we'll use a test-first approach. Why? If you can't describe what you want to do, you can't achieve it. 
-Writing a test helps clarify your goal. Some people say, "I like to learn playfully," but that doesn't rule out testing. 
-If you're on board, keep reading. Second, we'll focus on real-world examples. We're starting with a queue to teach arrays. 
-A queue where items wait their turn. I'll use examples that make the learning relevant. Suggestions for improvement are welcome.
+<span style="font-size: 2rem;" id="test-1">[0, 1, 2, 3]</span>
 
 <!-- htmlmin:ignore -->
-<jskatas-test-editor>
-const queue = [];
+<jskatas-test-editor autocompletion="off">
+queue = [];
 assert(Array.isArray(queue) === true);</jskatas-test-editor>
 <!-- htmlmin:ignore -->
 
 <script>
-document.querySelector('jskatas-test-editor').loadCodeAndFocus();
+{
+    const output = document.querySelector('#test-1');
+    const renderArray = () => {
+        output.innerHTML = `[${queue.join(', ')}]`;
+    };
+
+    const editor = document.querySelector('jskatas-test-editor');
+    editor.loadCodeAndFocus();
+    editor.addEventListener('change', renderArray);
+}
 </script>
+
+<span style="font-size: 2rem;">&#x25A2; &#x25A3; &#x25A4; &#x25A5; &#x25A6; &#x25A7; &#x25A8; &#x25A9;</span>
+<br/>
+<span style="font-size: 2rem;">&#x25B3; &#x25EF;</span>
+<br/>
+<span style="font-size: 2rem;">&#x31; &#x1bc;</span>
+
