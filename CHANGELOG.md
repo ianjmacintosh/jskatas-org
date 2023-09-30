@@ -19,6 +19,14 @@
 
 # v3
 
+- [ ] build one article about learning arrays
+  - [ ] list the TOC on the right of the article
+  - [ ] fold in "less important/relevant" sections by default (e.g for creating arrays, there are many sub sections but not all are relevant for learning arrays)
+  - [ ] build one popup which shows first, asks a couple questions and while answering it checks/unchecks the sections in the TOC
+    - [ ] once the popup hides fold in the sections that are not checked
+
+# v4
+
 - [ ] improve the instructions in the test descriptions for all katas, make them all GIVEN-WHEN-THEN style
 - [ ] remove the old markdown generation code, this is unused, see `loadKataSite()`
 - [ ] Curated Curriculum

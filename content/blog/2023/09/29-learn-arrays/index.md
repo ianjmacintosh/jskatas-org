@@ -9,6 +9,12 @@ tags: learning, arrays, JavaScript, beginners
 <script src="/assert.js" type="text/javascript" charset="utf-8"></script> 
 <script src="/components/test-editor.js" ></script>
 
+<style>
+  jskatas-test-editor ~ * { /* seems the web-component ignores style, should be fixed, imho */
+    margin-top: var(--spacing-medium);
+  }
+</style>
+
 An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. 
 An empty array, like a queue with no one in it, is written in JavaScript as `[]`. The `[` and `]` are the 
 start and end markers, and items inside are separated by commas.
@@ -56,7 +62,7 @@ assert(...)</jskatas-test-editor>
 
 There are many ways to create an array, let's explore the most used one and some exotic ones.
 
-### The Literal
+### The Literal - `[]`
 
 In programming languages there are many [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)), 
 which shall make using certain programming constructs easier or less code to write, but 
@@ -69,17 +75,27 @@ it.
 The lines starting with `assert` are testing if you fulfill this task, so please do not change them!
 
 <!-- htmlmin:ignore -->
+<div><!-- the <div> is known by markdown (<jskatas-test-editor> NOT), so all enclosed in this div is not parsed by markdown -->
 <jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
 assert(Array.isArray(emptyArray), '`emptyArray` is no array (yet)');
-assert(emptyArray.length === 0, '`emptyArray` seems not to have 0 items');</jskatas-test-editor>
-<!-- htmlmin:ignore -->
+assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.length} items, not 0 as expected`);</jskatas-test-editor>
+</div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.empty-array');
     editor.loadCodeAndFocus();
 }
 </script>
+<!-- htmlmin:ignore -->
 
+### The Array Constructor and Function
+
+`Array()` vs. `new Array()`
+
+### Other ways
+
+`'abc'.split('')`
+`Array.from('')`
 
 ## Empty Arrays
 
