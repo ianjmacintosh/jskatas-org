@@ -31,8 +31,8 @@ This article has two non-negotiable goals.
 First, it employs a **test-first** approach, 
 a method often sidelined in software engineering. If you can't define your goal, you can't achieve it, 
 and writing a test is a way to do that. This might feel strange because test-writing isn't common. 
-If you're not willing to embrace this, this article isn't for you. Second, we **use real-world examples**, 
-as you've seen, we're starting with a queue to learn arrays. 
+If you're not willing to embrace this, this article isn't for you. Second, we try to **use real-world examples**, 
+as you've seen, we're starting with a queue to learn arrays.  
 We'll focus on practical scenarios for example, where items "wait" in line.
 
 ### First Test
@@ -42,9 +42,13 @@ The `assert(...)` function takes any expression — simply put, some code — in
 For example, `assert(1)` will turn the editor green (try it), while `assert(false)` will cause the editor to complain and the test is red 
 (an expression commonly used whe working with tests).  
 
-Let's try, here are your tasks:  
-🛠️ Make it green! Try what makes it green, maybe `0`, `1`, `""` or something else instead of the `...`.  
-🛠️ Try out if an empty array (`[]`) will be ok!
+Let's try. The instructions are given in a given-when-then style, to understand what is to be achieved.
+
+🎬 **GIVEN** an `assert` function call with `...` as parameter  
+❓ **WHEN** you pass a truthy parameter (for example `true` or `1`)    
+🎯 **THEN** the test will be green.  
+ℹ️ Try other values that makes the test green, maybe `0`, `1`, `""` or something else instead of the `...`.  
+ℹ️ Try out if an empty array (`[]`) will be ok!
 
 <!-- htmlmin:ignore -->
 <jskatas-test-editor autocompletion="off" class="learn-assert">
@@ -56,7 +60,6 @@ assert(...)</jskatas-test-editor>
     editor.loadCodeAndFocus();
 }
 </script>
-
 
 ## Creating an Array
 
@@ -71,12 +74,15 @@ it.
 ⚠️ This is not the only use of the brackets (that's what they are called) in JavaScript 
 (and many other programming languages), but let's ignore the other uses here.
 
-🛠️ Your task is to make `emptyArray` be a valid empty array.  
-The lines starting with `assert` are testing if you fulfill this task, so please do not change them!
+🎬 **GIVEN** a variable `emptyArray`  
+❓ **WHEN** you assign an empty array to it  
+🎯 **THEN** the test will be green.  
+ℹ️ The lines starting with `assert` are testing if you fulfill this task, so please do not change them!
 
 <!-- htmlmin:ignore -->
 <div><!-- the <div> is known by markdown (<jskatas-test-editor> NOT), so all enclosed in this div is not parsed by markdown -->
 <jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
+// Don't change the lines below, just edit code above this line.
 assert(Array.isArray(emptyArray), '`emptyArray` is no array (yet)');
 assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.length} items, not 0 as expected`);</jskatas-test-editor>
 </div>
@@ -97,15 +103,80 @@ assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.lengt
 `'abc'.split('')`
 `Array.from('')`
 
-## Empty Arrays
+## Accessing Items
 
-many ways to create one
+Above has been quite technical, so let's become a bit more practical.
+We still have a queue with some people. The queue we are using (the array) only has the ages of the people.
+For example: `[10, 17, 18, 22, 33]`. The first person in the queue is 10 years old, the second 18, and so on.
+As touched on above, the first person in the queue is at index 0 and the second at index 1.
+
+Let's try accessing the first person's age.
+
+🎬 **GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
+❓ **WHEN** we want to read the first person's age  
+🎯 **THEN** we add the prefix `[0]` to the array's name, like `peoplesAges[0]`  
+ℹ️ Remember to not change the line(s) with the `assert` on it!
+
+<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="ages-array">const peoplesAges = [10, 17, 18, 22, 33];
+const firstPersonsAge = peoplesAges[____];
+// Don't change the lines below, just edit code above this line.
+assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.ages-array');
+    editor.loadCodeAndFocus();
+}
+</script>
+<!-- htmlmin:ignore -->
+
+Feels like we got the hang of it, accessing an array's item is done using a numerical index, starting with 0.
+If that was too easy, try adding all the ages of all the people.
+
+🎬 **GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
+❓ **WHEN** we want to sum up all the ages  
+🎯 **THEN** we read each age by adding the according prefixes, like `[0]`, `[1]`, `[2]`, ... and sum those up    
+ℹ️ Remember to not change the line(s) with the `assert` on it!
+
+<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="sum-of-ages">const peoplesAges = [10, 17, 18, 22, 33];
+const sumOfAges = peoplesAges[0] + peoplesAges[1];
+// Don't change the lines below, just edit code above this line.
+assert.equal(sumOfAges, 100);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.sum-of-ages');
+    editor.loadCodeAndFocus();
+}
+</script>
+<!-- htmlmin:ignore -->
+
 
 ## Filling an Array
 
 ## Cloning vs. Referencing
 
+## Filter+Map+Reduce
 
+## Iterating
+
+## Sorting
+
+## Searching
+
+## Removing Items
+
+## Adding Items
+
+## Merging Arrays
+
+## Splitting Arrays
+
+## Joining Arrays
 
 
 
@@ -128,14 +199,14 @@ assert(Array.isArray(queue) === true);</jskatas-test-editor>
 
 <script>
 {
-    const output = document.querySelector('#test-1');
-    const renderArray = () => {
-        output.innerHTML = JSON.stringify(queue);
-    };
+    // const output = document.querySelector('#test-1');
+    // const renderArray = () => {
+    //     output.innerHTML = JSON.stringify(queue);
+    // };
 
-    const editor = document.querySelector('jskatas-test-editor');
-    editor.loadCodeAndFocus();
-    editor.addEventListener('change', renderArray);
+    // const editor = document.querySelector('jskatas-test-editor');
+    // editor.loadCodeAndFocus();
+    // editor.addEventListener('change', renderArray);
 }
 </script>
 

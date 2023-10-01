@@ -20,6 +20,7 @@
 # v3
 
 - [ ] build one article about learning arrays
+  - [ ] maybe just show the next part, once the last test has turned green?
   - [ ] list the TOC on the right of the article
   - [ ] fold in "less important/relevant" sections by default (e.g for creating arrays, there are many sub sections but not all are relevant for learning arrays)
   - [ ] build one popup which shows first, asks a couple questions and while answering it checks/unchecks the sections in the TOC
