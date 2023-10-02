@@ -44,9 +44,9 @@ For example, `assert(1)` will turn the editor green (try it), while `assert(fals
 
 Let's try. The instructions are given in a given-when-then style, to understand what is to be achieved.
 
-🎬 **GIVEN** an `assert` function call with `...` as parameter  
-❓ **WHEN** you pass a truthy parameter (for example `true` or `1`)    
-🎯 **THEN** the test will be green.  
+**GIVEN** an `assert` function call with `...` as parameter  
+**WHEN** you pass a truthy parameter (for example `true` or `1`)    
+**THEN** the test will be green.  
 ℹ️ Try other values that makes the test green, maybe `0`, `1`, `""` or something else instead of the `...`.  
 ℹ️ Try out if an empty array (`[]`) will be ok!
 
@@ -74,9 +74,9 @@ it.
 ⚠️ This is not the only use of the brackets (that's what they are called) in JavaScript 
 (and many other programming languages), but let's ignore the other uses here.
 
-🎬 **GIVEN** a variable `emptyArray`  
-❓ **WHEN** you assign an empty array to it  
-🎯 **THEN** the test will be green.  
+**GIVEN** a variable `emptyArray`  
+**WHEN** you assign an empty array to it  
+**THEN** the test will be green.  
 ℹ️ The lines starting with `assert` are testing if you fulfill this task, so please do not change them!
 
 <!-- htmlmin:ignore -->
@@ -112,9 +112,9 @@ As touched on above, the first person in the queue is at index 0 and the second 
 
 Let's try accessing the first person's age.
 
-🎬 **GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
-❓ **WHEN** we want to read the first person's age  
-🎯 **THEN** we add the prefix `[0]` to the array's name, like `peoplesAges[0]`  
+**GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
+**WHEN** we want to read the first person's age  
+**THEN** we add the prefix `[0]` to the array's name, like `peoplesAges[0]`  
 ℹ️ Remember to not change the line(s) with the `assert` on it!
 
 <!-- htmlmin:ignore -->
@@ -135,21 +135,45 @@ assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
 Feels like we got the hang of it, accessing an array's item is done using a numerical index, starting with 0.
 If that was too easy, try adding all the ages of all the people.
 
-🎬 **GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
-❓ **WHEN** we want to sum up all the ages  
-🎯 **THEN** we read each age by adding the according prefixes, like `[0]`, `[1]`, `[2]`, ... and sum those up    
+**GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
+**WHEN** we want to sum up all the ages  
+**THEN** we read each age by adding the according prefixes, like `[0]`, `[1]`, `[2]`, ... and sum those up    
 ℹ️ Remember to not change the line(s) with the `assert` on it!
 
 <!-- htmlmin:ignore -->
 <div>
 <jskatas-test-editor autocompletion="off" class="sum-of-ages">const peoplesAges = [10, 17, 18, 22, 33];
-const sumOfAges = peoplesAges[0] + peoplesAges[1];
+const sumOfAges = peoplesAges[0] + peoplesAges[1] + peoplesAges[5];
 // Don't change the lines below, just edit code above this line.
 assert.equal(sumOfAges, 100);</jskatas-test-editor>
 </div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.sum-of-ages');
+    editor.loadCodeAndFocus();
+}
+</script>
+<!-- htmlmin:ignore -->
+
+Indexing the elements via `[0]`, `[1]`, `[2]`, ... is a bit cumbersome, so let's try to make it easier.
+And a bit more generic by letting a `counter` just look up one after another, for that we use the `counter++`
+notation, which means "increase the counter by one" and we use this new value for reading the item in our queue/array.
+
+**GIVEN** again, an array of ages, like above  
+**WHEN** we want to sum up all ages  
+**THEN** we can add up `peoplesAges[index++]` as often until `index` has increased to the length of the array    
+ℹ️ Remember to not change the line(s) with the `assert` on it!
+<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="sum-of-ages1">const peoplesAges = [10, 17, 18, 22, 33];
+let counter = 0;
+const sumOfAges = peoplesAges[counter++] + peoplesAges[counter++] + peoplesAges[counter++];
+// Don't change the lines below, just edit code above this line.
+assert.equal(sumOfAges, 100);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.sum-of-ages1');
     editor.loadCodeAndFocus();
 }
 </script>
