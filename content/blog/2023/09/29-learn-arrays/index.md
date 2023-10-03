@@ -24,16 +24,16 @@ Let's start to build a queue in JavaScript, using an array. But before we get st
 
 ## How do we work?
 
-This article has two non-negotiable goals. 
+This article has one non-negotiable goal. 
 
-### Two Goals
+### Test-First
 
-First, it employs a **test-first** approach, 
-a method often sidelined in software engineering. If you can't define your goal, you can't achieve it, 
-and writing a test is a way to do that. This might feel strange because test-writing isn't common. 
-If you're not willing to embrace this, this article isn't for you. Second, we try to **use real-world examples**, 
-as you've seen, we're starting with a queue to learn arrays.  
-We'll focus on practical scenarios for example, where items "wait" in line.
+**Test-first** is an approach often sidelined in software engineering. 
+If you can't define your goal, you can't achieve it, and writing a test is a way to do that. 
+This might feel strange because test-writing isn't common enough, especially when learning programming.
+But it's a skill that's worth learning, it will when practiced make you not just a better programmer, but also a better thinker and engineer,
+because it forces you to do the right thing right.
+If you're not willing to embrace this, this article isn't for you.
 
 ### First Test
 
@@ -135,7 +135,7 @@ assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
 Feels like we got the hang of it, accessing an array's item is done using a numerical index, starting with 0.
 If that was too easy, try adding all the ages of all the people.
 
-**GIVEN** an array (a queue) with the ages of people, here we use `[10, 17, 18, 22, 33]`  
+**GIVEN** an array (a queue) with the ages of people, like above  
 **WHEN** we want to sum up all the ages  
 **THEN** we read each age by adding the according prefixes, like `[0]`, `[1]`, `[2]`, ... and sum those up    
 ℹ️ Remember to not change the line(s) with the `assert` on it!
@@ -162,7 +162,9 @@ notation, which means "increase the counter by one" and we use this new value fo
 **GIVEN** again, an array of ages, like above  
 **WHEN** we want to sum up all ages  
 **THEN** we can add up `peoplesAges[index++]` as often until `index` has increased to the length of the array    
+ℹ️ What does `index++` do? It increases `index` in place, and we can also use it as index for the array.  
 ℹ️ Remember to not change the line(s) with the `assert` on it!
+
 <!-- htmlmin:ignore -->
 <div>
 <jskatas-test-editor autocompletion="off" class="sum-of-ages1">const peoplesAges = [10, 17, 18, 22, 33];
@@ -178,6 +180,62 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor>
 }
 </script>
 <!-- htmlmin:ignore -->
+
+### Using the `*.at()` Function
+
+Accessing items in an array using the brackets (`[` and `]`) is the standard and most often used way.
+Since 2019 there is a new function `array.at()` to access items in an array.
+It is a bit more flexible, but let's use it instead of the brackets first.  
+First let's touch on one aspect of arrays that we didn't cover yet, array items can be of various
+types, they can be any type of value, even other arrays. We will use strings, as the 
+names of people in our queue, like so `['Fatima', 'Raj', ...]`.
+
+**GIVEN** an array (a queue) with the names of people  
+**WHEN** we want to read the first person's name  
+**THEN** we use the `names.at(0)` function.  
+ℹ️ Try to play with the parameter, for example `0`, `null` or even `"some string"`. 
+
+<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="names-array">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
+const firstPersonsName = names.at(' 42 ');
+// Don't change the lines below, just edit code above this line.
+assert.equal(firstPersonsName, 'Fatima');</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.names-array');
+    editor.loadCodeAndFocus();
+}
+</script>
+<!-- htmlmin:ignore -->
+
+One feature of the `at()` function over the brackets is that it can also be used to access items from the end of the array.
+For example `names.at(-1)` will return the last item in the array, `names.at(-2)` the second last, and so on.
+Let's try this.
+
+**GIVEN** an array (a queue) with the names of people, as above  
+**WHEN** we want to read the person's names in reverse order  
+**THEN** we call `names.at(-1)`, `names.at(-2)`, ... functions.  
+
+<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="names-array-reverse">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
+const reverseNames = [names.at(1), names.at(2), names.at(3)];
+// Don't change the lines below, just edit code above this line.
+assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], `Was   ${JSON.stringify(reverseNames)} but should be ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].`);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.names-array-reverse');
+    editor.loadCodeAndFocus();
+}
+</script>
+<!-- htmlmin:ignore -->
+
+
+
+
 
 
 ## Filling an Array
