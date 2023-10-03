@@ -80,9 +80,9 @@ jskatas-test-editor ~ * { /* seems the web-component ignores style, should be fi
 <p>An array is like a queue where you can have zero, one or many values. The first value can be found at index 0, and others follow. An empty array, like a queue with no one in it, is written in JavaScript as <code>[]</code>. The <code>[</code> and <code>]</code> are the start and end markers, and items inside are separated by commas. For example, to make an array with the numbers 0 to 3, you write <code>[0, 1, 2, 3]</code>.</p>
 <p>Let&#39;s start to build a queue in JavaScript, using an array. But before we get started, let me set the stage.</p>
 <h2 is="more-h2" show-link-on-mouseover id="how-do-we-work">How do we work?</h2>
-<p>This article has two non-negotiable goals. </p>
-<h3 is="more-h3" show-link-on-mouseover id="two-goals">Two Goals</h3>
-<p>First, it employs a <strong>test-first</strong> approach, a method often sidelined in software engineering. If you can&#39;t define your goal, you can&#39;t achieve it, and writing a test is a way to do that. This might feel strange because test-writing isn&#39;t common. If you&#39;re not willing to embrace this, this article isn&#39;t for you. Second, we try to <strong>use real-world examples</strong>, as you&#39;ve seen, we&#39;re starting with a queue to learn arrays.<br>We&#39;ll focus on practical scenarios for example, where items &quot;wait&quot; in line.</p>
+<p>This article has one non-negotiable goal. </p>
+<h3 is="more-h3" show-link-on-mouseover id="test-first">Test-First</h3>
+<p><strong>Test-first</strong> is an approach often sidelined in software engineering. If you can&#39;t define your goal, you can&#39;t achieve it, and writing a test is a way to do that. This might feel strange because test-writing isn&#39;t common enough, especially when learning programming. But it&#39;s a skill that&#39;s worth learning, it will when practiced make you not just a better programmer, but also a better thinker and engineer, because it forces you to do the right thing right. If you&#39;re not willing to embrace this, this article isn&#39;t for you.</p>
 <h3 is="more-h3" show-link-on-mouseover id="first-test">First Test</h3>
 <p>Let&#39;s get to work. Below is a small JavaScript code editor. The <code>assert(...)</code> function takes any expression — simply put, some code — in place of the <code>...</code>, and tells us if the expression is valid. For example, <code>assert(1)</code> will turn the editor green (try it), while <code>assert(false)</code> will cause the editor to complain and the test is red (an expression commonly used whe working with tests). </p>
 <p>Let&#39;s try. The instructions are given in a given-when-then style, to understand what is to be achieved.</p>
@@ -140,7 +140,7 @@ assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
 </script>
 
 <p>Feels like we got the hang of it, accessing an array&#39;s item is done using a numerical index, starting with 0. If that was too easy, try adding all the ages of all the people.</p>
-<p><strong>GIVEN</strong> an array (a queue) with the ages of people, here we use <code>[10, 17, 18, 22, 33]</code><br><strong>WHEN</strong> we want to sum up all the ages<br><strong>THEN</strong> we read each age by adding the according prefixes, like <code>[0]</code>, <code>[1]</code>, <code>[2]</code>, ... and sum those up<br>ℹ️ Remember to not change the line(s) with the <code>assert</code> on it!</p>
+<p><strong>GIVEN</strong> an array (a queue) with the ages of people, like above<br><strong>WHEN</strong> we want to sum up all the ages<br><strong>THEN</strong> we read each age by adding the according prefixes, like <code>[0]</code>, <code>[1]</code>, <code>[2]</code>, ... and sum those up<br>ℹ️ Remember to not change the line(s) with the <code>assert</code> on it!</p>
 
 <div>
 <jskatas-test-editor autocompletion="off" class="sum-of-ages">const peoplesAges = [10, 17, 18, 22, 33];
@@ -157,7 +157,7 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor>
 
 <p>Indexing the elements via <code>[0]</code>, <code>[1]</code>, <code>[2]</code>, ... is a bit cumbersome, so let&#39;s try to make it easier. And a bit more generic by letting a <code>counter</code> just look up one after another, for that we use the <code>counter++</code>
 notation, which means &quot;increase the counter by one&quot; and we use this new value for reading the item in our queue/array.</p>
-<p><strong>GIVEN</strong> again, an array of ages, like above<br><strong>WHEN</strong> we want to sum up all ages<br><strong>THEN</strong> we can add up <code>peoplesAges[index++]</code> as often until <code>index</code> has increased to the length of the array<br>ℹ️ Remember to not change the line(s) with the <code>assert</code> on it!</p>
+<p><strong>GIVEN</strong> again, an array of ages, like above<br><strong>WHEN</strong> we want to sum up all ages<br><strong>THEN</strong> we can add up <code>peoplesAges[index++]</code> as often until <code>index</code> has increased to the length of the array<br>ℹ️ What does <code>index++</code> do? It increases <code>index</code> in place, and we can also use it as index for the array.<br>ℹ️ Remember to not change the line(s) with the <code>assert</code> on it!</p>
 
 <div>
 <jskatas-test-editor autocompletion="off" class="sum-of-ages1">const peoplesAges = [10, 17, 18, 22, 33];
@@ -169,6 +169,39 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.sum-of-ages1');
+    editor.loadCodeAndFocus();
+}
+</script>
+
+<h3 is="more-h3" show-link-on-mouseover id="using-the-at-function">Using the <code>*.at()</code> Function</h3>
+<p>Accessing items in an array using the brackets (<code>[</code> and <code>]</code>) is the standard and most often used way. Since 2019 there is a new function <code>array.at()</code> to access items in an array. It is a bit more flexible, but let&#39;s use it instead of the brackets first.<br>First let&#39;s touch on one aspect of arrays that we didn&#39;t cover yet, array items can be of various types, they can be any type of value, even other arrays. We will use strings, as the names of people in our queue, like so <code>[&#39;Fatima&#39;, &#39;Raj&#39;, ...]</code>.</p>
+<p><strong>GIVEN</strong> an array (a queue) with the names of people<br><strong>WHEN</strong> we want to read the first person&#39;s name<br><strong>THEN</strong> we use the <code>names.at(0)</code> function.<br>ℹ️ Try to play with the parameter, for example <code>0</code>, <code>null</code> or even <code>&quot;some string&quot;</code>. </p>
+
+<div>
+<jskatas-test-editor autocompletion="off" class="names-array">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
+const firstPersonsName = names.at(' 42 ');
+// Don't change the lines below, just edit code above this line.
+assert.equal(firstPersonsName, 'Fatima');</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.names-array');
+    editor.loadCodeAndFocus();
+}
+</script>
+
+<p>One feature of the <code>at()</code> function over the brackets is that it can also be used to access items from the end of the array. For example <code>names.at(-1)</code> will return the last item in the array, <code>names.at(-2)</code> the second last, and so on. Let&#39;s try this.</p>
+<p><strong>GIVEN</strong> an array (a queue) with the names of people, as above<br><strong>WHEN</strong> we want to read the person&#39;s names in reverse order<br><strong>THEN</strong> we call <code>names.at(-1)</code>, <code>names.at(-2)</code>, ... functions. </p>
+
+<div>
+<jskatas-test-editor autocompletion="off" class="names-array-reverse">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
+const reverseNames = [names.at(1), names.at(2), names.at(3)];
+// Don't change the lines below, just edit code above this line.
+assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], `Was   ${JSON.stringify(reverseNames)} but should be ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].`);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.names-array-reverse');
     editor.loadCodeAndFocus();
 }
 </script>
