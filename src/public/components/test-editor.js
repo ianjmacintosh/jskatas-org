@@ -193,28 +193,72 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
-const AsyncFunction = async function () {}.constructor;
 const runTests = async (editor) => {
   const sourceCode = editor.session.doc.getAllLines().join('\n');
-  try {
-    const f = new AsyncFunction(sourceCode);
-    const maybePromise = f();
-    
-    // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
-    // If our `maybePromise` is faster it will just make this block terminate asap.
-    const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
-    await Promise.race([maybePromise, waitingPromise]);
-    
-    // Check if the actual result is still pending, if so we report it back as pending.
-    const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
-    if (isPendingPromise) {
-      return {success: false, message: 'Promise is pending'};
-    }
-    return {success: true};
-  } catch (e) {
-    return {success: false, message: e.message};
+  const result = await runCodeInWorker(sourceCode);
+  if (result === true) {
+    return {success: true};     
   }
+  const parsedResult = JSON.parse(result);
+console.log("parsedResult= ", parsedResult);  
+  const message = parsedResult.message;
+  return {success: false, message};
 }
+
+const runCodeInWorker = async (sourceCode) => {
+  let theResolve;
+  const returnPromise = new Promise((resolve) => {
+    theResolve = resolve;
+  });  
+  const blob = new Blob([`
+  
+  parcelRequire = undefined;
+  
+  const test = async () => {
+    ${sourceCode}
+  };
+  
+  self.onmessage = (async () => {
+    await import('http://localhost:5004/assert.js');
+    try {
+      const maybePromise = test(); 
+      
+      // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
+      // If our \`maybePromise\` is faster it will just make this block terminate asap.
+      const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
+      await Promise.race([maybePromise, waitingPromise]);
+
+      // Check if the actual result is still pending, if so we report it back as pending.
+      const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
+      if (isPendingPromise) {
+        self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
+      } else {
+        self.postMessage(true);
+      }
+     } catch(e) {
+       const keys = Object.getOwnPropertyNames(e);
+       const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
+       self.postMessage(msg); 
+     }
+  });
+  
+  `], { type: 'application/javascript' });
+  const worker = new Worker(URL.createObjectURL(blob));
+  worker.onerror = function(event) {
+    theResolve(JSON.stringify({message: event.message}));
+    worker.terminate();
+  };
+  worker.onmessage = function(e) {
+    theResolve(e.data);
+    worker.terminate();
+  };
+  // Run code in the worker
+  worker.postMessage('');
+  return returnPromise;
+}
+
+
+
 
 const successMessages = [
   "🌟 Brilliant! Every bit counts, new or familiar.",
