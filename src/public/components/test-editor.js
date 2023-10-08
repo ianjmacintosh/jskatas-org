@@ -200,7 +200,6 @@ const runTests = async (editor) => {
     return {success: true};     
   }
   const parsedResult = JSON.parse(result);
-console.log("parsedResult= ", parsedResult);  
   const message = parsedResult.message;
   return {success: false, message};
 }
