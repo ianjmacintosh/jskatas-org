@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Template strings | `raw` property | The `raw` property accesses the string as it was entered. | 5 tests to solve | Difficulty Level: INTERMEDIATE">
+<meta name="description" content="A kata to (re-)learn about Template strings | `raw` property | The `raw` property can access the string without processing escape sequences. | 5 tests to solve | Difficulty Level: EXPERT">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Template strings, `raw` property, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -30,11 +30,11 @@
       "@type": ["Article", "LearningResource"],
       "name": "`raw` property",
       "headline": "Template strings: `raw` property",
-      "description": "The `raw` property accesses the string as it was entered.",
+      "description": "The `raw` property can access the string without processing escape sequences.",
       "learningResourceType": "Kata",
-      "educationalLevel": "INTERMEDIATE",
+      "educationalLevel": "EXPERT",
         "competencyRequired": [
-            "Template strings: basics",            "Template strings: tagged template strings"      
+            "Template strings: basics",            "Template strings: tagged template strings",            "String API: `String.raw`"      
         ],
       
       "contentUrl": "https://jskatas.org/katas/es6/language/template-strings/raw/",
@@ -77,7 +77,7 @@ Continuously Learn JavaScript. Your Way.
 </nav>
 <h1>Template strings: <code>raw</code> property</h1>
 <p>
-The <code>raw</code> property accesses the string as it was entered.
+The <code>raw</code> property can access the string without processing escape sequences.
 </p>
 <div>
 <main>
@@ -262,55 +262,72 @@ details[open] .content-wrapper {
       color: green;
     }
 </style>
-<h2>Use the <code>raw</code> property of tagged template strings like so <code>s.raw</code></h2>
+<h2>Using <code>raw</code> property in a tagged template function</h2>
+<section>
+</section>
+<h3>What? The property <code>raw</code> is on the array that contains all string parts of a template string</h3>
 <section>
 <details class="test" data-test-index="0">
-<summary>the <code>raw</code> property accesses the string as it was entered</summary>
+<summary>WHEN reading <code>.raw</code> of the strings (the 1st parameter) THEN it returns an array of all raw strings of the template</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    function firstChar(strings) {
-      return strings;
-    }
-    assert.equal(firstChar`&#92;n`, &#39;&#92;&#92;n&#39;);</jskatas-test-editor>
+      // `strings` contains only the pure strings, not the expressions! 
+      // This means the ${2} and ${3} are not contained in `strings`.
+      function tag(strings) {
+        return strings.___;
+      }
+      assert.deepEqual(tag`1${2}&#92;n${3}4`, [&#39;1&#39;, &#39;&#92;&#92;n&#39;, &#39;4&#39;]);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
-<summary><code>raw</code> can access the backslash of a line-break</summary>
+<summary>WHEN reading the <code>raw</code> value of a backslash THEN this returns the text as written in the original string, not the character only</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    function firstCharEntered(strings) {
-      var lineBreak = strings.raw;
-      return lineBreak;
-    }
-    assert.equal(firstCharEntered`&#92;n`, &#39;&#92;&#92;&#39;);</jskatas-test-editor>
+      function tag(strings) {
+        return {string: strings[0], rawString: strings[0]};
+      }
+      // Note: the four backslashes below are needed in order to escape each backslash, so &#92; in a string must always be &#92;&#92;
+      // otherwise it is seen as a character to escape the following character, see e.g. &#92;n which is a line break, without the
+      // leading &#92; it would just be an n.
+      assert.deepEqual(tag`&#92;&#92;`, {string: &#39;&#92;&#92;&#39;, rawString: &#39;&#92;&#92;&#92;&#92;&#39;});</jskatas-test-editor>
 </section>
 </details>
-</section>
-<h3><code>String.raw</code> as a static function</h3>
-<section>
 <details class="test" data-test-index="2">
-<summary>concats the raw strings</summary>
+<summary>WHEN analyzing the tag-function arguments THEN the function signature is much like the one of <code>String.raw</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      var expected = &#39;&#92;n&#39;;
-      assert.equal(String.raw`&#92;n`, expected);</jskatas-test-editor>
+      //: {&quot;jskatas&quot;:{&quot;terms&quot;: [&quot;function signature&quot;, &quot;tag-function&quot;]}}
+      function tag({raw}, ...values) {
+        return [{raw}, ...values];
+      }
+
+      const signature = [{raw: [&#39;one&#39;, &#39;&#92;&#92;n&#39;]}, 0];
+      assert.deepStrictEqual(tag`one${0}&#92;n`, signature);
+      assert.deepStrictEqual(String.raw(...signature), &#39;one0&#92;&#92;n&#39;);</jskatas-test-editor>
 </section>
 </details>
+</section>
+<h3>using <code>raw</code> in a tagged template</h3>
+<section>
 <details class="test" data-test-index="3">
-<summary>two raw-templates-string-backslashes equal two escaped backslashes</summary>
+<summary>WHEN using <code>.raw</code> on a &quot;normal&quot; character THEN this is the character itself</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const TWO_BACKSLASHES = &#39;&#92;&#92;&#39;;
-      assert.equal(String.raw`&#92;&#92;`, TWO_BACKSLASHES);</jskatas-test-editor>
+      function tagged(string) {
+        return string.raw[0][0]; 
+      }
+      assert.equal(tagged`AB`, &#39;B&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
-<summary>works on unicodes too</summary>
+<summary>WHEN reading the first character of the <code>raw</code> value of a line break THEN this is a backslash</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      var smilie = &#39;&#92;u{1F600}&#39;;
-      var actual = String.raw`&#92;u{1F600}`;
-      assert.equal(actual, smilie);</jskatas-test-editor>
+      function firstCharEntered(strings) {
+        var lineBreak = strings.raw;
+        return lineBreak;
+      }
+      assert.equal(firstCharEntered`&#92;n`, &#39;&#92;&#92;&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -322,6 +339,9 @@ details[open] .content-wrapper {
 <br>
 <span class="metadata tag">spec</span>
 <a href="http://www.ecma-international.org/ecma-262/6.0/#sec-static-semantics-templatestrings">Describing the raw behavior.</a>
+<br>
+<span class="metadata tag">spec</span>
+<a href="https://tc39.es/ecma262/#sec-gettemplateobject">The JS engine internal abstract operation `GetTemplateObject` describes how the template object, that is passed to the tag-function is created, see esp. the adding of the `raw` property onto the array here (item: 14. Perform ! DefinePropertyOrThrow(template, &quot;raw&quot;...).</a>
 <br>
 </p>
 </div>
@@ -343,11 +363,15 @@ Template strings:<br>
 Template strings:<br>
 <a href="/katas/es6/language/template-strings/tagged/">tagged template strings</a>
 </li>
+<li>
+String API:<br>
+<a href="/katas/es6/language/string-api/raw/">`String.raw`</a>
+</li>
 </ul>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
-<p>INTERMEDIATE</p>
+<p>EXPERT</p>
 </aside>
 <aside class="box-sidebar">
 <h2>First Published</h2>

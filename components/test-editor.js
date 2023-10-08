@@ -61,7 +61,7 @@ class TestEditor extends HTMLElement {
   _isLoaded = false;
 
   static get observedAttributes() {
-    return ['autocompletion'];
+    return [];
   }
 
   constructor() {
@@ -78,15 +78,12 @@ class TestEditor extends HTMLElement {
     this.$container = this._selectInShadowRoot('.container');
     const $editor = this._selectInShadowRoot('#editor');
     
-    const autoCompletion = this.getAttribute('autocompletion') === 'off' ? false : true;
-    
     ace.require("ace/ext/language_tools");
     const editor = ace.edit($editor, {
       mode: "ace/mode/javascript",
       selectionStyle: "text",
-      enableBasicAutocompletion: autoCompletion,
-      enableLiveAutocompletion: autoCompletion,
-      behavioursEnabled: autoCompletion,
+      enableBasicAutocompletion: true,
+      enableLiveAutocompletion: true,
       // Remove most of the UI stuff, so the pure editor is seen.
       showLineNumbers: false,
       showGutter: false,

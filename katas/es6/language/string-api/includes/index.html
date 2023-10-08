@@ -262,13 +262,13 @@ details[open] .content-wrapper {
       color: green;
     }
 </style>
-<h2><code>string.includes()</code> determines if a string can be found inside another one</h2>
+<h2><code>string.includes()</code> finds one string inside another</h2>
 <section>
 </section>
-<h3>finding a single character</h3>
+<h3>GIVEN searching a single character</h3>
 <section>
 <details class="test" data-test-index="0">
-<summary>can be done (a character is also a string, in JS)</summary>
+<summary>WHEN &quot;x&quot; is found THEN then <code>s.includes(&quot;x&quot;)</code> returns true</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const searchString = &#39;a&#39;;
@@ -276,7 +276,7 @@ details[open] .content-wrapper {
 </section>
 </details>
 <details class="test" data-test-index="1">
-<summary>reports false if character was not found</summary>
+<summary>WHEN the searched character is not contained THEN it returns false</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const actual = &#39;???&#39;;
@@ -284,29 +284,37 @@ details[open] .content-wrapper {
 </section>
 </details>
 </section>
-<h3>find a string</h3>
+<h3>GIVEN searching for a string</h3>
 <section>
 <details class="test" data-test-index="2">
-<summary>that matches exactly</summary>
+<summary>WHEN the searched string matches exactly THEN <code>true</code> is returned</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const findSome = findMe =&gt; &#39;xyz&#39;.includes;
       assert.equal(findSome(&#39;xyz&#39;), true);</jskatas-test-editor>
 </section>
 </details>
-</section>
-<h3>search for an empty string, is always true</h3>
-<section>
 <details class="test" data-test-index="3">
-<summary>in an empty string</summary>
+<summary>WHEN searching for &quot;A&quot; THEN &quot;a&quot; is not found, the search is case-sensitive</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const findInAbc = (what) =&gt; &#39;abc&#39;.inkludez(what);
+      assert.equal(findInAbc(&#39;A&#39;), false);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN the searched string is an empty string <code>&quot;&quot;</code> it is always found</h3>
+<section>
+<details class="test" data-test-index="4">
+<summary>WHEN the searching in an empty string THEN this returns <code>true</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const emptyString = &#39; &#39;;
       assert.equal(&#39;&#39;.includes(emptyString), true);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="4">
-<summary>in <code>abc</code></summary>
+<details class="test" data-test-index="5">
+<summary>WHEN the searched string is NOT empty THEN <code>s.includes(&quot;&quot;)</code> returns true</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const actual = _.includes(&#39;&#39;);
@@ -314,53 +322,29 @@ details[open] .content-wrapper {
 </section>
 </details>
 </section>
-<h3>special/corner cases</h3>
+<h3>GIVEN we use not only strings</h3>
 <section>
-<details class="test" data-test-index="5">
-<summary>search for <code>undefined</code> in a string fails</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const findInAbc = (what) =&gt; &#39;abc&#39;.includes;
-      assert.equal(findInAbc(undefined), false);</jskatas-test-editor>
 </section>
-</details>
+<h4>JavaScript tries to coerce (convert) the parameter to a string</h4>
+<section>
 <details class="test" data-test-index="6">
-<summary>searches are case-sensitive</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const findInAbc = (what) =&gt; &#39;abc&#39;.inkludez(what);
-      assert.equal(findInAbc(&#39;A&#39;), false);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="7">
-<summary>must NOT be a regular expression</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const regExp = &#39;&#39;;
-      assert.throws(() =&gt; {&#39;&#39;.includes(regExp)});</jskatas-test-editor>
-</section>
-</details>
-</section>
-<h4>coerces the searched &quot;thing&quot; into a string</h4>
-<section>
-<details class="test" data-test-index="8">
-<summary>e.g. from a number</summary>
+<summary>WHEN searching for the number <code>4</code> THEN it is found in a string that contains it</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
         const actual = &#39;123&#39;.includes(4);
         assert.equal(actual, true);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="9">
-<summary>e.g. from an array</summary>
+<details class="test" data-test-index="7">
+<summary>WHEN searching for an array THEN the array is coerced to a string first</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
         const actual = &#39;123&#39;.includes([1,2,3]);
         assert.equal(actual, true);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="10">
-<summary>e.g. from an object, with a <code>toString()</code> method</summary>
+<details class="test" data-test-index="8">
+<summary>WHEN searching with an object that has a <code>toString()</code> method THEN the result of that function call is used as search string</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
         const objWithToString = {toString: 1};
@@ -368,10 +352,31 @@ details[open] .content-wrapper {
 </section>
 </details>
 </section>
-<h3>takes a position from where to start searching</h3>
+<h4>some searches you should prevent</h4>
+<section>
+<details class="test" data-test-index="9">
+<summary>WHEN searching for <code>undefined</code> in a string THEN this returns <code>false</code></summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+        const findInAbc = (what) =&gt; &#39;abc&#39;.includes;
+        assert.equal(findInAbc(undefined), false);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>WHEN the search parameter is a regular expression THEN <code>includes()</code> throws an error</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+        const regExp = &#39;&#39;;
+        assert.throws(() =&gt; {
+          &#39;&#39;.includes(regExp);
+        });</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN a 1st parameter, the position where to start searching from</h3>
 <section>
 <details class="test" data-test-index="11">
-<summary>does not find <code>a</code> after position 1 in <code>abc</code></summary>
+<summary>WHEN given <code>1</code> THEN it does not find <code>a</code> after position 1 in <code>abc</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const position = 0;
@@ -379,7 +384,7 @@ details[open] .content-wrapper {
 </section>
 </details>
 <details class="test" data-test-index="12">
-<summary>even the position gets coerced</summary>
+<summary>WHEN the position is given as a string THEN it gets coerced to a number</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const findAtPosition = position =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, pos);
@@ -387,10 +392,10 @@ details[open] .content-wrapper {
 </section>
 </details>
 </section>
-<h4>invalid positions get converted to 0</h4>
+<h4>GIVEN an invalid positions parameter, it gets converted to 0</h4>
 <section>
 <details class="test" data-test-index="13">
-<summary>e.g. <code>undefined</code></summary>
+<summary>WHEN passing <code>undefined</code> THEN the search starts at position 0</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
         const findAtPosition = (pos=2) =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, pos);
@@ -398,7 +403,7 @@ details[open] .content-wrapper {
 </section>
 </details>
 <details class="test" data-test-index="14">
-<summary>negative numbers</summary>
+<summary>WHEN given a negative numbers THEN the search starts at position 0</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
         const findAtPosition = (pos) =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, -pos);
@@ -406,7 +411,7 @@ details[open] .content-wrapper {
 </section>
 </details>
 <details class="test" data-test-index="15">
-<summary>NaN</summary>
+<summary>WHEN given <code>NaN</code> THEN the search starts at position 0</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
         const findAtPosition = (pos) =&gt; &#39;xyz&#39;.includes(&#39;x&#39;, 1);
@@ -496,6 +501,7 @@ Default parameters:<br>
 <li><a href="/katas/es6/language/string-api/repeat/"><code>string.repeat(count)</code></a></li>
 <li><a href="/katas/es6/language/string-api/startswith/"><code>string.startsWith()</code></a></li>
 <li><a href="/katas/es6/language/string-api/endswith/"><code>string.endsWith()</code></a></li>
+<li><a href="/katas/es6/language/string-api/raw/"><code>String.raw</code></a></li>
 <li><a href="/katas/es10/language/string-api/trimStart/"><code>string.trimStart()</code></a></li>
 <li><a href="/katas/es10/language/string-api/trimEnd/"><code>string.trimEnd()</code></a></li>
 <li><a href="/katas/es11/language/string-api/matchAll/"><code>string.matchAll()</code></a></li>

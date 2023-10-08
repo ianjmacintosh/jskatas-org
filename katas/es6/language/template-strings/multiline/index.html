@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Template strings | multiline | Template strings, can be multiline. | 4 tests to solve | Difficulty Level: BEGINNER">
+<meta name="description" content="A kata to (re-)learn about Template strings | multiline | Template strings, can be multiline. | 3 tests to solve | Difficulty Level: BEGINNER">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Template strings, multiline, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -265,29 +265,23 @@ details[open] .content-wrapper {
 <h2>Template string, can contain multiline content</h2>
 <section>
 <details class="test" data-test-index="0">
-<summary>wrap it in backticks (`) and add a newline, to span across two lines</summary>
+<summary>WHEN a new line is inside the backticks <code>`</code> THEN the string can span across many lines</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    var normalString = `line1 //// line3`;
+    var normalString = `
 
-    assert.equal(normalString, &#39;line1&#92;n&#92;nline3&#39;);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="1">
-<summary>even over more than two lines</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-    var multiline = ``;
-	    
-	  
-    assert.equal(multiline.split(&#39;&#92;n&#39;).length, 4);</jskatas-test-editor>
+line1
+line2
+line3
+`;
+    assert.equal(normalString, &#39;&#92;nline1&#92;nline2&#92;nline3&#92;n&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
-<h3>and expressions inside work too</h3>
+<h3>GIVEN expressions inside of a template string</h3>
 <section>
-<details class="test" data-test-index="2">
-<summary>like simple variables</summary>
+<details class="test" data-test-index="1">
+<summary>WHEN a simple variable is on the third line THEN it is also evaluated</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       var x = 42;
@@ -296,8 +290,8 @@ details[open] .content-wrapper {
       assert.equal(multiline, &#39;line 1&#92;n&#92;n      42&#39;);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="3">
-<summary>also here spaces matter</summary>
+<details class="test" data-test-index="2">
+<summary>AND spaces matter</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       var x = 42;
