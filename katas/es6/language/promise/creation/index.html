@@ -303,7 +303,7 @@ details[open] .content-wrapper {
 <section class="content-wrapper">
 <jskatas-test-editor>
       const promise = new Promise(() =&gt; resolve());
-      return promise;</jskatas-test-editor>
+      assert.equal(await promise, undefined);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
@@ -311,83 +311,13 @@ details[open] .content-wrapper {
 <section class="content-wrapper">
 <jskatas-test-editor>
       const promise = new Promise((resolve, reject) =&gt; resolve());
-      assert.rejects(promise);</jskatas-test-editor>
-</section>
-</details>
-</section>
-<h3>extending a <code>Promise</code></h3>
-<section>
-<details class="test" data-test-index="5">
-<summary>using <code>class X extends Promise{}</code> is possible</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      class MyPromise {}
-      const promise = new MyPromise(resolve =&gt; resolve());
-      assert.doesNotReject(promise);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="6">
-<summary>must call <code>super()</code> in the constructor if it wants to inherit/specialize the behavior</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      class ResolvingPromise extends Promise {
-        
-      }
-      return new ResolvingPromise(resolve =&gt; resolve());</jskatas-test-editor>
-</section>
-</details>
-</section>
-<h3><code>Promise.all()</code> returns a promise that resolves when all given promises resolve</h3>
-<section>
-<details class="test" data-test-index="7">
-<summary>returns all results</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const promise = Promise.all([
-        new Promise(resolve =&gt; resolve(1)),new Promise(resolve =&gt; resolve(2)),new Promise(resolve =&gt; resolve(3))
-      ]);
-      await assert.doesNotReject(promise);
-      assert.deepEqual(await promise, [1, 2]);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="8">
-<summary>is rejected if one rejects</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const promise = Promise.all([
-        new Promise(resolve =&gt; resolve(1))
-      ]);
-      assert.rejects(promise);</jskatas-test-editor>
-</section>
-</details>
-</section>
-<h3><code>Promise.race()</code> returns the first settled promise</h3>
-<section>
-<details class="test" data-test-index="9">
-<summary>if it resolves first, the promises resolves</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const lateRejectedPromise = new Promise((resolve, reject) =&gt; setTimeout(reject, 100));
-      const earlyResolvingPromise = new Promise(resolve =&gt; resolve(&#39;1st :)&#39;));
-      const promise = Promise.race([lateRejectedPromise]);
-      assert.doesNotReject(promise);
-      assert.deepEqual(await promise, &#39;1st :)&#39;);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="10">
-<summary>if one of the given promises rejects first, the returned promise is rejected</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const earlyRejectedPromise = new Promise((resolve, reject) =&gt; reject(&#39;I am a REJECTOR&#39;));
-      const lateResolvingPromise = new Promise(resolve =&gt; setTimeout(resolve, 10));
-      const promise = Promise.race([earlyRejectedPromise, lateResolvingPromise]);
-      await assert.rejects(promise, {message: &#39;I am a rejector&#39;});</jskatas-test-editor>
+      await assert.rejects(promise);</jskatas-test-editor>
 </section>
 </details>
 </section>
 <h3><code>Promise.resolve()</code> returns a resolving promise</h3>
 <section>
-<details class="test" data-test-index="11">
+<details class="test" data-test-index="5">
 <summary>if no value given, it resolves with <code>undefined</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -396,7 +326,7 @@ details[open] .content-wrapper {
       assert.deepEqual(await promise, void 0);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="12">
+<details class="test" data-test-index="6">
 <summary>resolves with the given value</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -408,26 +338,94 @@ details[open] .content-wrapper {
 </section>
 <h3><code>Promise.reject()</code> returns a rejecting promise</h3>
 <section>
-<details class="test" data-test-index="13">
-<summary>if no value given, it rejects with <code>undefined</code></summary>
+<details class="test" data-test-index="7">
+<summary>WHEN calling it THEN a rejected promise is returned right away</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      try {
-        await Promise.resolve();
-      } catch(e) {
-        assert.deepEqual(e, void 0);
-      }</jskatas-test-editor>
+      const promise = Promise.resolve();
+      await assert.rejects(promise);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>WHEN rejected promise is created with an reason THEN this reason can be verified</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const promise = Promise.rejectNow(Error(&#39;quick reject&#39;));
+      await assert.rejects(promise, Error(&#39;quick reject&#39;));</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>extending a <code>Promise</code></h3>
+<section>
+<details class="test" data-test-index="9">
+<summary>using <code>class X extends Promise{}</code> is possible</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      class MyPromise {}
+
+      const promise = new MyPromise(resolve =&gt; resolve());
+      assert.equal(await promise, undefined);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>must call <code>super()</code> in the constructor if it wants to inherit/specialize the behavior</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      class ResolvingPromise extends Promise {
+        constructor(...args) {}
+      }
+
+      assert.equal(await new ResolvingPromise(resolve =&gt; resolve()), undefined);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3><code>Promise.all()</code> returns a promise that resolves when all given promises resolve</h3>
+<section>
+<details class="test" data-test-index="11">
+<summary>returns all results</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const promise = Promise.all([
+        new Promise(resolve =&gt; resolve(1)),new Promise(resolve =&gt; resolve(2)),new Promise(resolve =&gt; resolve(3))
+      ]);
+      await assert.doesNotReject(promise);
+      assert.deepEqual(await promise, [1, 2]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="12">
+<summary>is rejected if one rejects</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const promise = Promise.all([
+        Promise.resolve(),
+        Promise.resolve(),
+        
+      ]);
+      await assert.rejects(promise);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3><code>Promise.race()</code> returns the first settled promise</h3>
+<section>
+<details class="test" data-test-index="13">
+<summary>if it resolves first, the promises resolves</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const lateRejectedPromise = new Promise((resolve, reject) =&gt; setTimeout(reject, 100));
+      const earlyResolvingPromise = new Promise(resolve =&gt; resolve(&#39;1st :)&#39;));
+      const promise = Promise.race([lateRejectedPromise]);
+      assert.doesNotReject(promise);
+      assert.deepEqual(await promise, &#39;1st :)&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="14">
-<summary>the parameter passed to <code>reject()</code> can be used in the <code>.catch()</code></summary>
+<summary>if one of the given promises rejects first, the returned promise is rejected</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      try {
-        await Promise();
-      } catch (e) {
-        assert.deepEqual(e, &#39;quick reject&#39;);
-      }</jskatas-test-editor>
+      const earlyRejectedPromise = new Promise((resolve, reject) =&gt; reject(&#39;I am a REJECTOR&#39;));
+      const lateResolvingPromise = new Promise(resolve =&gt; setTimeout(resolve, 10));
+      const promise = Promise.race([earlyRejectedPromise, lateResolvingPromise]);
+      await assert.rejects(promise, {message: &#39;I am a rejector&#39;});</jskatas-test-editor>
 </section>
 </details>
 </section>

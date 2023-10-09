@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Promise | basics | A promise represents an operation that hasn`t completed yet, but is expected in the future. | 9 tests to solve | Difficulty Level: BEGINNER">
+<meta name="description" content="A kata to (re-)learn about Promise | basics | A promise represents an operation that hasn`t completed yet, but is expected in the future. | 8 tests to solve | Difficulty Level: BEGINNER">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Promise, basics, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -343,20 +343,6 @@ details[open] .content-wrapper {
         setTimeout(() =&gt; reject(), 100);
       });
       await assert.rejects(promise);</jskatas-test-editor>
-</section>
-</details>
-</section>
-<h3>test library (mocha here) support for promises</h3>
-<section>
-<details class="test" data-test-index="8">
-<summary>just returning the promise makes the test library check that the promise resolves</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      let promise = new Promise((reject, resolve) =&gt; {
-        resolve();
-      });
-      // return the promise to mocha, it has the checking for promise resolving built in, when it receives a promise
-      return promise;</jskatas-test-editor>
 </section>
 </details>
 </section>
