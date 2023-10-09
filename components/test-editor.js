@@ -221,7 +221,7 @@ const runCodeInWorker = async (sourceCode) => {
   };
   
   self.onmessage = (async () => {
-    await import('http://localhost:5004/assert.js');
+    await import('https://jskatas.org/assert.js');
     try {
       const maybePromise = test(); 
       
