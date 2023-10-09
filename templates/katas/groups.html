@@ -21,7 +21,7 @@
   {% for group in kataGroups %}
     <div class="group ">
       <h3>{{ group[0].groupName }}</h3>
-      {% for kata in group %}
+      {% for kata in group | sortByKataName %}
         <div class="kata">
           <a href="{{ kata.absolutePath }}">{{ kata.name | mdToHtml | safe }}</a>
           {% if kata.isNew %}
