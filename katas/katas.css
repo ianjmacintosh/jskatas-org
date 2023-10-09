@@ -12,16 +12,12 @@ main {
 .intro {
 }
   .intro p {
-    margin: 0 20% var(--spacing-larger);
+    margin: 0 10% var(--spacing-larger);
   }
   .intro h1 {
     font-size: var(--font-size-huge);
     text-align: center;
     margin: var(--spacing-larger);
-    margin-bottom: 0;
-  }
-  .intro p:first-of-type {
-    text-align: center;
   }
   @media screen and (max-width: 60rem) {
     .intro p {

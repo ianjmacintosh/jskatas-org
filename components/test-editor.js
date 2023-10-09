@@ -212,6 +212,7 @@ const runCodeInWorker = async (sourceCode) => {
   const returnPromise = new Promise((resolve) => {
     theResolve = resolve;
   });  
+  const origin = location.origin;
   const blob = new Blob([`
   
   parcelRequire = undefined;
@@ -221,7 +222,7 @@ const runCodeInWorker = async (sourceCode) => {
   };
   
   self.onmessage = (async () => {
-    await import('https://jskatas.org/assert.js');
+    await import('${origin}/assert.js');
     try {
       const maybePromise = test(); 
       

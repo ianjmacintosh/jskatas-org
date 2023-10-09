@@ -6,8 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about String API | `String.raw` | `String.raw` is a tag function for a template literal, which returns the raw string, e.g. &#92;n (not 
-) for a line break. | 8 tests to solve | Difficulty Level: ADVANCED">
+<meta name="description" content="A kata to (re-)learn about String API | `String.raw` | `String.raw` is a tag function for a template literal, which returns the raw string, e.g. &#92;&#92;n (not &#92;n) for a line break. | 9 tests to solve | Difficulty Level: ADVANCED">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, String API, `String.raw`, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -31,8 +30,7 @@
       "@type": ["Article", "LearningResource"],
       "name": "`String.raw`",
       "headline": "String API: `String.raw`",
-      "description": "`String.raw` is a tag function for a template literal, which returns the raw string, e.g. &#92;n (not 
-) for a line break.",
+      "description": "`String.raw` is a tag function for a template literal, which returns the raw string, e.g. &#92;&#92;n (not &#92;n) for a line break.",
       "learningResourceType": "Kata",
       "educationalLevel": "ADVANCED",
         "competencyRequired": [
@@ -79,7 +77,7 @@ Continuously Learn JavaScript. Your Way.
 </nav>
 <h1>String API: <code>String.raw</code></h1>
 <p>
-<code>String.raw</code> is a tag function for a template literal, which returns the raw string, e.g. \n (not ) for a line break.
+<code>String.raw</code> is a tag function for a template literal, which returns the raw string, e.g. \n (not \n) for a line break.
 </p>
 <div>
 <main>
@@ -264,13 +262,13 @@ details[open] .content-wrapper {
       color: green;
     }
 </style>
-<h2><code>String.raw</code> provides the raw string of a template literal</h2>
+<h2><code>String.raw</code> provides the string without escaped characters being processed</h2>
 <section>
 </section>
 <h3>GIVEN using <code>String.raw</code> as a tag-function</h3>
 <section>
 <details class="test" data-test-index="0">
-<summary>WHEN passing line-break (\n) THEN the <code>String.raw</code> of it escapes the backslash and makes it &quot;visible&quot;</summary>
+<summary>WHEN passing line-break (\n) THEN the <code>String.raw</code>ing it the backslash stays &quot;visible&quot; (and processable)</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       var expected = &#39;&#92;n&#39;;
@@ -294,10 +292,20 @@ details[open] .content-wrapper {
       assert.equal(actual, rawSmilie);</jskatas-test-editor>
 </section>
 </details>
+<details class="test" data-test-index="3">
+<summary>a use case: WHEN having a raw unicode character THEN I can modify it</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const angryFace = &#39;&#92;u{1F620}&#39;;
+      const rawSmilie = String(`&#92;u{1F600}`);
+      const smilie = rawSmilie.replace(&#39;1F600&#39;, &#39;1F620&#39;);
+      assert.equal(eval(`&quot;${smilie}&quot;`), angryFace);</jskatas-test-editor>
+</section>
+</details>
 </section>
 <h3>GIVEN using <code>String.raw</code> as a function to call</h3>
 <section>
-<details class="test" data-test-index="3">
+<details class="test" data-test-index="4">
 <summary>WHEN <code>String.raw()</code> is called without a parameter THEN it throws</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -305,7 +313,7 @@ details[open] .content-wrapper {
       assert.throws(callingStringRaw, TypeError);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="4">
+<details class="test" data-test-index="5">
 <summary>WHEN <code>String.raw()</code> is called with a string as parameter THEN it still throws</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -313,7 +321,7 @@ details[open] .content-wrapper {
       assert.throws(callRawWithAString, TypeError);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="5">
+<details class="test" data-test-index="6">
 <summary>WHEN passing the first parameter <code>{raw: []}</code> THEN this equals to an empty string</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -321,7 +329,7 @@ details[open] .content-wrapper {
       assert.equal(String.raw(firstParam), &#39;&#39;);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="6">
+<details class="test" data-test-index="7">
 <summary>WHEN passing the first property <code>raw</code> an array of strings THEN they are just concatenated</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -329,7 +337,7 @@ details[open] .content-wrapper {
       assert.equal(String.raw({raw: [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]}), expected);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="7">
+<details class="test" data-test-index="8">
 <summary>WHEN passing more parameters, the substitutions THEN these are used as the filler between each raw string, in their according place</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
@@ -349,6 +357,9 @@ details[open] .content-wrapper {
 <span class="metadata tag">mdn</span>
 <span class="metadata tag">docs</span>
 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/raw">The Mozilla Developer Network docs, an easy to understand explanation.</a>
+<br>
+<span class="metadata tag">video</span>
+<a href="https://www.youtube.com/watch?v=lFhMQSfIVms">This video explains `String.raw` nicely by working with it on the browser console.</a>
 <br>
 </p>
 </div>
