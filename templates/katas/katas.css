@@ -46,14 +46,12 @@ nav.katas {
   }
   nav.katas a:hover {
     color: var(--color-foreground-main);
-    font-weight: bold;
   }
   .page-home nav.katas a.groups,
   .page-kata.versions nav.katas a.versions,
   .page-kata.groups nav.katas a.groups {
     text-decoration: none;
     font-weight: bold;
-    border-bottom: 4px solid var(--color-foreground-main)
   }
   nav.katas a.random {
     color: var(--color-foreground-highlight);
@@ -71,7 +69,6 @@ nav.katas {
   {
     text-decoration: none;
     font-weight: bold;
-    border-bottom: 2px solid var(--color-foreground-main)
   }
 
 h2 .stats {

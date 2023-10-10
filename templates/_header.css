@@ -28,6 +28,11 @@ body > header {
   body > header * {
     color: var(--color-foreground-inverse);
   }
+  /* Turn off the animation on the links, which are done using box shadow. */
+  body > header a,
+  body > header a:hover {
+    box-shadow: none;
+  }
   body > header a.sitename {
     display: inline-block;
     text-align: center;

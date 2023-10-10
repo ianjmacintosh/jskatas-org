@@ -54,12 +54,13 @@ blockquote {
 a {
   color: var(--color-foreground-main);
   text-decoration-color: var(--color-foreground-highlight-3rd);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
+  transition: box-shadow .3s;
+  box-shadow: inset 0 -2px 0 var(--color-foreground-highlight-3rd), 0 2px 0 var(--color-foreground-highlight-3rd);
 }
   a:hover {
-    color: var(--color-foreground-highlight);
-    text-decoration-color: var(--color-foreground-highlight);
-    text-decoration-style: dashed;
+    text-decoration-color: var(--color-foreground-highlight-3rd);
+    box-shadow: inset 0 -30px 0 var(--color-foreground-highlight-3rd), 0 2px 0 var(--color-foreground-highlight-3rd);
   }
 
 /*   formatting code blocks   */
@@ -67,10 +68,13 @@ pre {
   padding: var(--spacing-big);
   margin-bottom: var(--spacing-big);
   overflow: auto; /* make the code scrollable if the width is too narrow */
-  background-color: var(--color-highlight-lighter);
+  background-color: var(--color-foreground-highlight-code);
 }
 code {
-  background-color: var(--color-foreground-highlight-4th);
+  background-color: var(--color-foreground-highlight-code);
+}
+pre code {
+  background-color: transparent;
 }
 /*code, pre {*/
 /*  font-size: 1.1em; !* Use `em` to make all <code> relative to the element that it contains, e.g. an H1. *!*/
