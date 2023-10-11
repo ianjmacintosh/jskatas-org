@@ -43,7 +43,18 @@ Continuously Learn JavaScript. Your Way.
 </nav>
 </header>
 <style>
-.teasers {
+.news {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: var(--spacing-larger);
+    }
+    .news .date:not(:first-child) {
+      font-weight: bold;
+      margin-top: var(--spacing-medium);
+    }
+    
+    .teasers {
       display: flex; 
       flex-direction: row;
     }
@@ -55,8 +66,10 @@ Continuously Learn JavaScript. Your Way.
       text-align: center;
     }
     details summary {
-      margin: 1rem; 
-      margin-bottom: 2rem;
+      font-size: var(--font-size-smaller);
+    }
+    details summary:hover {
+      cursor: pointer;
     }
 </style>
 <section class="intro">
@@ -79,6 +92,50 @@ Do you know all <a href="/katas/es1/language/bitwise-shift-operators/all/">three
 Find all <a href="/katas/versions/chronological/">chronologically sorted katas here</a>.
 </p>
 </div>
+</div>
+<div class="news">
+<h2>Latest Updates</h2>
+<div class="date">October 11th, 2023</div>
+<div>
+🆕 The <a href="/katas/es3/language/array-api/shift/"><code>array.shift()</code> kata</a>, first introduced in 1999, is now available.
+</div>
+<div>
+The <a href="/katas/es6/language/block-scoping/let/">kata for <code>let</code></a> is now in GIVEN-WHEN-THEN style for better usability.
+</div>
+<details>
+<summary></summary>
+<div class="date">October 9th, 2023</div>
+<div>
+🐞 Bugfix: Make the <a href="/katas/es6/language/block-scoping/let/"><code>let</code> kata</a> work again, it runs in a worker thread now (<a href="https://codeberg.org/wolframkriesing/jskatas-org/issues/2">see issue</a>).
+</div>
+<div class="date">October 8th, 2023</div>
+<div>
+🆕 New kata: <a href="/katas/es6/language/string-api/raw/"><code>String.raw</code></a>.
+</div>
+<div class="date">September 30th, 2023</div>
+<div>
+Dive into <a href="/blog/2023/09/29-learn-arrays/">JavaScript arrays — the first in-depth article</a> in our series!
+</div>
+<div class="date">September 29th, 2023</div>
+<div>
+Configure the behavior on the kata site, turn on/off the auto-open of the first kata, and more.
+</div>
+<div class="date">September 26th, 2023</div>
+<div>
+🎉 🎉 🎉 <strong>A Big Change</strong>. 🎉 🎉 🎉 <br>Now you can solve the katas inline without going to <a href="https://tddbin.com">tddbin</a>.
+</div>
+<div class="date">September 4th, 2023</div>
+<div>
+🆕 New kata <a href="/katas/es1/language/bitwise-shift-operators/right-shift/">Bitwise Shift Operators: Right Shift &quot;&gt;&gt;&quot;</a>
+</div>
+<div>
+🆕 New kata <a href="/katas/es1/language/bitwise-shift-operators/all/">All bitwise shift operators</a>
+</div>
+<div class="date">September 1st, 2023</div>
+<div>
+🆕 New kata <a href="/katas/es1/language/bitwise-shift-operators/left-shift/">Bitwise Shift Operators: Left Shift &quot;&lt;&lt;&quot;</a>
+</div>
+</details>
 </div>
 </section>
 <div>
