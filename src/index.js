@@ -33,6 +33,7 @@ const defaultRenderParams = {
 const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
 const bundlePaths = [
   'es1/language',
+  'es3/language',
   'es6/language',
   'es7/language',
   'es8/language',
