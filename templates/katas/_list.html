@@ -6,6 +6,17 @@
 
 {% block beforeMain %}
   <style>
+    .news {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: var(--spacing-larger);
+    }
+    .news .date:not(:first-child) {
+      font-weight: bold;
+      margin-top: var(--spacing-medium);
+    }
+    
     .teasers {
       display: flex; 
       flex-direction: row;
@@ -18,8 +29,10 @@
       text-align: center;
     }
     details summary {
-      margin: 1rem; 
-      margin-bottom: 2rem;
+      font-size: var(--font-size-smaller);
+    }
+    details summary:hover {
+      cursor: pointer;
     }
   </style>
 
@@ -50,6 +63,58 @@
         </p>
       </div>  
     </div>
+    
+    <div class="news">
+      <h2>Latest Updates</h2>
+      <div class="date">October 11th, 2023</div>
+      <div>
+        {{ "🆕 The [`array.shift()` kata](/katas/es3/language/array-api/shift/), first introduced in 1999, is now available." | mdToHtml | safe }}
+      </div>
+      <div>
+        {{ "The [kata for `let`](/katas/es6/language/block-scoping/let/) is now in GIVEN-WHEN-THEN style for better usability." | mdToHtml | safe }}
+      </div>
+      <details>
+        <summary></summary>
+        <div class="date">October 9th, 2023</div>
+        <div>
+          {{ "🐞 Bugfix: Make the [`let` kata](/katas/es6/language/block-scoping/let/) work again, it runs in a worker thread now ([see issue](https://codeberg.org/wolframkriesing/jskatas-org/issues/2))." | mdToHtml | safe }}
+        </div>
+        
+        <div class="date">October 8th, 2023</div>
+        <div>
+          {{ "🆕 New kata: [`String.raw`](/katas/es6/language/string-api/raw/)." | mdToHtml | safe }}
+        </div>
+        
+        <div class="date">September 30th, 2023</div>
+        <div>
+          {{ "Dive into [JavaScript arrays — the first in-depth article](/blog/2023/09/29-learn-arrays/) in our series!" | mdToHtml | safe }}
+        </div>
+        
+        <div class="date">September 29th, 2023</div>
+        <div>
+          {{ "Configure the behavior on the kata site, turn on/off the auto-open of the first kata, and more." | mdToHtml | safe }}
+        </div>
+        
+        <div class="date">September 26th, 2023</div>
+        <div>
+          {{ "🎉 🎉 🎉 **A Big Change**. 🎉 🎉 🎉 <br/>Now you can solve the katas inline without going to [tddbin](https://tddbin.com)." | mdToHtml | safe }}
+        </div>
+        
+        <div class="date">September 4th, 2023</div>
+        <div>
+          {{ "🆕 New kata [Bitwise Shift Operators: Right Shift \">>\"](/katas/es1/language/bitwise-shift-operators/right-shift/)" | mdToHtml | safe }}
+        </div>
+        <div>
+          {{ "🆕 New kata [All bitwise shift operators](/katas/es1/language/bitwise-shift-operators/all/)" | mdToHtml | safe }}
+        </div>
+        
+        <div class="date">September 1st, 2023</div>
+        <div>
+          {{ "🆕 New kata [Bitwise Shift Operators: Left Shift \"<<\"](/katas/es1/language/bitwise-shift-operators/left-shift/)" | mdToHtml | safe }}
+        </div>
+      </details>
+    </div>
+    
   </section>
 {% endblock %}
 
