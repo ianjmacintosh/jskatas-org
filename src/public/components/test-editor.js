@@ -197,7 +197,11 @@ const updateEditorHeight = (editor) => {
 }
 
 const runTests = async (editor) => {
-  const sourceCode = editor.session.doc.getAllLines().join('\n');
+  const allLines = editor.session.doc.getAllLines();
+  if (allLines.length > 0 && allLines[0].trimStart().startsWith('//:')) {
+    allLines.shift();
+  }
+  const sourceCode = allLines.join('\n');
   const result = await runCodeInWorker(sourceCode);
   if (result === true) {
     return {success: true};     
@@ -264,21 +268,21 @@ const runCodeInWorker = async (sourceCode) => {
 
 
 const successMessages = [
-  "🌟 Brilliant! Every bit counts, new or familiar.",
-  "🎈 Mastery in every glimpse, first or revisited.",
+  "🌟 Brilliant!",
+  "🎈 Mastery in every glimpse.",
   "💡 A fresh spark or a known glow, well done!",
-  "🌱 Growth is constant, new seeds or old roots.",
-  "📖 Every chapter counts, new or beloved.",
-  "🔥 New flames or old fires, you're on fire!",
+  "🌱 Growth is constant.",
+  "📖 Every chapter counts.",
+  "🔥 New flames or old fires.",
   "🌉 Every step strengthens your knowledge.",
   "🍀 A new find or treasured gem, cherish it!",
   "🏆 Fresh conquest or celebrated return, win!",
-  "🍪 Savor learning, new treat or favorite snack.",
-  "🎊 Celebrate each bit, new friend or old.",
+  "🍪 Savor learning.",
+  "🎊 Celebrate each bit.",
   "🎓 New discovery or cherished memory, kudos!",
   "🚀 Maiden voyage or return trip, soar high!",
   "💪 New hurdle or familiar obstacle, you've got this!",
-  "🎁 Every gift is special, surprise or keepsake.",
+  "🎁 Every gift is special.",
 ];
 const randomSuccessMessage = () => successMessages[Math.floor(Math.random() * successMessages.length)];
 
