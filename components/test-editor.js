@@ -184,6 +184,11 @@ const cleanedSourceCode = (textContent) => {
     return '';
   }
   
+  const isLineWithMetaContent = lines[0].trimStart().startsWith('//:');
+  if (lines.length > 0 && isLineWithMetaContent) {
+    lines.shift();
+  }
+  
   const startIndent = lines[0].match(/^\s*/)[0];
   return lines.map(s => s.substring(startIndent.length)).join('\n');
 };
@@ -198,9 +203,6 @@ const updateEditorHeight = (editor) => {
 
 const runTests = async (editor) => {
   const allLines = editor.session.doc.getAllLines();
-  if (allLines.length > 0 && allLines[0].trimStart().startsWith('//:')) {
-    allLines.shift();
-  }
   const sourceCode = allLines.join('\n');
   const result = await runCodeInWorker(sourceCode);
   if (result === true) {
