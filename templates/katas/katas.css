@@ -71,6 +71,9 @@ nav.katas {
     font-weight: bold;
   }
 
+h2 {
+  margin-top: var(--spacing-larger);
+}
 h2 .stats {
   display: block;
   color: var(--color-secondary);
