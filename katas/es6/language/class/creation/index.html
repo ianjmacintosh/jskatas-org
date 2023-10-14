@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Class | creation | Create a class. | 6 tests to solve | Difficulty Level: BEGINNER">
+<meta name="description" content="A kata to (re-)learn about Class | creation | Create a class. | 8 tests to solve | Difficulty Level: BEGINNER">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Class, creation, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -262,68 +262,98 @@ details[open] .content-wrapper {
       color: green;
     }
 </style>
-<h2>Class creation</h2>
+<h2>Creating classes has a special syntax, using the <code>class</code> keyword</h2>
 <section>
 <details class="test" data-test-index="0">
-<summary>is as simple as <code>class XXX {}</code></summary>
+<summary>WHEN creating a class <code>XXX</code> THEN writing <code>class XXX {}</code> is the most common way</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    let TestClass;
-    const instance = new TestClass();
-    assert.equal(typeof instance, &#39;object&#39;);</jskatas-test-editor>
+    let MyClass;
+    assert.equal(typeof (new MyClass()), &#39;object&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="1">
-<summary>a class is block scoped</summary>
+<summary>WHEN assigning <code>class {}</code> to a variable THEN this an anonymous class</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    class Inside {}
-    {class Inside {}}
-    assert.equal(typeof Inside, &#39;undefined&#39;);</jskatas-test-editor>
+    //: {&quot;jskatas&quot;: {&quot;terms&quot;: [&quot;anonymous class&quot;, &quot;assigning&quot;, &quot;variable&quot;]}}
+    const classType = {};
+    assert.equal(classType.toString(), &#39;class {}&#39;);</jskatas-test-editor>
 </section>
 </details>
+</section>
+<h3>constructor, methods and other class fields</h3>
+<section>
 <details class="test" data-test-index="2">
-<summary>the <code>constructor</code> is a special method</summary>
+<summary>WHEN instantiating a class THEN the method named <code>constructor</code> is executed</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    class User {
-      constructor(id) {}
-    }
-    const user = new User(42);
-    assert.equal(user.id, 42);</jskatas-test-editor>
+      //: {&quot;jskatas&quot;: {&quot;terms&quot;: [&quot;instantiating&quot;, &quot;constructor&quot;, &quot;method&quot;]}}
+      class User {
+        constructor() { this.id = 23; }
+      }
+      const user = new User();
+      assert.equal(user.id, 42);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
-<summary>defining a method by writing it inside the class body</summary>
+<summary>WHEN instantiating a class and passing arguments THEN the constructor receives them</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    class User {
-      
-    }
-    const notATester = new User();
-    assert.equal(notATester.writesTests(), false);</jskatas-test-editor>
+      class User {
+        constructor() {
+          this.name = name; 
+          this.id = id; 
+        }
+      }
+      const user = new User(&#39;The answer&#39;, 42);
+      assert.equal(user.name, &#39;The answer&#39;);
+      assert.equal(user.id, 42);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
-<summary>multiple methods need no commas (opposed to object notation)</summary>
+<summary>WHEN defining a custom method THEN this can be done like the <code>constructor</code>, using a custom name</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    class User {
-      wroteATest() { this.everWroteATest = true; }
-      isLazy() {  }
-    }
-    const tester = new User();
-    assert.equal(tester.isLazy(), true);
-    tester.wroteATest();
-    assert.equal(tester.isLazy(), false);</jskatas-test-editor>
+      class User {
+        
+      }
+      const notATester = new User();
+      assert.equal(notATester.writesTests(), false);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
-<summary>anonymous class</summary>
+<summary>WHEN defining multiple methods THEN these can be written in any order without any special separation characters</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const classType = typeof {};
-    assert.equal(classType, &#39;function&#39;);</jskatas-test-editor>
+      class User {
+        constructor() { this.everWroteATest = false; }
+        wroteATest() { this.everWroteATest = true; }
+        isLazy() { return false; }
+      }
+      const tester = new User();
+      assert.equal(tester.isLazy(), true, &#39;&quot;User&quot; has not written a test yet, isLazy() expected to be true!&#39;);
+      tester.wroteATest();
+      assert.equal(tester.isLazy(), false, &#39;&quot;User&quot; has written a test, isLazy() should be false.&#39;);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN one creates a class using a class expression</h3>
+<section>
+<details class="test" data-test-index="6">
+<summary>WHEN using a class expression without a name THEN the name is derived from the variable name</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const classType = typeof {};
+      assert.equal(classType.name, &#39;classType&#39;);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>WHEN using a class expression with a name THEN the name is that name</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const classType = class {};
+      assert.equal(classType.name, &#39;ThatName&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
