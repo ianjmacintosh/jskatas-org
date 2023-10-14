@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Function API | `function.length` (with ES6 features) | The value of the `length` property (an integer) indicates the &quot;typical&quot; number of arguments expected by the function | 8 tests to solve | Difficulty Level: INTERMEDIATE">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Function API, `function.length` (with ES6 features), " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="`function.length` (with ES6 features)">
+<meta property="og:title" content="`function.length` (with ES6 features)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es6/language/function-api/length/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/function-api/length/"> <title>`function.length` (with ES6 features) | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "`function.length` (with ES6 features)",
+      "headline": "Function API: `function.length` (with ES6 features)",
+      "description": "The value of the `length` property (an integer) indicates the &quot;typical&quot; number of arguments expected by the function",
+      "learningResourceType": "Kata",
+      "educationalLevel": "INTERMEDIATE",
+        "competencyRequired": [
+            "Function API: `function.length` (as per ES1 spec)",            "Arrow functions: basics",            "Block scope: `const` declaration",            "Rest operator: as parameter",            "Default parameters: Basics"      
+        ],
+      
+      "contentUrl": "https://jskatas.org/katas/es6/language/function-api/length/",
+      "datePublished": "14 October 2023",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+</script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/test-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+<body class="page-kata">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 6 / ES2015 &raquo;</li>
+<li>Function API &raquo;</li>
+<li>`function.length` (with ES6 features)</li>
+</ul>
+</nav>
+<h1>Function API: <code>function.length</code> (with ES6 features)</h1>
+<p>
+The value of the <code>length</code> property (an integer) indicates the &quot;typical&quot; number of arguments expected by the function
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    import {PageConfig} from '/PageConfig.js';
+    
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
+    let didConfettiShow = false;
+    const showConfettiOnceWhenAllTestsPass = () => {
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      setTimeout(() => {
+        $nextTest.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 1000);
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      setTimeout(() => {
+        showConfettiOnceWhenAllTestsPass();
+        openAndFocusNextTest(testIndex);
+      }, 1000);
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = Number($detailsNode.dataset.testIndex);
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 2s ease-in;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 2s ease-in;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>The property <code>function.length</code> indicates the number of parameters a function expects</h2>
+<section>
+</section>
+<h3>GIVEN reading the <code>length</code> of an old-style defined function (exists since ES1)</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>WHEN reading the property <code>length</code> of a function without parameters THEN the this returns 0</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      function functionWithParams() {}
+      const numberOfParams = functionWithParams.längths;
+      assert.equal(numberOfParams, 0);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN we read the <code>length</code> property of an arrow function</h3>
+<section>
+<details class="test" data-test-index="1">
+<summary>WHEN reading <code>length</code> on a function with two named parameters THEN it returns 2</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const numberOfParams = 42;
+      assert.equal(((a, b) =&gt; {}).length, numberOfParams);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>WHEN function has a single optional parameter THEN <code>length</code> returns 0</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fnWithOptionalParam = (x) =&gt; {};
+      assert.equal(fnWithOptionalParam.length, 0);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>WHEN function only has a rest parameter THEN <code>length</code> returns 0</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fnWithRestParam = (args) =&gt; {};
+      assert.equal(fnWithRestParam.length, 0);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>WHEN function has a single named parameter and a rest parameter THEN <code>length</code> returns 1</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fnWithNamedAndRest = (a, b, c, ...args) =&gt; {};
+      assert.equal(fnWithNamedAndRest.length, 1);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>WHEN function has one named, one optional, and a rest parameter THEN <code>length</code> returns 1</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fnWithMixedParams = (a, b, args) =&gt; {};
+      assert.equal(fnWithMixedParams.length, 1);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN reading <code>length</code> where the function has destructured parameters</h3>
+<section>
+<details class="test" data-test-index="6">
+<summary>WHEN the first parameter reads two values using destructuring THEN <code>length</code> is still 1</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fn = (...{a, b}) =&gt; {};
+      assert.equal(fn.length, 1);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>WHEN two destructured parameters are defined THEN the <code>length</code> is 2</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fn = (/*{a, b}, [c]*/) =&gt; {};
+      assert.equal(fn.length, 2);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h2>Links</h2>
+<p>
+<span class="metadata tag">spec</span>
+<span class="metadata tag">docs</span>
+<a href="https://262.ecma-international.org/6.0/#sec-function-instances-length">The specification text, which is the same as in the initial introduction of this property, in ES1.</a>
+<br>
+<span class="metadata tag">mdn</span>
+<span class="metadata tag">docs</span>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length">The MDN pages describing this property, easy to read with examples.</a>
+<br>
+</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar" style="text-align: center">
+<button class="huge-link-as-button">Start &#9658;️</button>
+<br>
+<a href="https://tddbin.com/#?kata=es6/language/function-api/length" target="_blank">Open kata in tddbin️.com</a>
+</aside>
+<aside class="box-sidebar">
+<h2>Required Knowledge</h2>
+<ul style="margin: 1rem">
+<li>
+Function API:<br>
+<a href="/katas/es1/language/function-api/length/">`function.length` (as per ES1 spec)</a>
+</li>
+<li>
+Arrow functions:<br>
+<a href="/katas/es6/language/arrow-functions/basics/">basics</a>
+</li>
+<li>
+Block scope:<br>
+<a href="/katas/es6/language/block-scoping/const/">`const` declaration</a>
+</li>
+<li>
+Rest operator:<br>
+<a href="/katas/es6/language/rest/as-parameter/">as parameter</a>
+</li>
+<li>
+Default parameters:<br>
+<a href="/katas/es6/language/default-parameters/basics/">Basics</a>
+</li>
+</ul>
+</aside>
+<aside class="box-sidebar">
+<h2>Difficulty Level</h2>
+<p>INTERMEDIATE</p>
+</aside>
+<aside class="box-sidebar">
+<h2>First Published</h2>
+<p data-nosnippet>14 October 2023</p>
+<!--      <h2>Stats</h2>-->
+<!--      <ul>-->
+<!--        <li>12 tests</li>-->
+<!--        <li>2 test groups</li>-->
+<!--      </ul>-->
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+<aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
+</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar">
+<h2>All Function API Katas</h2>
+<ul style="margin: 1rem">
+<li><a href="/katas/es1/language/function-api/length/"><code>function.length</code> (as per ES1 spec)</a></li>
+<li class="this-kata"><code>function.length</code> (with ES6 features)</li>
+<li><a href="/katas/es10/language/function-api/toString/"><code>function.toString()</code></a></li>
+</ul>
+</aside>
+</aside>
+<style>
+.box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
+    }
+</style>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>
