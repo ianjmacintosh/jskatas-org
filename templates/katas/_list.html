@@ -10,7 +10,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      
+      background-color: var(--color-background-2nd);
+      width: fit-content;
+      margin: auto;
       margin-bottom: var(--spacing-larger);
+      padding: var(--spacing-medium);
     }
     .news .date:not(:first-child) {
       font-weight: bold;
@@ -66,15 +71,25 @@
     
     <div class="news">
       <h2>Latest Updates</h2>
-      <div class="date">October 11th, 2023</div>
+      <div class="date">October 14th, 2023</div>
       <div>
-        {{ "🆕 The [`array.shift()` kata](/katas/es3/language/array-api/shift/), first introduced in 1999, is now available." | mdToHtml | safe }}
+        {{ "🆕 🆕 Two new katas, both about  [`function.length` for ES1](/katas/es1/language/function-api/length/) and [with ES6 features](/katas/es6/language/function-api/length/)." | mdToHtml | safe }}
       </div>
       <div>
-        {{ "The [kata for `let`](/katas/es6/language/block-scoping/let/) is now in GIVEN-WHEN-THEN style for better usability." | mdToHtml | safe }}
+        {{ "🧹 Improve the [class-creation kata](/katas/es6/language/class/creation/). Explains better, covers more knowledge." | mdToHtml | safe }}
       </div>
+      
       <details>
         <summary></summary>
+
+        <div class="date">October 11th, 2023</div>
+        <div>
+          {{ "🆕 The [`array.shift()` kata](/katas/es3/language/array-api/shift/), first introduced in 1999, is now available." | mdToHtml | safe }}
+        </div>
+        <div>
+          {{ "The [kata for `let`](/katas/es6/language/block-scoping/let/) is now in GIVEN-WHEN-THEN style for better usability." | mdToHtml | safe }}
+        </div>
+
         <div class="date">October 9th, 2023</div>
         <div>
           {{ "🐞 Bugfix: Make the [`let` kata](/katas/es6/language/block-scoping/let/) work again, it runs in a worker thread now ([see issue](https://codeberg.org/wolframkriesing/jskatas-org/issues/2))." | mdToHtml | safe }}
