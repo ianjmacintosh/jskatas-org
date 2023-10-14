@@ -35,6 +35,7 @@
     }
     details summary {
       font-size: var(--font-size-smaller);
+      padding: var(--spacing-medium) var(--spacing-large);
     }
     details summary:hover {
       cursor: pointer;
@@ -73,10 +74,10 @@
       <h2>Latest Updates</h2>
       <div class="date">October 14th, 2023</div>
       <div>
-        {{ "🆕 🆕 Two new katas, both about  [`function.length` for ES1](/katas/es1/language/function-api/length/) and [with ES6 features](/katas/es6/language/function-api/length/)." | mdToHtml | safe }}
+        {{ "Two new katas: 🆕 [`function.length` for ES1](/katas/es1/language/function-api/length/) and 🆕 [with ES6 features](/katas/es6/language/function-api/length/)." | mdToHtml | safe }}
       </div>
       <div>
-        {{ "🧹 Improve the [class-creation kata](/katas/es6/language/class/creation/). Explains better, covers more knowledge." | mdToHtml | safe }}
+        {{ "🧹 Improved [class-creation kata](/katas/es6/language/class/creation/). Explains better, covers more knowledge." | mdToHtml | safe }}
       </div>
       
       <details>
@@ -84,7 +85,7 @@
 
         <div class="date">October 11th, 2023</div>
         <div>
-          {{ "🆕 The [`array.shift()` kata](/katas/es3/language/array-api/shift/), first introduced in 1999, is now available." | mdToHtml | safe }}
+          {{ "🆕 `array.shift()` first introduced in 1999, has [a kata now](/katas/es3/language/array-api/shift/)." | mdToHtml | safe }}
         </div>
         <div>
           {{ "The [kata for `let`](/katas/es6/language/block-scoping/let/) is now in GIVEN-WHEN-THEN style for better usability." | mdToHtml | safe }}
@@ -129,6 +130,7 @@
         </div>
       </details>
     </div>
+    
     
   </section>
 {% endblock %}
