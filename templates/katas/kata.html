@@ -311,20 +311,29 @@
 
 {% block sidebar %}
   <aside class="box-sidebar-container">
+    <aside class="box-sidebar">
+      <h2>How does it work?</h2>
+      <ul>
+        <li>Open one test (if it didn't auto-open yet)</li>
+        <li>Read the description above the code</li>
+        <li>Make the tests pass</li>
+        <li>Move on to the next test</li>
+      </ul>
+    </aside>
+
     <aside class="box-sidebar" style="text-align: center">
       <button class="huge-link-as-button">Start &#9658;️</button>
       <br/>
-      <a href="{{ kataData.url }}" target="_blank">Open kata in tddbin️.com</a>
+      <a href="{{ kataData.url }}" target="_blank" style="text-decoration: none; box-shadow: none; font-size: var(--font-size-small)">Open in tddbin️.com</a>
     </aside>
 
     {% if requiredKnowledgeKatas.length %}
       <aside class="box-sidebar">
         <h2>Required Knowledge</h2>
-        <ul style="margin: 1rem">
+        <ul>
           {% for kata in requiredKnowledgeKatas %}
             <li>
-              {{ kata.groupName }}:<br/>
-              <a href="{{ kata.absolutePath }}">{{ kata.name }}</a>
+              <a href="{{ kata.absolutePath }}">{{ kata.name }}</a> ({{ kata.groupName }})
             </li>
           {% endfor %}
         </ul>
@@ -376,7 +385,7 @@
     {% if allKatasInGroup.length %}
       <aside class="box-sidebar">
         <h2>All {{ kataData.groupName }} Katas</h2>
-        <ul style="margin: 1rem">
+        <ul>
           {% for kata in allKatasInGroup %}
             {% if kata.name === kataData.name %}
               <li class="this-kata">{{ kata.name | mdToHtml | safe }}</li>

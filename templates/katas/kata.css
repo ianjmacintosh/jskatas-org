@@ -43,4 +43,6 @@ main h5 + * {
   margin-bottom: var(--spacing-large);
 }
 
-
+aside ul {
+  margin: var(--spacing-medium);
+}
