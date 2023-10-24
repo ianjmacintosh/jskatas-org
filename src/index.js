@@ -48,6 +48,8 @@ const blogPostsForKataGroups = new Map([
   ['Unary Operators', [{title: 'What\'s an "Unary" Operator?', url: '/blog/2021/02/06-what-is-a-unary-operator/'}]],
   ['Number API', [{title: 'Building the parseInt() Katas', url: '/blog/2021/01/11-building-the-parseint-kata/'}]],
   ['Global Object API', [{title: 'Building the parseInt() Katas', url: '/blog/2021/01/11-building-the-parseint-kata/'}]],
+  ['Array API', [{title: 'Learning JavaScript Arrays', url: '/blog/2023/09/29-learn-arrays/'}]],
+  ['Strict Mode', [{title: 'How to Control Strict Mode', url: '/blog/2023/10/16-control-strict-mode/'}]],
 ]);
 
 const buildKataBundles = () =>
