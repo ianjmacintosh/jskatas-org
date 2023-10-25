@@ -1,7 +1,13 @@
 {% macro _itemsAsListOfLinks(items) %}
   <ul>
     {% for item in items %}
-      <li><a href="{{ item.path }}" class="{{ item.pagename }}">{{ item.name }}</a></li>
+      {% if item.imgSrc %}
+        <li><a href="{{ item.path }}" class="{{ item.pagename }}" title="{{ item.title }}">
+          <img src="{{ item.imgSrc }}" alt="{{ item.name }}" style="height: var(--font-size-large); vertical-align: middle;"/>
+        </a></li>
+      {% else %}
+        <li><a href="{{ item.path }}" class="{{ item.pagename }}">{{ item.name }}</a></li>
+      {% endif %}
     {% endfor %}
   </ul>
 {% endmacro %}

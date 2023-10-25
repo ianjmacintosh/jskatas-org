@@ -16,6 +16,11 @@ import {writeOutputFile} from "./_deps/fs.js";
 import {KataBundle} from "./generate-kata-sites/KataBundle.js";
 
 const navigationItems = [
+  { 
+    path: 'https://mastodontech.de/@wolframkriesing', 
+    imgSrc: '/mastodon-icon.svg', 
+    name: 'Mastodon', pagename: 'mastodon', title: 'Feedback welcome on Mastodon'
+  },
   {path: '/katas/', name: 'Katas', pagename: 'kata'},
   {path: '/blog/', name: 'Blog', pagename: 'blog'},
   {path: '/about/', name: 'About', pagename: 'about'},

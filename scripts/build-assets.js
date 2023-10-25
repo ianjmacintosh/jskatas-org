@@ -9,7 +9,7 @@ import {$, cd, fs, chalk} from 'zx';
 // "build:images:webp": "cd content/blog; find . -name '*.webp' -exec cp '{}' ../../_output/blog/'{}' \\;",
 
 const buildImages = async () => {
-  const imageExtensions = ['jpg', 'png', 'gif', 'webp'];
+  const imageExtensions = ['jpg', 'png', 'gif', 'webp', 'svg'];
 
   cd('content/blog');
   await Promise.all(
