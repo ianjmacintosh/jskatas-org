@@ -39,7 +39,7 @@ const kataRoot = path.join(KATAS_DIRECTORY, 'katas');
 const bundlePaths = [
   'es1/language',
   'es3/language',
-  'es5.1/language',
+  'es5/language',
   'es6/language',
   'es7/language',
   'es8/language',
@@ -54,7 +54,7 @@ const blogPostsForKataGroups = new Map([
   ['Number API', [{title: 'Building the parseInt() Katas', url: '/blog/2021/01/11-building-the-parseint-kata/'}]],
   ['Global Object API', [{title: 'Building the parseInt() Katas', url: '/blog/2021/01/11-building-the-parseint-kata/'}]],
   ['Array API', [{title: 'Learning JavaScript Arrays', url: '/blog/2023/09/29-learn-arrays/'}]],
-  ['Strict Mode', [{title: 'How to Control Strict Mode', url: '/blog/2023/10/16-control-strict-mode/'}]],
+  ['Strict mode', [{title: 'How to Control Strict Mode', url: '/blog/2023/10/16-control-strict-mode/'}]],
 ]);
 
 const buildKataBundles = () =>
