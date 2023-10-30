@@ -115,7 +115,9 @@ class TestEditor extends HTMLElement {
   
   async runTest() {
     let $result = this._selectInShadowRoot('.result');
-    const result = await runTest(this.editor);
+    const allLines = this.editor.session.doc.getAllLines();
+    const sourceCode = allLines.join('\n');
+    const result = await runTest(sourceCode);
     if (result.success) {
       const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
       this.dispatchEvent(evt);
@@ -201,9 +203,7 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
-const runTest = async (editor) => {
-  const allLines = editor.session.doc.getAllLines();
-  const sourceCode = allLines.join('\n');
+const runTest = async (sourceCode) => {
   const result = await runCodeInWorker(sourceCode);
   if (result === true) {
     return {success: true};     
