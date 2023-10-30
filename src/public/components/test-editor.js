@@ -98,7 +98,7 @@ class TestEditor extends HTMLElement {
 
     editor.session.on('change', () => updateEditorHeight(editor));
     updateEditorHeight(editor);
-    editor.session.on('change', () => this.runTests());
+    editor.session.on('change', () => this.runTest());
 
     // Make auto-completion show up right after the "." was typed.
     editor.commands.on("afterExec", function(e) {
@@ -113,9 +113,9 @@ class TestEditor extends HTMLElement {
     this.$container.addEventListener('focus', () => this.focus(), true);
   }
   
-  async runTests() {
+  async runTest() {
     let $result = this._selectInShadowRoot('.result');
-    const result = await runTests(this.editor);
+    const result = await runTest(this.editor);
     if (result.success) {
       const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
       this.dispatchEvent(evt);
@@ -201,7 +201,7 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
-const runTests = async (editor) => {
+const runTest = async (editor) => {
   const allLines = editor.session.doc.getAllLines();
   const sourceCode = allLines.join('\n');
   const result = await runCodeInWorker(sourceCode);
