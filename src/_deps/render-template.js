@@ -37,7 +37,7 @@ export const renderTemplate = async (templateFilename, data) => {
   } catch (e) {
     const firstLinesOfStack = e.stack.split('\n').slice(0, 10).join('\n')
     console.error(`\n\nERROR rendering this page:`);
-    console.error(JSON.stringify({pageUrl: data.page.url, templateFilename, breadCrumbs: data.breadCrumbs}, null, 4));
+    console.error(JSON.stringify({pageUrl: data?.page?.url, templateFilename, breadCrumbs: data?.breadCrumbs}, null, 4));
     console.error(`${firstLinesOfStack}`);
     throw Error('Error rendering page');
   }
