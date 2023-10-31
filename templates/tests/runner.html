@@ -1,0 +1,175 @@
+{% extends "_focus.html" %}
+
+{% block pagename %}runner-tests{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/tests/runner.html{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="/katas/kata.css" type="text/css">
+  <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="/assert.js" type="text/javascript" charset="utf-8"></script> 
+  <script src="/components/test-editor.js" ></script>
+{% endblock %}
+
+{% block main %}
+  <h1>This page is for testing the test runner</h1>
+  <p>
+    Since the test runner is running a worker thread and the worker thread allows
+    for a couple of options to be set, this page is made for using the test runner,
+    which is running in a worker-thread which is in the &gt;jskatas-test-editor&lt; web-component.
+  </p>
+
+  <style>
+    main {
+      flex: 1;
+    }
+    test-result {
+      white-space: pre; 
+      display: block; 
+      overflow: scroll;
+    }
+    
+    article div {
+      display: flex;
+      gap: var(--spacing-medium);
+    }
+    article div > * {
+      flex: 1;
+    }
+    article div success {
+      flex: 0;
+      padding: var(--spacing-medium);
+      background-color: var(--color-background-2nd);
+      font-size: var(--font-size-large);
+    }
+  </style>
+
+  <script>
+    const expectations = [];
+    const makeMessageReadable = (message) => {
+      try {
+        return JSON.stringify(JSON.parse(message), null, 4);
+      } catch (e) {
+        return message;
+      }
+    };
+
+    const onTestCodeChange = ($test, expectation) => (event) => {
+      const $result = $test.querySelector('test-result');
+      const $success = $test.querySelector('success');
+      const testPassed = event.detail?.testPassed;
+      const message = makeMessageReadable(event?.detail?.message);
+      if (testPassed) {
+        $result.innerText = `passed\n${message}`;
+      } else {
+        $result.innerText = `failed\n${message}`;
+      }
+      if (expectation(testPassed, message)) {
+        $success.innerText = '✅';
+      } else {
+        $success.innerText = '❌';
+      }
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const tests = document.querySelectorAll('article');
+      tests.forEach(($test, index) => {
+        const editor = $test.querySelector('jskatas-test-editor');
+        editor.loadCodeAndFocus({cleanMetaLine: false});
+        editor.addEventListener('change', onTestCodeChange($test, expectations[index]));
+      });
+    });    
+    
+  </script>
+
+  <article>
+    <h2>Simple pass</h2>
+    <p>An assert that simply just passes.</p>
+    <div>
+      <jskatas-test-editor><!-- htmlmin:ignore -->assert(true);<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return hasPassed;
+        });
+      </script>
+    </div>
+  </article>
+  
+  <article>
+    <h2>Simple fail</h2>
+    <div>
+      <jskatas-test-editor><!-- htmlmin:ignore -->assert(false);<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return message.includes('"message": "false == true"');
+        });
+      </script>
+    </div>
+  </article>
+  
+  <article>
+    <h2>Syntax error</h2>
+    <p>Any syntax error shall be reported, so the user can react.</p>
+    <div>
+      <jskatas-test-editor><!-- htmlmin:ignore -->assert(true<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return message.includes('Uncaught SyntaxError');
+        });
+      </script>
+    </div>
+  </article>
+  
+  <article>
+    <h2>Pending Promise</h2>
+    <p>Should report back "pending promise" in the message</p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        await new Promise((resolve) => {}); 
+        <!-- htmlmin:ignore -->
+      </jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return message.includes('"message": "Promise is pending"');
+        });
+      </script>
+    </div>
+  </article>
+  
+  <article>
+    <h2>Pending promise with `{"topLevelAwait": true}` runner config</h2>
+    <p>The runner-option `{"topLevelAwait": true}` I introduced for the nodejs worker, looks not too useful in the browser but still needs to be handled right.</p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        //: {"jskatas": {"runnerOptions": {"topLevelAwait": true}}}
+        let promise = new Promise((resolve) => {
+          
+        });
+        await assert.doesNotReject(promise);
+        <!-- htmlmin:ignore -->
+      </jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return message.includes('"message": "Promise is pending"');
+        });
+      </script>
+    </div>
+  </article>
+
+{% endblock %}
+
+{% block sidebar %}
+{% endblock %}

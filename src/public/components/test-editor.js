@@ -119,7 +119,7 @@ class TestEditor extends HTMLElement {
     const sourceCode = allLines.join('\n');
     const result = await runTest(sourceCode);
     if (result.success) {
-      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true, message: result?.message}});
       this.dispatchEvent(evt);
 
       $result.classList.remove('errors');
@@ -128,7 +128,7 @@ class TestEditor extends HTMLElement {
       this.$container.classList.remove('error');
       this.$container.classList.add('success');
     } else {
-      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false}});
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false, message: result?.message}});
       this.dispatchEvent(evt);
 
       $result.classList.add('errors');
@@ -144,10 +144,11 @@ class TestEditor extends HTMLElement {
     this.$container.removeEventListener('focus', () => this.focus(), true);
   }
   
-  loadCodeAndFocus() {
+  loadCodeAndFocus(options = {cleanMetaLine: true}) {
     if (false === this._isLoaded) {
       const code = cleanedSourceCode(this.textContent);
-      this.editor.setValue(code);
+      this.#runnerOptions = {...this.#runnerOptions, ...readRunnerOptions(code)};
+      this.editor.setValue(options.cleanMetaLine ? cleanMetaLine(code) : code);
       this._isLoaded = true;
       this.shadowRoot.querySelector('.result').style.display = 'block';
     }
@@ -186,14 +187,18 @@ const cleanedSourceCode = (textContent) => {
     return '';
   }
   
+  const startIndent = lines[0].match(/^\s*/)[0];
+  return lines.map(s => s.substring(startIndent.length)).join('\n');
+};
+
+const cleanMetaLine = (code) => {
+  const lines = code.split('\n');
   const isLineWithMetaContent = lines[0].trimStart().startsWith('//:');
   if (lines.length > 0 && isLineWithMetaContent) {
     lines.shift();
   }
-  
-  const startIndent = lines[0].match(/^\s*/)[0];
-  return lines.map(s => s.substring(startIndent.length)).join('\n');
-};
+  return lines.join('\n');
+}
 
 const updateEditorHeight = (editor) => {
   const lineCount = editor.session.getLength();

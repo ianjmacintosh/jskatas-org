@@ -71,6 +71,12 @@ const generateAboutPages = async () => {
   await writeOutputFile('about/index.html', renderedFile);
 }
 
+const generateTestPages = async () => {
+  const page = 'tests/runner.html';
+  const renderedFile = await renderTemplate(page, {...defaultRenderParams, pageTitlePrefix: 'Test: Runner'});
+  await writeOutputFile(page, renderedFile);
+}
+
 const generateRandomPage = async ({ bundles, kataRoot }) => {
   const katas = [];
   bundles.forEach((bundle) => {
@@ -128,6 +134,8 @@ await runAndTimeIt(`Home page`, () => generateHomePage({ kataGroups, pageParams:
 await runAndTimeIt(`Kata groups`, () => generateKatasByGroupOverviewPage({ kataGroups, pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Kata pages (${numKatas})`, () => generateKataSites({ pageParams: defaultRenderParams, bundles, kataRoot }));
 await runAndTimeIt(`Blog pages`, () => generateBlogPosts({ pageParams: defaultRenderParams }));
+
+await runAndTimeIt('Test pages', () => generateTestPages());
 
 console.log('-----');
 console.timeEnd('Overall');
