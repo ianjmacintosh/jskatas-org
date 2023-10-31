@@ -24,6 +24,10 @@
     main {
       flex: 1;
     }
+    h2 {
+      background-color: var(--color-background-2nd);
+      padding: var(--spacing-medium);
+    }
     test-result {
       white-space: pre; 
       display: block; 
@@ -34,6 +38,7 @@
     article div {
       display: flex;
       gap: var(--spacing-medium);
+      margin-left: var(--spacing-large); /* Align with how kata.css is styling siblings of the <h3> */
     }
     article div > * {
       flex: 1;
@@ -84,8 +89,9 @@
     
   </script>
 
+  <h2>Assertions</h2>
   <article>
-    <h2>Simple pass</h2>
+    <h3>Simple pass</h3>
     <p>An assert that simply just passes.</p>
     <div>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(true);<!-- htmlmin:ignore --></jskatas-test-editor>
@@ -100,7 +106,7 @@
   </article>
   
   <article>
-    <h2>Simple fail</h2>
+    <h3>Simple fail</h3>
     <div>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(false);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
@@ -114,7 +120,7 @@
   </article>
   
   <article>
-    <h2>Syntax error</h2>
+    <h3>Syntax error</h3>
     <p>Any syntax error shall be reported, so the user can react.</p>
     <div>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(true<!-- htmlmin:ignore --></jskatas-test-editor>
@@ -128,8 +134,9 @@
     </div>
   </article>
   
+  <h2>Promises</h2>
   <article>
-    <h2>Pending Promise</h2>
+    <h3>Pending Promise</h3>
     <p>Should report back "pending promise" in the message</p>
     <div>
       <jskatas-test-editor>
@@ -146,7 +153,7 @@
   </article>
   
   <article>
-    <h2>Pending promise with `{"topLevelAwait": true}` runner config</h2>
+    <h3>Pending promise with `{"topLevelAwait": true}` runner config</h3>
     <p>The runner-option `{"topLevelAwait": true}` I introduced for the nodejs worker, looks not too useful in the browser but still needs to be handled right.</p>
     <div>
       <jskatas-test-editor>
@@ -166,8 +173,9 @@
     </div>
   </article>
   
+  <h2>Runner option: `runGivenCodeOnly`</h2>
   <article>
-    <h2>Runner option: `runGivenCodeOnly`</h2>
+    <h3>Runner option: `runGivenCodeOnly`</h3>
     <p>This should run the given code without wrapping anything around it.</p>
     <div>
       <jskatas-test-editor>
@@ -186,7 +194,7 @@
   </article>
   
   <article>
-    <h2>Runner option: `runGivenCodeOnly` and ONLY "use strict"</h2>
+    <h3>Runner option: `runGivenCodeOnly` and ONLY "use strict"</h3>
     <p></p>
     <div>
       <jskatas-test-editor>
@@ -198,6 +206,44 @@
       <script>
         expectations.push((hasPassed , message) => {
           // return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
+        });
+      </script>
+    </div>
+  </article>
+
+  <h2>Runner option `strictMode`</h2>
+  <article>
+    <h3>Turn OFF strict mode</h3>
+    <p>When strict mode is turned off, variables can be defined without `var` or `const` or `let`</p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        //: {"jskatas": {"runnerOptions": {"strictMode": false}}}
+        undefinedVar = 1;<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return hasPassed;
+        });
+      </script>
+    </div>
+  </article>
+
+  <article>
+    <h3>Turn ON strict mode</h3>
+    <p>As opposed to the test case above, when strict mode is on (which is default) assigning a value to an undefined var throws.
+      Ia m not adding <code>//: {"jskatas": {"runnerOptions": {"strictMode": false}}}</code> because strict mode is the default.
+    </p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        undefinedVar = 1;<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return false === hasPassed && message.includes('"message": "undefinedVar is not defined"');
         });
       </script>
     </div>
