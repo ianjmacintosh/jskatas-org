@@ -59,6 +59,10 @@ kataEditorTemplate.innerHTML = `
 class TestEditor extends HTMLElement {
   
   _isLoaded = false;
+  
+  /** @type {RunnerOptions} */
+  #runnerOptions = {strictMode: true, topLevelAwait: false, runGivenCodeOnly: false};
+  
 
   static get observedAttributes() {
     return ['autocompletion'];
@@ -117,7 +121,7 @@ class TestEditor extends HTMLElement {
     let $result = this._selectInShadowRoot('.result');
     const allLines = this.editor.session.doc.getAllLines();
     const sourceCode = allLines.join('\n');
-    const result = await runTest(sourceCode);
+    const result = await runTest(sourceCode, this.#runnerOptions);
     if (result.success) {
       const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true, message: result?.message}});
       this.dispatchEvent(evt);
@@ -208,68 +212,186 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
-const runTest = async (sourceCode) => {
-  const result = await runCodeInWorker(sourceCode);
-  if (result === true) {
-    return {success: true};     
+/**
+ * The following are the types used in this file.
+ * 
+ * @typedef {string} SourceCode
+ * @typedef {{strictMode?: boolean, topLevelAwait?: boolean, runGivenCodeOnly?: boolean}} RunnerOptions
+ * @typedef {{success: boolean, message: string, code?: unknown}} TestRunResult
+ */
+
+/**
+ * @param sourceCode {SourceCode}
+ * @returns {RunnerOptions}
+ */
+const readRunnerOptions = (sourceCode) => {
+  const firstLine = sourceCode.trim().split('\n')[0].trim();
+  if (firstLine.startsWith('//: {"jskatas"')) {
+    const optionsString = firstLine.substring(3).trim();
+    return JSON.parse(optionsString)?.jskatas.runnerOptions;
   }
-  const parsedResult = JSON.parse(result);
-  const message = parsedResult.message;
-  return {success: false, message};
+  return {};
+};
+
+/**
+ * This is the main entry point for the test runner.
+ * 
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions?}
+ * @returns {Promise<TestRunResult>}
+ */
+const runTest = async (sourceCode, options) => {
+  return await runCodeInWorker(sourceCode, options);
 }
 
-const runCodeInWorker = async (sourceCode) => {
+/**
+ * This runs the given source code in a worker thread, configuring it as given by the options.
+ * 
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
+ * @returns {Promise<TestRunResult>}
+ */
+const runCodeInWorker = async (sourceCode, options) => {
+console.log('runCodeInWorker ...........');  
   let theResolve;
   const returnPromise = new Promise((resolve) => {
     theResolve = resolve;
-  });  
-  const origin = location.origin;
-  const blob = new Blob([`
-  
-  parcelRequire = undefined;
-  
-  const test = async () => {
-    ${sourceCode}
-  };
-  
-  self.onmessage = (async () => {
-    await import('${origin}/assert.js');
-    try {
-      const maybePromise = test(); 
-      
-      // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
-      // If our \`maybePromise\` is faster it will just make this block terminate asap.
-      const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
-      await Promise.race([maybePromise, waitingPromise]);
-
-      // Check if the actual result is still pending, if so we report it back as pending.
-      const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
-      if (isPendingPromise) {
-        self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
-      } else {
-        self.postMessage(true);
-      }
-     } catch(e) {
-       const keys = Object.getOwnPropertyNames(e);
-       const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
-       self.postMessage(msg); 
-     }
   });
+  const origin = location.origin;
+
+  const asModule = options.topLevelAwait;
+  const lines = [
+    options.strictMode && false === asModule ? `'use strict';` : '',
+    asModule 
+      ? [
+        '"use strict";',
+        'globalThis.parcelRequire = undefined;', // Needed by the assert.js below, since its parcel bundled :shrug:.
+        `await import("${origin}/assert.js");`,
+      ].join('\n')
+      : [
+        `importScripts("${origin}/assert.js");`,
+      ].join('\n'),
+  ];
+  const blob = new Blob([
+    options.runGivenCodeOnly ? sourceCode : 
+      lines.join('\n') + `
+      const test = async () => {
+        ${sourceCode}
+      };
+      
+      self.onmessage = (async () => {
+        try {
+console.log('run the test');        
+          const maybePromise = test(); 
+          
+          // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
+          // If our \`maybePromise\` is faster it will just make this block terminate asap.
+          const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
+          await Promise.race([maybePromise, waitingPromise]);
+    
+          // Check if the actual result is still pending, if so we report it back as pending.
+          const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
+          if (isPendingPromise) {
+            self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
+          } else {
+            self.postMessage('ok');
+          }
+        } catch(e) {
+          const keys = Object.getOwnPropertyNames(e);
+          const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
+          self.postMessage(msg); 
+        }
+      });
+    `
+  ], { type: 'text/javascript' });
   
-  `], { type: 'application/javascript' });
-  const worker = new Worker(URL.createObjectURL(blob));
-  worker.onerror = function(event) {
-    theResolve(JSON.stringify({message: event.message}));
+  const closeWorker = (worker) => {
     worker.terminate();
   };
-  worker.onmessage = function(e) {
-    theResolve(e.data);
-    worker.terminate();
+
+    const workerOptions = {
+      ...(asModule ? {type: 'module'} : {}) 
+    };
+    const worker = new Worker(URL.createObjectURL(blob), workerOptions);
+// console.log("blob= ", await blob.text());    
+
+  // worker.addEventListener('error', (event) => {
+  worker.onerror = (event) => {
+console.log("ERROR = ", event.message, event);
+    theResolve({success: false, message: event.message ?? String(event)});
+    closeWorker(worker);
   };
-  // Run code in the worker
+  // worker.addEventListener('message', (event) => {
+  worker.onmessage = (event) => {
+console.log("message = ", event, event.data.code);    
+    if (event.data.code === UNFINISHED_TOP_LEVEL_AWAIT) {
+      theResolve({success: false, message: 'Promise is pending'});
+      // Maybe in the future we dont want to terminate the worker and not remove the file yet ... 🤔 ... so we can get back to see if the worker finished ...
+    } else if (event.data === 'ok') {
+      theResolve({success: true, message: 'Exited', code: event.data.code});
+    } else {
+      theResolve({success: false, message: event.data, code: event.data.code});
+    }
+    closeWorker(worker);
+  };
+  // worker.addEventListener('messageerror', (event) => {
+  worker.onmessageerror = (event) => {
+console.log("messageerror = ", event, event.data.code);
+    theResolve({success: false, message: 'messageerror:' + String(event)});
+  };
+  // Run the worker code
   worker.postMessage('');
   return returnPromise;
+  
+  
+  
+  
+  
+  // parcelRequire = undefined;
+  //
+  // const test = async () => {
+  //   ${sourceCode}
+  // };
+  //
+  // self.onmessage = (async () => {
+  //   await import('${origin}/assert.js');
+  //   try {
+  //     const maybePromise = test(); 
+  //    
+  //     // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
+  //     // If our \`maybePromise\` is faster it will just make this block terminate asap.
+  //     const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
+  //     await Promise.race([maybePromise, waitingPromise]);
+  //
+  //     // Check if the actual result is still pending, if so we report it back as pending.
+  //     const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
+  //     if (isPendingPromise) {
+  //       self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
+  //     } else {
+  //       self.postMessage(true);
+  //     }
+  //    } catch(e) {
+  //      const keys = Object.getOwnPropertyNames(e);
+  //      const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
+  //      self.postMessage(msg); 
+  //    }
+  // });
+  //
+  // `], { type: 'application/javascript' });
+  // const worker = new Worker(URL.createObjectURL(blob));
+  // worker.onerror = function(event) {
+  //   theResolve(JSON.stringify({message: event.message}));
+  //   worker.terminate();
+  // };
+  // worker.onmessage = function(e) {
+  //   theResolve(e.data);
+  //   worker.terminate();
+  // };
+  // // Run code in the worker
+  // worker.postMessage('');
+  // return returnPromise;
 }
+const UNFINISHED_TOP_LEVEL_AWAIT = 13;
 
 
 
