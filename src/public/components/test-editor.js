@@ -216,13 +216,13 @@ const updateEditorHeight = (editor) => {
  * The following are the types used in this file.
  * 
  * @typedef {string} SourceCode
- * @typedef {{strictMode?: boolean, topLevelAwait?: boolean, runGivenCodeOnly?: boolean}} RunnerOptions
+ * @typedef {{strictMode: boolean} | {topLevelAwait: boolean} | {runGivenCodeOnly: boolean, type?: 'module'}} RunnerOptions
  * @typedef {{success: boolean, message: string, code?: unknown}} TestRunResult
  */
 
 /**
  * @param sourceCode {SourceCode}
- * @returns {RunnerOptions}
+ * @returns {RunnerOptions | {}}
  */
 const readRunnerOptions = (sourceCode) => {
   const firstLine = sourceCode.trim().split('\n')[0].trim();
@@ -245,35 +245,27 @@ const runTest = async (sourceCode, options) => {
 }
 
 /**
- * This runs the given source code in a worker thread, configuring it as given by the options.
- * 
  * @param sourceCode {SourceCode}
  * @param options {RunnerOptions}
- * @returns {Promise<TestRunResult>}
+ * @returns {Blob}
  */
-const runCodeInWorker = async (sourceCode, options) => {
-console.log('runCodeInWorker ...........');  
-  let theResolve;
-  const returnPromise = new Promise((resolve) => {
-    theResolve = resolve;
-  });
+const buildWorkerBlob = (sourceCode, options) => {
+  if (options.runGivenCodeOnly) {
+    return new Blob([sourceCode], {type: 'text/javascript'});
+  }
+  
   const origin = location.origin;
 
-  const asModule = options.topLevelAwait;
-  const lines = [
-    options.strictMode && false === asModule ? `'use strict';` : '',
-    asModule 
-      ? [
-        '"use strict";',
-        'globalThis.parcelRequire = undefined;', // Needed by the assert.js below, since its parcel bundled :shrug:.
-        `await import("${origin}/assert.js");`,
-      ].join('\n')
-      : [
-        `importScripts("${origin}/assert.js");`,
-      ].join('\n'),
+// HANDLE strictMode=false 
+// options.strictMode && false === asModule ? `'use strict';` : '',
+  const lines = options.strictMode ? [
+    '"use strict";',
+    'globalThis.parcelRequire = undefined;', // Needed by the assert.js below, since its parcel bundled :shrug:.
+    `await import("${origin}/assert.js");`,
+  ] : [
+    `importScripts("${origin}/assert.js");`,
   ];
   const blob = new Blob([
-    options.runGivenCodeOnly ? sourceCode : 
       lines.join('\n') + `
       const test = async () => {
         ${sourceCode}
@@ -303,17 +295,51 @@ console.log('run the test');
         }
       });
     `
-  ], { type: 'text/javascript' });
-  
+  ], {type: 'text/javascript'});
+  return blob;
+};
+
+/**
+ * @param options {RunnerOptions}
+ * @returns {boolean}
+ */
+const isTypeModule = (options) => {
+  if (options.strictMode === false) {
+    return false;
+  }
+  if (options.runGivenCodeOnly) {
+    if (options.type === 'module') {
+      return true;
+    }
+    return false;
+  }
+  return true;
+}
+
+/**
+ * This runs the given source code in a worker thread, configuring it as given by the options.
+ * 
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
+ * @returns {Promise<TestRunResult>}
+ */
+const runCodeInWorker = async (sourceCode, options) => {
+console.log('runCodeInWorker ...........');  
+  let theResolve;
+  const returnPromise = new Promise((resolve) => {
+    theResolve = resolve;
+  });
+  const blob = buildWorkerBlob(sourceCode, options);
+
   const closeWorker = (worker) => {
     worker.terminate();
   };
 
-    const workerOptions = {
-      ...(asModule ? {type: 'module'} : {}) 
-    };
-    const worker = new Worker(URL.createObjectURL(blob), workerOptions);
-// console.log("blob= ", await blob.text());    
+  const workerOptions = {
+    ...(isTypeModule(options) ? {type: 'module'} : {}) 
+  };
+  const worker = new Worker(URL.createObjectURL(blob), workerOptions);
+console.log("blob= ", await blob.text());    
 
   // worker.addEventListener('error', (event) => {
   worker.onerror = (event) => {

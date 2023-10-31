@@ -89,6 +89,9 @@
     
   </script>
 
+
+
+
   <h2>Assertions</h2>
   <article>
     <h3>Simple pass</h3>
@@ -206,6 +209,27 @@
       <script>
         expectations.push((hasPassed , message) => {
           // return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
+        });
+      </script>
+    </div>
+  </article>
+
+  <h2>Runner option `runGivenCodeOnly` +  `type=module`</h2>
+  <article>
+    <h3>Allow to use `import`</h3>
+    <p>For using import in a kata `{"runGivenCodeOnly": true, "type": "module"}` must be set.</p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true, "type": "module"}}}
+        import assert from 'assert';
+        import {equal as myEqual} from 'assert';
+        assert.strictEqual(myEqual, assert.equal);<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return hasPassed;
         });
       </script>
     </div>
