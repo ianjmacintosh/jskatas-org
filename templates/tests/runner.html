@@ -28,6 +28,7 @@
       white-space: pre; 
       display: block; 
       overflow: scroll;
+      max-height: 8em;
     }
     
     article div {
@@ -133,9 +134,7 @@
     <div>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
-        await new Promise((resolve) => {}); 
-        <!-- htmlmin:ignore -->
-      </jskatas-test-editor>
+        await new Promise((resolve) => {});<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
       <success>⏳</success>
       <script>
@@ -156,14 +155,49 @@
         let promise = new Promise((resolve) => {
           
         });
-        await assert.doesNotReject(promise);
-        <!-- htmlmin:ignore -->
-      </jskatas-test-editor>
+        await assert.doesNotReject(promise);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
       <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "Promise is pending"');
+        });
+      </script>
+    </div>
+  </article>
+  
+  <article>
+    <h2>Runner option: `runGivenCodeOnly`</h2>
+    <p>This should run the given code without wrapping anything around it.</p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true}}}
+        'use strict';
+        //undefinedVar = 1; // This throws in strict mode!<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
+        });
+      </script>
+    </div>
+  </article>
+  
+  <article>
+    <h2>Runner option: `runGivenCodeOnly` and ONLY "use strict"</h2>
+    <p></p>
+    <div>
+      <jskatas-test-editor>
+        <!-- htmlmin:ignore -->
+        //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true}}}
+        'use strict';<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <success>⏳</success>
+      <script>
+        expectations.push((hasPassed , message) => {
+          // return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
         });
       </script>
     </div>
