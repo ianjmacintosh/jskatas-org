@@ -82,7 +82,7 @@
       const tests = document.querySelectorAll('article');
       tests.forEach(($test, index) => {
         const editor = $test.querySelector('jskatas-test-editor');
-        editor.loadCodeAndFocus({cleanMetaLine: false});
+        editor.loadCode({cleanMetaLine: false});
         editor.addEventListener('change', onTestCodeChange($test, expectations[index]));
       });
     });    

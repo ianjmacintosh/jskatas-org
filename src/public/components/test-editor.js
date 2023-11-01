@@ -148,7 +148,7 @@ class TestEditor extends HTMLElement {
     this.$container.removeEventListener('focus', () => this.focus(), true);
   }
   
-  loadCodeAndFocus(options = {cleanMetaLine: true}) {
+  loadCode(options = {cleanMetaLine: true}) {
     if (false === this._isLoaded) {
       const code = cleanedSourceCode(this.textContent);
       this.#runnerOptions = {...this.#runnerOptions, ...readRunnerOptions(code)};
@@ -156,6 +156,11 @@ class TestEditor extends HTMLElement {
       this._isLoaded = true;
       this.shadowRoot.querySelector('.result').style.display = 'block';
     }
+    this.editor.clearSelection();
+  }
+  
+  loadCodeAndFocus(options = {cleanMetaLine: true}) {
+    this.loadCode(options);
     this.editor.clearSelection();
     this.editor.selection.moveCursorTo(0, 0);
     this.delayedFocus();
