@@ -42,12 +42,14 @@
     }
     article div > * {
       flex: 1;
+      overflow: hidden;
     }
     article div success {
       flex: 0;
       padding: var(--spacing-medium);
       background-color: var(--color-background-2nd);
       font-size: var(--font-size-large);
+      overflow: visible;
     }
   </style>
 
@@ -97,9 +99,9 @@
     <h3>Simple pass</h3>
     <p>An assert that simply just passes.</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(true);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -111,9 +113,9 @@
   <article>
     <h3>Simple fail</h3>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(false);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "false == true"');
@@ -121,14 +123,14 @@
       </script>
     </div>
   </article>
-  
+
   <article>
     <h3>Syntax error</h3>
     <p>Any syntax error shall be reported, so the user can react.</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(true<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('Uncaught SyntaxError');
@@ -142,11 +144,11 @@
     <h3>Pending Promise</h3>
     <p>Should report back "pending promise" in the message</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         await new Promise((resolve) => {});<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "Promise is pending"');
@@ -159,6 +161,7 @@
     <h3>Pending promise with `{"topLevelAwait": true}` runner config</h3>
     <p>The runner-option `{"topLevelAwait": true}` I introduced for the nodejs worker, looks not too useful in the browser but still needs to be handled right.</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         //: {"jskatas": {"runnerOptions": {"topLevelAwait": true}}}
@@ -167,7 +170,6 @@
         });
         await assert.doesNotReject(promise);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "Promise is pending"');
@@ -181,13 +183,13 @@
     <h3>Runner option: `runGivenCodeOnly`</h3>
     <p>This should run the given code without wrapping anything around it.</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true}}}
         'use strict';
-        //undefinedVar = 1; // This throws in strict mode!<!-- htmlmin:ignore --></jskatas-test-editor>
+        undefinedVar = 1; // This throws in strict mode!<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
@@ -200,12 +202,12 @@
     <h3>Runner option: `runGivenCodeOnly` and ONLY "use strict"</h3>
     <p></p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true}}}
         'use strict';<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           // return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
@@ -219,6 +221,7 @@
     <h3>Allow to use `import`</h3>
     <p>For using import in a kata `{"runGivenCodeOnly": true, "type": "module"}` must be set.</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true, "type": "module"}}}
@@ -226,7 +229,6 @@
         import {equal as myEqual} from 'assert';
         assert.strictEqual(myEqual, assert.equal);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -240,12 +242,12 @@
     <h3>Turn OFF strict mode</h3>
     <p>When strict mode is turned off, variables can be defined without `var` or `const` or `let`</p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         //: {"jskatas": {"runnerOptions": {"strictMode": false}}}
         undefinedVar = 1;<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -260,11 +262,11 @@
       Ia m not adding <code>//: {"jskatas": {"runnerOptions": {"strictMode": false}}}</code> because strict mode is the default.
     </p>
     <div>
+      <success>⏳</success>
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         undefinedVar = 1;<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
-      <success>⏳</success>
       <script>
         expectations.push((hasPassed , message) => {
           return false === hasPassed && message.includes('"message": "undefinedVar is not defined"');
