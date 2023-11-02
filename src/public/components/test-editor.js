@@ -260,15 +260,13 @@ const buildWorkerBlob = (sourceCode, options) => {
   }
   
   const origin = location.origin;
-
-// HANDLE strictMode=false 
-// options.strictMode && false === asModule ? `'use strict';` : '',
   const lines = options.strictMode ? [
     '"use strict";',
     'globalThis.parcelRequire = undefined;', // Needed by the assert.js below, since its parcel bundled :shrug:.
-    `await import("${origin}/assert.js");`,
+    `const assertImport = import("${origin}/assert.js");`,
   ] : [
     `importScripts("${origin}/assert.js");`,
+    'const assertImport = Promise.resolve();', 
   ];
   const blob = new Blob([
       lines.join('\n') + `
@@ -277,8 +275,9 @@ const buildWorkerBlob = (sourceCode, options) => {
       };
       
       self.onmessage = (async () => {
+        await assertImport;
         try {
-console.log('run the test');        
+console.log('>>>> run the test');        
           const maybePromise = test(); 
           
           // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
@@ -344,17 +343,17 @@ console.log('runCodeInWorker ...........');
     ...(isTypeModule(options) ? {type: 'module'} : {}) 
   };
   const worker = new Worker(URL.createObjectURL(blob), workerOptions);
-console.log("blob= ", await blob.text());    
+console.log(">>>> blob= ", await blob.text());    
 
   // worker.addEventListener('error', (event) => {
   worker.onerror = (event) => {
-console.log("ERROR = ", event.message, event);
+console.log(">>>> ERROR = ", event.message, event);
     theResolve({success: false, message: event.message ?? String(event)});
     closeWorker(worker);
   };
   // worker.addEventListener('message', (event) => {
   worker.onmessage = (event) => {
-console.log("message = ", event, event.data.code);    
+console.log(">>>> message = ", event, event.data.code);    
     if (event.data.code === UNFINISHED_TOP_LEVEL_AWAIT) {
       theResolve({success: false, message: 'Promise is pending'});
       // Maybe in the future we dont want to terminate the worker and not remove the file yet ... 🤔 ... so we can get back to see if the worker finished ...
