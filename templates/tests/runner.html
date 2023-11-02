@@ -26,7 +26,7 @@
     }
     main h2 {
       background-color: var(--color-background-2nd);
-      padding: var(--spacing-medium);
+      padding: var(--spacing-small);
     }
     test-result {
       white-space: pre; 
@@ -35,10 +35,30 @@
       max-height: 8em;
     }
     
+    h2 + article {
+      margin: 0;
+    }
     article div {
       display: flex;
       gap: var(--spacing-medium);
       margin-left: var(--spacing-large); /* Align with how kata.css is styling siblings of the <h3> */
+      max-height: 2.7rem;
+      transition: max-height 1s ease;
+    }
+    article p {
+      margin-bottom: 0;
+      max-height: 0;
+      transition: max-height 1s ease;
+      overflow: hidden;
+    }
+    article:hover {
+      border: 2px solid var(--color-foreground-main);
+      padding: var(--spacing-medium) 0;
+    }
+    article:hover p,
+    article:hover div {
+      max-height: 1000px; /* Use a value larger than what the element's height would be */
+      overflow: visible;
     }
     article div > * {
       flex: 1;
@@ -50,6 +70,7 @@
       background-color: var(--color-background-2nd);
       font-size: var(--font-size-large);
       overflow: visible;
+      overflow-y: clip;
     }
   </style>
 
@@ -110,9 +131,9 @@
     </div>
   </article>
   
-{#
   <article>
     <h3>Simple fail</h3>
+    <p></p>
     <div>
       <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(false);<!-- htmlmin:ignore --></jskatas-test-editor>
@@ -139,7 +160,7 @@
       </script>
     </div>
   </article>
-  
+
   <h2>Promises</h2>
   <article>
     <h3>Pending Promise</h3>
@@ -199,6 +220,7 @@
     </div>
   </article>
   
+{#
   <article>
     <h3>Runner option: `runGivenCodeOnly` and ONLY "use strict"</h3>
     <p></p>
