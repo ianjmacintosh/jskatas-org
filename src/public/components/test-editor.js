@@ -274,8 +274,10 @@ const buildWorkerBlob = (sourceCode, options) => {
         ${sourceCode}
       };
       
+      // Define the 'self.onmessage' as an async function, so we can use await inside, some tests use promises
+      // run asynchronously.
       self.onmessage = (async () => {
-        await assertImport;
+        await assertImport; // Wait for the assert.js to be loaded just here to make sure that 'self.onmessage' is run and the script can be started from the outside.
         try {
 console.log('>>>> run the test');        
           const maybePromise = test(); 
