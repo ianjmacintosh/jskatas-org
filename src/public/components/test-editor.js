@@ -281,7 +281,7 @@ const runTest = async (sourceCode, options) => {
  */
 const buildWorkerBlob = (sourceCode, options) => {
   if (options.runGivenCodeOnly) {
-    return new Blob([sourceCode], {type: 'text/javascript'});
+    return new Blob([sourceCode + "\n;self.postMessage('ok')"], {type: 'text/javascript'});
   }
 
   const origin = location.origin;

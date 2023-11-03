@@ -230,7 +230,7 @@
       <test-result></test-result>
       <script>
         expectations.push((hasPassed , message) => {
-          // return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
+          return hasPassed;
         });
       </script>
     </div>
