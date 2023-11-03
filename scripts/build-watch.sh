@@ -4,7 +4,7 @@ set -o errexit  # fail on simple (non-piped) error
 set -o pipefail # also fail on piped commands (e.g. cat myfile.txt | grep timo)
 set -o nounset  # fail when accessing unset vars
 
-function build_and_notify {
+function build_all {
   local start_time
   local end_time
   local build_time
@@ -19,6 +19,6 @@ function build_and_notify {
   fi
 }
 
-export -f build_and_notify
+export -f build_all
 
-nodemon --watch src --exec "bash -c 'build_and_notify'"
+nodemon --watch src --watch templates --ext js,html,css,json,cjs,mjs --exec "bash -c 'build_all'"
