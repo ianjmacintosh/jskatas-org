@@ -355,11 +355,7 @@ console.log(">>>> ERROR = ", event.message, event);
   };
   // worker.addEventListener('message', (event) => {
   worker.onmessage = (event) => {
-console.log(">>>> message = ", event, event.data.code);    
-    if (event.data.code === UNFINISHED_TOP_LEVEL_AWAIT) {
-      theResolve({success: false, message: 'Promise is pending'});
-      // Maybe in the future we dont want to terminate the worker and not remove the file yet ... 🤔 ... so we can get back to see if the worker finished ...
-    } else if (event.data === 'ok') {
+    if (event.data === 'ok') {
       theResolve({success: true, message: 'Exited', code: event.data.code});
     } else {
       theResolve({success: false, message: event.data, code: event.data.code});
@@ -374,56 +370,7 @@ console.log("messageerror = ", event, event.data.code);
   // Run the worker code
   worker.postMessage('');
   return returnPromise;
-  
-  
-  
-  
-  
-  // parcelRequire = undefined;
-  //
-  // const test = async () => {
-  //   ${sourceCode}
-  // };
-  //
-  // self.onmessage = (async () => {
-  //   await import('${origin}/assert.js');
-  //   try {
-  //     const maybePromise = test(); 
-  //    
-  //     // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
-  //     // If our \`maybePromise\` is faster it will just make this block terminate asap.
-  //     const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
-  //     await Promise.race([maybePromise, waitingPromise]);
-  //
-  //     // Check if the actual result is still pending, if so we report it back as pending.
-  //     const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
-  //     if (isPendingPromise) {
-  //       self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
-  //     } else {
-  //       self.postMessage(true);
-  //     }
-  //    } catch(e) {
-  //      const keys = Object.getOwnPropertyNames(e);
-  //      const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
-  //      self.postMessage(msg); 
-  //    }
-  // });
-  //
-  // `], { type: 'application/javascript' });
-  // const worker = new Worker(URL.createObjectURL(blob));
-  // worker.onerror = function(event) {
-  //   theResolve(JSON.stringify({message: event.message}));
-  //   worker.terminate();
-  // };
-  // worker.onmessage = function(e) {
-  //   theResolve(e.data);
-  //   worker.terminate();
-  // };
-  // // Run code in the worker
-  // worker.postMessage('');
-  // return returnPromise;
 }
-const UNFINISHED_TOP_LEVEL_AWAIT = 13;
 
 
 
