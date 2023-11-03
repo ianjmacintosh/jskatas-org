@@ -247,10 +247,15 @@ const AsyncFunction = async function() {}.constructor;
  * For a syntax error it only reports "error" and I see not what's the cause, this
  * is not helpful for the user.
  * 
- * @param sourceCode
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
  * @returns {Error|false}
  */
-const checkForSyntaxError = sourceCode => {
+const checkForSyntaxError = (sourceCode, options) => {
+  if (options.runGivenCodeOnly && options.type === 'module') {
+    // We can not put the sourceCode inside a function if there is for example an `import` in it, so just skip this test. 
+    return false;
+  }
   try {
     new AsyncFunction(sourceCode);
   } catch (e) {
@@ -263,11 +268,11 @@ const checkForSyntaxError = sourceCode => {
  * This is the main entry point for the test runner.
  *
  * @param sourceCode {SourceCode}
- * @param options {RunnerOptions?}
+ * @param options {RunnerOptions}
  * @returns {Promise<TestRunResult>}
  */
 const runTest = async (sourceCode, options) => {
-  const possiblySyntaxError = checkForSyntaxError(sourceCode);
+  const possiblySyntaxError = checkForSyntaxError(sourceCode, options);
   if (possiblySyntaxError instanceof Error) {
     return Promise.resolve({success: false, message: String(possiblySyntaxError)});
   }
@@ -281,7 +286,11 @@ const runTest = async (sourceCode, options) => {
  */
 const buildWorkerBlob = (sourceCode, options) => {
   if (options.runGivenCodeOnly) {
-    return new Blob([sourceCode + "\n;self.postMessage('ok')"], {type: 'text/javascript'});
+    return new Blob([
+      `
+      ${sourceCode}
+      ;self.postMessage('ok');`
+    ], {type: 'text/javascript'});
   }
 
   const origin = location.origin;
