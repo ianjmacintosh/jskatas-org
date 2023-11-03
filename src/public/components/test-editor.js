@@ -279,7 +279,7 @@ const buildWorkerBlob = (sourceCode, options) => {
       self.onmessage = (async () => {
         await assertImport; // Wait for the assert.js to be loaded just here to make sure that 'self.onmessage' is run and the script can be started from the outside.
         try {
-console.log('>>>> run the test');        
+console.log('>>>> run the test');         
           const maybePromise = test(); 
           
           // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
@@ -345,11 +345,9 @@ console.log('runCodeInWorker ...........');
     ...(isTypeModule(options) ? {type: 'module'} : {}) 
   };
   const worker = new Worker(URL.createObjectURL(blob), workerOptions);
-console.log(">>>> blob= ", await blob.text());    
 
   // worker.addEventListener('error', (event) => {
   worker.onerror = (event) => {
-console.log(">>>> ERROR = ", event.message, event);
     theResolve({success: false, message: event.message ?? String(event)});
     closeWorker(worker);
   };
@@ -364,7 +362,6 @@ console.log(">>>> ERROR = ", event.message, event);
   };
   // worker.addEventListener('messageerror', (event) => {
   worker.onmessageerror = (event) => {
-console.log("messageerror = ", event, event.data.code);
     theResolve({success: false, message: 'messageerror:' + String(event)});
   };
   // Run the worker code
