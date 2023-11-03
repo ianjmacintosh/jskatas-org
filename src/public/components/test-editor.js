@@ -241,7 +241,16 @@ const readRunnerOptions = (sourceCode) => {
 
 const AsyncFunction = async function() {}.constructor;
 
-const checkForSyntaxError = async sourceCode => {
+/**
+ * Check for a SyntaxError before running the code in the worker,
+ * since a worker running with type=module is very sparse with error messages.
+ * For a syntax error it only reports "error" and I see not what's the cause, this
+ * is not helpful for the user.
+ * 
+ * @param sourceCode
+ * @returns {Error|false}
+ */
+const checkForSyntaxError = sourceCode => {
   try {
     new AsyncFunction(sourceCode);
   } catch (e) {
@@ -258,7 +267,7 @@ const checkForSyntaxError = async sourceCode => {
  * @returns {Promise<TestRunResult>}
  */
 const runTest = async (sourceCode, options) => {
-  const possiblySyntaxError = await checkForSyntaxError(sourceCode);
+  const possiblySyntaxError = checkForSyntaxError(sourceCode);
   if (possiblySyntaxError instanceof Error) {
     return Promise.resolve({success: false, message: String(possiblySyntaxError)});
   }
