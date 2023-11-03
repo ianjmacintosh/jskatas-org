@@ -238,6 +238,17 @@ const readRunnerOptions = (sourceCode) => {
   return {};
 };
 
+const AsyncFunction = async function() {}.constructor;
+
+const checkForSyntaxError = async sourceCode => {
+  try {
+    new AsyncFunction(sourceCode);
+  } catch (e) {
+    return e;
+  }
+  return false;
+};
+
 /**
  * This is the main entry point for the test runner.
  * 
@@ -246,6 +257,10 @@ const readRunnerOptions = (sourceCode) => {
  * @returns {Promise<TestRunResult>}
  */
 const runTest = async (sourceCode, options) => {
+  const possiblySyntaxError = await checkForSyntaxError(sourceCode);
+  if (possiblySyntaxError instanceof Error) {
+    return Promise.resolve({success: false, message: String(possiblySyntaxError)});
+  }
   return await runCodeInWorker(sourceCode, options);
 }
 
