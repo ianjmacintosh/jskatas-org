@@ -57,12 +57,11 @@ kataEditorTemplate.innerHTML = `
 `;
 
 class TestEditor extends HTMLElement {
-  
+
   _isLoaded = false;
-  
+
   /** @type {RunnerOptions} */
   #runnerOptions = {strictMode: true, topLevelAwait: false, runGivenCodeOnly: false};
-  
 
   static get observedAttributes() {
     return ['autocompletion'];
@@ -81,9 +80,9 @@ class TestEditor extends HTMLElement {
     this.shadowRoot.appendChild(kataEditorTemplate.content.cloneNode(true));
     this.$container = this._selectInShadowRoot('.container');
     const $editor = this._selectInShadowRoot('#editor');
-    
+
     const autoCompletion = this.getAttribute('autocompletion') === 'off' ? false : true;
-    
+
     ace.require("ace/ext/language_tools");
     const editor = ace.edit($editor, {
       mode: "ace/mode/javascript",
@@ -112,11 +111,11 @@ class TestEditor extends HTMLElement {
     });
     this.editor = editor;
     this._successMessage = randomSuccessMessage();
-    
+
     this.$container.addEventListener('blur', () => this.blur(), true);
     this.$container.addEventListener('focus', () => this.focus(), true);
   }
-  
+
   async runTest() {
     let $result = this._selectInShadowRoot('.result');
     const allLines = this.editor.session.doc.getAllLines();
@@ -142,12 +141,12 @@ class TestEditor extends HTMLElement {
       this.$container.classList.remove('success');
     }
   }
-  
+
   disconnectedCallback() {
     this.$container.removeEventListener('blur', () => this.blur(), true);
     this.$container.removeEventListener('focus', () => this.focus(), true);
   }
-  
+
   loadCode(options = {cleanMetaLine: true}) {
     if (false === this._isLoaded) {
       const code = cleanedSourceCode(this.textContent);
@@ -158,30 +157,32 @@ class TestEditor extends HTMLElement {
     }
     this.editor.clearSelection();
   }
-  
+
   loadCodeAndFocus(options = {cleanMetaLine: true}) {
     this.loadCode(options);
     this.editor.clearSelection();
     this.editor.selection.moveCursorTo(0, 0);
     this.delayedFocus();
   }
-  
+
   delayedFocus() {
     this.editor.focus(); // if this works right away, cool, the backup with the delay is done below. 
-    
+
     // Let the fading in and showing up finish, then focus it.
     setTimeout(() => this.editor.focus(), 1000);
   }
-  
+
   focus() {
     // Prevent multiple focus handlings, when not needed.
-    if (this.isFocused) return;
+    if (this.isFocused) {
+      return;
+    }
     this.isFocused = true;
-    
+
     this.editor.focus();
     this.$container.classList.add('focus');
   }
-  
+
   blur() {
     this.editor.textInput.getElement().blur();
     this.$container.classList.remove('focus');
@@ -195,7 +196,7 @@ const cleanedSourceCode = (textContent) => {
   if (lines.length === 0) {
     return '';
   }
-  
+
   const startIndent = lines[0].match(/^\s*/)[0];
   return lines.map(s => s.substring(startIndent.length)).join('\n');
 };
@@ -219,7 +220,7 @@ const updateEditorHeight = (editor) => {
 
 /**
  * The following are the types used in this file.
- * 
+ *
  * @typedef {string} SourceCode
  * @typedef {{strictMode: boolean} | {topLevelAwait: boolean} | {runGivenCodeOnly: boolean, type?: 'module'}} RunnerOptions
  * @typedef {{success: boolean, message: string, code?: unknown}} TestRunResult
@@ -251,7 +252,7 @@ const checkForSyntaxError = async sourceCode => {
 
 /**
  * This is the main entry point for the test runner.
- * 
+ *
  * @param sourceCode {SourceCode}
  * @param options {RunnerOptions?}
  * @returns {Promise<TestRunResult>}
@@ -273,7 +274,7 @@ const buildWorkerBlob = (sourceCode, options) => {
   if (options.runGivenCodeOnly) {
     return new Blob([sourceCode], {type: 'text/javascript'});
   }
-  
+
   const origin = location.origin;
   const lines = options.strictMode ? [
     '"use strict";',
@@ -281,10 +282,10 @@ const buildWorkerBlob = (sourceCode, options) => {
     `const assertImport = import("${origin}/assert.js");`,
   ] : [
     `importScripts("${origin}/assert.js");`,
-    'const assertImport = Promise.resolve();', 
+    'const assertImport = Promise.resolve();',
   ];
   const blob = new Blob([
-      lines.join('\n') + `
+    lines.join('\n') + `
       const test = async () => {
         ${sourceCode}
       };
@@ -339,13 +340,13 @@ const isTypeModule = (options) => {
 
 /**
  * This runs the given source code in a worker thread, configuring it as given by the options.
- * 
+ *
  * @param sourceCode {SourceCode}
  * @param options {RunnerOptions}
  * @returns {Promise<TestRunResult>}
  */
 const runCodeInWorker = async (sourceCode, options) => {
-console.log('runCodeInWorker ...........');  
+  console.log('runCodeInWorker ...........');
   let theResolve;
   const returnPromise = new Promise((resolve) => {
     theResolve = resolve;
@@ -357,7 +358,7 @@ console.log('runCodeInWorker ...........');
   };
 
   const workerOptions = {
-    ...(isTypeModule(options) ? {type: 'module'} : {}) 
+    ...(isTypeModule(options) ? {type: 'module'} : {})
   };
   const worker = new Worker(URL.createObjectURL(blob), workerOptions);
 
@@ -383,9 +384,6 @@ console.log('runCodeInWorker ...........');
   worker.postMessage('');
   return returnPromise;
 }
-
-
-
 
 const successMessages = [
   "🌟 Brilliant!",
