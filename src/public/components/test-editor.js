@@ -313,7 +313,6 @@ const buildWorkerBlob = (sourceCode, options) => {
       self.onmessage = (async () => {
         await assertImport; // Wait for the assert.js to be loaded just here to make sure that 'self.onmessage' is run and the script can be started from the outside.
         try {
-console.log('>>>> run the test');         
           const maybePromise = test(); 
           
           // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
@@ -364,7 +363,6 @@ const isTypeModule = (options) => {
  * @returns {Promise<TestRunResult>}
  */
 const runCodeInWorker = async (sourceCode, options) => {
-  console.log('runCodeInWorker ...........');
   let theResolve;
   const returnPromise = new Promise((resolve) => {
     theResolve = resolve;
@@ -380,12 +378,10 @@ const runCodeInWorker = async (sourceCode, options) => {
   };
   const worker = new Worker(URL.createObjectURL(blob), workerOptions);
 
-  // worker.addEventListener('error', (event) => {
   worker.onerror = (event) => {
     theResolve({success: false, message: event.message ?? String(event)});
     closeWorker(worker);
   };
-  // worker.addEventListener('message', (event) => {
   worker.onmessage = (event) => {
     if (event.data === 'ok') {
       theResolve({success: true, message: 'Exited', code: event.data.code});
@@ -394,7 +390,6 @@ const runCodeInWorker = async (sourceCode, options) => {
     }
     closeWorker(worker);
   };
-  // worker.addEventListener('messageerror', (event) => {
   worker.onmessageerror = (event) => {
     theResolve({success: false, message: 'messageerror:' + String(event)});
   };
