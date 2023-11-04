@@ -212,7 +212,10 @@
       <test-result></test-result>
       <script>
         expectations.push((hasPassed , message) => {
-          return false === hasPassed && message.includes('Uncaught ReferenceError: undefinedVar is not defined');
+          const chromiumError = message.includes('ReferenceError: undefinedVar is not defined');
+          const webkitError = message.includes('Can\'t find variable: undefinedVar');
+          const firefoxError = message.includes('ReferenceError: assignment to undeclared variable undefinedVar');
+          return false === hasPassed && (chromiumError || webkitError || firefoxError);
         });
       </script>
     </div>
@@ -289,7 +292,10 @@
       <test-result></test-result>
       <script>
         expectations.push((hasPassed , message) => {
-          return false === hasPassed && message.includes('"message": "undefinedVar is not defined"');
+          const chromiumError = message.includes('"message": "undefinedVar is not defined"');
+          const webkitError = message.includes('Can\'t find variable: undefinedVar');
+          const firefoxError = message.includes('assignment to undeclared variable undefinedVar');
+          return false === hasPassed && (chromiumError || webkitError || firefoxError);
         });
       </script>
     </div>
