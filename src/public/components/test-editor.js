@@ -386,7 +386,8 @@ const runCodeInWorker = async (sourceCode, options) => {
     if (event.data === 'ok') {
       theResolve({success: true, message: 'Exited', code: event.data.code});
     } else {
-      theResolve({success: false, message: event.data, code: event.data.code});
+      const data = JSON.parse(event.data);
+      theResolve({success: false, message: data.message, code: data.code});
     }
     closeWorker(worker);
   };

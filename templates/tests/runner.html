@@ -145,7 +145,7 @@
       <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
-          return message.includes('"message": "false == true"');
+          return message.includes('false == true');
         });
       </script>
     </div>
@@ -167,6 +167,24 @@
     </div>
   </article>
 
+  <article>
+    <h3>Missing function</h3>
+    <p>This should just show a one-liner as error, not the entire error JSON (which used to be the case!).</p>
+    <div>
+      <success>⏳</success>
+      <jskatas-test-editor><!-- htmlmin:ignore -->fn__();<!-- htmlmin:ignore --></jskatas-test-editor>
+      <test-result></test-result>
+      <pre class="assertion"></pre>
+      <script>
+        expectations.push((hasPassed , message) => {
+          const chromiumError = message === 'fn__ is not defined';
+          const webkitError = message === 'Can\'t find variable: fn__';
+          return chromiumError || webkitError;
+        });
+      </script>
+    </div>
+  </article>
+
   <h2>Promises</h2>
   <article>
     <h3>Pending Promise</h3>
@@ -180,7 +198,7 @@
       <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
-          return message.includes('"message": "Promise is pending"');
+          return message.includes('Promise is pending');
         });
       </script>
     </div>
@@ -202,7 +220,7 @@
       <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
-          return message.includes('"message": "Promise is pending"');
+          return message.includes('Promise is pending');
         });
       </script>
     </div>
@@ -307,7 +325,7 @@
       <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
-          const chromiumError = message.includes('"message": "undefinedVar is not defined"');
+          const chromiumError = message.includes('undefinedVar is not defined');
           const webkitError = message.includes('Can\'t find variable: undefinedVar');
           const firefoxError = message.includes('assignment to undeclared variable undefinedVar');
           return false === hasPassed && (chromiumError || webkitError || firefoxError);
