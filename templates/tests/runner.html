@@ -105,6 +105,12 @@
         const editor = $test.querySelector('jskatas-test-editor');
         editor.loadCode({cleanMetaLine: false});
         editor.addEventListener('change', onTestCodeChange($test, expectations[index]));
+        
+        const $assertion = $test.querySelector('pre.assertion');
+        const assertionLines = expectations[index].toString().split('\n').slice(1, -1);
+        const numSpacesToRemove = assertionLines[0].length - assertionLines[0].trimStart().length;
+        const maxSpacesRegex = new RegExp(`^ {1,${numSpacesToRemove}}`);
+        $assertion.innerText = assertionLines.map(line => line.replace(maxSpacesRegex, '')).join('\n');
       });
     });    
     
@@ -121,6 +127,7 @@
       <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(true);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -136,6 +143,7 @@
       <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(false);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "false == true"');
@@ -151,6 +159,7 @@
       <success>⏳</success>
       <jskatas-test-editor><!-- htmlmin:ignore -->assert(true<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('SyntaxError');
@@ -169,6 +178,7 @@
         <!-- htmlmin:ignore -->
         await new Promise((resolve) => {});<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "Promise is pending"');
@@ -190,6 +200,7 @@
         });
         await assert.doesNotReject(promise);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return message.includes('"message": "Promise is pending"');
@@ -210,6 +221,7 @@
         'use strict';
         undefinedVar = 1; // This throws in strict mode!<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           const chromiumError = message.includes('ReferenceError: undefinedVar is not defined');
@@ -231,6 +243,7 @@
         //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true}}}
         'use strict';<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -252,6 +265,7 @@
         import {equal as myEqual} from 'assert';
         assert.strictEqual(myEqual, assert.equal);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -271,6 +285,7 @@
         //: {"jskatas": {"runnerOptions": {"strictMode": false}}}
         undefinedVar = 1;<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           return hasPassed;
@@ -290,6 +305,7 @@
         <!-- htmlmin:ignore -->
         undefinedVar = 1;<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
+      <pre class="assertion"></pre>
       <script>
         expectations.push((hasPassed , message) => {
           const chromiumError = message.includes('"message": "undefinedVar is not defined"');
