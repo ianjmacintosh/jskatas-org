@@ -113,7 +113,6 @@
         $assertion.innerText = assertionLines.map(line => line.replace(maxSpacesRegex, '')).join('\n');
       });
     });    
-    
   </script>
 
 
@@ -261,8 +260,8 @@
       <jskatas-test-editor>
         <!-- htmlmin:ignore -->
         //: {"jskatas": {"runnerOptions": {"runGivenCodeOnly": true, "type": "module"}}}
-        import assert from 'assert';
-        import {equal as myEqual} from 'assert';
+        import assert from 'https://jskatas.org/assert.esm.js';
+        import {equal as myEqual} from 'https://jskatas.org/assert.esm.js';
         assert.strictEqual(myEqual, assert.equal);<!-- htmlmin:ignore --></jskatas-test-editor>
       <test-result></test-result>
       <pre class="assertion"></pre>
