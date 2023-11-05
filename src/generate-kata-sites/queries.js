@@ -39,7 +39,8 @@ export const findAlikeKataGroups = (bundles, kata) => {
   ;
   
   const allAlikeKatas = bundles.map(b => b.katas).flat()
-    .filter(k => findStringsInGroupName.some(s => k.groupName.toLowerCase().includes(s)));
+    .filter(kata => kata.isPublished)
+    .filter(kata => findStringsInGroupName.some(s => kata.groupName.toLowerCase().includes(s)));
   return groupKatasByGroupName(allAlikeKatas);
 }
 

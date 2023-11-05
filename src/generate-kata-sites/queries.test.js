@@ -162,5 +162,23 @@ describe('Find kata groups with related katas (e.g. for a kata in "Function API"
         assertThat(found[1], contains(hasProperties({ name: 'c', groupName: 'Function constructor' })));
         assertThat(found[2], contains(hasProperties({ name: 'd', groupName: 'async Function constructor' })));
     });
+      it('AND ignore unpublished (=draft) katas', () => {
+          const kata1 = oneRawKataObject({name: 'a', groupName: 'function API'});
+          const kata2 = oneRawKataObject({name: 'b', groupName: 'function API'});
+          const kata3 = oneRawKataObject({name: 'c', groupName: 'Function constructor'});
+          delete kata1.publishDateRfc822;
+          delete kata3.publishDateRfc822;
+          const bundles = [
+            oneBundle(oneRawKataBundleObject({ items: [kata1]})),
+            oneBundle(oneRawKataBundleObject({ items: [kata2]})),
+            oneBundle(oneRawKataBundleObject({ items: [kata3]})),
+          ];
+          const kata = oneKata(oneRawKataObject({name: 'a', groupName: 'function API'}));
+          const found = findAlikeKataGroups(bundles, kata);
+          assertThat(found, hasProperties({ length: 1 }));
+          assertThat(found[0], contains(
+              hasProperties({ name: 'b', groupName: 'function API' }),
+          ));
+      });
   });
 });
