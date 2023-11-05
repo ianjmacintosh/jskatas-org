@@ -2,7 +2,7 @@ import {describe, it} from '../test.js';
 import {assertThat, contains, hasProperties} from 'hamjest';
 import {forTestingOnly, KataBundle} from './KataBundle.js';
 import {forTestingOnly as forTestingKataOnly, Kata} from './Kata.js';
-import {findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";
+import {findAlikeKataGroups, findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";
 
 /**
  * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
@@ -18,7 +18,7 @@ const oneKata = (raw) => Kata.fromRawMetadataObject(raw, {bundleId: ''});
 const oneBundle = (raw) => KataBundle.fromRawMetadataObject(raw, {bundleId: ''});
 
 describe('Find katas with same group name, given one kata', () => {
-  it('WHEN one bundle given AND options.including=false THEN find all its katas but the one searched for', () => {
+  it('GIVEN one bundle WHEN options.including=false THEN find all its katas but the one searched for', () => {
     const kataItems = [
       oneRawKataObject({name: 'kata1', groupName: 'one'}),
       oneRawKataObject({name: 'kata2', groupName: 'one'}),
@@ -114,4 +114,29 @@ describe('Find required-knowledge katas, for a given kata', () => {
       contains(hasProperties({name: 'kata1.A'}), hasProperties({name: 'kata1.B'}), hasProperties({name: 'kata2.C'})),
     );
   });
+});
+
+describe('Find kata groups with related katas (e.g. for a kata in "Function API" find all groups "function", "async function", "Function constructor", etc.)', () => {
+  // it('GIVEN kata is in group "Function API" WHEN searching THEN return all groups where "function" is in the group name', () => {
+  //   const kataItems1 = [
+  //     oneRawKataObject({name: 'a', groupName: 'function API'}),
+  //     oneRawKataObject({name: 'b', groupName: 'function API'}),
+  //     oneRawKataObject({name: 'c', groupName: 'async functions'}),
+  //   ];
+  //   const kataItems2 = [
+  //     oneRawKataObject({name: 'd', groupName: 'async functions'}),
+  //     oneRawKataObject({name: 'e', groupName: 'function constructor'}),
+  //     oneRawKataObject({name: 'f', groupName: 'function constructor'}),
+  //   ];
+  //   const bundles = [
+  //     oneBundle(oneRawKataBundleObject({ items: kataItems1 })),
+  //     oneBundle(oneRawKataBundleObject({ items: kataItems2 })),
+  //   ];
+  //   const kata = oneKata(oneRawKataObject(kataItems1[0]));
+  //   assertThat(findAlikeKataGroups(bundles, kata), contains(
+  //     hasProperties({ groupName: 'function API' }),
+  //     hasProperties({ groupName: 'async functions' }),
+  //     hasProperties({ groupName: 'function constructor' }),
+  //   ));
+  // });
 });

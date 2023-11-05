@@ -38,3 +38,12 @@ export const findRequiredKnowledgeKatas = (bundles, kata) => {
   }
   return [];
 };
+
+/**
+ * @param bundles {KataBundle[]}
+ * @param kata {Kata}
+ * @return {KataGroup[]}
+ */
+export const findAlikeKataGroups = (bundles, kata) => {
+  
+}

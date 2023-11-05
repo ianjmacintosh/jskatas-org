@@ -11,14 +11,20 @@ type KataBundleConfig = {
   bundleId: KataBundleId;
   rootUrl?: string;
 }
+
+type KataBundleSiteData = {
+  blogPostsForKataGroups?: KataGroupToBlogPostsMap;
+}
+
 export class KataBundle {
   id: KataBundleId;
   name: string;
   nameSlug: Slug;
   katas: Kata[];
-  kataGroups: Kata[][];
+  kataGroups: KataGroup[];
   rootUrl: string;
-  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, config: KataBundleConfig) => KataBundle;
+  blogPostsForKataGroups: KataGroupToBlogPostsMap;
+  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, config: KataBundleConfig, siteData: KataBundleSiteData) => KataBundle;
 }
 
 type ForTestingOnly = {
@@ -27,3 +33,7 @@ type ForTestingOnly = {
   }
 };
 export const forTestingOnly: ForTestingOnly;
+
+interface KataGroup extends Array<any> {
+  blogPosts?: KataGroupToBlogPostsMap;
+}

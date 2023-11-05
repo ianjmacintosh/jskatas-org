@@ -3,13 +3,14 @@ import {checkObject} from "./_checkObject.js";
 
 /**
  * @typedef {import('./KataBundle').RawKataBundleFromMetadata} RawKataBundleFromMetadata
+ * @typedef {import('./KataBundle').KataBundleSiteData} KataBundleSiteData
  */
 
 export class KataBundle {
   /**
    * @param obj {import('./KataBundle').RawKataBundleFromMetadata}
    * @param configParam {import('./KataBundle').KataBundleConfig}
-   * @param siteData {{blogPostsForKataGroups: Map with URLs}}
+   * @param siteData {KataBundleSiteData}
    * @return {import('./KataBundle').KataBundle}
    */
   static fromRawMetadataObject(obj, configParam, siteData = {}) {
@@ -35,6 +36,7 @@ export class KataBundle {
 
   /**
    * @this {import('./KataBundle').KataBundle}
+   * @return {import('./KataBundle').KataGroup}
    */
   get kataGroups() {
     /** @type {PlainObject} */

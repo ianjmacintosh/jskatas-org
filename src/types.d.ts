@@ -24,3 +24,10 @@ interface Article {
   tags:  Tag[];
   url: string;
 }
+
+type BlogPost = {
+  title: string;
+  url: string;
+};
+
+type KataGroupToBlogPostsMap = Map<string, BlogPost[]>;
