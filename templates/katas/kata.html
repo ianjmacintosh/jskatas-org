@@ -317,14 +317,10 @@
         <li>Open one test (if it didn't auto-open yet)</li>
         <li>Read the description above the code</li>
         <li>Make the tests pass</li>
+        <li>{{ "Do **not change the `assert`** line(s)" | mdToHtml | safe }}</li>
         <li>Move on to the next test</li>
       </ul>
-    </aside>
-
-    <aside class="box-sidebar" style="text-align: center">
-      <button class="huge-link-as-button">Start &#9658;️</button>
-      <br/>
-      <a href="{{ kataData.url }}" target="_blank" style="text-decoration: none; box-shadow: none; font-size: var(--font-size-small)">Open in tddbin️.com</a>
+      <button class="huge-link-as-button">Start to solve kata &#9658;️</button>
     </aside>
 
     {% if requiredKnowledgeKatas.length %}
@@ -342,18 +338,16 @@
     <aside class="box-sidebar">
       <h2>Difficulty Level</h2>
       <p>{{ kataData.level }}</p>
-    </aside>
-    <aside class="box-sidebar">
+      
       {% if kataData.readableCreatedAt %}
         <h2>First Published</h2>
         <p data-nosnippet>{{ kataData.readableCreatedAt }}</p>
       {% endif %}
 
-<!--      <h2>Stats</h2>-->
-<!--      <ul>-->
-<!--        <li>12 tests</li>-->
-<!--        <li>2 test groups</li>-->
-<!--      </ul>-->
+      {% if kataData.stats.numTests %}
+        <h2>Stats</h2>
+        <p>{{ kataData.stats.numTests }} tests to solve</p>
+      {% endif %}
     </aside>
   </aside>
 

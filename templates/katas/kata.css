@@ -46,3 +46,6 @@ main h5 + * {
 aside ul {
   margin: var(--spacing-medium);
 }
+aside h2 {
+  font-size: var(--font-size-medium);
+}
