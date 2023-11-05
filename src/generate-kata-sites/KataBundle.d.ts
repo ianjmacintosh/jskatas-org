@@ -34,6 +34,8 @@ type ForTestingOnly = {
 };
 export const forTestingOnly: ForTestingOnly;
 
-interface KataGroup extends Array<any> {
+// A KataGroup is an array of katas, with an optional property `blogPosts`.
+// So this is a pure array, with some sugar (the extra property) this might feel confusing but hey we are in JS land.
+interface KataGroup extends Array<Kata> {
   blogPosts?: KataGroupToBlogPostsMap;
 }

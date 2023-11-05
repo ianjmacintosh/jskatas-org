@@ -1,5 +1,6 @@
 /**
  * @typedef {import('./KataBundle').KataBundle} KataBundle
+ * @typedef {import('./KataBundle').KataGroup} KataGroup
  * @typedef {import('./Kata').Kata} Kata
  */
 
@@ -45,5 +46,12 @@ export const findRequiredKnowledgeKatas = (bundles, kata) => {
  * @return {KataGroup[]}
  */
 export const findAlikeKataGroups = (bundles, kata) => {
-  
+  if (bundles.length > 1) {
+    return [
+      [...bundles[0].katas, ...bundles[1].katas]
+    ];
+  }
+  return [
+    bundles[0].katas
+  ];
 }

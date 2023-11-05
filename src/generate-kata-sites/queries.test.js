@@ -117,6 +117,40 @@ describe('Find required-knowledge katas, for a given kata', () => {
 });
 
 describe('Find kata groups with related katas (e.g. for a kata in "Function API" find all groups "function", "async function", "Function constructor", etc.)', () => {
+  describe('GIVEN one kata in one group', () => {
+    it('WHEN searching for this one THEN this one and all katas with the same group name are returned', () => {
+      const kataItems1 = [
+        oneRawKataObject({name: 'a', groupName: 'function API'}),
+        oneRawKataObject({name: 'b', groupName: 'function API'}),
+      ];
+      const bundles = [
+        oneBundle(oneRawKataBundleObject({ items: kataItems1 })),
+      ];
+      const kata = oneKata(oneRawKataObject(kataItems1[0]));
+      assertThat(findAlikeKataGroups(bundles, kata)[0][0].groupName, 'function API');
+    });
+    it('... even when the katas are in different bundles', () => {
+      const kataItems1 = [
+        oneRawKataObject({name: 'a', groupName: 'function API'}),
+        oneRawKataObject({name: 'b', groupName: 'function API'}),
+      ];
+      const kataItems2 = [
+        oneRawKataObject({name: 'c', groupName: 'function API'}),
+        oneRawKataObject({name: 'd', groupName: 'function API'}),
+      ];
+      const bundles = [
+        oneBundle(oneRawKataBundleObject({ items: kataItems1 })),
+        oneBundle(oneRawKataBundleObject({ items: kataItems2 })),
+      ];
+      const kata = oneKata(oneRawKataObject(kataItems1[0]));
+      assertThat(findAlikeKataGroups(bundles, kata)[0], contains(
+        hasProperties({ name: 'a', groupName: 'function API' }),
+        hasProperties({ name: 'b', groupName: 'function API' }),
+        hasProperties({ name: 'c', groupName: 'function API' }),
+        hasProperties({ name: 'd', groupName: 'function API' }),
+      ));
+    });
+  });
   // it('GIVEN kata is in group "Function API" WHEN searching THEN return all groups where "function" is in the group name', () => {
   //   const kataItems1 = [
   //     oneRawKataObject({name: 'a', groupName: 'function API'}),
