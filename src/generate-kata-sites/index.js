@@ -6,7 +6,7 @@ import {loadKataSite} from "./load-kata-site.js";
 import {KataMarkdownFile} from "./KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
 import {writeOutputFile} from "../_deps/fs.js";
-import {findAlikeKataGroups, findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";
+import {findAlikeKataGroups, findRequiredKnowledgeKatas} from "./queries.js";
 
 const generateKataPage = async (site, kata, alikeKataGroups, requiredKnowledgeKatas, breadCrumbs, pageParams) => {
   const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name, alikeKataGroups, requiredKnowledgeKatas};
