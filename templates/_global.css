@@ -264,7 +264,7 @@ blockquote.twitter-tweet {
 /*    sidebar styling, incl. responsiveness    */
 
 .box-sidebar-container {
-  flex: 0 0 30rem;
+  flex: 0 1 30rem;
 }
 .box-main-content,
 .box-sidebar {
@@ -319,7 +319,7 @@ blockquote.twitter-tweet {
 /*     the main content box    */
 
 main {
-  flex: 0 1 var(--readable-max-width);
+  flex: 0 0 var(--readable-max-width);
 
   /* move the footer always to the lower part of the screen */
   min-height: 60vh;
