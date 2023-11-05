@@ -46,13 +46,35 @@ export const findRequiredKnowledgeKatas = (bundles, kata) => {
  * @return {KataGroup[]}
  */
 export const findAlikeKataGroups = (bundles, kata) => {
+  const stopWords = ['api'];
+  const ignoreStopWords = (s) => false === stopWords.includes(s);
+  
+  const findStringsInGroupName = kata.groupName.toLowerCase()
+    .split(' ')
+    .filter(ignoreStopWords)
+  ;
   
   if (bundles.length > 1) {
-    return [
-      [...bundles[0].katas, ...bundles[1].katas].filter(k => k.groupName === kata.groupName)
-    ];
+    const allAlikeKatas = [...bundles[0].katas, ...bundles[1].katas]
+      .filter(k => findStringsInGroupName.some(s => k.groupName.toLowerCase().includes(s)));
+    return groupKatasByGroupName(allAlikeKatas);
   }
   return [
     bundles[0].katas.filter(k => k.groupName === kata.groupName)
   ];
+}
+
+/**
+ * @param katas {Kata[]}
+ * @return {KataGroup[]}
+ */
+const groupKatasByGroupName = (katas) => {
+  const groups = new Map();
+  katas.forEach((kata) => {
+    if (groups.has(kata.groupName) === false) {
+      groups.set(kata.groupName, []);
+    }
+    groups.get(kata.groupName).push(kata);
+  });
+  return [...groups.values()];
 }
