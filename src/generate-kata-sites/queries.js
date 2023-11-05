@@ -54,14 +54,9 @@ export const findAlikeKataGroups = (bundles, kata) => {
     .filter(ignoreStopWords)
   ;
   
-  if (bundles.length > 1) {
-    const allAlikeKatas = [...bundles[0].katas, ...bundles[1].katas]
-      .filter(k => findStringsInGroupName.some(s => k.groupName.toLowerCase().includes(s)));
-    return groupKatasByGroupName(allAlikeKatas);
-  }
-  return [
-    bundles[0].katas.filter(k => k.groupName === kata.groupName)
-  ];
+  const allAlikeKatas = bundles.map(b => b.katas).flat()
+    .filter(k => findStringsInGroupName.some(s => k.groupName.toLowerCase().includes(s)));
+  return groupKatasByGroupName(allAlikeKatas);
 }
 
 /**

@@ -205,5 +205,26 @@ describe('Find kata groups with related katas (e.g. for a kata in "Function API"
         hasProperties({ name: 'd', groupName: 'Function constructor' }),
       ));
     });
+    it('... also many bundles work', () => {
+        const bundles = [
+          oneBundle(oneRawKataBundleObject({ items: [oneRawKataObject({name: 'a', groupName: 'function API'})]})),
+          oneBundle(oneRawKataBundleObject({ items: [oneRawKataObject({name: 'b', groupName: 'function API'})]})),
+          oneBundle(oneRawKataBundleObject({ items: [oneRawKataObject({name: 'c', groupName: 'Function constructor'})]})),
+          oneBundle(oneRawKataBundleObject({ items: [oneRawKataObject({name: 'd', groupName: 'async Function constructor'})]})),
+          oneBundle(oneRawKataBundleObject({ items: [oneRawKataObject({name: 'e', groupName: 'Promises will be ignored'})]})),
+          oneBundle(oneRawKataBundleObject({ items: [oneRawKataObject({name: 'f', groupName: 'Will also be ignored'})]})),
+        ];
+        const kata = oneKata(oneRawKataObject([
+            oneRawKataObject({name: 'a', groupName: 'function API'}),
+        ][0]));
+        const found = findAlikeKataGroups(bundles, kata);
+        assertThat(found, hasProperties({ length: 3 }));
+        assertThat(found[0], contains(
+            hasProperties({ name: 'a', groupName: 'function API' }),
+            hasProperties({ name: 'b', groupName: 'function API' }),
+        ));
+        assertThat(found[1], contains(hasProperties({ name: 'c', groupName: 'Function constructor' })));
+        assertThat(found[2], contains(hasProperties({ name: 'd', groupName: 'async Function constructor' })));
+    });
   });
 });
