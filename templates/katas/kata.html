@@ -377,7 +377,7 @@
     </aside>
     
     {% if allKatasInGroup.length %}
-      <aside class="box-sidebar">
+      <aside class="box-sidebar katas">
         <h2>All {{ kataData.groupName }} Katas</h2>
         <ul>
           {% for kata in allKatasInGroup %}
@@ -393,6 +393,13 @@
   </aside>
 
   <style>
+    .box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
     .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
