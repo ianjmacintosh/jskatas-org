@@ -151,6 +151,31 @@ describe('Find kata groups with related katas (e.g. for a kata in "Function API"
       ));
     });
   });
+
+  describe('GIVEN we search for one kata and have many different kata groups', () => {
+    it('WHEN the search sees them as NOT related THEN return only the kata group of the kata we search', () => {
+      const kataItems1 = [
+        oneRawKataObject({name: 'a', groupName: 'function API'}),
+        oneRawKataObject({name: 'b', groupName: 'import API'}),
+      ];
+      const kataItems2 = [
+        oneRawKataObject({name: 'c', groupName: 'Promise API'}),
+        oneRawKataObject({name: 'd', groupName: 'function API'}),
+      ];
+      const bundles = [
+        oneBundle(oneRawKataBundleObject({ items: kataItems1 })),
+        oneBundle(oneRawKataBundleObject({ items: kataItems2 })),
+      ];
+      const kata = oneKata(oneRawKataObject(kataItems1[0]));
+      const found = findAlikeKataGroups(bundles, kata);
+      assertThat(found, hasProperties({ length: 1 }));
+      assertThat(found[0], contains(
+        hasProperties({ name: 'a', groupName: 'function API' }),
+        hasProperties({ name: 'd', groupName: 'function API' }),
+      ));
+    });
+  });
+  
   // it('GIVEN kata is in group "Function API" WHEN searching THEN return all groups where "function" is in the group name', () => {
   //   const kataItems1 = [
   //     oneRawKataObject({name: 'a', groupName: 'function API'}),
