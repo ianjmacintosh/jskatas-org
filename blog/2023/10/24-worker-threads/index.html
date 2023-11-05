@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Worker Threads in Nodejs vs. the Browser">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="Worker Threads in Nodejs vs. the Browser">
+<meta property="og:title" content="Worker Threads in Nodejs vs. the Browser">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/blog/2023/10/24-worker-threads/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/blog/2023/10/24-worker-threads/"> <title>Worker Threads in Nodejs vs. the Browser | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/blog/blog.css" type="text/css">
+<meta property="article:type" content="article">
+<meta property="article:tag" content="nodejs">
+<meta property="article:tag" content="javascript">
+<meta property="article:tag" content="worker threads">
+<meta property="og:description" content="I was surprised to see that the worker threads run in non-strict mode by default.Read more about [how to control strict mode](/blog/2023/10/16-control-strict-mode/)if you want to understand the other part of the problem we are about to tackle.">
+<meta property="article:description" content="I was surprised to see that the worker threads run in non-strict mode by default.Read more about [how to control strict mode](/blog/2023/10/16-control-strict-mode/)if you want to understand the other part of the problem we are about to tackle.">
+<meta name="twitter:description" content="I was surprised to see that the worker threads run in non-strict mode by default.Read more about [how to control strict mode](/blog/2023/10/16-control-strict-mode/)if you want to understand the other part of the problem we are about to tackle.">
+<meta property="og:image" content="https://jskatas.org/blog/2023/10/24-worker-threads/">
+<meta property="og:image:url" content="https://jskatas.org/blog/2023/10/24-worker-threads/">
+<meta name="twitter:image" content="https://jskatas.org/blog/2023/10/24-worker-threads/">
+</head>
+<body class="page-blog">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<div>
+<main>
+<div class="box-main-content">
+<article class="">
+<header>
+<h1 id="worker-threads" is="more-h1" show-link-on-mouseover>
+Worker Threads in Nodejs vs. the Browser
+</h1>
+<div class="metadata">
+Wolfram Kriesing - October 16, 2023
+<br>
+#nodejs #javascript #worker threads </div>
+</header>
+<p>I was surprised to see that the worker threads run in non-strict mode by default. Read more about <a href="/blog/2023/10/16-control-strict-mode/">how to control strict mode</a>
+if you want to understand the other part of the problem we are about to tackle.</p>
+<p>I always like to understand where things originate, so let&#39;s play with worker threads a bit.</p>
+<h2 is="more-h2" show-link-on-mouseover id="the-problem-to-solve">The Problem to Solve</h2>
+<p>On my site <a href="https://jskatas.org">jskatas</a> I came to the point to use worker threads to run each test in an isolated environment.</p>
+<p>I had started out with using <code>new Function</code>, later used <code>new AsyncFunction</code>
+(where <code>AsyncFunction = async function () {}.constructor</code>) to handle async functions properly. Once I got to running the <a href="https://jskatas.org/katas/es6/language/block-scoping/let/"><code>let</code> kata</a>
+that created a global variable by just omitting the <code>var</code> keyword, the <code>Function</code>
+approach didn&#39;t work anymore. Everything runs in the browser&#39;s global scope, which made the variable exist and the next test &quot;saw&quot; it too and failed for that reason. So it was time to fully isolate the tests from each other.</p>
+<h2 is="more-h2" show-link-on-mouseover id="web-workers-in-the-browser">Web Workers in the Browser</h2>
+<p>This is when I moved the tests to run in a worker thread. In the browser it was pretty easy, to create a <code>Blob</code>
+which contains the source code and pass it to the <code>Worker</code>. Almost too easy.</p>
+<pre><code class="undefinedjs">  const blob = new Blob([sourceCode], { type: &#39;application/javascript&#39; });
+  const worker = new Worker(URL.createObjectURL(blob));
+</code></pre>
+<p>The worker code became a bit more complex, in order to handle async, errors and pending promises properly. So I wanted to write tests for the worker code. But I failed due to the subtle but existing differences between worker threads in the browser and in nodejs.</p>
+<h2 is="more-h2" show-link-on-mouseover id="worker-threads-in-nodejs">Worker Threads in Nodejs</h2>
+<p>Worker threads in nodejs do not yet accept a <code>Blob</code>, as seen above in the browser code. So I tried passing the source code as a string using <code>new Worker(&quot;data:text/javascript,&quot; + sourceCode, {eval: true})</code>. I didn&#39;t get this to work. I ended up writing each worker file to disk and then passing the path to the worker, this works nicely but really slow.</p>
+<h2 is="more-h2" show-link-on-mouseover id="nodejs">Nodejs</h2>
+<ul>
+<li>we need to use require: const { parentPort } = require(&#39;worker_threads&#39;);</li>
+<li>parentPort instead of self: const { parentPort } = require(&#39;worker_threads&#39;);</li>
+<li>worker.cjs only runs in non-strict mode</li>
+<li>every required file must be cjs</li>
+</ul>
+</article>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>Other Posts</h2>
+<ul style="margin: 1rem">
+<li><a href="/blog/2023/10/16-control-strict-mode/">How to Control Strict Mode</a>
+</li><li><a href="/blog/2023/10/24-worker-threads/">Worker Threads in Nodejs vs. the Browser</a>
+</li><li><a href="/blog/2023/09/29-learn-arrays/">Learning JavaScript Arrays</a>
+</li><li><a href="/blog/2021/02/06-what-is-a-unary-operator/">What&#39;s an &quot;Unary&quot; Operator?</a>
+</li><li><a href="/blog/2021/01/11-building-the-parseint-kata/">Building the <code>parseInt()</code> Katas</a>
+</li><li><a href="/blog/2021/01/09-jskatas-explained/">JSKatas - Explained</a>
+</li></ul>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>

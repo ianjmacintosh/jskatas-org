@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How to Control Strict Mode">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="How to Control Strict Mode">
+<meta property="og:title" content="How to Control Strict Mode">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/blog/2023/10/16-control-strict-mode/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/blog/2023/10/16-control-strict-mode/"> <title>How to Control Strict Mode | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/blog/blog.css" type="text/css">
+<meta property="article:type" content="article">
+<meta property="article:tag" content="nodejs">
+<meta property="article:tag" content="javascript">
+<meta property="article:tag" content="strict mode">
+<meta property="og:description" content="I was surprised to see that the worker threads run in non-strict mode by default.This should rarely happen, because when using ES modules (ESMs), classes or `&quot;use strict&quot;` then the engine forces strict mode.I didn&#39;t know this in the beginning.I have been working on the katas I use for this site in the [javascript-katas repo](https://codeberg.org/wolframkriesing/javascript-katas) which uses ESMs and `type=module`, my default. This makes the entire nodejs project, any `npm ...` command run use strict mode.Escaping from strict mode is not easily possible, but one way to run code in non-strict mode is by using a worker thread.">
+<meta property="article:description" content="I was surprised to see that the worker threads run in non-strict mode by default.This should rarely happen, because when using ES modules (ESMs), classes or `&quot;use strict&quot;` then the engine forces strict mode.I didn&#39;t know this in the beginning.I have been working on the katas I use for this site in the [javascript-katas repo](https://codeberg.org/wolframkriesing/javascript-katas) which uses ESMs and `type=module`, my default. This makes the entire nodejs project, any `npm ...` command run use strict mode.Escaping from strict mode is not easily possible, but one way to run code in non-strict mode is by using a worker thread.">
+<meta name="twitter:description" content="I was surprised to see that the worker threads run in non-strict mode by default.This should rarely happen, because when using ES modules (ESMs), classes or `&quot;use strict&quot;` then the engine forces strict mode.I didn&#39;t know this in the beginning.I have been working on the katas I use for this site in the [javascript-katas repo](https://codeberg.org/wolframkriesing/javascript-katas) which uses ESMs and `type=module`, my default. This makes the entire nodejs project, any `npm ...` command run use strict mode.Escaping from strict mode is not easily possible, but one way to run code in non-strict mode is by using a worker thread.">
+<meta property="og:image" content="https://jskatas.org/blog/2023/10/16-control-strict-mode/">
+<meta property="og:image:url" content="https://jskatas.org/blog/2023/10/16-control-strict-mode/">
+<meta name="twitter:image" content="https://jskatas.org/blog/2023/10/16-control-strict-mode/">
+</head>
+<body class="page-blog">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<div>
+<main>
+<div class="box-main-content">
+<article class="">
+<header>
+<h1 id="control-strict-mode" is="more-h1" show-link-on-mouseover>
+How to Control Strict Mode
+</h1>
+<div class="metadata">
+Wolfram Kriesing - October 16, 2023
+<br>
+#nodejs #javascript #strict mode </div>
+</header>
+<p>I was surprised to see that the worker threads run in non-strict mode by default. This should rarely happen, because when using ES modules (ESMs), classes or <code>&quot;use strict&quot;</code> then the engine forces strict mode. I didn&#39;t know this in the beginning. I have been working on the katas I use for this site in the <a href="https://codeberg.org/wolframkriesing/javascript-katas">javascript-katas repo</a>
+which uses ESMs and <code>type=module</code>, my default. This makes the entire nodejs project, any <code>npm ...</code> command run use strict mode. Escaping from strict mode is not easily possible, but one way to run code in non-strict mode is by using a worker thread.</p>
+<p>I always like to understand where things originate, so let&#39;s read about strict mode.</p>
+<h2 is="more-h2" show-link-on-mouseover id="strict-mode--when-and-why">Strict Mode – When and Why?</h2>
+<p>Strict mode was introduced <a href="https://262.ecma-international.org/5.1/#sec-4.2.2">in ES5 (in 2009)</a>. In the specification it says strict mode was added</p>
+<blockquote>
+<p>in the interests of security, to avoid what [...] consider to be error-prone features, to get enhanced error checking</p>
+</blockquote>
+<p>and </p>
+<blockquote>
+<p>The strict variant also specifies additional error conditions that must be reported by throwing error exceptions</p>
+</blockquote>
+<p>So strict mode was introduced for making JS safer.</p>
+<h2 is="more-h2" show-link-on-mouseover id="strict-mode">Strict Mode?</h2>
+<p>Actually the worker I used was just a mean to solve my actual problem, which was running tests for the <code>arguments</code> kata. In order to do that I needed to run the tests in non-strict mode, so let&#39;s have a look at the strict mode.</p>
+<p>Where does the strict mode play a role now? I had been diving deep into the &quot;function API&quot;, digging in the very first <a href="https://www.ecma-international.org/wp-content/uploads/ECMA-262_1st_edition_june_1997.pdf">ES1 spec</a>
+and all versions beyond to find out when was what introduced or deprecated (deprecation happens rarely in JavaScript). So I came across <code>arguments</code> and when I wrote the following test: </p>
+<pre><code class="undefinedjs">const fn = function() {
+  const arguments = &#39;arg&#39;;
+  return arguments;
+}
+assert.equal(fn(&#39;the argument&#39;), &#39;arg&#39;);
+</code></pre>
+<p>It failed with &quot;Uncaught SyntaxError: Unexpected eval or arguments in strict mode&quot;, which was not due to the test code itself, but the rest of the code I ran in the worker thread. The above test only got injected and makes only a small part of the entire code run in the worker. The code has an <code>import</code> in it, which turned all the code to be run in strict mode. And as the error says <code>arguments</code> is not allowed in strict mode. </p>
+<p>So I want to control when to turn on strict mode. But for that let&#39;s understand strict mode a bit better first.</p>
+<h3 is="more-h3" show-link-on-mouseover id="what-forces-strict-mode">What forces Strict Mode?</h3>
+<p>As mentioned above <code>&quot;use strict&quot;</code> turns on strict mode, but in this case there was none in the worker code yet, so what turned it on? In the <a href="https://262.ecma-international.org/6.0/#sec-strict-mode-code">ES6 spec chapter &quot;Strict Mode Code&quot;</a>
+the following lines were newly added which force strict mode to turn on:</p>
+<blockquote>
+<p>Module code is always strict mode code.<br>All parts of a ClassDeclaration or a ClassExpression are strict mode code.</p>
+</blockquote>
+<p>So the <code>import</code> turned it on.</p>
+<h3 is="more-h3" show-link-on-mouseover id="how-to-control-strict-mode">How to Control Strict Mode?</h3>
+<p>So I rewrote the code to not use <code>import</code> and it ran in non-strict mode. </p>
+<p>Now I can control strict mode, I just have to add <code>&quot;use strict&quot;</code> at the top of the code. Even better, I can put <code>&quot;use strict&quot;</code> at the beginning of a function body, and it makes only this function run in strict mode. It must be the first statement in this function, see the code below for some exploration. Oooh, I see new katas arising.</p>
+<pre><code class="undefinedjs">&#39;use strict&#39;
+const fn = function() {
+  const arguments = &#39;arg&#39;;
+}
+</code></pre>
+<p>The above fails with the error message we know from above &quot;Unexpected eval or arguments in strict mode&quot;.</p>
+<pre><code class="undefinedjs">const fn = function() {
+  &#39;use strict&#39;     // &quot;use strict&quot; inside the function, test still fails.
+  const arguments = &#39;arg&#39;;
+}
+</code></pre>
+<p>The above fails too, for the same reason. Here only the function is run in strict mode, but that&#39;s also where
+<code>arguments</code> is used, so it fails.</p>
+<pre><code class="undefinedjs">const fn = function() {
+  const arguments = &#39;arg&#39;;
+}
+&#39;use strict&#39;     // &quot;use strict&quot; NOT at the beginning of a function it gets ignored, test passes!
+</code></pre>
+<p>Passes.</p>
+<pre><code class="undefinedjs">const fn = function() {
+  if (true) {
+    &#39;use strict&#39;     // &quot;use strict&quot; at the start of a scope, but NOT at the beginning of a function it gets ignored, test passes!
+    const arguments = &#39;arg&#39;;
+  }
+}
+</code></pre>
+<p>And this one passes too, because the <code>&quot;use strict&quot;</code> strings are not at the beginning of a function. I was irritated in the beginning, because I expected it to be at the beginning of a scope, so after the <code>{</code>, but I was wrong. The <a href="https://262.ecma-international.org/5.1/#sec-10.1.1">spec also states</a> this explicitly:</p>
+<blockquote>
+<p>if the function code begins with a Directive Prologue that contains a Use Strict Directive.</p>
+</blockquote>
+<p>in human words, this means the function must start with a <code>&quot;use strict&quot;</code> string. The scope is not mentioned there. The spec defines three more cases in very hard to read words. These are 1) the global code, 2) eval code and 3) <code>Function</code> code, when either starts with a <code>&quot;use strict&quot;</code> string, then the entire code is run in strict mode.</p>
+<p>With this I did not only learn what strict mode restricts, but also how to control it. And all the magic is gone. </p>
+<p>💡 <strong>To turn on strict mode, you can use <code>&quot;use strict&quot;</code> in the four described ways, classes or modules. That&#39;s how strict mode can be (manually) turned or forced to be on.</strong></p>
+</article>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>Other Posts</h2>
+<ul style="margin: 1rem">
+<li><a href="/blog/2023/10/16-control-strict-mode/">How to Control Strict Mode</a>
+</li><li><a href="/blog/2023/10/24-worker-threads/">Worker Threads in Nodejs vs. the Browser</a>
+</li><li><a href="/blog/2023/09/29-learn-arrays/">Learning JavaScript Arrays</a>
+</li><li><a href="/blog/2021/02/06-what-is-a-unary-operator/">What&#39;s an &quot;Unary&quot; Operator?</a>
+</li><li><a href="/blog/2021/01/11-building-the-parseint-kata/">Building the <code>parseInt()</code> Katas</a>
+</li><li><a href="/blog/2021/01/09-jskatas-explained/">JSKatas - Explained</a>
+</li></ul>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+</aside>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>

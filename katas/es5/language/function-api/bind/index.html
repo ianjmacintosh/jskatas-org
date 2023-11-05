@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about function API | `function.bind()` | The `bind()` method creates a new function with a given scope and optionally parameter(s). | 4 tests to solve | Difficulty Level: ADVANCED">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 5, function API, `function.bind()`, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="`function.bind()`">
+<meta property="og:title" content="`function.bind()`">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es5/language/function-api/bind/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es5/language/function-api/bind/"> <title>`function.bind()` | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "`function.bind()`",
+      "headline": "function API: `function.bind()`",
+      "description": "The `bind()` method creates a new function with a given scope and optionally parameter(s).",
+      "learningResourceType": "Kata",
+      "educationalLevel": "ADVANCED",
+      
+      "contentUrl": "https://jskatas.org/katas/es5/language/function-api/bind/",
+      "datePublished": "16 October 2023",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+</script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/test-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+<body class="page-kata">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 5 &raquo;</li>
+<li>function API &raquo;</li>
+<li>`function.bind()`</li>
+</ul>
+</nav>
+<h1>function API: <code>function.bind()</code></h1>
+<p>
+The <code>bind()</code> method creates a new function with a given scope and optionally parameter(s).
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    import {PageConfig} from '/PageConfig.js';
+    
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
+    let didConfettiShow = false;
+    const showConfettiOnceWhenAllTestsPass = () => {
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      setTimeout(() => {
+        $nextTest.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 1000);
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      setTimeout(() => {
+        showConfettiOnceWhenAllTestsPass();
+        openAndFocusNextTest(testIndex);
+      }, 1000);
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = Number($detailsNode.dataset.testIndex);
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 2s ease-in;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 2s ease-in;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>Using <code>fn.bind()</code> creates a new function with scope (and parameters) pre-configured</h2>
+<section>
+</section>
+<h3>GIVEN we bind a scope to a function</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>WHEN we call the bound function with a custom object THEN the scope of <code>this</code> refers to the given object</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const fn = function() {
+        return this.newVariable;
+      };
+      const boundFn = fn.____({myScopeVariable: &#39;forty-two&#39;});
+      assert.strictEqual(boundFn(), &#39;forty-two&#39;);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>WHEN binding a string to String&#39;s <code>toUpperCase</code> THEN calling the resulting function returns the upper case value of the string</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const yell = String.prototype.toUpperCase(&#39;hello&#39;);
+      assert.strictEqual(yell(), &#39;HELLO&#39;);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>WHEN binding Array&#39;s <code>slice()</code> method THEN array-like values can dynamically be converted to an array</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arrayLike = {length: 1, 0: &#39;a&#39;};
+      const toArray = function (a) { return Array.prototype.bind(a)(); };
+      assert.deepStrictEqual(toArray(arrayLike), [&#39;a&#39;]);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>GIVEN we bind parameters to a function</h3>
+<section>
+<details class="test" data-test-index="3">
+<summary>WHEN binding the first parameter of a function THEN the bound function can be called just with the seconds parameter</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const add = function(a, b) { return a + b; };
+      const add5 = add.bind();
+      assert.strictEqual(add5(10), 15);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h2>Links</h2>
+<p>
+<span class="metadata tag">mdn</span>
+<span class="metadata tag">docs</span>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind">The MDN docs about `bind()`.</a>
+<br>
+<span class="metadata tag">spec</span>
+<a href="https://262.ecma-international.org/5.1/#sec-15.3.4.5">The ECMAScript Language Specification, 5 Edition, Section 15.3.4.5, when `bind()` was introduced.</a>
+<br>
+</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>How does it work?</h2>
+<ul>
+<li>Open one test (if it didn't auto-open yet)</li>
+<li>Read the description above the code</li>
+<li>Make the tests pass</li>
+<li>Do <strong>not change the <code>assert</code></strong> line(s)</li>
+<li>Move on to the next test</li>
+</ul>
+<button class="huge-link-as-button">Start to solve kata &#9658;️</button>
+</aside>
+<aside class="box-sidebar">
+<h2>Difficulty Level</h2>
+<p>ADVANCED</p>
+<h2>First Published</h2>
+<p data-nosnippet>16 October 2023</p>
+<h2>Stats</h2>
+<p>4 tests to solve</p>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+<aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
+</span>
+</label></li>
+</ul>
+</aside>
+<aside class="box-sidebar katas">
+<h2>Related Katas</h2>
+<h3>function API</h3>
+<ul>
+<li><a href="/katas/es1/language/function-api/length/"><code>function.length</code> (as per ES1 spec)</a></li>
+<li class="this-kata"><code>function.bind()</code></li>
+<li><a href="/katas/es5/language/function-api/length/"><code>function.length</code> (with ES5 features)</a></li>
+<li><a href="/katas/es6/language/function-api/length/"><code>function.length</code> (with ES6 features)</a></li>
+<li><a href="/katas/es6/language/function-api/name/"><code>function.name</code></a></li>
+</ul>
+<h3>Arrow functions</h3>
+<ul>
+<li><a href="/katas/es6/language/arrow-functions/basics/">basics</a></li>
+<li><a href="/katas/es6/language/arrow-functions/binding/">function binding</a></li>
+</ul>
+<h3>Async Function</h3>
+<ul>
+<li><a href="/katas/es8/language/async-functions/basics/">basics</a></li>
+</ul>
+</aside>
+</aside>
+<style>
+.box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
+    .box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
+    }
+</style>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -35,6 +42,9 @@ Continuously Learn JavaScript. Your Way.
 </a>
 <nav class="primary">
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -79,7 +89,7 @@ Continuously Learn JavaScript. Your Way.
     }
 </style>
 <section class="intro">
-<h1>JavaScript - Learn with Tests</h1>
+<h1>Learn JavaScript – Test-Driven</h1>
 <div class="teasers">
 <div>
 <p>
@@ -95,12 +105,24 @@ Do you know all <a href="/katas/es1/language/bitwise-shift-operators/all/">three
 </p>
 <p>
 ⏰ You want to <b>learn all of JavaScript</b>, even ECMAScript1?<br>
-Find all <a href="/katas/versions/chronological/">chronologically sorted katas here</a>.
+Find all <a href="/katas/versions/chronological/#bundle-es1-katas">chronologically sorted katas here</a>.
 </p>
 </div>
 </div>
 <div class="news">
 <h2>Latest Updates</h2>
+<div class="date">November 17th, 2023</div>
+<div>
+🆕 9 new katas around functions 🤯.
+</div>
+<div>
+🔥 The first <a href="/katas/es5/language/strict-mode/on-off/">strict mode kata</a>.
+</div>
+<div>
+👷🏽‍♀️ Each test runs in a separate worker thread now,<br>this allows for more test cases to be written.
+</div>
+<details>
+<summary></summary>
 <div class="date">October 15th, 2023</div>
 <div>
 🆕 NEW: <a href="/katas/es6/language/function-api/name/"><code>function.name</code> kata</a>.
@@ -118,8 +140,6 @@ Find all <a href="/katas/versions/chronological/">chronologically sorted katas h
 <div>
 Two new katas: 🆕 <a href="/katas/es1/language/function-api/length/"><code>function.length</code> for ES1</a> and 🆕 <a href="/katas/es6/language/function-api/length/">with ES6 features</a>.
 </div>
-<details>
-<summary></summary>
 <div class="date">October 11th, 2023</div>
 <div>
 🆕 <code>array.shift()</code> first introduced in 1999, has <a href="/katas/es3/language/array-api/shift/">a kata now</a>.
@@ -166,7 +186,7 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 <div class="box-main-content">
 <h2>
 <a href="#topics" id="topics">Topics</a>
-<span class="stats">53 katas</span>
+<span class="stats">54 katas</span>
 </h2>
 <div class="group">
 <h3>Array API</h3>
@@ -310,11 +330,9 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 <h3>Bitwise Shift Operators</h3>
 <div class="kata">
 <a href="/katas/es1/language/bitwise-shift-operators/left-shift/">Left Shift &quot;&lt;&lt;&quot;</a>
-<span class="notification-bubble new">#new</span>
 </div>
 <div class="kata">
 <a href="/katas/es1/language/bitwise-shift-operators/right-shift/">Right Shift &quot;&gt;&gt;&quot;</a>
-<span class="notification-bubble new">#new</span>
 </div>
 </div>
 <div class="group">
@@ -324,17 +342,6 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 </div>
 <div class="kata">
 <a href="/katas/es6/language/iterator/string/">string</a>
-</div>
-</div>
-<div class="group">
-<h3>Function API</h3>
-<div class="kata">
-<a href="/katas/es6/language/function-api/length/"><code>function.length</code> (with ES6 features)</a>
-<span class="notification-bubble new">#new</span>
-</div>
-<div class="kata">
-<a href="/katas/es6/language/function-api/name/"><code>function.name</code></a>
-<span class="notification-bubble new">#new</span>
 </div>
 </div>
 <div class="group">
@@ -356,6 +363,17 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 </div>
 </div>
 <div class="group">
+<h3>function API</h3>
+<div class="kata">
+<a href="/katas/es6/language/function-api/length/"><code>function.length</code> (with ES6 features)</a>
+<span class="notification-bubble new">#new</span>
+</div>
+<div class="kata">
+<a href="/katas/es6/language/function-api/name/"><code>function.name</code></a>
+<span class="notification-bubble new">#new</span>
+</div>
+</div>
+<div class="group">
 <h3>Unicode</h3>
 <div class="kata">
 <a href="/katas/es6/language/unicode/in-strings/">in strings</a>
@@ -371,6 +389,13 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 <h3>Symbol API</h3>
 <div class="kata">
 <a href="/katas/es10/language/symbol-api/description/"><code>symbol.description</code></a>
+<span class="notification-bubble unpublished">#in progress</span>
+</div>
+</div>
+<div class="group">
+<h3>Function constructor</h3>
+<div class="kata">
+<a href="/katas/es1/language/Function-constructor/new/"><code>new Function()</code> and <code>Function()</code></a>
 <span class="notification-bubble unpublished">#in progress</span>
 </div>
 </div>
@@ -422,6 +447,9 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 <div>
 <h2>Pages</h2>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -448,6 +476,9 @@ Configure the behavior on the kata site, turn on/off the auto-open of the first 
 <nav class="secondary">
 <div class="menu-button">&#9776;</div>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>

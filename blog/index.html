@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -34,6 +41,9 @@ Continuously Learn JavaScript. Your Way.
 </a>
 <nav class="primary">
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -46,6 +56,34 @@ Continuously Learn JavaScript. Your Way.
 <div class="box-main-content">
 <h1>Latest Posts</h1>
 <section>
+<article class="preview" itemscope itemtype="http://schema.org/BlogPosting">
+<header>
+<h2 id="control-strict-mode" is="more-h2" show-link-on-mouseover>
+<a href="/blog/2023/10/16-control-strict-mode/" itemprop="url">
+<span itemprop="name headline">How to Control Strict Mode</span></a>
+</h2>
+<div class="metadata">
+October 16, 2023 - tagged with: #nodejs #javascript #strict mode </div>
+</header>
+<div>
+<p class="abstract">I was surprised to see that the worker threads run in non-strict mode by default. This should rarely happen, because when using ES modules (ESMs), classes or <code>&quot;use strict&quot;</code> then the engine forces strict mode. I didn&#39;t know this in the beginning. I have been working on the katas I use for this site in the <a href="https://codeberg.org/wolframkriesing/javascript-katas">javascript-katas repo</a>
+which uses ESMs and <code>type=module</code>, my default. This makes the entire nodejs project, any <code>npm ...</code> command run use strict mode. Escaping from strict mode is not easily possible, but one way to run code in non-strict mode is by using a worker thread.</p>
+</div>
+</article>
+<article class="preview" itemscope itemtype="http://schema.org/BlogPosting">
+<header>
+<h2 id="worker-threads" is="more-h2" show-link-on-mouseover>
+<a href="/blog/2023/10/24-worker-threads/" itemprop="url">
+<span itemprop="name headline">Worker Threads in Nodejs vs. the Browser</span></a>
+</h2>
+<div class="metadata">
+October 16, 2023 - tagged with: #nodejs #javascript #worker threads </div>
+</header>
+<div>
+<p class="abstract">I was surprised to see that the worker threads run in non-strict mode by default. Read more about <a href="/blog/2023/10/16-control-strict-mode/">how to control strict mode</a>
+if you want to understand the other part of the problem we are about to tackle.</p>
+</div>
+</article>
 <article class="preview" itemscope itemtype="http://schema.org/BlogPosting">
 <header>
 <h2 id="learn-arrays" is="more-h2" show-link-on-mouseover>
@@ -113,6 +151,9 @@ January 9, 2021 - tagged with: #jskatas #mission #vision #explained </div>
 <div>
 <h2>Pages</h2>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -139,6 +180,9 @@ January 9, 2021 - tagged with: #jskatas #mission #vision #explained </div>
 <nav class="secondary">
 <div class="menu-button">&#9776;</div>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -57,6 +64,9 @@ Continuously Learn JavaScript. Your Way.
 </a>
 <nav class="primary">
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -378,26 +388,18 @@ details[open] .content-wrapper {
 <li>Open one test (if it didn't auto-open yet)</li>
 <li>Read the description above the code</li>
 <li>Make the tests pass</li>
+<li>Do <strong>not change the <code>assert</code></strong> line(s)</li>
 <li>Move on to the next test</li>
 </ul>
-</aside>
-<aside class="box-sidebar" style="text-align: center">
-<button class="huge-link-as-button">Start &#9658;️</button>
-<br>
-<a href="https://tddbin.com/#?kata=es1/language/unary-operators/all" target="_blank" style="text-decoration: none; box-shadow: none; font-size: var(--font-size-small)">Open in tddbin️.com</a>
+<button class="huge-link-as-button">Start to solve kata &#9658;️</button>
 </aside>
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
 <p>BEGINNER</p>
-</aside>
-<aside class="box-sidebar">
 <h2>First Published</h2>
 <p data-nosnippet>7 February 2021</p>
-<!--      <h2>Stats</h2>-->
-<!--      <ul>-->
-<!--        <li>12 tests</li>-->
-<!--        <li>2 test groups</li>-->
-<!--      </ul>-->
+<h2>Stats</h2>
+<p>12 tests to solve</p>
 </aside>
 </aside>
 <aside class="box-sidebar-container">
@@ -422,17 +424,31 @@ details[open] .content-wrapper {
 </label></li>
 </ul>
 </aside>
-<aside class="box-sidebar">
-<h2>All Unary Operators Katas</h2>
+<aside class="box-sidebar katas">
+<h2>Related Katas</h2>
+<h3>Unary Operators</h3>
 <ul>
 <li class="this-kata">All unary operators</li>
 <li><a href="/katas/es1/language/unary-operators/plus/">Unary &quot;+&quot; operator</a></li>
-<li><a href="/katas/es1/language/unary-operators/plus-in-depth/">Unary &quot;+&quot; operator, in depth</a></li>
+<li><a href="/katas/es1/language/unary-operators/plus-in-depth/">Unary &quot;+&quot; operator in depth</a></li>
+</ul>
+<h3>Bitwise Shift Operators</h3>
+<ul>
+<li><a href="/katas/es1/language/bitwise-shift-operators/left-shift/">Left Shift &quot;&lt;&lt;&quot;</a></li>
+<li><a href="/katas/es1/language/bitwise-shift-operators/right-shift/">Right Shift &quot;&gt;&gt;&quot;</a></li>
+<li><a href="/katas/es1/language/bitwise-shift-operators/all/">All bitwise shift operators</a></li>
 </ul>
 </aside>
 </aside>
 <style>
-.box-sidebar .this-kata,
+.box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
+    .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
     }
@@ -461,6 +477,9 @@ details[open] .content-wrapper {
 <div>
 <h2>Pages</h2>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -487,6 +506,9 @@ details[open] .content-wrapper {
 <nav class="secondary">
 <div class="menu-button">&#9776;</div>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>

@@ -1,12 +1,19 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Promise | chaining `then()` | Chaining promises can enhance readability of asynchronous code. | 7 tests to solve | Difficulty Level: ADVANCED">
+<meta name="description" content="A kata to (re-)learn about Promise | chaining `then()` | Chaining promises can enhance readability of asynchronous code. | 6 tests to solve | Difficulty Level: ADVANCED">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Promise, chaining `then()`, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -60,6 +67,9 @@ Continuously Learn JavaScript. Your Way.
 </a>
 <nav class="primary">
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -264,107 +274,98 @@ details[open] .content-wrapper {
 </style>
 <h2>chaining multiple promises can enhance readability</h2>
 <section>
-</section>
-<h3>prerequisites for understanding</h3>
-<section>
 <details class="test" data-test-index="0">
-<summary>reminder: the test passes when a fulfilled promise is returned</summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      return Promise.reject(&#39;I should fulfill.&#39;);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="1">
 <summary>a function given to <code>then()</code> fulfills (if it doesnt throw)</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const beNice = () =&gt; { throw new Error(&#39;I am nice&#39;) };
-      return Promise.resolve()
-        .then(beNice)
-        .then(niceMessage =&gt; assert.equal(niceMessage, &#39;I am nice&#39;));</jskatas-test-editor>
+    //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;topLevelAwait&quot;: true}}}
+    const beNice = () =&gt; { throw new Error(&#39;I am nice&#39;) };
+    const promise = Promise.resolve()
+      .then(beNice);
+    assert.equal(await promise, &#39;I am nice&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
 <h3>chain promises</h3>
 <section>
-<details class="test" data-test-index="2">
+<details class="test" data-test-index="1">
 <summary><code>then()</code> receives the result of the promise it was called on</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
+      //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;topLevelAwait&quot;: true}}}
       const removeMultipleSpaces = s =&gt; s.replace(/&#92;s+/g, &#39; &#39;);
       const wordsPromise = Promise.resolve(&#39;one   space     between each     word&#39;);
-      return wordsPromise
+      const promise = wordsPromise
         .then(s =&gt; removeMultipleSpaces())
-        .then(actual =&gt; {assert.equal(actual, &#39;one space between each word&#39;)})
-      ;</jskatas-test-editor>
+      assert.equal(await promise, &#39;one space between each word&#39;)</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="3">
+<details class="test" data-test-index="2">
 <summary>multiple <code>then()</code>s can be chained</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
+      //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;topLevelAwait&quot;: true}}}
       const appendPeriod = s =&gt; `${s}.`;
       const removeMultipleSpaces = s =&gt; s.replace(/&#92;s+/g, &#39; &#39;);
       const wordsPromise = Promise.resolve(&#39;Sentence without       an end&#39;);
-      return wordsPromise
+      const promise = wordsPromise
         
-        .then(removeMultipleSpaces)
-        .then(actual =&gt; {assert.equal(actual, &#39;Sentence without an end.&#39;)})
-      ;</jskatas-test-editor>
+        .then(removeMultipleSpaces);
+      assert.equal(await promise, &#39;Sentence without an end.&#39;);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="4">
+<details class="test" data-test-index="3">
 <summary>order of the <code>then()</code>s matters</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
+      //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;topLevelAwait&quot;: true}}}
       const trim = s =&gt; s.replace(/^&#92;s+/, &#39;&#39;).replace(/&#92;s+$/, &#39;&#39;);
       const appendPeriod = s =&gt; `${s}.`;
       const removeMultipleSpaces = s =&gt; s.replace(/&#92;s+/g, &#39; &#39;);
       const wordsPromise = Promise.resolve(&#39;Sentence without       an end &#39;);
-      return wordsPromise
+      const promise = wordsPromise
         .then(appendPeriod)
         .then(trim)
         
-        .then(removeMultipleSpaces)
-        .then(actual =&gt; {assert.equal(actual, &#39;Sentence without an end.&#39;)})
-      ;</jskatas-test-editor>
+        .then(removeMultipleSpaces);
+      assert.equal(await promise, &#39;Sentence without an end.&#39;);</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="5">
+<details class="test" data-test-index="4">
 <summary>any of the things given to <code>then()</code> can resolve asynchronously (the real power of Promises)</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
+      //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;topLevelAwait&quot;: true}}}
       const appendPeriod = s =&gt; `${s}.`;
       const asyncUpperCaseStart = (s, onDone) =&gt; {
         const format = () =&gt; onDone(s[0].toUpperCase() + s.substr(1));
-        setTimeout(format, 100);
+        setTimeout(format, 10);
       };
       const wordsPromise = Promise.resolve(&#39;sentence without an end&#39;);
-      return wordsPromise
+      const promise = wordsPromise
         .then(s =&gt; new Promise(resolve =&gt; asyncUpperCaseStart))
-        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(appendPeriod(s)), 100)))
-        .then(actual =&gt; {assert.equal(actual, &#39;Sentence without an end.&#39;)})
-      ;</jskatas-test-editor>
+        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(appendPeriod(s)), 10)));
+      assert.equal(await promise, &#39;Sentence without an end.&#39;)</jskatas-test-editor>
 </section>
 </details>
-<details class="test" data-test-index="6">
+<details class="test" data-test-index="5">
 <summary>also asynchronously, the order still matters, promises wait, but don`t block</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
+      //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;topLevelAwait&quot;: true}}}
       const appendPeriod = s =&gt; `${s}.`;
       const asyncUpperCaseStart = (s, onDone) =&gt; {
         const format = () =&gt; onDone(s[0].toUpperCase() + s.substr(1));
-        setTimeout(format, 100);
+        setTimeout(format, 10);
       };
       const trim = s =&gt; s.replace(/^&#92;s+/, &#39;&#39;).replace(/&#92;s+$/, &#39;&#39;);
       const wordsPromise = Promise.resolve(&#39;trailing space   &#39;);
-      return wordsPromise
+      const promise = wordsPromise
         .then(s =&gt; new Promise(resolve =&gt; asyncUpperCaseStart(s, resolve)))
-        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(appendPeriod(s)), 100)))
-        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(trim(s)), 100)))
+        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(appendPeriod(s)), 10)))
+        .then(s =&gt; new Promise(resolve =&gt; setTimeout(() =&gt; resolve(trim(s)), 10)))
         
-        .then(actual =&gt; {assert.equal(actual, &#39;Trailing space.&#39;)})
-      ;</jskatas-test-editor>
+      assert.equal(await promise, &#39;Trailing space.&#39;);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -389,13 +390,10 @@ details[open] .content-wrapper {
 <li>Open one test (if it didn't auto-open yet)</li>
 <li>Read the description above the code</li>
 <li>Make the tests pass</li>
+<li>Do <strong>not change the <code>assert</code></strong> line(s)</li>
 <li>Move on to the next test</li>
 </ul>
-</aside>
-<aside class="box-sidebar" style="text-align: center">
-<button class="huge-link-as-button">Start &#9658;️</button>
-<br>
-<a href="https://tddbin.com/#?kata=es6/language/promise/chaining-then" target="_blank" style="text-decoration: none; box-shadow: none; font-size: var(--font-size-small)">Open in tddbin️.com</a>
+<button class="huge-link-as-button">Start to solve kata &#9658;️</button>
 </aside>
 <aside class="box-sidebar">
 <h2>Required Knowledge</h2>
@@ -420,15 +418,10 @@ details[open] .content-wrapper {
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
 <p>ADVANCED</p>
-</aside>
-<aside class="box-sidebar">
 <h2>First Published</h2>
 <p data-nosnippet>10 November 2015</p>
-<!--      <h2>Stats</h2>-->
-<!--      <ul>-->
-<!--        <li>12 tests</li>-->
-<!--        <li>2 test groups</li>-->
-<!--      </ul>-->
+<h2>Stats</h2>
+<p>6 tests to solve</p>
 </aside>
 </aside>
 <aside class="box-sidebar-container">
@@ -453,8 +446,9 @@ details[open] .content-wrapper {
 </label></li>
 </ul>
 </aside>
-<aside class="box-sidebar">
-<h2>All Promise Katas</h2>
+<aside class="box-sidebar katas">
+<h2>Related Katas</h2>
+<h3>Promise</h3>
 <ul>
 <li><a href="/katas/es6/language/promise/basics/">basics</a></li>
 <li><a href="/katas/es6/language/promise/creation/">creation</a></li>
@@ -465,7 +459,14 @@ details[open] .content-wrapper {
 </aside>
 </aside>
 <style>
-.box-sidebar .this-kata,
+.box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
+    .box-sidebar .this-kata,
     .box-sidebar .this-kata * {
       color: var(--color-foreground-highlight);
     }
@@ -494,6 +495,9 @@ details[open] .content-wrapper {
 <div>
 <h2>Pages</h2>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>
@@ -520,6 +524,9 @@ details[open] .content-wrapper {
 <nav class="secondary">
 <div class="menu-button">&#9776;</div>
 <ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
 <li><a href="/katas/" class="kata">Katas</a></li>
 <li><a href="/blog/" class="blog">Blog</a></li>
 <li><a href="/about/" class="about">About</a></li>

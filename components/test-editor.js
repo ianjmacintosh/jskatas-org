@@ -57,8 +57,11 @@ kataEditorTemplate.innerHTML = `
 `;
 
 class TestEditor extends HTMLElement {
-  
+
   _isLoaded = false;
+
+  /** @type {RunnerOptions} */
+  #runnerOptions = {strictMode: true, topLevelAwait: false, runGivenCodeOnly: false};
 
   static get observedAttributes() {
     return ['autocompletion'];
@@ -77,9 +80,9 @@ class TestEditor extends HTMLElement {
     this.shadowRoot.appendChild(kataEditorTemplate.content.cloneNode(true));
     this.$container = this._selectInShadowRoot('.container');
     const $editor = this._selectInShadowRoot('#editor');
-    
+
     const autoCompletion = this.getAttribute('autocompletion') === 'off' ? false : true;
-    
+
     ace.require("ace/ext/language_tools");
     const editor = ace.edit($editor, {
       mode: "ace/mode/javascript",
@@ -98,7 +101,7 @@ class TestEditor extends HTMLElement {
 
     editor.session.on('change', () => updateEditorHeight(editor));
     updateEditorHeight(editor);
-    editor.session.on('change', () => this.runTests());
+    editor.session.on('change', () => this.runTest());
 
     // Make auto-completion show up right after the "." was typed.
     editor.commands.on("afterExec", function(e) {
@@ -108,16 +111,18 @@ class TestEditor extends HTMLElement {
     });
     this.editor = editor;
     this._successMessage = randomSuccessMessage();
-    
+
     this.$container.addEventListener('blur', () => this.blur(), true);
     this.$container.addEventListener('focus', () => this.focus(), true);
   }
-  
-  async runTests() {
+
+  async runTest() {
     let $result = this._selectInShadowRoot('.result');
-    const result = await runTests(this.editor);
+    const allLines = this.editor.session.doc.getAllLines();
+    const sourceCode = allLines.join('\n');
+    const result = await runTest(sourceCode, this.#runnerOptions);
     if (result.success) {
-      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true}});
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: true, message: result?.message}});
       this.dispatchEvent(evt);
 
       $result.classList.remove('errors');
@@ -126,7 +131,7 @@ class TestEditor extends HTMLElement {
       this.$container.classList.remove('error');
       this.$container.classList.add('success');
     } else {
-      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false}});
+      const evt = new CustomEvent('change', {bubbles: true, detail: {testPassed: false, message: result?.message}});
       this.dispatchEvent(evt);
 
       $result.classList.add('errors');
@@ -136,40 +141,48 @@ class TestEditor extends HTMLElement {
       this.$container.classList.remove('success');
     }
   }
-  
+
   disconnectedCallback() {
     this.$container.removeEventListener('blur', () => this.blur(), true);
     this.$container.removeEventListener('focus', () => this.focus(), true);
   }
-  
-  loadCodeAndFocus() {
+
+  loadCode(options = {cleanMetaLine: true}) {
     if (false === this._isLoaded) {
       const code = cleanedSourceCode(this.textContent);
-      this.editor.setValue(code);
+      this.#runnerOptions = {...this.#runnerOptions, ...readRunnerOptions(code)};
+      this.editor.setValue(options.cleanMetaLine ? cleanMetaLine(code) : code);
       this._isLoaded = true;
       this.shadowRoot.querySelector('.result').style.display = 'block';
     }
     this.editor.clearSelection();
+  }
+
+  loadCodeAndFocus(options = {cleanMetaLine: true}) {
+    this.loadCode(options);
+    this.editor.clearSelection();
     this.editor.selection.moveCursorTo(0, 0);
     this.delayedFocus();
   }
-  
+
   delayedFocus() {
     this.editor.focus(); // if this works right away, cool, the backup with the delay is done below. 
-    
+
     // Let the fading in and showing up finish, then focus it.
     setTimeout(() => this.editor.focus(), 1000);
   }
-  
+
   focus() {
     // Prevent multiple focus handlings, when not needed.
-    if (this.isFocused) return;
+    if (this.isFocused) {
+      return;
+    }
     this.isFocused = true;
-    
+
     this.editor.focus();
     this.$container.classList.add('focus');
   }
-  
+
   blur() {
     this.editor.textInput.getElement().blur();
     this.$container.classList.remove('focus');
@@ -183,15 +196,19 @@ const cleanedSourceCode = (textContent) => {
   if (lines.length === 0) {
     return '';
   }
-  
+
+  const startIndent = lines[0].match(/^\s*/)[0];
+  return lines.map(s => s.substring(startIndent.length)).join('\n');
+};
+
+const cleanMetaLine = (code) => {
+  const lines = code.split('\n');
   const isLineWithMetaContent = lines[0].trimStart().startsWith('//:');
   if (lines.length > 0 && isLineWithMetaContent) {
     lines.shift();
   }
-  
-  const startIndent = lines[0].match(/^\s*/)[0];
-  return lines.map(s => s.substring(startIndent.length)).join('\n');
-};
+  return lines.join('\n');
+}
 
 const updateEditorHeight = (editor) => {
   const lineCount = editor.session.getLength();
@@ -201,73 +218,186 @@ const updateEditorHeight = (editor) => {
   editor.resize();
 }
 
-const runTests = async (editor) => {
-  const allLines = editor.session.doc.getAllLines();
-  const sourceCode = allLines.join('\n');
-  const result = await runCodeInWorker(sourceCode);
-  if (result === true) {
-    return {success: true};     
+/**
+ * The following are the types used in this file.
+ *
+ * @typedef {string} SourceCode
+ * @typedef {{strictMode: boolean} | {topLevelAwait: boolean} | {runGivenCodeOnly: boolean, type?: 'module'}} RunnerOptions
+ * @typedef {{success: boolean, message: string, code?: unknown}} TestRunResult
+ */
+
+/**
+ * @param sourceCode {SourceCode}
+ * @returns {RunnerOptions | {}}
+ */
+const readRunnerOptions = (sourceCode) => {
+  const firstLine = sourceCode.trim().split('\n')[0].trim();
+  if (firstLine.startsWith('//: {"jskatas"')) {
+    const optionsString = firstLine.substring(3).trim();
+    return JSON.parse(optionsString)?.jskatas.runnerOptions;
   }
-  const parsedResult = JSON.parse(result);
-  const message = parsedResult.message;
-  return {success: false, message};
+  return {};
+};
+
+const AsyncFunction = async function() {}.constructor;
+
+/**
+ * Check for a SyntaxError before running the code in the worker,
+ * since a worker running with type=module is very sparse with error messages.
+ * For a syntax error it only reports "error" and I see not what's the cause, this
+ * is not helpful for the user.
+ * 
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
+ * @returns {Error|false}
+ */
+const checkForSyntaxError = (sourceCode, options) => {
+  if (options.runGivenCodeOnly && options.type === 'module') {
+    // We can not put the sourceCode inside a function if there is for example an `import` in it, so just skip this test. 
+    return false;
+  }
+  try {
+    new AsyncFunction(sourceCode);
+  } catch (e) {
+    return e;
+  }
+  return false;
+};
+
+/**
+ * This is the main entry point for the test runner.
+ *
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
+ * @returns {Promise<TestRunResult>}
+ */
+const runTest = async (sourceCode, options) => {
+  const possiblySyntaxError = checkForSyntaxError(sourceCode, options);
+  if (possiblySyntaxError instanceof Error) {
+    return Promise.resolve({success: false, message: String(possiblySyntaxError)});
+  }
+  return await runCodeInWorker(sourceCode, options);
 }
 
-const runCodeInWorker = async (sourceCode) => {
+/**
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
+ * @returns {Blob}
+ */
+const buildWorkerBlob = (sourceCode, options) => {
+  if (options.runGivenCodeOnly) {
+    return new Blob([
+      `
+      ${sourceCode}
+      ;self.postMessage('ok');`
+    ], {type: 'text/javascript'});
+  }
+
+  const origin = location.origin;
+  const lines = options.strictMode ? [
+    '"use strict";',
+    'globalThis.parcelRequire = undefined;', // Needed by the assert.js below, since its parcel bundled :shrug:.
+    `const assertImport = import("${origin}/assert.js");`,
+  ] : [
+    `importScripts("${origin}/assert.js");`,
+    'const assertImport = Promise.resolve();',
+  ];
+  const blob = new Blob([
+    lines.join('\n') + `
+      const test = async () => {
+        ${sourceCode}
+      };
+      
+      // Define the 'self.onmessage' as an async function, so we can use await inside, some tests use promises
+      // run asynchronously.
+      self.onmessage = (async () => {
+        await assertImport; // Wait for the assert.js to be loaded just here to make sure that 'self.onmessage' is run and the script can be started from the outside.
+        try {
+          const maybePromise = test(); 
+          
+          // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
+          // If our \`maybePromise\` is faster it will just make this block terminate asap.
+          const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
+          await Promise.race([maybePromise, waitingPromise]);
+    
+          // Check if the actual result is still pending, if so we report it back as pending.
+          const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
+          if (isPendingPromise) {
+            self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
+          } else {
+            self.postMessage('ok');
+          }
+        } catch(e) {
+          const keys = Object.getOwnPropertyNames(e);
+          const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
+          self.postMessage(msg); 
+        }
+      });
+    `
+  ], {type: 'text/javascript'});
+  return blob;
+};
+
+/**
+ * @param options {RunnerOptions}
+ * @returns {boolean}
+ */
+const isTypeModule = (options) => {
+  if (options.strictMode === false) {
+    return false;
+  }
+  if (options.runGivenCodeOnly) {
+    if (options.type === 'module') {
+      return true;
+    }
+    return false;
+  }
+  return true;
+}
+
+/**
+ * This runs the given source code in a worker thread, configuring it as given by the options.
+ *
+ * @param sourceCode {SourceCode}
+ * @param options {RunnerOptions}
+ * @returns {Promise<TestRunResult>}
+ */
+const runCodeInWorker = async (sourceCode, options) => {
   let theResolve;
   const returnPromise = new Promise((resolve) => {
     theResolve = resolve;
-  });  
-  const origin = location.origin;
-  const blob = new Blob([`
-  
-  parcelRequire = undefined;
-  
-  const test = async () => {
-    ${sourceCode}
-  };
-  
-  self.onmessage = (async () => {
-    await import('${origin}/assert.js');
-    try {
-      const maybePromise = test(); 
-      
-      // Wait for 100ms, so a promise that might be slow has the chance to fulfill.
-      // If our \`maybePromise\` is faster it will just make this block terminate asap.
-      const waitingPromise = new Promise(resolve => setTimeout(resolve, 100));
-      await Promise.race([maybePromise, waitingPromise]);
-
-      // Check if the actual result is still pending, if so we report it back as pending.
-      const isPendingPromise = await Promise.race([maybePromise, 'done']) === 'done';
-      if (isPendingPromise) {
-        self.postMessage(JSON.stringify({success: false, message: 'Promise is pending'}));
-      } else {
-        self.postMessage(true);
-      }
-     } catch(e) {
-       const keys = Object.getOwnPropertyNames(e);
-       const msg = JSON.stringify(keys.reduce((prev, cur) => {prev[cur] = e[cur]; return prev}, {}))
-       self.postMessage(msg); 
-     }
   });
-  
-  `], { type: 'application/javascript' });
-  const worker = new Worker(URL.createObjectURL(blob));
-  worker.onerror = function(event) {
-    theResolve(JSON.stringify({message: event.message}));
+  const blob = buildWorkerBlob(sourceCode, options);
+
+  const closeWorker = (worker) => {
     worker.terminate();
   };
-  worker.onmessage = function(e) {
-    theResolve(e.data);
-    worker.terminate();
+
+  const workerOptions = {
+    ...(isTypeModule(options) ? {type: 'module'} : {})
   };
-  // Run code in the worker
+  const worker = new Worker(URL.createObjectURL(blob), workerOptions);
+
+  worker.onerror = (event) => {
+    theResolve({success: false, message: event.message ?? String(event)});
+    closeWorker(worker);
+  };
+  worker.onmessage = (event) => {
+    if (event.data === 'ok') {
+      theResolve({success: true, message: 'Exited', code: event.data.code});
+    } else {
+      const data = JSON.parse(event.data);
+      theResolve({success: false, message: data.message, code: data.code});
+    }
+    closeWorker(worker);
+  };
+  worker.onmessageerror = (event) => {
+    theResolve({success: false, message: 'messageerror:' + String(event)});
+  };
+  // Run the worker code
   worker.postMessage('');
   return returnPromise;
 }
-
-
-
 
 const successMessages = [
   "🌟 Brilliant!",
