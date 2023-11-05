@@ -6,10 +6,10 @@ import {loadKataSite} from "./load-kata-site.js";
 import {KataMarkdownFile} from "./KataMarkdownFile.js";
 import {renderTemplate} from "../_deps/render-template.js";
 import {writeOutputFile} from "../_deps/fs.js";
-import {findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";
+import {findAlikeKataGroups, findKatasWithSameGroupName, findRequiredKnowledgeKatas} from "./queries.js";
 
-const generateKataPage = async (site, kata, allKatasInGroup, requiredKnowledgeKatas, breadCrumbs, pageParams) => {
-  const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name, allKatasInGroup, requiredKnowledgeKatas};
+const generateKataPage = async (site, kata, alikeKataGroups, requiredKnowledgeKatas, breadCrumbs, pageParams) => {
+  const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name, alikeKataGroups, requiredKnowledgeKatas};
   const fileContent = await renderTemplate('katas/kata.html', data);
 
   await writeOutputFile(`${site.url}/index.html`, fileContent);
@@ -128,9 +128,9 @@ export const generateKataSites = async ({ pageParams, kataRoot, bundles }) => {
           {title: kata.name},
         ];
 
-        const allKatasInGroup = findKatasWithSameGroupName(bundles, kata);
+        const alikeKataGroups = findAlikeKataGroups(bundles, kata);
         const requiredKnowledgeKatas = findRequiredKnowledgeKatas(bundles, kata);
-        await generateKataPage(site, kata, allKatasInGroup, requiredKnowledgeKatas, breadCrumbs, pageParams);
+        await generateKataPage(site, kata, alikeKataGroups, requiredKnowledgeKatas, breadCrumbs, pageParams);
       })
     )]
   );
