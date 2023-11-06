@@ -32,9 +32,11 @@ export const findRequiredKnowledgeKatas = (bundles, kata) => {
 export const findAlikeKataGroups = (bundles, kata) => {
   const stopWords = ['api'];
   const ignoreStopWords = (s) => false === stopWords.includes(s);
-  
-  const findStringsInGroupName = kata.groupName.toLowerCase()
+  const removeTrailingS = (s) => s.endsWith('s') ? s.slice(0, -1) : s;
+
+    const findStringsInGroupName = kata.groupName.toLowerCase()
     .split(' ')
+    .map(removeTrailingS)
     .filter(ignoreStopWords)
   ;
   

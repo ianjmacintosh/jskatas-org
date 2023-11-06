@@ -180,5 +180,33 @@ describe('Find kata groups with related katas (e.g. for a kata in "Function API"
               hasProperties({ name: 'b', groupName: 'function API' }),
           ));
       });
+      it('WHEN searching for "arrow function" THEN find also all the groups with "function" in them', () => {
+        const kataItems1 = [
+          oneRawKataObject({name: 'a', groupName: 'function API'}),
+          oneRawKataObject({name: 'b', groupName: 'async functions'}),
+        ];
+        const kataItems2 = [
+          oneRawKataObject({name: 'c', groupName: 'Function constructor'}),
+          oneRawKataObject({name: 'd', groupName: 'Function constructor'}),
+          oneRawKataObject({name: 'e', groupName: 'Promise constructor'}),
+        ];
+        const bundles = [
+          oneBundle(oneRawKataBundleObject({ items: kataItems1 })),
+          oneBundle(oneRawKataBundleObject({ items: kataItems2 })),
+        ];
+        const kata = oneKata(oneRawKataObject({name: 'basics', groupName: 'arrow functions'}));
+        const found = findAlikeKataGroups(bundles, kata);
+        assertThat(found, hasProperties({ length: 3 }));
+        assertThat(found[0], contains(
+          hasProperties({ name: 'a', groupName: 'function API' }),
+        ));
+        assertThat(found[1], contains(
+          hasProperties({ name: 'b', groupName: 'async functions' }),
+        ));
+        assertThat(found[2], contains(
+          hasProperties({ name: 'c', groupName: 'Function constructor' }),
+          hasProperties({ name: 'd', groupName: 'Function constructor' }),
+        ));
+      });
   });
 });
