@@ -13,7 +13,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Type conversion | to boolean | How do different types convert to a boolean? | 13 tests to solve | Difficulty Level: INTERMEDIATE">
+<meta name="description" content="A kata to (re-)learn about Type conversion | to boolean | How do different types convert to a boolean? | 12 tests to solve | Difficulty Level: INTERMEDIATE">
 <meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 1, Type conversion, to boolean, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
@@ -45,7 +45,7 @@
         ],
       
       "contentUrl": "https://jskatas.org/katas/es1/language/type-conversion/to-boolean/",
-      "datePublished": "",
+      "datePublished": "7 November 2023",
       "author": {"@type": "Person", "name": "Wolfram Kriesing"}
     }
 </script>
@@ -274,120 +274,110 @@ details[open] .content-wrapper {
 </style>
 <h2>Type conversion - to boolean</h2>
 <section>
-<details class="test" data-test-index="0">
-<summary><code>undefined</code> converts to <code>false</code></summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-    const toBoolean = !!&#39;undefined&#39;;
-    assert.equal(toBoolean, false);</jskatas-test-editor>
 </section>
-</details>
-<details class="test" data-test-index="1">
-<summary><code>null</code> converts to <code>false</code></summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-    const toBoolean = !!nulllll;
-    assert.equal(toBoolean, false);</jskatas-test-editor>
-</section>
-</details>
-</section>
-<h3><code>Boolean</code></h3>
+<h3>converting primitive types to boolean</h3>
 <section>
-<details class="test" data-test-index="2">
-<summary><code>new Boolean(true)</code> equals <code>true</code></summary>
+<details class="test" data-test-index="0">
+<summary>WHEN converting <code>undefined</code> THEN it converts to <code>false</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = new Boolean(true) ? __ : __;
-      assert.deepEqual(toBoolean, true);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="3">
-<summary><code>Boolean(false)</code> converts to <code>false</code></summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const toBoolean = Boolean(&#39;false&#39;) ? true : false;
+      const toBoolean = Boolean(undefinet);
       assert.equal(toBoolean, false);</jskatas-test-editor>
 </section>
 </details>
-</section>
-<h3><code>Number</code></h3>
-<section>
-<details class="test" data-test-index="4">
-<summary><code>+0</code> converts to <code>false</code></summary>
+<details class="test" data-test-index="1">
+<summary>WHEN converting <code>null</code> THEN it converts to <code>false</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = __ ? true : false;
-      assert.deepEqual(toBoolean, false);</jskatas-test-editor>
+      const toBoolean = Boolean(nulllll);
+      assert.equal(toBoolean, false);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>WHEN converting <code>0</code> THEN it converts to <code>false</code>, its falsey</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const number0 = 1;
+      assert.equal(Boolean(number0), false);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>WHEN converting <code>23</code> THEN it converts to <code>true</code>, its truthy, as any number different to 0, -0 and +0</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const toBoolean = boolean(23);
+      assert.equal(toBoolean, true);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>WHEN converting <code>NaN</code> THEN it converts to <code>false</code>, its falsey</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const toBoolean = Boolean(1);
+      assert.equal(toBoolean, false);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
-<summary><code>-0</code> converts to <code>false</code></summary>
+<summary>WHEN converting an empty string THEN it converts to <code>false</code>, its falsey</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = __ ? true : false;
-      assert.deepEqual(toBoolean, false);</jskatas-test-editor>
+      const toBoolean = Boolean(&#39; &#39;);
+      assert.equal(toBoolean, false);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
-<summary><code>NaN</code> converts to <code>false</code></summary>
+<summary>WHEN converting any NOT-empty string THEN it converts to <code>true</code>, its truthy</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean =  NAN  ? true : false;
-      assert.deepEqual(toBoolean, false);</jskatas-test-editor>
+      const toBoolean = Boolean(&#39;&#39;);
+      assert.equal(toBoolean, true);</jskatas-test-editor>
 </section>
 </details>
+</section>
+<h3>converting non-primitives (like Object, Array, Function, ...)</h3>
+<section>
 <details class="test" data-test-index="7">
-<summary><code>42</code> converts to <code>true</code></summary>
+<summary>WHEN converting an empty object THEN this converts to <code>true</code> (just like a object with properties too)</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = 0 ? true : false;
+      const toBoolean = __ ? true : false;
       assert.deepEqual(toBoolean, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="8">
-<summary><code>-23</code> converts to <code>true</code></summary>
+<summary>WHEN converting an empty array THEN this converts to <code>true</code> (just like a array with values too)</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = __ ? true : false;
+      const anArray = rray();
+      const toBoolean = anArray ? true : false;
       assert.deepEqual(toBoolean, true);</jskatas-test-editor>
 </section>
 </details>
-</section>
-<h3><code>String</code></h3>
-<section>
 <details class="test" data-test-index="9">
-<summary>an empty string converts to <code>false</code></summary>
+<summary>WHEN converting a function THEN this converts to <code>true</code>, it is truthy</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = &#39;empty?&#39; ? true : false;
-      assert.deepEqual(toBoolean, false);</jskatas-test-editor>
+      const myFunction = 0;
+      const toBoolean = Boolean(myFunction);
+      assert.deepEqual(toBoolean, true);
+      assert.strictEqual(typeof myFunction, &#39;function&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="10">
-<summary>an NOT-empty string converts to <code>true</code></summary>
+<summary>WHEN converting a Date object THEN this converts to <code>true</code>, it is truthy</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = &#39;&#39; ? true : false;
+      const toBoolean = Bolean(new Date());
       assert.deepEqual(toBoolean, true);</jskatas-test-editor>
 </section>
 </details>
-</section>
-<h3><code>Object</code></h3>
-<section>
 <details class="test" data-test-index="11">
-<summary>an empty Object converts to <code>true</code></summary>
+<summary>WHEN converting a RegExp object THEN this converts to <code>true</code>, it is truthy</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-      const toBoolean = __ ? true : false;
-      assert.deepEqual(toBoolean, true);</jskatas-test-editor>
-</section>
-</details>
-<details class="test" data-test-index="12">
-<summary>any other Object converts to <code>true</code></summary>
-<section class="content-wrapper">
-<jskatas-test-editor>
-      const toBoolean = {x} ? true : false;
-      assert.deepEqual(toBoolean, true);</jskatas-test-editor>
+      const regExp = RegExp;
+      assert.deepEqual(Boolean(regExp), true);
+      assert.strictEqual(regExp instanceof RegExp, true);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -416,8 +406,10 @@ details[open] .content-wrapper {
 <aside class="box-sidebar">
 <h2>Difficulty Level</h2>
 <p>INTERMEDIATE</p>
+<h2>First Published</h2>
+<p data-nosnippet>7 November 2023</p>
 <h2>Stats</h2>
-<p>13 tests to solve</p>
+<p>12 tests to solve</p>
 </aside>
 </aside>
 <aside class="box-sidebar-container">
@@ -440,6 +432,13 @@ details[open] .content-wrapper {
 <span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
 </span>
 </label></li>
+</ul>
+</aside>
+<aside class="box-sidebar katas">
+<h2>Related Katas</h2>
+<h3>Type conversion</h3>
+<ul>
+<li class="this-kata">to boolean</li>
 </ul>
 </aside>
 </aside>
