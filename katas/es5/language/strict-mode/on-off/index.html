@@ -316,7 +316,7 @@ details[open] .content-wrapper {
 <section class="content-wrapper">
 <jskatas-test-editor>
     //: {&quot;jskatas&quot;: {&quot;runnerOptions&quot;: {&quot;strictMode&quot;: false}}}
-    const codeThatThrowsInStrictMode = &#39;var undefinedVar = 1&#39;; // This throws in strict mode!
+    const codeThatThrowsInStrictMode = &#39;var undefinedVar = 1&#39;; // Undefined vars throw in strict mode!
     assert.throws(new Function(`&#39;use strict&#39;; ${codeThatThrowsInStrictMode}`), ReferenceError);</jskatas-test-editor>
 </section>
 </details>
