@@ -24,7 +24,7 @@ export class KataBundle {
   kataGroups: KataGroup[];
   rootUrl: string;
   blogPostsForKataGroups: KataGroupToBlogPostsMap;
-  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, config: KataBundleConfig, siteData: KataBundleSiteData) => KataBundle;
+  static fromRawMetadataObject: (obj: RawKataBundleFromMetadata, config: KataBundleConfig, siteData?: KataBundleSiteData) => KataBundle;
 }
 
 type ForTestingOnly = {

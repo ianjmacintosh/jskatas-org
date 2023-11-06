@@ -10,7 +10,7 @@ export class KataBundle {
   /**
    * @param obj {import('./KataBundle').RawKataBundleFromMetadata}
    * @param configParam {import('./KataBundle').KataBundleConfig}
-   * @param siteData {KataBundleSiteData}
+   * @param siteData {KataBundleSiteData?}
    * @return {import('./KataBundle').KataBundle}
    */
   static fromRawMetadataObject(obj, configParam, siteData = {}) {
