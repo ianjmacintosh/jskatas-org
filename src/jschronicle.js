@@ -161,6 +161,11 @@ const chronicle = {
 
 const chronicle = {
   ES1: {
+    Array: {
+      methods: [
+        'join', 'reverse', 'sort', 'push', 'pop', 'shift', 'unshift', 'concat', 'slice', 'splice', 'toString'
+      ]
+    },
     String: {
       methods: [
         'charAt', 'charCodeAt', 'indexOf', 'lastIndexOf', 'split',
@@ -168,64 +173,217 @@ const chronicle = {
       ],
       properties: ['length'],
     },
+    Object: {
+      methods: [
+        'toString', 'valueOf'
+      ]
+    },
+    Function: {
+      methods: [
+        'toString', 'apply', 'call'
+      ]
+    },
+    Boolean: {
+      methods: [
+        'toString', 'valueOf'
+      ]
+    },
+    Number: {
+      methods: [
+        'toString', 'valueOf'
+      ],
+      properties: [
+        'MAX_VALUE', 'MIN_VALUE', 'NaN', 'NEGATIVE_INFINITY', 'POSITIVE_INFINITY'
+      ]
+    },
+    Date: {
+      methods: [
+        'toString', 'toDateString', 'toTimeString', 'toLocaleString',
+        'toLocaleDateString', 'toLocaleTimeString', 'valueOf', 'getTime',
+        'getYear', 'getFullYear', 'getUTCFullYear', 'getMonth', 'getUTCMonth',
+        'getDate', 'getUTCDate', 'getDay', 'getUTCDay', 'getHours', 'getUTCHours',
+        'getMinutes', 'getUTCMinutes', 'getSeconds', 'getUTCSeconds',
+        'getMilliseconds', 'getUTCMilliseconds', 'getTimezoneOffset', 'setTime',
+        'setMilliseconds', 'setUTCMilliseconds', 'setSeconds', 'setUTCSeconds',
+        'setMinutes', 'setUTCMinutes', 'setHours', 'setUTCHours', 'setDate',
+        'setUTCDate', 'setMonth', 'setUTCMonth', 'setFullYear', 'setUTCFullYear'
+      ]
+    },
+    Math: {
+      // Math is a static object; it doesn't have instance methods/properties.
+    },
+    RegExp: {
+      methods: [
+        'exec', 'test', 'toString'
+      ],
+      properties: [
+        'source', 'global', 'ignoreCase', 'multiline', 'lastIndex'
+      ]
+    },
+    Error: {
+      properties: [
+        'name', 'message'
+      ]
+    },
+    // Global functions like parseInt, parseFloat, etc.
   },
   ES3: {
+    Array: {},
     String: {},
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES5: {
-    String: {
-      methods: ['trim'],
-      properties: [],
-      nonStandardMethods: ['substr'],
+    Array: {
+      methods: ['indexOf', 'lastIndexOf', 'every', 'some', 'forEach', 'map', 'filter', 'reduce', 'reduceRight']
     },
+    String: {
+      methods: ['trim']
+    },
+    Object: {
+      methods: ['create', 'defineProperty', 'defineProperties', 'getPrototypeOf', 'keys', 'seal', 'freeze', 'preventExtensions', 'isSealed', 'isFrozen', 'isExtensible', 'getOwnPropertyDescriptor', 'getOwnPropertyNames']
+    },
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES6: {
-    String: {
-      methods: ['startsWith', 'endsWith', 'includes', 'repeat'],
-      properties: [],
-      additionalFeatures: ['Template Literals'],
+    Array: {
+      methods: ['find', 'findIndex', 'fill', 'copyWithin', 'entries', 'keys', 'values'],
+      staticMethods: ['from', 'of']
     },
+    String: {
+      methods: ['startsWith', 'endsWith', 'includes', 'repeat']
+    },
+    Object: {
+      methods: ['assign', 'is', 'setPrototypeOf']
+    },
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2016: {
-    String: {
-      methods: [],
-      properties: [],
+    Array: {
+      methods: ['includes']
     },
+    String: {},
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2017: {
+    Array: {},
     String: {
-      methods: ['padStart', 'padEnd'],
-      properties: [],
+      methods: ['padStart', 'padEnd']
     },
+    Object: {
+      methods: ['values', 'entries', 'getOwnPropertyDescriptors']
+    },
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2018: {
-    String: {
-      methods: [],
-      properties: [],
-      regexEnhancements: [
-        'Named Capture Groups', 'Unicode Property Escapes',
-        'Lookbehind Assertions', 's (dotAll) flag'
-      ],
+    Array: {
+      methods: ['flat', 'flatMap']
     },
+    String: {},
+    Object: {
+      additionalFeatures: ['Rest/Spread Properties']
+    },
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2019: {
+    Array: {},
     String: {
-      methods: ['trimStart', 'trimEnd', 'trimLeft', 'trimRight'],
-      properties: [],
+      methods: ['trimStart', 'trimEnd', 'trimLeft', 'trimRight']
     },
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2020: {
+    Array: {},
     String: {},
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2021: {
-    String: {}
+    Array: {},
+    String: {},
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2022: {
-    String: {}
+    Array: {},
+    String: {},
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
   },
   ES2023: {
-    String: {}
-  }
+    Array: {},
+    String: {},
+    Object: {},
+    Function: {},
+    Boolean: {},
+    Number: {},
+    Date: {},
+    Math: {},
+    RegExp: {},
+    Error: {}
+  },
 };
 
 export {chronicle};
