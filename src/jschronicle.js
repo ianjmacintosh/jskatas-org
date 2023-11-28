@@ -164,7 +164,8 @@ const chronicle = {
     Array: {
       methods: [
         'join', 'reverse', 'sort', 'push', 'pop', 'shift', 'unshift', 'concat', 'slice', 'splice', 'toString'
-      ]
+      ],
+      properties: ['length'],
     },
     String: {
       methods: [
@@ -197,6 +198,7 @@ const chronicle = {
       ]
     },
     Date: {
+      staticMethods: ['parse', 'UTC'],
       methods: [
         'toString', 'toDateString', 'toTimeString', 'toLocaleString',
         'toLocaleDateString', 'toLocaleTimeString', 'valueOf', 'getTime',
@@ -210,7 +212,7 @@ const chronicle = {
       ]
     },
     Math: {
-      // Math is a static object; it doesn't have instance methods/properties.
+      staticMethods: ['abs', 'acos', 'asin', 'atan', 'atan2', 'ceil', 'cos', 'exp', 'floor', 'log', 'max', 'min', 'pow', 'random', 'round', 'sin', 'sqrt', 'tan'],
     },
     RegExp: {
       methods: [
@@ -225,7 +227,6 @@ const chronicle = {
         'name', 'message'
       ]
     },
-    // Global functions like parseInt, parseFloat, etc.
   },
   ES3: {
     Array: {},
@@ -274,94 +275,101 @@ const chronicle = {
     Date: {},
     Math: {},
     RegExp: {},
-    Error: {}
+    Error: {},
+    Map: {
+      methods: ['clear', 'delete', 'entries', 'forEach', 'get', 'has', 'keys', 'set', 'values'],
+      properties: ['size']
+    },
+    Set: {
+      methods: ['add', 'clear', 'delete', 'entries', 'forEach', 'has', 'keys', 'values'],
+      properties: ['size']
+    },
+    WeakMap: {
+      methods: ['delete', 'get', 'has', 'set']
+    },
+    WeakSet: {
+      methods: ['add', 'delete', 'has']
+    },
+    Symbol: {
+      // Symbol is a primitive type with static methods and well-known symbols
+    },
   },
   ES2016: {
+    // ES2016 (ES7) features for existing objects
     Array: {
       methods: ['includes']
     },
-    String: {},
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
   },
   ES2017: {
-    Array: {},
+    // ES2017 (ES8) features for existing objects
+    Object: {
+      methods: ['values', 'entries', 'getOwnPropertyDescriptors'],
+      staticMethods: ['entries', 'values', 'getOwnPropertyDescriptors']
+    },
     String: {
       methods: ['padStart', 'padEnd']
     },
-    Object: {
-      methods: ['values', 'entries', 'getOwnPropertyDescriptors']
-    },
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
+    Array: {
+      // No significant changes to Array in ES2017
+    }
   },
   ES2018: {
+    // ES2018 (ES9) features for existing objects
+    RegExp: {
+      properties: ['dotAll'], // Added the s (dotAll) flag
+      methods: ['match', 'replace', 'search', 'split'] // RegExp methods added to String prototype
+    },
+    Promise: {
+      staticMethods: ['finally'] // Added to Promise.prototype
+    },
+    Object: {
+      staticMethods: ['spread'] // Spread properties in Object literals
+    },
+    Array: {
+      // No significant changes to Array in ES2018
+    }
+  },
+  ES2019: {
+    // ES2019 (ES10) features for existing objects
     Array: {
       methods: ['flat', 'flatMap']
     },
-    String: {},
     Object: {
-      additionalFeatures: ['Rest/Spread Properties']
+      staticMethods: ['fromEntries'] // Converts a list of key-value pairs into an object
     },
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
-  },
-  ES2019: {
-    Array: {},
     String: {
-      methods: ['trimStart', 'trimEnd', 'trimLeft', 'trimRight']
+      methods: ['trimStart', 'trimEnd']
     },
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
+    Symbol: {
+      staticMethods: ['description'] // Added to Symbol.prototype
+    },
   },
   ES2020: {
-    Array: {},
-    String: {},
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
+    // ES2020 (ES11) features for existing objects
+    String: {
+      methods: ['matchAll'] // New method for matching strings against a regular expression
+    },
+    BigInt: {
+      staticMethods: ['asIntN', 'asUintN'],
+    },
+    Promise: {
+      staticMethods: ['allSettled']
+    },
   },
   ES2021: {
-    Array: {},
-    String: {},
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
+    // ES2021 (ES12) features for existing objects
+    String: {
+      methods: ['replaceAll']
+    },
+    Promise: {
+      staticMethods: ['any'] // Added to Promise
+    }
   },
   ES2022: {
-    Array: {},
+    // ES13
+    Array: {
+      methods: ['at']
+    },
     String: {},
     Object: {},
     Function: {},

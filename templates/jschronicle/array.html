@@ -21,39 +21,55 @@
       overflow: visible;
     }
     
-    
+    :root {
+      --scale: 10rem; 
+      --min-scale: 8rem; 
+    }
     bar {
       display: flex;
+      align-items: center;
       width: auto;
-      background-color: lightgray;
+      height: 50vh;
+      border: 1px solid lightgray;
     }
     year {
       flex: 1;
-      background-color: lightblue;
-      border: 1px solid black;
-      text-align: center;
       position: relative;
     }
-    circle {
-      position: absolute;
-      left: calc(50% - var(--size) / 2);
+    year text {
       display: block;
-      width: var(--size);
-      height: var(--size);
+      text-align: center;
+      background-color: white;
+      position: relative;
+      z-index: 1;
+    }
+    circle {
+      --_size: calc(var(--size) * var(--scale) + var(--min-scale));
+      position: absolute;
+      left: calc(50% - var(--_size) / 2);
+      top: calc(50% - var(--_size) / 2);
+      display: block;
+      width: var(--_size);
+      height: var(--_size);
       background-color: var(--color);
-      opacity: 0.5;
+      opacity: 0.6;
       border-radius: 50%;
       margin: auto;
     }
   </style>
 
   <bar>
+    <year>
+      <circle style="--color: #fa906e; --size: 2; left: calc(var(--scale) * -1.5);"></circle>
+      <text>ES1</text>
+    </year>
+    {% set colors = ['#fa906e', '#fa906e', '#fa906e', '#be76ce', '#be76ce', '#be76ce', '#5a8fb9', '#5a8fb9', '#5a8fb9', '#dee982', '#dee982', '#dee982'] %}
     {% for year in stats.allYears %}
       <year>
-        {{ year }}
         {% if stats.data[year] %}
-          <circle style="--color: red; --size: {{ stats.data[year] }}rem;"></circle>
+          <circle style="--color: {{ colors[loop.index] }}; --size: {{ stats.data[year] }};"></circle>
         {% endif %}
+        <text>{{ year }}</text>
       </year>
     {% endfor %}
   </bar>
