@@ -27,7 +27,7 @@
     "website"
   ],
   "author": "Wolfram Kriesing",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "devDependencies": {
     "@types/marked": "^4.0.1",
     "@types/mocha": "^9.0.0",
