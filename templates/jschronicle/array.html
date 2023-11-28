@@ -78,11 +78,15 @@
     {% for year in stats.allYears %}
       <year>
         <legend>
-          <h2>Headline</h2>
-          <p>Some text can be seen here if there was more text</p>
+          <h2>{{ stats.data[year].numTotal }} Props</h2>
+          <p>
+            {{ stats.data[year].numMethods }} methods <br>
+            {{ stats.data[year].numStaticMethods }} static methods <br>
+            {{ stats.data[year].numProperties }} properties <br>
+          </p>
         </legend>
-        {% if stats.data[year] %}
-          <circle style="--color: {{ colors[loop.index] }}; --size: {{ stats.data[year] }};"></circle>
+        {% if stats.data[year].numTotal %}
+          <circle style="--color: {{ colors[loop.index] }}; --size: {{ stats.data[year].percent }};"></circle>
         {% endif %}
         <text>{{ year }}</text>
       </year>
