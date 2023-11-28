@@ -1,0 +1,61 @@
+{% extends "_focus.html" %}
+
+{% block pagename %}runner-tests{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/jschronicle/array.html{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="/katas/kata.css" type="text/css">
+{% endblock %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block main %}
+  <h1>JSChronicle - String</h1>
+
+  <style>
+    main {
+      flex: 1;
+    }
+    .box-main-content {
+      overflow: visible;
+    }
+    
+    
+    bar {
+      display: flex;
+      width: auto;
+      background-color: lightgray;
+    }
+    year {
+      flex: 1;
+      background-color: lightblue;
+      border: 1px solid black;
+      text-align: center;
+      position: relative;
+    }
+    circle {
+      position: absolute;
+      left: calc(50% - var(--size) / 2);
+      display: block;
+      width: var(--size);
+      height: var(--size);
+      background-color: var(--color);
+      opacity: 0.5;
+      border-radius: 50%;
+      margin: auto;
+    }
+  </style>
+
+  <bar>
+    {% for year in stats.allYears %}
+      <year>
+        {{ year }}
+        {% if stats.data[year] %}
+          <circle style="--color: red; --size: {{ stats.data[year] }}rem;"></circle>
+        {% endif %}
+      </year>
+    {% endfor %}
+  </bar>
+{% endblock %}
+
