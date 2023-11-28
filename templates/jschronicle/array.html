@@ -35,13 +35,15 @@
     year {
       flex: 1;
       position: relative;
+      height: 100%;
     }
     year text {
-      display: block;
-      text-align: center;
-      background-color: white;
+      display: flex;
       position: relative;
       z-index: 1;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
     }
     circle {
       --_size: calc(var(--size) * var(--scale) + var(--min-scale));
@@ -56,6 +58,15 @@
       border-radius: 50%;
       margin: auto;
     }
+    legend {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.7);
+      text-align: justify;
+      padding: var(--spacing-small)
+    }
+    year:nth-of-type(even) legend {
+      bottom: 0;
+    }
   </style>
 
   <bar>
@@ -66,6 +77,10 @@
     {% set colors = ['#fa906e', '#fa906e', '#fa906e', '#be76ce', '#be76ce', '#be76ce', '#5a8fb9', '#5a8fb9', '#5a8fb9', '#dee982', '#dee982', '#dee982'] %}
     {% for year in stats.allYears %}
       <year>
+        <legend>
+          <h2>Headline</h2>
+          <p>Some text can be seen here if there was more text</p>
+        </legend>
         {% if stats.data[year] %}
           <circle style="--color: {{ colors[loop.index] }}; --size: {{ stats.data[year] }};"></circle>
         {% endif %}
