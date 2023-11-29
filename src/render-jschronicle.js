@@ -1,5 +1,5 @@
 import {renderTemplate} from './_deps/render-template.js';
-import {chronicle} from "./jschronicle.js";
+import {chronicle, facts} from "./jschronicle.js";
 import {writeOutputFile} from "./_deps/fs.js";
 
 const addPercent = (data, minPercentage = 0) => {
@@ -25,12 +25,37 @@ const sumOfAll = (all, [esVersion, object]) => {
   return all;
 }
 
+const esVersionToYearMap = {
+  ES1: 1997,
+  ES2: 1998,
+  ES3: 1999,
+  ES4: 2000,
+  ES5: 2009,
+  ES6: 2015,
+  ES7: 2016,
+  ES2016: 2016,
+  ES8: 2017,
+  ES2017: 2017,
+  ES9: 2018,
+  ES2018: 2018,
+  ES10: 2019,
+  ES2019: 2019,
+  ES11: 2020,
+  ES2020: 2020,
+  ES12: 2021,
+  ES2021: 2021,
+  ES13: 2022,
+  ES2022: 2022,
+  ES14: 2023,
+  ES2023: 2023,
+};
+
 export const generateJsChroniclePages = async ({pageParams}) => {
   delete chronicle.ES1;
   const data = addPercent(Object.entries(chronicle).reduce(sumOfAll, {}));
-  const stats = {data, allYears: Object.keys(data),};
+  const stats = {data, allYears: Object.keys(data), facts};
 
-  const page = 'jschronicle/array.html';
-  const renderedFile = await renderTemplate(page, {...pageParams, pageTitlePrefix: 'JSChronicle - Array', stats});
+  const page = 'jschronicle/index.html';
+  const renderedFile = await renderTemplate(page, {...pageParams, esVersionToYearMap, pageTitlePrefix: 'JSChronicle - Array', stats});
   await writeOutputFile(page, renderedFile);
 }

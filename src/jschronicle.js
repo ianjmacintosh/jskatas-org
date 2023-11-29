@@ -394,4 +394,64 @@ const chronicle = {
   },
 };
 
-export {chronicle};
+const facts = {
+  ES1: [
+    'First edition of ECMAScript, standardized in 1997.',
+    'Defined Array, String, Object, Function, Boolean, Number, Date, Math, RegExp, Error, and the global object.',
+    'Introduced the concept of prototypes, already then.',
+    'Already in this version, `eval` is a property of the global object 🤷🏻.',
+  ],
+  ES2: [
+    'Second edition of ECMAScript, standardized in 1998.',
+    'No significant changes to version 1. [Wikipedia](https://en.wikipedia.org/wiki/ECMAScript_version_history) says mainly "editorial changes to keep [...] aligned with ISO/IEC 16262".',
+  ],
+  ES3: [
+    'Third edition of ECMAScript, standardized in 1999.',
+    'Added try/catch, regular expressions, better string handling, new control statements, and more.',
+    'Introduced the concept of strict mode.',
+  ],
+  ES4: [
+    'Fourth edition of ECMAScript, standardized in 2008.',
+  ],
+  ES5: [
+    'Fifth edition of ECMAScript, standardized in 2009.',
+  ],
+  ES6: [
+    'Sixth edition of ECMAScript, standardized in 2015.',
+    'Also known as ECMAScript 2015.',
+    'Added let, const, arrow functions, classes, modules, promises, and more.',
+  ],
+  ES2016: [
+    'Seventh edition of ECMAScript, standardized in 2016.',
+    'Added the `includes` method to Array.',
+  ],
+  ES2017: [
+    'Eighth edition of ECMAScript, standardized in 2017.',
+    'Added `Object.values`, `Object.entries`, `Object.getOwnPropertyDescriptors`, `String.padStart`, `String.padEnd`, and more.',
+  ],
+  ES2018: [
+    'Ninth edition of ECMAScript, standardized in 2018.',
+    'Added `RegExp.dotAll`, `RegExp.match`, `RegExp.replace`, `RegExp.search`, `RegExp.split`, `Promise.prototype.finally`, `Object.spread`, and more.',
+  ],
+  ES2019: [
+    'Tenth edition of ECMAScript, standardized in 2019.',
+    'Added `Array.flat`, `Array.flatMap`, `Object.fromEntries`, `String.trimStart`, `String.trimEnd`, `Symbol.description`, and more.',
+  ],
+  ES2020: [
+    'Eleventh edition of ECMAScript, standardized in 2020.',
+    'Added `String.matchAll`, `BigInt.asIntN`, `BigInt.asUintN`, `Promise.allSettled`, and more.',
+  ],
+  ES2021: [
+    'Twelfth edition of ECMAScript, standardized in 2021.',
+    'Added `String.replaceAll`, `Promise.any`, and more.',
+  ],
+  ES2022: [
+    'Thirteenth edition of ECMAScript, standardized in 2022.',
+    'Added `Array.at`.',
+  ],
+  ES2023: [
+    'Fourteenth edition of ECMAScript, standardized in 2023.',
+  ],
+}
+
+export {chronicle, facts};

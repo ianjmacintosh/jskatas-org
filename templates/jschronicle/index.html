@@ -61,8 +61,11 @@
     legend {
       position: absolute;
       background: rgba(255, 255, 255, 0.7);
-      text-align: justify;
-      padding: var(--spacing-small)
+      text-align: center;
+      padding: var(--spacing-small);
+      /* Make the legend be wider than the column, since we have space right and left. */
+      width: 150%;
+      left: -25%;
     }
     year:nth-of-type(even) legend {
       bottom: 0;
@@ -70,23 +73,20 @@
   </style>
 
   <bar>
+    {% set _ = ['var(--color-foreground-highlight)', 'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-code)'] %}
+    {% set colors = [_[0], _[0], _[2], _[2], _[2], _[1], _[1], _[1], _[3], _[3], _[3], _[4], _[4], _[4]] %}
     <year>
-      <circle style="--color: #fa906e; --size: 2; left: calc(var(--scale) * -1.5);"></circle>
+      <circle style="--color: {{ _[0] }}; --size: 2; left: calc(var(--scale) * -1.5);"></circle>
       <text>ES1</text>
     </year>
-    {% set colors = ['#fa906e', '#fa906e', '#fa906e', '#be76ce', '#be76ce', '#be76ce', '#5a8fb9', '#5a8fb9', '#5a8fb9', '#dee982', '#dee982', '#dee982'] %}
     {% for year in stats.allYears %}
       <year>
         <legend>
-          <h2>{{ stats.data[year].numTotal }} Props</h2>
-          <p>
-            {{ stats.data[year].numMethods }} methods <br>
-            {{ stats.data[year].numStaticMethods }} static methods <br>
-            {{ stats.data[year].numProperties }} properties <br>
-          </p>
+          <h2>{{ esVersionToYearMap[year] }}</h2>
+          {{ stats.facts[year] | random | mdToHtml | safe }}
         </legend>
         {% if stats.data[year].numTotal %}
-          <circle style="--color: {{ colors[loop.index] }}; --size: {{ stats.data[year].percent }};"></circle>
+          <circle style="--color: {{ colors[loop.index-1] }}; --size: {{ stats.data[year].percent }};"></circle>
         {% endif %}
         <text>{{ year }}</text>
       </year>
