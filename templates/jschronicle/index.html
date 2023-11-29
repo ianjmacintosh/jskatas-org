@@ -45,7 +45,7 @@
       height: 100%;
       align-items: center;
       justify-content: center;
-      top: -1rem;
+      text-align: center;
     }
     circle, bubble {
       position: absolute;
@@ -94,21 +94,25 @@
     {% set _ = ['var(--color-foreground-highlight)', 'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-code)'] %}
     {% set colors = [_[0], _[0], _[2], _[2], _[2], _[1], _[1], _[1], _[3], _[3], _[3], _[4], _[4], _[4]] %}
     <year style="--color: {{ _[0] }}">
-      <circle></circle>
       <bubble style="--size: 2; left: calc(var(--scale) * -1.5);"></bubble>
-      <text>ES1</text>
+      <circle style="left: -0.25rem;"></circle>
+      <text style="text-align: left; justify-content: left; margin-left: 0.25rem;">
+        ES1<br><br>1997
+      </text>
     </year>
     {% for year in stats.allYears %}
       <year style="--color: {{ colors[loop.index-1] }}; --size: {{ stats.data[year].percent }};">
+{#
         <legend>
           <h2>{{ esVersionToYearMap[year] }}</h2>
           {{ stats.facts[year] | mdToHtml | safe }}
         </legend>
+#}
         {% if stats.data[year].numTotal %}
           <bubble></bubble>
         {% endif %}
         <circle></circle>
-        <text>{{ year }}</text>
+        <text>{{ year }}<br><br>{{ esVersionToYearMap[year] }}</text>
       </year>
     {% endfor %}
     
