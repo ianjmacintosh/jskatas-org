@@ -26,8 +26,8 @@ const sumOfAll = (all, [esVersion, object]) => {
 }
 
 export const generateJsChroniclePages = async ({pageParams}) => {
+  delete chronicle.ES1;
   const data = addPercent(Object.entries(chronicle).reduce(sumOfAll, {}));
-  delete data.ES1;
   const stats = {data, allYears: Object.keys(data),};
 
   const page = 'jschronicle/array.html';
