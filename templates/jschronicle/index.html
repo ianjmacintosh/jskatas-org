@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block main %}
-  <h1>JSChronicle - String</h1>
+  <h1>JSChronicle</h1>
 
   <style>
     main {
@@ -88,7 +88,18 @@
       background: white;
       position: absolute;
     }
+    {% for what, _ in stats.data %}
+      {% for year in stats.allYears %}
+      input[value={{what}}]:checked ~ * .{{year}} {
+        --size: {{ stats.data[what][year].percent }};
+      }
+      {% endfor %}
+    {% endfor %}
   </style>
+
+  {% for what, _ in stats.data %}
+    <input type="radio" name="filter" value="{{ what }}" id="show-{{ what }}"><label for="show-{{ what }}"> {{ what }}</label>
+  {% endfor %}
 
   <bar>
     {% set _ = ['var(--color-foreground-highlight)', 'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-code)'] %}
@@ -101,14 +112,14 @@
       </text>
     </year>
     {% for year in stats.allYears %}
-      <year style="--color: {{ colors[loop.index-1] }}; --size: {{ stats.data[year].percent }};">
+      <year class="{{year}}" style="--color: {{ colors[loop.index-1] }};">
 {#
         <legend>
           <h2>{{ esVersionToYearMap[year] }}</h2>
           {{ stats.facts[year] | mdToHtml | safe }}
         </legend>
 #}
-        {% if stats.data[year].numTotal %}
+        {% if stats.data.all[year].numTotal %}
           <bubble></bubble>
         {% endif %}
         <circle></circle>

@@ -6,16 +6,22 @@ const addPercent = (data, minPercentage = 0) => {
   const values = Object.values(data);
   const maxValue = Math.max(...values.map(({numTotal}) => numTotal));
   return Object.fromEntries(Object.keys(data).map(key => {
-    const normalizedValue = (data[key].numTotal / maxValue) * (1 - minPercentage) + minPercentage;
+    const normalizedValue =
+      maxValue === 0 
+        ? 0 
+        : (data[key].numTotal / maxValue) * (1 - minPercentage) + minPercentage;
     return [key, {...data[key], percent: normalizedValue}];
   }));
 };
 
-const sumOfMethodsAndProps = obj => Object.entries(obj).reduce((acc, [_, value]) => acc + value.length, 0);
-const sumOfAll = (all, [esVersion, object]) => {
-  const filteredEntries = Object.entries(object);
-  // const filterFor = 'String';
-  // const filteredEntries = filterFor in object ? [[filterFor, object[filterFor]]] : []
+const sumOfMethodsAndProps = obj => Object.entries(obj).reduce((acc, [_, value]) => acc + (value?.length ?? 0), 0);
+const sumOfAll = (filterFor = '') => (all, [esVersion, object]) => {
+  let filteredEntries;
+  if (filterFor === '') {
+    filteredEntries = Object.entries(object);
+  } else {
+    filteredEntries = filterFor in object ? [[filterFor, object[filterFor]]] : []
+  }
   all[esVersion] = {
     numTotal: filteredEntries.reduce((acc, [_, value]) => acc + sumOfMethodsAndProps(value), 0),
     numMethods: filteredEntries.reduce((acc, [_, value]) => acc + (value?.methods?.length ?? 0), 0),
@@ -52,8 +58,19 @@ const esVersionToYearMap = {
 
 export const generateJsChroniclePages = async ({pageParams}) => {
   delete chronicle.ES1;
-  const data = addPercent(Object.entries(chronicle).reduce(sumOfAll, {}));
-  const stats = {data, allYears: Object.keys(data), facts};
+  const data = {
+    all: addPercent(Object.entries(chronicle).reduce(sumOfAll(), {})),
+    String: addPercent(Object.entries(chronicle).reduce(sumOfAll('String'), {})),
+    Array: addPercent(Object.entries(chronicle).reduce(sumOfAll('Array'), {})),
+    Function: addPercent(Object.entries(chronicle).reduce(sumOfAll('Function'), {})),
+    Boolean: addPercent(Object.entries(chronicle).reduce(sumOfAll('Boolean'), {})),
+    Number: addPercent(Object.entries(chronicle).reduce(sumOfAll('Number'), {})),
+    Date: addPercent(Object.entries(chronicle).reduce(sumOfAll('Date'), {})),
+    Math: addPercent(Object.entries(chronicle).reduce(sumOfAll('Math'), {})),
+    RegExp: addPercent(Object.entries(chronicle).reduce(sumOfAll('RegExp'), {})),
+    Error: addPercent(Object.entries(chronicle).reduce(sumOfAll('Error'), {})),
+  };
+  const stats = {data, allYears: Object.keys(data.all), facts};
 
   const page = 'jschronicle/index.html';
   const renderedFile = await renderTemplate(page, {...pageParams, esVersionToYearMap, pageTitlePrefix: 'JSChronicle - Array', stats});
