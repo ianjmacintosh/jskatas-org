@@ -159,87 +159,14 @@ const chronicle = {
 }
 */
 
+import * as es1 from "./jschronicle/es1.js";
+import * as es2 from "./jschronicle/es2.js";
+import * as es3 from "./jschronicle/es3.js";
+
 const chronicle = {
-  ES1: {
-    Array: {
-      methods: [
-        'join', 'reverse', 'sort', 'push', 'pop', 'shift', 'unshift', 'concat', 'slice', 'splice', 'toString'
-      ],
-      properties: ['length'],
-    },
-    String: {
-      methods: [
-        'charAt', 'charCodeAt', 'indexOf', 'lastIndexOf', 'split',
-        'substring', 'toLowerCase', 'toUpperCase', 'toString', 'valueOf'
-      ],
-      properties: ['length'],
-    },
-    Object: {
-      methods: [
-        'toString', 'valueOf'
-      ]
-    },
-    Function: {
-      methods: [
-        'toString', 'apply', 'call'
-      ]
-    },
-    Boolean: {
-      methods: [
-        'toString', 'valueOf'
-      ]
-    },
-    Number: {
-      methods: [
-        'toString', 'valueOf'
-      ],
-      properties: [
-        'MAX_VALUE', 'MIN_VALUE', 'NaN', 'NEGATIVE_INFINITY', 'POSITIVE_INFINITY'
-      ]
-    },
-    Date: {
-      staticMethods: ['parse', 'UTC'],
-      methods: [
-        'toString', 'toDateString', 'toTimeString', 'toLocaleString',
-        'toLocaleDateString', 'toLocaleTimeString', 'valueOf', 'getTime',
-        'getYear', 'getFullYear', 'getUTCFullYear', 'getMonth', 'getUTCMonth',
-        'getDate', 'getUTCDate', 'getDay', 'getUTCDay', 'getHours', 'getUTCHours',
-        'getMinutes', 'getUTCMinutes', 'getSeconds', 'getUTCSeconds',
-        'getMilliseconds', 'getUTCMilliseconds', 'getTimezoneOffset', 'setTime',
-        'setMilliseconds', 'setUTCMilliseconds', 'setSeconds', 'setUTCSeconds',
-        'setMinutes', 'setUTCMinutes', 'setHours', 'setUTCHours', 'setDate',
-        'setUTCDate', 'setMonth', 'setUTCMonth', 'setFullYear', 'setUTCFullYear'
-      ]
-    },
-    Math: {
-      staticMethods: ['abs', 'acos', 'asin', 'atan', 'atan2', 'ceil', 'cos', 'exp', 'floor', 'log', 'max', 'min', 'pow', 'random', 'round', 'sin', 'sqrt', 'tan'],
-    },
-    RegExp: {
-      methods: [
-        'exec', 'test', 'toString'
-      ],
-      properties: [
-        'source', 'global', 'ignoreCase', 'multiline', 'lastIndex'
-      ]
-    },
-    Error: {
-      properties: [
-        'name', 'message'
-      ]
-    },
-  },
-  ES3: {
-    Array: {},
-    String: {},
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
-  },
+  ES1: es1.stats.builtins,
+  ES2: es2.stats.builtins,
+  ES3: es3.stats.builtins,
   ES5: {
     Array: {
       methods: ['indexOf', 'lastIndexOf', 'every', 'some', 'forEach', 'map', 'filter', 'reduce', 'reduceRight']
