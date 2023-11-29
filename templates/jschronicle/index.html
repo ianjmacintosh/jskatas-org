@@ -31,6 +31,7 @@
       width: auto;
       height: 50vw;
       border: 1px solid lightgray;
+      overflow: hidden; /* Cut off anything leaving this square, like the <line> */
     }
     year {
       flex: 1;
@@ -44,18 +45,27 @@
       height: 100%;
       align-items: center;
       justify-content: center;
+      top: -1rem;
     }
-    circle {
-      --_size: calc(var(--size) * var(--scale) + var(--min-scale));
+    circle, bubble {
       position: absolute;
+      background-color: var(--color);
+      border-radius: 50%;
       left: calc(50% - var(--_size) / 2);
       top: calc(50% - var(--_size) / 2);
+    }
+    circle {
+      --_size: 0.5rem;
+      width: var(--_size);
+      height: var(--_size);
+      background: white;
+    }
+    bubble {
+      --_size: calc(var(--size) * var(--scale) + var(--min-scale));
       display: block;
       width: var(--_size);
       height: var(--_size);
-      background-color: var(--color);
       opacity: 0.6;
-      border-radius: 50%;
       margin: auto;
     }
     legend {
@@ -70,27 +80,39 @@
     year:nth-of-type(even) legend {
       bottom: 0;
     }
+    line {
+      --_height: 1px;
+      width: 100%;
+      height: var(--_height);
+      top: calc(50 - var(--_height) / 2); /* no idea why the "50 - ..." centers the line, but looks like it works */
+      background: white;
+      position: absolute;
+    }
   </style>
 
   <bar>
     {% set _ = ['var(--color-foreground-highlight)', 'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-code)'] %}
     {% set colors = [_[0], _[0], _[2], _[2], _[2], _[1], _[1], _[1], _[3], _[3], _[3], _[4], _[4], _[4]] %}
-    <year>
-      <circle style="--color: {{ _[0] }}; --size: 2; left: calc(var(--scale) * -1.5);"></circle>
+    <year style="--color: {{ _[0] }}">
+      <circle></circle>
+      <bubble style="--size: 2; left: calc(var(--scale) * -1.5);"></bubble>
       <text>ES1</text>
     </year>
     {% for year in stats.allYears %}
-      <year>
+      <year style="--color: {{ colors[loop.index-1] }}; --size: {{ stats.data[year].percent }};">
         <legend>
           <h2>{{ esVersionToYearMap[year] }}</h2>
-          {{ stats.facts[year] | random | mdToHtml | safe }}
+          {{ stats.facts[year] | mdToHtml | safe }}
         </legend>
         {% if stats.data[year].numTotal %}
-          <circle style="--color: {{ colors[loop.index-1] }}; --size: {{ stats.data[year].percent }};"></circle>
+          <bubble></bubble>
         {% endif %}
+        <circle></circle>
         <text>{{ year }}</text>
       </year>
     {% endfor %}
+    
+    <line></line>
   </bar>
 {% endblock %}
 
