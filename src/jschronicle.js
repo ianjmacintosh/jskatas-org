@@ -162,65 +162,15 @@ const chronicle = {
 import * as es1 from "./jschronicle/es1.js";
 import * as es2 from "./jschronicle/es2.js";
 import * as es3 from "./jschronicle/es3.js";
+import * as es5_1 from "./jschronicle/es5_1.js";
+import * as es6 from "./jschronicle/es6.js";
 
 const chronicle = {
   ES1: es1.stats.builtins,
   ES2: es2.stats.builtins,
   ES3: es3.stats.builtins,
-  ES5: {
-    Array: {
-      methods: ['indexOf', 'lastIndexOf', 'every', 'some', 'forEach', 'map', 'filter', 'reduce', 'reduceRight']
-    },
-    String: {
-      methods: ['trim']
-    },
-    Object: {
-      methods: ['create', 'defineProperty', 'defineProperties', 'getPrototypeOf', 'keys', 'seal', 'freeze', 'preventExtensions', 'isSealed', 'isFrozen', 'isExtensible', 'getOwnPropertyDescriptor', 'getOwnPropertyNames']
-    },
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
-  },
-  ES6: {
-    Array: {
-      methods: ['find', 'findIndex', 'fill', 'copyWithin', 'entries', 'keys', 'values'],
-      staticMethods: ['from', 'of']
-    },
-    String: {
-      methods: ['startsWith', 'endsWith', 'includes', 'repeat']
-    },
-    Object: {
-      methods: ['assign', 'is', 'setPrototypeOf']
-    },
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {},
-    Map: {
-      methods: ['clear', 'delete', 'entries', 'forEach', 'get', 'has', 'keys', 'set', 'values'],
-      properties: ['size']
-    },
-    Set: {
-      methods: ['add', 'clear', 'delete', 'entries', 'forEach', 'has', 'keys', 'values'],
-      properties: ['size']
-    },
-    WeakMap: {
-      methods: ['delete', 'get', 'has', 'set']
-    },
-    WeakSet: {
-      methods: ['add', 'delete', 'has']
-    },
-    Symbol: {
-      // Symbol is a primitive type with static methods and well-known symbols
-    },
-  },
+  ES5: es5_1.stats.builtins,
+  ES6: es6.stats.builtins,
   ES2016: {
     // ES2016 (ES7) features for existing objects
     Array: {
