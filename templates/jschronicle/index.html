@@ -61,7 +61,7 @@
       background: white;
     }
     bubble {
-      --_size: calc(var(--size) * var(--scale) + var(--min-scale));
+      --_size: calc(var(--size) * var(--scale) + var(--min-scale) * round(up, var(--size), 1)); /* round() is used to make size=0 add NO circle, and everything above A circle */
       display: block;
       width: var(--_size);
       height: var(--_size);
