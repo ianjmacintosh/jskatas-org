@@ -264,6 +264,136 @@ const stats = {
         'has',
       ],
     },
+    ArrayBuffer: {
+      staticProperties: [
+        'prototype',
+      ],
+      staticMethods: [
+        'isView',
+      ],
+      instanceProperties: [
+        'constructor',
+        'byteLength',
+        'slice',
+      ],
+      instanceMethods: [],
+    },
+    DataView: {
+      staticProperties: [
+        'prototype',
+      ],
+      staticMethods: [],
+      instanceProperties: [
+        'constructor',
+        'buffer',
+        'byteLength',
+        'byteOffset',
+      ],
+      instanceMethods: [
+        'getFloat32',
+        'getFloat64',
+        'getInt8',
+        'getInt16',
+        'getInt32',
+        'getUint8',
+        'getUint16',
+        'getUint32',
+        'setFloat32',
+        'setFloat64',
+        'setInt8',
+        'setInt16',
+        'setInt32',
+        'setUint8',
+        'setUint16',
+        'setUint32',
+      ],
+    },
+    Promise: {
+      staticProperties: [],
+      staticMethods: [],
+      instanceProperties: [],
+      instanceMethods: [],
+    },
+    
+    // Interfaces like `Iterator`, `Iterable`, ... are not listed here (yet)
+    
+    GeneratorFunction: {
+      staticProperties: [
+        'length',
+        'prototype',
+      ],
+      staticMethods: [],
+      instanceProperties: [
+        'constructor',
+        'prototype',
+        'length',
+        'name',
+      ],
+      instanceMethods: [],
+    },
+    Generator: {
+      staticProperties: [
+        'prototype',
+      ],
+      staticMethods: [],
+      instanceProperties: [
+        'constructor',
+      ],
+      instanceMethods: [
+        'next',
+        'return',
+        'throw',
+      ],
+    },
+    Promise: {
+      staticProperties: [
+        'prototype',
+      ],
+      staticMethods: [
+        'all',
+        'race',
+        'reject',
+        'resolve',
+      ],
+      instanceProperties: [
+        'constructor',
+      ],
+      instanceMethods: [
+        'catch',
+        'then',
+      ],
+    },
+    Reflect: {
+      staticProperties: [],
+      staticMethods: [
+        'apply',
+        'construct',
+        'defineProperty',
+        'deleteProperty',
+        'enumerate',
+        'get',
+        'getOwnPropertyDescriptor',
+        'getPrototypeOf',
+        'has',
+        'isExtensible',
+        'ownKeys',
+        'preventExtensions',
+        'set',
+        'setPrototypeOf',
+      ],
+      instanceProperties: [],
+      instanceMethods: [],
+    },
+    Proxy: {
+      staticProperties: [
+        'revocable',
+      ],
+      staticMethods: [],
+      instanceProperties: [
+        'constructor',
+      ],
+      instanceMethods: [],
+    },
   },
 };
 
