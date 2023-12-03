@@ -57,18 +57,16 @@ const esVersionToYearMap = {
 };
 
 export const generateJsChroniclePages = async ({pageParams}) => {
-  delete chronicle.ES1;
+  // delete chronicle.ES1;
+  const keys = new Set([
+    ...Object.keys(chronicle.ES1), ...Object.keys(chronicle.ES2), ...Object.keys(chronicle.ES3),
+    ...Object.keys(chronicle.ES5), ...Object.keys(chronicle.ES6)
+  ]);
   const data = {
     all: addPercent(Object.entries(chronicle).reduce(sumOfAll(), {})),
-    String: addPercent(Object.entries(chronicle).reduce(sumOfAll('String'), {})),
-    Array: addPercent(Object.entries(chronicle).reduce(sumOfAll('Array'), {})),
-    Function: addPercent(Object.entries(chronicle).reduce(sumOfAll('Function'), {})),
-    Boolean: addPercent(Object.entries(chronicle).reduce(sumOfAll('Boolean'), {})),
-    Number: addPercent(Object.entries(chronicle).reduce(sumOfAll('Number'), {})),
-    Date: addPercent(Object.entries(chronicle).reduce(sumOfAll('Date'), {})),
-    Math: addPercent(Object.entries(chronicle).reduce(sumOfAll('Math'), {})),
-    RegExp: addPercent(Object.entries(chronicle).reduce(sumOfAll('RegExp'), {})),
-    Error: addPercent(Object.entries(chronicle).reduce(sumOfAll('Error'), {})),
+    ...Object.fromEntries([...keys]
+      .map(key => [key, addPercent(Object.entries(chronicle).reduce(sumOfAll(key), {}))])
+    ),
   };
   const stats = {data, allYears: Object.keys(data.all), facts};
 
