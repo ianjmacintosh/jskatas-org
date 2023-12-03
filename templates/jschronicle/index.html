@@ -102,8 +102,16 @@
   {% endfor %}
 
   <bar>
-    {% set _ = ['var(--color-foreground-highlight)', 'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-code)'] %}
-    {% set colors = [_[0], _[0], _[2], _[2], _[2], _[1], _[1], _[1], _[3], _[3], _[3], _[4], _[4], _[4]] %}
+    {% set colors = cycler(
+      'var(--color-foreground-highlight)', 'var(--color-foreground-highlight)', 
+      'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-2nd)', 
+      'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)', 
+      'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)', 
+      'var(--color-foreground-highlight-code)', 'var(--color-foreground-highlight-code)',
+      'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)',
+      'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)'
+    ) %}
+{#    
     <year style="--color: {{ _[0] }}">
       <bubble style="--size: 2; left: calc(var(--scale) * -1.5);"></bubble>
       <circle style="left: -0.25rem;"></circle>
@@ -111,8 +119,9 @@
         ES1<br><br>1997
       </text>
     </year>
+#}    
     {% for year in stats.allYears %}
-      <year class="{{year}}" style="--color: {{ colors[loop.index-1] }};">
+      <year class="{{year}}" style="--color: {{ colors.next() }};">
 {#
         <legend>
           <h2>{{ esVersionToYearMap[year] }}</h2>
