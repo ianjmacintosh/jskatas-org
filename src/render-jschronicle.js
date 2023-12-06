@@ -32,10 +32,8 @@ const sumOfAll = (filterFor = '') => (all, [esVersion, object]) => {
 }
 
 export const generateJsChroniclePages = async ({pageParams}) => {
-  // delete chronicle.ES1;
   const keys = new Set([
-    ...Object.keys(chronicle.ES1), ...Object.keys(chronicle.ES2), ...Object.keys(chronicle.ES3),
-    ...Object.keys(chronicle.ES5), ...Object.keys(chronicle.ES6)
+    ...Object.entries(chronicle).map(([key, _]) => Object.keys(chronicle[key])).flat(),
   ]);
   const data = {
     all: addPercent(Object.entries(chronicle).reduce(sumOfAll(), {})),
