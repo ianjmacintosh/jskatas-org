@@ -1,0 +1,1847 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="JSChronicle - Array">
+<meta property="og:title" content="JSChronicle - Array">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/jschronicle/array.html"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/jschronicle/array.html"> <title>JSChronicle - Array | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+</head>
+<body class="page-runner-tests">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<div>
+<main>
+<div class="box-main-content">
+<h1>JSChronicle</h1>
+<style>
+main {
+      flex: 1;
+    }
+    .box-main-content {
+      overflow: visible;
+    }
+    
+    :root {
+      --scale: 11vw; 
+      --min-scale: 7vw; 
+    }
+    bar {
+      display: flex;
+      align-items: center;
+      width: auto;
+      height: 50vw;
+      border: 1px solid lightgray;
+      overflow: hidden; /* Cut off anything leaving this square, like the <line> */
+    }
+    year {
+      flex: 1;
+      position: relative;
+      height: 100%;
+    }
+    year text {
+      display: flex;
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    circle, bubble {
+      position: absolute;
+      background-color: var(--color);
+      border-radius: 50%;
+      left: calc(50% - var(--_size) / 2);
+      top: calc(50% - var(--_size) / 2);
+    }
+    circle {
+      --_size: 0.5rem;
+      width: var(--_size);
+      height: var(--_size);
+      background: white;
+    }
+    bubble {
+      --_size: calc(var(--size) * var(--scale) + var(--min-scale) * round(up, var(--size), 1)); /* round() is used to make size=0 add NO circle, and everything above A circle */
+      display: block;
+      width: var(--_size);
+      height: var(--_size);
+      opacity: 0.6;
+      margin: auto;
+    }
+    legend {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: var(--spacing-small);
+      /* Make the legend be wider than the column, since we have space right and left. */
+      width: 150%;
+      left: -25%;
+    }
+    year:nth-of-type(even) legend {
+      bottom: 0;
+    }
+    line {
+      --_height: 1px;
+      width: 100%;
+      height: var(--_height);
+      top: calc(50 - var(--_height) / 2); /* no idea why the "50 - ..." centers the line, but looks like it works */
+      background: white;
+      position: absolute;
+    }
+      input[value=all]:checked ~ * .ES1 {
+        --size: 0.2721518987341772;
+      }
+      input[value=all]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=all]:checked ~ * .ES3 {
+        --size: 0.16455696202531644;
+      }
+      input[value=all]:checked ~ * .ES5 {
+        --size: 0.06329113924050633;
+      }
+      input[value=all]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=all]:checked ~ * .ES2016 {
+        --size: 0.002109704641350211;
+      }
+      input[value=all]:checked ~ * .ES2017 {
+        --size: 0.016877637130801686;
+      }
+      input[value=all]:checked ~ * .ES2018 {
+        --size: 0.014767932489451477;
+      }
+      input[value=all]:checked ~ * .ES2019 {
+        --size: 0.012658227848101266;
+      }
+      input[value=all]:checked ~ * .ES2020 {
+        --size: 0.008438818565400843;
+      }
+      input[value=all]:checked ~ * .ES2021 {
+        --size: 0.004219409282700422;
+      }
+      input[value=all]:checked ~ * .ES2022 {
+        --size: 0.002109704641350211;
+      }
+      input[value=all]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES1 {
+        --size: 1;
+      }
+      input[value=global]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES3 {
+        --size: 0.5652173913043478;
+      }
+      input[value=global]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES6 {
+        --size: 0.782608695652174;
+      }
+      input[value=global]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=global]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Array]:checked ~ * .ES1 {
+        --size: 0.7;
+      }
+      input[value=Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Array]:checked ~ * .ES3 {
+        --size: 0.7;
+      }
+      input[value=Array]:checked ~ * .ES5 {
+        --size: 1;
+      }
+      input[value=Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Array]:checked ~ * .ES2016 {
+        --size: 0.1;
+      }
+      input[value=Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Array]:checked ~ * .ES2019 {
+        --size: 0.2;
+      }
+      input[value=Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Array]:checked ~ * .ES2022 {
+        --size: 0.1;
+      }
+      input[value=Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES1 {
+        --size: 1;
+      }
+      input[value=Boolean]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Boolean]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES1 {
+        --size: 1;
+      }
+      input[value=Date]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES3 {
+        --size: 0.09523809523809523;
+      }
+      input[value=Date]:checked ~ * .ES5 {
+        --size: 0.07142857142857142;
+      }
+      input[value=Date]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Date]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES1 {
+        --size: 1;
+      }
+      input[value=Function]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES3 {
+        --size: 0.3333333333333333;
+      }
+      input[value=Function]:checked ~ * .ES5 {
+        --size: 0.16666666666666666;
+      }
+      input[value=Function]:checked ~ * .ES6 {
+        --size: 0.16666666666666666;
+      }
+      input[value=Function]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Function]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES1 {
+        --size: 1;
+      }
+      input[value=Math]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES6 {
+        --size: 0.6538461538461539;
+      }
+      input[value=Math]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Math]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES1 {
+        --size: 0.7777777777777778;
+      }
+      input[value=Number]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES3 {
+        --size: 0.3333333333333333;
+      }
+      input[value=Number]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Number]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Number]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Object]:checked ~ * .ES1 {
+        --size: 0.3076923076923077;
+      }
+      input[value=Object]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Object]:checked ~ * .ES3 {
+        --size: 0.3076923076923077;
+      }
+      input[value=Object]:checked ~ * .ES5 {
+        --size: 1;
+      }
+      input[value=Object]:checked ~ * .ES6 {
+        --size: 0.3076923076923077;
+      }
+      input[value=Object]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Object]:checked ~ * .ES2017 {
+        --size: 0.46153846153846156;
+      }
+      input[value=Object]:checked ~ * .ES2018 {
+        --size: 0.07692307692307693;
+      }
+      input[value=Object]:checked ~ * .ES2019 {
+        --size: 0.07692307692307693;
+      }
+      input[value=Object]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Object]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Object]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Object]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=String]:checked ~ * .ES1 {
+        --size: 1;
+      }
+      input[value=String]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=String]:checked ~ * .ES3 {
+        --size: 0.6666666666666666;
+      }
+      input[value=String]:checked ~ * .ES5 {
+        --size: 0.08333333333333333;
+      }
+      input[value=String]:checked ~ * .ES6 {
+        --size: 0.5833333333333334;
+      }
+      input[value=String]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=String]:checked ~ * .ES2017 {
+        --size: 0.16666666666666666;
+      }
+      input[value=String]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=String]:checked ~ * .ES2019 {
+        --size: 0.16666666666666666;
+      }
+      input[value=String]:checked ~ * .ES2020 {
+        --size: 0.08333333333333333;
+      }
+      input[value=String]:checked ~ * .ES2021 {
+        --size: 0.08333333333333333;
+      }
+      input[value=String]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=String]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=Error]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Error]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=EvalError]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=EvalError]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=RangeError]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=RangeError]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=ReferenceError]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=ReferenceError]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=RegExp]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES6 {
+        --size: 0.2222222222222222;
+      }
+      input[value=RegExp]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2018 {
+        --size: 0.5555555555555556;
+      }
+      input[value=RegExp]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=RegExp]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=SyntaxError]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=SyntaxError]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=TypeError]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=TypeError]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES3 {
+        --size: 1;
+      }
+      input[value=URIError]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=URIError]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES5 {
+        --size: 1;
+      }
+      input[value=JSON]:checked ~ * .ES6 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=JSON]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Symbol]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2019 {
+        --size: 0.07142857142857142;
+      }
+      input[value=Symbol]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Symbol]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Int8Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Int8Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Uint8Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Uint8ClampedArray]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Int16Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Int16Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Uint16Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Int32Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Int32Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Uint32Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Float32Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Float32Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Float64Array]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Float64Array]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Map]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Map]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Set]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Set]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=WeakMap]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=WeakMap]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=WeakSet]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=WeakSet]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=ArrayBuffer]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=DataView]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=DataView]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Promise]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES2018 {
+        --size: 0.125;
+      }
+      input[value=Promise]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES2020 {
+        --size: 0.125;
+      }
+      input[value=Promise]:checked ~ * .ES2021 {
+        --size: 0.125;
+      }
+      input[value=Promise]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Promise]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=GeneratorFunction]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Generator]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Generator]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Reflect]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Reflect]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES1 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES3 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES5 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES6 {
+        --size: 1;
+      }
+      input[value=Proxy]:checked ~ * .ES2016 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2017 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2018 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2019 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2020 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2021 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2022 {
+        --size: 0;
+      }
+      input[value=Proxy]:checked ~ * .ES2023 {
+        --size: 0;
+      }
+</style>
+<input type="radio" name="filter" value="all" id="show-all"><label for="show-all"> all</label>
+<input type="radio" name="filter" value="global" id="show-global"><label for="show-global"> global</label>
+<input type="radio" name="filter" value="Array" id="show-Array"><label for="show-Array"> Array</label>
+<input type="radio" name="filter" value="Boolean" id="show-Boolean"><label for="show-Boolean"> Boolean</label>
+<input type="radio" name="filter" value="Date" id="show-Date"><label for="show-Date"> Date</label>
+<input type="radio" name="filter" value="Function" id="show-Function"><label for="show-Function"> Function</label>
+<input type="radio" name="filter" value="Math" id="show-Math"><label for="show-Math"> Math</label>
+<input type="radio" name="filter" value="Number" id="show-Number"><label for="show-Number"> Number</label>
+<input type="radio" name="filter" value="Object" id="show-Object"><label for="show-Object"> Object</label>
+<input type="radio" name="filter" value="String" id="show-String"><label for="show-String"> String</label>
+<input type="radio" name="filter" value="Error" id="show-Error"><label for="show-Error"> Error</label>
+<input type="radio" name="filter" value="EvalError" id="show-EvalError"><label for="show-EvalError"> EvalError</label>
+<input type="radio" name="filter" value="RangeError" id="show-RangeError"><label for="show-RangeError"> RangeError</label>
+<input type="radio" name="filter" value="ReferenceError" id="show-ReferenceError"><label for="show-ReferenceError"> ReferenceError</label>
+<input type="radio" name="filter" value="RegExp" id="show-RegExp"><label for="show-RegExp"> RegExp</label>
+<input type="radio" name="filter" value="SyntaxError" id="show-SyntaxError"><label for="show-SyntaxError"> SyntaxError</label>
+<input type="radio" name="filter" value="TypeError" id="show-TypeError"><label for="show-TypeError"> TypeError</label>
+<input type="radio" name="filter" value="URIError" id="show-URIError"><label for="show-URIError"> URIError</label>
+<input type="radio" name="filter" value="JSON" id="show-JSON"><label for="show-JSON"> JSON</label>
+<input type="radio" name="filter" value="Symbol" id="show-Symbol"><label for="show-Symbol"> Symbol</label>
+<input type="radio" name="filter" value="Int8Array" id="show-Int8Array"><label for="show-Int8Array"> Int8Array</label>
+<input type="radio" name="filter" value="Uint8Array" id="show-Uint8Array"><label for="show-Uint8Array"> Uint8Array</label>
+<input type="radio" name="filter" value="Uint8ClampedArray" id="show-Uint8ClampedArray"><label for="show-Uint8ClampedArray"> Uint8ClampedArray</label>
+<input type="radio" name="filter" value="Int16Array" id="show-Int16Array"><label for="show-Int16Array"> Int16Array</label>
+<input type="radio" name="filter" value="Uint16Array" id="show-Uint16Array"><label for="show-Uint16Array"> Uint16Array</label>
+<input type="radio" name="filter" value="Int32Array" id="show-Int32Array"><label for="show-Int32Array"> Int32Array</label>
+<input type="radio" name="filter" value="Uint32Array" id="show-Uint32Array"><label for="show-Uint32Array"> Uint32Array</label>
+<input type="radio" name="filter" value="Float32Array" id="show-Float32Array"><label for="show-Float32Array"> Float32Array</label>
+<input type="radio" name="filter" value="Float64Array" id="show-Float64Array"><label for="show-Float64Array"> Float64Array</label>
+<input type="radio" name="filter" value="Map" id="show-Map"><label for="show-Map"> Map</label>
+<input type="radio" name="filter" value="Set" id="show-Set"><label for="show-Set"> Set</label>
+<input type="radio" name="filter" value="WeakMap" id="show-WeakMap"><label for="show-WeakMap"> WeakMap</label>
+<input type="radio" name="filter" value="WeakSet" id="show-WeakSet"><label for="show-WeakSet"> WeakSet</label>
+<input type="radio" name="filter" value="ArrayBuffer" id="show-ArrayBuffer"><label for="show-ArrayBuffer"> ArrayBuffer</label>
+<input type="radio" name="filter" value="DataView" id="show-DataView"><label for="show-DataView"> DataView</label>
+<input type="radio" name="filter" value="Promise" id="show-Promise"><label for="show-Promise"> Promise</label>
+<input type="radio" name="filter" value="GeneratorFunction" id="show-GeneratorFunction"><label for="show-GeneratorFunction"> GeneratorFunction</label>
+<input type="radio" name="filter" value="Generator" id="show-Generator"><label for="show-Generator"> Generator</label>
+<input type="radio" name="filter" value="Reflect" id="show-Reflect"><label for="show-Reflect"> Reflect</label>
+<input type="radio" name="filter" value="Proxy" id="show-Proxy"><label for="show-Proxy"> Proxy</label>
+<bar>
+<year class="ES1" style="--color: var(--color-foreground-highlight);">
+<bubble></bubble>
+<circle></circle>
+<text>ES1<br><br>1997</text>
+</year>
+<year class="ES2" style="--color: var(--color-foreground-highlight);">
+<circle></circle>
+<text>ES2<br><br>1998</text>
+</year>
+<year class="ES3" style="--color: var(--color-foreground-highlight-2nd);">
+<bubble></bubble>
+<circle></circle>
+<text>ES3<br><br>1999</text>
+</year>
+<year class="ES5" style="--color: var(--color-foreground-highlight-2nd);">
+<bubble></bubble>
+<circle></circle>
+<text>ES5<br><br>2009</text>
+</year>
+<year class="ES6" style="--color: var(--color-foreground-highlight-3rd);">
+<bubble></bubble>
+<circle></circle>
+<text>ES6<br><br>2015</text>
+</year>
+<year class="ES2016" style="--color: var(--color-foreground-highlight-3rd);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2016<br><br>2016</text>
+</year>
+<year class="ES2017" style="--color: var(--color-foreground-highlight-4th);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2017<br><br>2017</text>
+</year>
+<year class="ES2018" style="--color: var(--color-foreground-highlight-4th);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2018<br><br>2018</text>
+</year>
+<year class="ES2019" style="--color: var(--color-foreground-highlight-code);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2019<br><br>2019</text>
+</year>
+<year class="ES2020" style="--color: var(--color-foreground-highlight-code);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2020<br><br>2020</text>
+</year>
+<year class="ES2021" style="--color: var(--color-foreground-highlight-4th);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2021<br><br>2021</text>
+</year>
+<year class="ES2022" style="--color: var(--color-foreground-highlight-4th);">
+<bubble></bubble>
+<circle></circle>
+<text>ES2022<br><br>2022</text>
+</year>
+<year class="ES2023" style="--color: var(--color-foreground-highlight-3rd);">
+<circle></circle>
+<text>ES2023<br><br>2023</text>
+</year>
+<line></line>
+</bar>
+</div>
+</main>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
+<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>
