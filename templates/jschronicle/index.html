@@ -22,8 +22,8 @@
     }
     
     :root {
-      --scale: 11vw; 
-      --min-scale: 7vw; 
+      --scale: 15vw; 
+      --min-scale: 3vw; 
     }
     bar {
       display: flex;
@@ -124,7 +124,7 @@
       <year class="{{year}}" style="--color: {{ colors.next() }};">
 {#
         <legend>
-          <h2>{{ esVersionToYearMap[year] }}</h2>
+          <h2>{{ meta[year].name }}</h2>
           {{ stats.facts[year] | mdToHtml | safe }}
         </legend>
 #}
@@ -132,7 +132,7 @@
           <bubble></bubble>
         {% endif %}
         <circle></circle>
-        <text>{{ year }}<br><br>{{ esVersionToYearMap[year] }}</text>
+        <text>{{ meta[year].name | upper }}<br><br>{{ meta[year].publishedAt[1] }}</text>
       </year>
     {% endfor %}
     

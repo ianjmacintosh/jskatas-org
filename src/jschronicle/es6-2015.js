@@ -42,13 +42,14 @@ const TypedArray = {
   ],
 };
 
+const meta = {
+  name: 'es6',
+  longName: 'ECMAScript 6',
+  publishedAt: ['June', 2015],
+  specUrl: 'https://262.ecma-international.org/6.0/',
+};
+
 const stats = {
-  meta: {
-    name: 'es6',
-    longName: 'ECMAScript 6',
-    publishedAt: ['June', 2015],
-    specUrl: 'https://262.ecma-international.org/6.0/',
-  },
   builtins: {
     global: {
       properties: [],
@@ -124,7 +125,7 @@ const stats = {
         'EPSILON',
         'MAX_SAFE_INTEGER',
         'MIN_SAFE_INTEGER',
-          
+
       ],
       staticMethods: [
         'isFinite',
@@ -326,9 +327,9 @@ const stats = {
         'setUint32',
       ],
     },
-    
+
     // Interfaces like `Iterator`, `Iterable`, ... are not listed here (yet)
-    
+
     GeneratorFunction: {
       staticProperties: [
         'length',
@@ -409,4 +410,4 @@ const stats = {
   },
 };
 
-export {stats};
+export {stats, meta};

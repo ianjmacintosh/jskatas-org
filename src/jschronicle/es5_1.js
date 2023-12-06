@@ -1,10 +1,11 @@
+const meta = {
+  name: 'es5.1',
+  longName: 'ECMAScript 5.1',
+  publishedAt: ['June', 2011],
+  specUrl: 'https://262.ecma-international.org/5.1/',
+};
+
 const stats = {
-  meta: {
-    name: 'es5.1',
-    longName: 'ECMAScript 5.1',
-    publishedAt: ['June', 2011],
-    specUrl: 'https://262.ecma-international.org/5.1/',
-  },
   builtins: {
     global: {
       properties: [],
@@ -113,7 +114,7 @@ const stats = {
       staticMethods: [],
       instanceProperties: [],
       instanceMethods: [
-        'trim', 
+        'trim',
       ],
     },
     SyntaxError: {
@@ -137,4 +138,4 @@ const stats = {
   },
 };
 
-export {stats};
+export {stats, meta};

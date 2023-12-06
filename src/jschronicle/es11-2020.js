@@ -1,10 +1,11 @@
+const meta = {
+  name: 'es2020, es11',
+  longName: 'ECMAScript 11',
+  publishedAt: ['June', 2020],
+  specUrl: 'https://262.ecma-international.org/11.0/',
+};
+
 const stats = {
-  meta: {
-    name: 'es2020, es11',
-    longName: 'ECMAScript 11',
-    publishedAt: ['June', 2020],
-    specUrl: 'https://262.ecma-international.org/11.0/',
-  },
   builtins: {
     global: {
       properties: [
@@ -40,4 +41,4 @@ const stats = {
     },
   },
 };
-export {stats};
+export {stats, meta};

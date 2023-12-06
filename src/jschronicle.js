@@ -189,6 +189,22 @@ const chronicle = {
   ES2023: es14.stats.builtins,
 };
 
+const meta = {
+  ES1: es1.meta,
+  ES2: es2.meta,
+  ES3: es3.meta,
+  ES5: es5_1.meta,
+  ES6: es6.meta,
+  ES2016: es7.meta,
+  ES2017: es8.meta,
+  ES2018: es9.meta,
+  ES2019: es10.meta,
+  ES2020: es11.meta,
+  ES2021: es12.meta,
+  ES2022: es13.meta,
+  ES2023: es14.meta,
+};
+
 const facts = {
   ES1: [
     'First edition of ECMAScript, standardized in 1997.',
@@ -249,4 +265,4 @@ const facts = {
   ],
 }
 
-export {chronicle, facts};
+export {chronicle, facts, meta};

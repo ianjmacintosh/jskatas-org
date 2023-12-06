@@ -1,13 +1,14 @@
 // The methods 'toString' and 'valueOf' often have a special behavior defined in es1, 
 // but they exist already as inherited method from Object, so it's not listed in any children of Object.
 
+const meta = {
+  name: 'es1',
+  longName: 'ECMAScript 1',
+  publishedAt: ['June', 1997],
+  specUrl: 'https://www.ecma-international.org/wp-content/uploads/ECMA-262_1st_edition_june_1997.pdf',
+};
+
 const stats = {
-  meta: {
-    name: 'es1',
-    longName: 'ECMAScript 1',
-    publishedAt: ['June', 1997],
-    specUrl: 'https://www.ecma-international.org/wp-content/uploads/ECMA-262_1st_edition_june_1997.pdf',
-  },
   builtins: {
     global: {
       properties: ['Infinity', 'NaN'],
@@ -115,4 +116,4 @@ const stats = {
   },
 };
 
-export {stats};
+export {stats, meta};

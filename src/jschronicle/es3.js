@@ -1,19 +1,20 @@
 // The methods 'toString' and 'valueOf' often have a special behavior defined in es1, 
 // but they exist already as inherited method from Object, so it's not listed in any children of Object.
 
+const meta = {
+  name: 'es3',
+  longName: 'ECMAScript 3',
+  publishedAt: ['December', 1999],
+  specUrl: 'https://www.ecma-international.org/wp-content/uploads/ECMA-262_3rd_edition_december_1999.pdf',
+};
+
 const stats = {
-  meta: {
-    name: 'es3',
-    longName: 'ECMAScript 3',
-    publishedAt: ['December', 1999],
-    specUrl: 'https://www.ecma-international.org/wp-content/uploads/ECMA-262_3rd_edition_december_1999.pdf',
-  },
   builtins: {
     global: {
       properties: ['undefined'],
       methods: [
         // 'escape', 'unescape' have been removed, they are not in es3 anymore, but had been in es2
-        'decodeURI', 'decodeURIComponent', 
+        'decodeURI', 'decodeURIComponent',
         'encodeURI', 'encodeURIComponent',
       ],
       constructors: [
@@ -26,8 +27,7 @@ const stats = {
         'TypeError',
         'URIError',
       ],
-      functions: [
-      ]
+      functions: []
     },
 
     Array: {
@@ -49,7 +49,7 @@ const stats = {
       instanceProperties: [],
       instanceMethods: [
         'toDateString', 'toTimeString', 'toLocaleDateString', 'toLocaleTimeString',
-        
+
         // 'getYear' is not in the spec anymore (even though it also claims to not be part of the spec)
         // 'setYear', 'toGMTString' have also been removed
       ],
@@ -143,8 +143,8 @@ const stats = {
       instanceProperties: ['constructor', 'name', 'message'],
       instanceMethods: [],
     },
-    
+
   },
 };
 
-export {stats};
+export {stats, meta};
