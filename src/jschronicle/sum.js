@@ -3,6 +3,8 @@ import * as es2 from "./es2.js";
 import * as es3 from "./es3.js";
 import * as es5_1 from "./es5_1.js";
 import * as es6 from "./es6-2015.js";
+import * as es7 from "./es7-2016.js";
+import * as es8 from "./es8-2017.js";
 
 const mergeBuiltins = (builtins) => {
   const merged = {};
@@ -27,6 +29,15 @@ const mergeSpecs = (specs) => {
   return merged;
 };
 
-const allProps = mergeSpecs([es1.stats, es2.stats, es3.stats, es5_1.stats, es6.stats]);
+const allProps = mergeSpecs([
+  es1.stats, 
+  es2.stats, 
+  es3.stats, 
+  es5_1.stats, 
+  es6.stats,
+  es7.stats,
+  es8.stats,
+  // es9.stats
+]);
 
 console.log(JSON.stringify(allProps, null, 4));

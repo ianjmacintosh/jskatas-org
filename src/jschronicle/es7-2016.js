@@ -1,4 +1,10 @@
 const stats = {
+  meta: {
+    name: 'es2016, es7',
+    longName: 'ECMAScript 7',
+    publishedAt: ['June', 2016],
+    specUrl: 'https://262.ecma-international.org/7.0/',
+  },
   builtins: {
     global: {
       properties: [],

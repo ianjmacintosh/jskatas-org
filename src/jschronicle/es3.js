@@ -2,6 +2,12 @@
 // but they exist already as inherited method from Object, so it's not listed in any children of Object.
 
 const stats = {
+  meta: {
+    name: 'es3',
+    longName: 'ECMAScript 3',
+    publishedAt: ['December', 1999],
+    specUrl: 'https://www.ecma-international.org/wp-content/uploads/ECMA-262_3rd_edition_december_1999.pdf',
+  },
   builtins: {
     global: {
       properties: ['undefined'],

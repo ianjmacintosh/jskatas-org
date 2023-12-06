@@ -43,6 +43,12 @@ const TypedArray = {
 };
 
 const stats = {
+  meta: {
+    name: 'es6',
+    longName: 'ECMAScript 6',
+    publishedAt: ['June', 2015],
+    specUrl: 'https://262.ecma-international.org/6.0/',
+  },
   builtins: {
     global: {
       properties: [],

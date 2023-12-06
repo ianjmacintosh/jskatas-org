@@ -164,6 +164,14 @@ import * as es2 from "./jschronicle/es2.js";
 import * as es3 from "./jschronicle/es3.js";
 import * as es5_1 from "./jschronicle/es5_1.js";
 import * as es6 from "./jschronicle/es6-2015.js";
+import * as es7 from "./jschronicle/es7-2016.js";
+import * as es8 from "./jschronicle/es8-2017.js";
+import * as es9 from "./jschronicle/es9-2018.js";
+import * as es10 from "./jschronicle/es10-2019.js";
+import * as es11 from "./jschronicle/es11-2020.js";
+import * as es12 from "./jschronicle/es12-2021.js";
+import * as es13 from "./jschronicle/es13-2022.js";
+import * as es14 from "./jschronicle/es14-2023.js";
 
 const chronicle = {
   ES1: es1.stats.builtins,
@@ -171,104 +179,14 @@ const chronicle = {
   ES3: es3.stats.builtins,
   ES5: es5_1.stats.builtins,
   ES6: es6.stats.builtins,
-  ES2016: {
-    // ES2016 (ES7) features for existing objects
-    Array: {
-      methods: ['includes']
-    },
-  },
-  ES2017: {
-    // ES2017 (ES8) features for existing objects
-    Object: {
-      methods: ['values', 'entries', 'getOwnPropertyDescriptors'],
-      staticMethods: ['entries', 'values', 'getOwnPropertyDescriptors']
-    },
-    String: {
-      methods: ['padStart', 'padEnd']
-    },
-    Array: {
-      // No significant changes to Array in ES2017
-    }
-  },
-  ES2018: {
-    // ES2018 (ES9) features for existing objects
-    RegExp: {
-      properties: ['dotAll'], // Added the s (dotAll) flag
-      methods: ['match', 'replace', 'search', 'split'] // RegExp methods added to String prototype
-    },
-    Promise: {
-      staticMethods: ['finally'] // Added to Promise.prototype
-    },
-    Object: {
-      staticMethods: ['spread'] // Spread properties in Object literals
-    },
-    Array: {
-      // No significant changes to Array in ES2018
-    }
-  },
-  ES2019: {
-    // ES2019 (ES10) features for existing objects
-    Array: {
-      methods: ['flat', 'flatMap']
-    },
-    Object: {
-      staticMethods: ['fromEntries'] // Converts a list of key-value pairs into an object
-    },
-    String: {
-      methods: ['trimStart', 'trimEnd']
-    },
-    Symbol: {
-      staticMethods: ['description'] // Added to Symbol.prototype
-    },
-  },
-  ES2020: {
-    // ES2020 (ES11) features for existing objects
-    String: {
-      methods: ['matchAll'] // New method for matching strings against a regular expression
-    },
-    BigInt: {
-      staticMethods: ['asIntN', 'asUintN'],
-    },
-    Promise: {
-      staticMethods: ['allSettled']
-    },
-  },
-  ES2021: {
-    // ES2021 (ES12) features for existing objects
-    String: {
-      methods: ['replaceAll']
-    },
-    Promise: {
-      staticMethods: ['any'] // Added to Promise
-    }
-  },
-  ES2022: {
-    // ES13
-    Array: {
-      methods: ['at']
-    },
-    String: {},
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
-  },
-  ES2023: {
-    Array: {},
-    String: {},
-    Object: {},
-    Function: {},
-    Boolean: {},
-    Number: {},
-    Date: {},
-    Math: {},
-    RegExp: {},
-    Error: {}
-  },
+  ES2016: es7.stats.builtins,
+  ES2017: es8.stats.builtins,
+  ES2018: es9.stats.builtins,
+  ES2019: es10.stats.builtins,
+  ES2020: es11.stats.builtins,
+  ES2021: es12.stats.builtins,
+  ES2022: es13.stats.builtins,
+  ES2023: es14.stats.builtins,
 };
 
 const facts = {
