@@ -57,6 +57,7 @@ const stats = {
         'Int32Array',
         'Proxy',
         'Promise',
+        'Map',
         'Set',
         'Symbol',
         'Uint8Array',
@@ -79,6 +80,14 @@ const stats = {
         'setPrototypeOf',
       ],
       instanceProperties: [],
+      instanceMethods: [],
+    },
+    Function: {
+      staticProperties: [],
+      staticMethods: [],
+      instanceProperties: [
+        'name',
+      ],
       instanceMethods: [],
     },
     Symbol: {
@@ -307,12 +316,6 @@ const stats = {
         'setUint16',
         'setUint32',
       ],
-    },
-    Promise: {
-      staticProperties: [],
-      staticMethods: [],
-      instanceProperties: [],
-      instanceMethods: [],
     },
     
     // Interfaces like `Iterator`, `Iterable`, ... are not listed here (yet)

@@ -163,7 +163,7 @@ import * as es1 from "./jschronicle/es1.js";
 import * as es2 from "./jschronicle/es2.js";
 import * as es3 from "./jschronicle/es3.js";
 import * as es5_1 from "./jschronicle/es5_1.js";
-import * as es6 from "./jschronicle/es6.js";
+import * as es6 from "./jschronicle/es6-2015.js";
 
 const chronicle = {
   ES1: es1.stats.builtins,
