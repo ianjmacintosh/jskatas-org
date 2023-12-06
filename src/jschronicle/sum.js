@@ -13,7 +13,7 @@ const mergeBuiltins = (builtins) => {
       }
       for (const [key, values] of Object.entries(data)) {
         const existingValues = merged[type]?.[key] ?? [];
-        merged[type][key] = [...new Set([...existingValues, ...values])]; // merge and remove duplicates
+        merged[type][key] = [...new Set([...existingValues, ...values])].sort(); // merge and remove duplicates
       }
     }
   }

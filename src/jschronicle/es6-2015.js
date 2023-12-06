@@ -92,6 +92,7 @@ const stats = {
     },
     Symbol: {
       staticProperties: [
+        'constructor',
         'prototype',
         'hasInstance',
         'isConcatSpreadable',
@@ -163,6 +164,7 @@ const stats = {
       instanceMethods: [
         'codePointAt',
         'endsWith',
+        'fromCodePoint',
         'includes',
         'normalize',
         'repeat',
@@ -175,6 +177,7 @@ const stats = {
       instanceProperties: [
         'flags',
         'sticky',
+        'unicode'
       ],
       instanceMethods: [],
     },

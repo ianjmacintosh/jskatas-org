@@ -9,10 +9,10 @@ const stats = {
       functions: []
     },
     Array: {
-      staticProperties: [
+      staticProperties: [],
+      staticMethods: [
         'isArray',
       ],
-      staticMethods: [],
       instanceProperties: [],
       instanceMethods: [
         'indexOf', 'lastIndexOf', 'every', 'some', 'forEach', 'map', 'filter', 'reduce', 'reduceRight',
