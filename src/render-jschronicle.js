@@ -43,7 +43,25 @@ export const generateJsChroniclePages = async ({pageParams}) => {
   };
   const stats = {data, allYears: Object.keys(data.all), facts};
 
-  const page = 'jschronicle/index.html';
-  const renderedFile = await renderTemplate(page, {...pageParams, meta, pageTitlePrefix: 'JSChronicle - Array', stats});
-  await writeOutputFile(page, renderedFile);
+  {
+    const page = 'jschronicle/all.html';
+    const renderedFile = await renderTemplate(page, {
+      ...pageParams,
+      meta,
+      pageTitlePrefix: 'JSChronicle - All',
+      stats
+    });
+    await writeOutputFile(page, renderedFile);
+  }
+
+  {
+    const page = 'jschronicle/index.html';
+    const renderedFile = await renderTemplate(page, {
+      ...pageParams,
+      meta,
+      pageTitlePrefix: 'JSChronicle',
+      stats
+    });
+    await writeOutputFile(page, renderedFile);
+  }
 }
