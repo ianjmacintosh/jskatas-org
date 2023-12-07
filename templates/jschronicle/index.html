@@ -61,7 +61,8 @@
       background: white;
     }
     bubble {
-      --_size: calc(var(--size) * var(--scale) + var(--min-scale) * round(up, var(--size), 1)); /* round() is used to make size=0 add NO circle, and everything above A circle */
+      /*--_size: calc(var(--size) * var(--scale) + var(--min-scale) * round(up, var(--size), 1)); /* round() is used to make size=0 add NO circle, and everything above A circle */
+      --_size: calc(var(--size) * var(--scale) + var(--min-scale) * max(0, min(1, var(--size)))); /* REMOVE this when all browsers can do `round()` in CSS */
       display: block;
       width: var(--_size);
       height: var(--_size);
@@ -98,7 +99,7 @@
   </style>
 
   {% for what, _ in stats.data %}
-    <input type="radio" name="filter" value="{{ what }}" id="show-{{ what }}"><label for="show-{{ what }}"> {{ what }}</label>
+    <input type="radio" name="filter" value="{{ what }}" id="show-{{ what }}" {% if what == "Array" %}checked{% endif %}><label for="show-{{ what }}"> {{ what }}</label>
   {% endfor %}
 
   <bar>
