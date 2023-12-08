@@ -1,7 +1,7 @@
 {% extends "_empty.html" %}
 
-{% block pagename %}runner-tests{% endblock %}
-{% block canonicalUrl %}https://{{ site.domain }}/jschronicle/array.html{% endblock %}
+{% block pagename %}jschronicle{% endblock %}
+{% block canonicalUrl %}https://{{ site.domain }}/jschronicle/{% endblock %}
 
 {% block head %}
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
@@ -20,118 +20,48 @@
   </header>
 
   <style>
+    :root {
+      --header-height: 5rem;
+      --header-margin-bottom: var(--spacing-large);
+      --page-padding: var(--spacing-large);
+      --page-margin: var(--spacing-large);
+    }
+    html {
+      overflow: hidden; /* This is required for the snap scrolling to work. */
+      height: 100vh;
+    }
     body {
       scroll-snap-type: y mandatory;
-      overflow-y: scroll;
+      scroll-padding-top: calc(var(--header-height) + var(--header-margin-bottom) + var(--page-margin));
       height: 100vh;
+      overflow-y: scroll;
+      margin: 0;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-    }
-    
-    /*h1 {*/
-    /*  position: sticky;*/
-    /*  top: 0;*/
-    /*  z-index: 100;*/
-    /*}*/
-    main {
-      flex: 1;
-    }
-    .box-main-content {
-      overflow: visible;
-    }
-    
-    :root {
-      --scale: 15vw; 
-      --min-scale: 3vw; 
-    }
-    bar {
-      display: flex;
+      height: var(--header-height);
       align-items: center;
-      width: auto;
-      height: 50vw;
-      border: 1px solid lightgray;
-      overflow: hidden; /* Cut off anything leaving this square, like the <line> */
+      margin-bottom: var(--header-margin-bottom);
     }
-    year {
-      flex: 1;
-      position: relative;
-      height: 100%;
-    }
-    year text {
-      display: flex;
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    circle, bubble {
-      position: absolute;
-      background-color: var(--color);
-      border-radius: 50%;
-      left: calc(50% - var(--_size) / 2);
-      top: calc(50% - var(--_size) / 2);
-    }
-    circle {
-      --_size: 0.5rem;
-      width: var(--_size);
-      height: var(--_size);
-      background: white;
-    }
-    bubble {
-      /*--_size: calc(var(--size) * var(--scale) + var(--min-scale) * round(up, var(--size), 1)); /* round() is used to make size=0 add NO circle, and everything above A circle */
-      --_size: calc(var(--size) * var(--scale) + var(--min-scale) * max(0, min(1, var(--size)))); /* REMOVE this when all browsers can do `round()` in CSS */
-      display: block;
-      width: var(--_size);
-      height: var(--_size);
-      opacity: 0.6;
-      margin: auto;
-    }
-    legend {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.7);
-      text-align: center;
-      padding: var(--spacing-small);
-      /* Make the legend be wider than the column, since we have space right and left. */
-      width: 150%;
-      left: -25%;
-    }
-    year:nth-of-type(even) legend {
-      bottom: 0;
-    }
-    line {
-      --_height: 1px;
-      width: 100%;
-      height: var(--_height);
-      top: calc(50 - var(--_height) / 2); /* no idea why the "50 - ..." centers the line, but looks like it works */
-      background: white;
-      position: absolute;
-    }
-    {% for what, _ in stats.data %}
-      {% for year in stats.allYears %}
-      input[value={{what}}]:checked ~ * .{{year}} {
-        --size: {{ stats.data[what][year].percent }};
-      }
-      {% endfor %}
-    {% endfor %}
-  </style>
-
-  <style>
-    page {
+    page, footer {
       scroll-snap-align: start;
-      height: calc(100vh - 200px);
+    }
+    page {
+      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 2 * var(--page-padding));
       background: lightgrey;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: var(--spacing-large);
-      margin-bottom: var(--spacing-large);
-    }
-    page {
+      padding: var(--page-padding);
+      margin: var(--page-margin);
+      
+      &:first-of-type {
+        /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
+        margin-top: calc(2 * var(--page-margin));
+      }
+      
       h1 {
         font-size: var(--font-size-hugest);
         margin: var(--spacing-large) 0;
@@ -169,39 +99,6 @@
     <p>
       {{ "**Since 2015** a new edition is published every year!" | mdToHtml | safe }}
     </p>
-  </page>
-
-  <page>
-    <h2>JSChronicle</h2>
-  
-  
-    {% for what, _ in stats.data %}
-      <input type="radio" name="filter" value="{{ what }}" id="show-{{ what }}" {% if what == "Array" %}checked{% endif %}><label for="show-{{ what }}"> {{ what }}</label>
-    {% endfor %}
-  
-    <bar>
-      {% set colors = cycler(
-        'var(--color-foreground-highlight)', 'var(--color-foreground-highlight)', 
-        'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-2nd)', 
-        'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)', 
-        'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)', 
-        'var(--color-foreground-highlight-code)', 'var(--color-foreground-highlight-code)',
-        'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)',
-        'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)'
-      ) %}
-      
-      {% for year in stats.allYears %}
-        <year class="{{year}}" style="--color: {{ colors.next() }};">
-          {% if stats.data.all[year].numTotal %}
-            <bubble></bubble>
-          {% endif %}
-          <circle></circle>
-          <text>{{ meta[year].name | upper }}<br><br>{{ meta[year].publishedAt[1] }}</text>
-        </year>
-      {% endfor %}
-      
-      <line></line>
-    </bar>
   </page>
 
   {{ parts.pageFooter(navigationItems) }}
