@@ -14,6 +14,7 @@
     "test": "mocha src/{,*/}*test.js",
     "build": "npm run build:assert-lib && npm run build:sites && npm run build:assets",
     "build:watch": "./scripts/build-watch.sh",
+    "build:watch-sites": "./scripts/build-watch.sh --sites-only",
     "build:for-offline": "npm run build && ./scripts/build-for-offline.sh",
     "build:sites": "mkdir -p _output/; node src/index.js",
     "build:assets": "zx scripts/build-assets.js",
