@@ -1,4 +1,4 @@
-{% extends "_focus.html" %}
+{% extends "_empty.html" %}
 
 {% block pagename %}runner-tests{% endblock %}
 {% block canonicalUrl %}https://{{ site.domain }}/jschronicle/array.html{% endblock %}
@@ -7,13 +7,35 @@
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
 {% endblock %}
 
-{% block sidebar %}
-{% endblock %}
-
-{% block main %}
-  <h1>JSChronicle</h1>
+{% import "_parts.html" as parts %}
+{% block body %}
+  <header>
+    <a class="sitename" href="/">
+      <span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+      <span class="subtitle">
+        {{ site.subtitle }}
+      </span>
+    </a>
+    {{ parts.primaryNavigation(navigationItems) }}
+  </header>
 
   <style>
+    body {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    /*h1 {*/
+    /*  position: sticky;*/
+    /*  top: 0;*/
+    /*  z-index: 100;*/
+    /*}*/
     main {
       flex: 1;
     }
@@ -98,46 +120,90 @@
     {% endfor %}
   </style>
 
-  {% for what, _ in stats.data %}
-    <input type="radio" name="filter" value="{{ what }}" id="show-{{ what }}" {% if what == "Array" %}checked{% endif %}><label for="show-{{ what }}"> {{ what }}</label>
-  {% endfor %}
+  <style>
+    page {
+      scroll-snap-align: start;
+      height: calc(100vh - 200px);
+      background: lightgrey;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--spacing-large);
+      margin-bottom: var(--spacing-large);
+    }
+    page {
+      h1 {
+        font-size: var(--font-size-hugest);
+        margin: var(--spacing-large) 0;
+      }
+      p {
+        font-size: var(--font-size-huge);
+        line-height: 1.5;
+        text-align: center;
+      }
+    }
+  </style>
 
-  <bar>
-    {% set colors = cycler(
-      'var(--color-foreground-highlight)', 'var(--color-foreground-highlight)', 
-      'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-2nd)', 
-      'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)', 
-      'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)', 
-      'var(--color-foreground-highlight-code)', 'var(--color-foreground-highlight-code)',
-      'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)',
-      'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)'
-    ) %}
-{#    
-    <year style="--color: {{ _[0] }}">
-      <bubble style="--size: 2; left: calc(var(--scale) * -1.5);"></bubble>
-      <circle style="left: -0.25rem;"></circle>
-      <text style="text-align: left; justify-content: left; margin-left: 0.25rem;">
-        ES1<br><br>1997
-      </text>
-    </year>
-#}    
-    {% for year in stats.allYears %}
-      <year class="{{year}}" style="--color: {{ colors.next() }};">
-{#
-        <legend>
-          <h2>{{ meta[year].name }}</h2>
-          {{ stats.facts[year] | mdToHtml | safe }}
-        </legend>
-#}
-        {% if stats.data.all[year].numTotal %}
-          <bubble></bubble>
-        {% endif %}
-        <circle></circle>
-        <text>{{ meta[year].name | upper }}<br><br>{{ meta[year].publishedAt[1] }}</text>
-      </year>
+  <page>
+    <h1>The JS Chronicle</h1>
+    <p>Some JavaScript History</p>
+  </page>
+
+  <page>
+    <p>
+      {{ "**In 1997** the \"official\" journey of JavaScript began, with its 1st specification.    
+      
+**In 2023**, 26 years later the 14th edition made its debut. " | mdToHtml | safe }}
+    </p>
+  </page>
+      
+  <page>
+    <h1>The 4th Edition</h1>
+    <p>
+      {{ "**never saw the light of the day** due to disagreements on the language evolution." | mdToHtml | safe }}
+    </p>
+  </page>
+
+  <page>
+    <h1>Game Changer: ES6</h1>
+    <p>
+      {{ "**Since 2015** a new edition is published every year!" | mdToHtml | safe }}
+    </p>
+  </page>
+
+  <page>
+    <h2>JSChronicle</h2>
+  
+  
+    {% for what, _ in stats.data %}
+      <input type="radio" name="filter" value="{{ what }}" id="show-{{ what }}" {% if what == "Array" %}checked{% endif %}><label for="show-{{ what }}"> {{ what }}</label>
     {% endfor %}
-    
-    <line></line>
-  </bar>
+  
+    <bar>
+      {% set colors = cycler(
+        'var(--color-foreground-highlight)', 'var(--color-foreground-highlight)', 
+        'var(--color-foreground-highlight-2nd)', 'var(--color-foreground-highlight-2nd)', 
+        'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)', 
+        'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)', 
+        'var(--color-foreground-highlight-code)', 'var(--color-foreground-highlight-code)',
+        'var(--color-foreground-highlight-4th)', 'var(--color-foreground-highlight-4th)',
+        'var(--color-foreground-highlight-3rd)', 'var(--color-foreground-highlight-3rd)'
+      ) %}
+      
+      {% for year in stats.allYears %}
+        <year class="{{year}}" style="--color: {{ colors.next() }};">
+          {% if stats.data.all[year].numTotal %}
+            <bubble></bubble>
+          {% endif %}
+          <circle></circle>
+          <text>{{ meta[year].name | upper }}<br><br>{{ meta[year].publishedAt[1] }}</text>
+        </year>
+      {% endfor %}
+      
+      <line></line>
+    </bar>
+  </page>
+
+  {{ parts.pageFooter(navigationItems) }}
 {% endblock %}
 

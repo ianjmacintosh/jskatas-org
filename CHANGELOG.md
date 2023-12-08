@@ -37,6 +37,11 @@
 - [ ] Marketing: Promote your website on social media, coding forums, and other online communities where potential users might hang out. You may also want to consider running online advertisements or collaborating with other websites or influencers in the coding community.
 - [ ] Feedback Loop: Regularly collect feedback from your users and use this feedback to improve your website. You may also want to conduct user testing to identify any usability issues or areas for improvement.
 
+# JSChronicle 
+- [ ] add removed properties
+- [ ] type all the es versions JSON
+- [ ]
+
 # More (ideas)
 
 - [ ] handle terms
