@@ -76,18 +76,31 @@
         line-height: 1.5;
         text-align: center;
       }
-    }
-    bar {
-      height: auto;
-    }
-    circle.main {
-      background: var(--main-color);
-      --_size: 1rem;
-    }
-    circle.secondary {
-      background: var(--secondary-color);
+      
+      bar {
+        height: auto;
+      }
+      circle.main {
+        background: var(--main-color);
+        --_size: 1rem;
+      }
+      circle.secondary {
+        background: var(--secondary-color);
+        --_size: 1rem;
+      }
+      text {
+        font-size: var(--font-size-large);
+      }
     }
   </style>
+
+  {% macro yearOutput(year, loop) %}
+    {% if year % 5 == 0 or loop.last or loop.first %}
+      {{ year }}
+    {% else %}
+       &nbsp;
+    {% endif %}
+  {% endmacro %}
 
   <page>
     <h1>The JS Chronicle</h1>
@@ -98,7 +111,7 @@
         <year class="{{year}}">
           <circle {% if year == 1995 %}class="main"{% endif %}></circle>
           <text>
-            <br></br>{{ year }}
+            <br></br>{{ yearOutput(year, loop) }}
           </text>
         </year>
       {% endfor %}
@@ -123,9 +136,9 @@
           ></circle>
           <text>
             {% if year == 1997 %}ES1{% endif %}
-            {% if year == 1998 %}ES2{% endif %}
-            {% if year == 1999 %}ES3{% endif %}
-            <br></br>{{ year }}
+            {% if year == 1998 %}2{% endif %}
+            {% if year == 1999 %}3{% endif %}
+            <br></br>{{ yearOutput(year, loop) }}
           </text>
         </year>
       {% endfor %}
@@ -149,9 +162,9 @@
           <circle {% if isSkipYear %}class="main"{% endif %}></circle>
           <text>
             {% if year == 1997 %}ES1{% endif %}
-            {% if year == 1998 %}ES2{% endif %}
-            {% if year == 1999 %}ES3{% endif %}
-            <br></br>{{ year }}
+            {% if year == 1998 %}2{% endif %}
+            {% if year == 1999 %}3{% endif %}
+            <br></br>{{ yearOutput(year, loop) }}
           </text>
         </year>
       {% endfor %}
@@ -179,11 +192,11 @@
           ></circle>
           <text>
             {% if year == 1997 %}ES1{% endif %}
-            {% if year == 1998 %}ES2{% endif %}
-            {% if year == 1999 %}ES3{% endif %}
+            {% if year == 1998 %}2{% endif %}
+            {% if year == 1999 %}3{% endif %}
             {% if year == 2011 %}ES5{% endif %}
             {% if year == 2015 %}ES6{% endif %}
-            <br></br>{{ year }}
+            <br></br>{{ yearOutput(year, loop) }}
           </text>
         </year>
       {% endfor %}
