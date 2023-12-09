@@ -87,7 +87,7 @@ Continuously Learn JavaScript. Your Way.
       justify-content: space-evenly;
       padding: var(--page-padding);
       margin: var(--page-margin);
-      
+      position: relative;
       
       &:first-of-type {
         /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
@@ -102,6 +102,15 @@ Continuously Learn JavaScript. Your Way.
         font-size: var(--font-size-huge);
         line-height: 1.5;
         text-align: center;
+      }
+      a {
+        color: var(--color-foreground-main);
+        text-decoration-color: transparent;
+        box-shadow: inset 0 -2px 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
+      }
+      a:hover {
+        text-decoration-color: var(--color-foreground-highlight-2nd);
+        box-shadow: inset 0 -1.2em 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
       }
       
       bar {
@@ -118,6 +127,34 @@ Continuously Learn JavaScript. Your Way.
       text {
         font-size: var(--font-size-large);
       }
+      
+      guide {
+        display: block;
+      }
+  
+      arrow {
+        width: 0; 
+        height: 0; 
+        border-left: 3rem solid transparent;
+        border-right: 3rem solid transparent;
+        border-top: 1rem solid black; /* Size of the arrow */
+        position: absolute;
+        left: 50%;
+        bottom: 1rem;
+        opacity: 0;
+        transform: translateX(-50%);
+        animation: fadeInSlideIn 1s ease 2s forwards, bounce 1s ease-out 3s 2;
+      }
+  
+    }
+    @keyframes fadeInSlideIn {
+        from { bottom: 10rem; opacity: 0; }
+        to { bottom: 1rem; opacity: 1; }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        20% { transform: translateX(-50%) translateY(-20px); }
     }
 </style>
 <page>
@@ -299,7 +336,12 @@ Continuously Learn JavaScript. Your Way.
 </text>
 </year>
 </bar>
-<p>JavaScript, born December 4th 1995</p>
+<p>
+JavaScript, <a href="https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html">announced</a> December 4th 1995,<br> after Brendan Eich created it in ten days.
+</p>
+<guide>
+<arrow></arrow>
+</guide>
 </page>
 <page>
 <p>
