@@ -34,6 +34,7 @@ const buildAssets = async () => {
     $`cp templates/google22370c00d132ce23.html _output`,
     // css
     $`cp templates/*.css _output/ && cp templates/blog/*.css _output/blog/ && cp templates/about/*.css _output/about/ && cp templates/katas/*.css _output/katas/`,
+    $`cp templates/jschronicle/*.css _output/jschronicle/`,
     // favicon
     $`cp templates/*.ico _output/`,
     // components

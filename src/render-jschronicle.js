@@ -55,10 +55,17 @@ export const generateJsChroniclePages = async ({pageParams}) => {
   }
 
   {
+    const thisYear = (new Date).getFullYear();
+    const metaByYear = Object.fromEntries(Object.entries(meta).map(([key, value]) => [value.publishedAt[1], value]));
+    const jsWasBornYear = 1995;
+    const yearsSinceJsWasBorn = Array
+      .from({length: thisYear - jsWasBornYear + 1}, (_, i) => i + jsWasBornYear)
+      // .filter(year => false === (year > 2002 && year < 2009))
+      // .map(year => year === 2002 ? '...' : year)
+    ;
     const page = 'jschronicle/index.html';
     const renderedFile = await renderTemplate(page, {
-      ...pageParams,
-      meta,
+      ...pageParams, meta, yearsSinceJsWasBorn, metaByYear,
       pageTitlePrefix: 'JSChronicle',
       stats
     });

@@ -5,6 +5,7 @@
 
 {% block head %}
   <link rel="stylesheet" href="/katas/kata.css" type="text/css">
+  <link rel="stylesheet" href="jschronicle.css" type="text/css">
 {% endblock %}
 
 {% import "_parts.html" as parts %}
@@ -25,6 +26,9 @@
       --header-margin-bottom: var(--spacing-large);
       --page-padding: var(--spacing-large);
       --page-margin: var(--spacing-large);
+      
+      --main-color: red;
+      --secondary-color: #ffdcdc;
     }
     html {
       overflow: hidden; /* This is required for the snap scrolling to work. */
@@ -53,9 +57,10 @@
       background: lightgrey;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-evenly;
       padding: var(--page-padding);
       margin: var(--page-margin);
+      
       
       &:first-of-type {
         /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
@@ -72,32 +77,129 @@
         text-align: center;
       }
     }
+    bar {
+      height: auto;
+    }
+    circle.main {
+      background: var(--main-color);
+      --_size: 1rem;
+    }
+    circle.secondary {
+      background: var(--secondary-color);
+    }
   </style>
 
   <page>
     <h1>The JS Chronicle</h1>
-    <p>Some JavaScript History</p>
+    
+    <bar>
+      <line></line>
+      {% for year in yearsSinceJsWasBorn %}
+        <year class="{{year}}">
+          <circle {% if year == 1995 %}class="main"{% endif %}></circle>
+          <text>
+            <br></br>{{ year }}
+          </text>
+        </year>
+      {% endfor %}
+    </bar>
+    
+    <p>JavaScript, born December 4th 1995</p>
   </page>
 
   <page>
     <p>
-      {{ "**In 1997** the \"official\" journey of JavaScript began, with its 1st specification.    
-      
-**In 2023**, 26 years later the 14th edition made its debut. " | mdToHtml | safe }}
+      {{ "**In 1997** the \"official\" journey of JavaScript began, with its 1st specification  
+      (aka ECMAScript 1 or ES1)." | mdToHtml | safe }}
+    </p>    
+
+    <bar>
+      <line></line>
+      {% for year in yearsSinceJsWasBorn %}
+        <year class="{{year}}">
+          <circle 
+            {% if year == 1995 or year == 1997 or year == 2023 %}class="main"{% endif %}
+            {% if year == 1998 or year == 1999 %}class="secondary"{% endif %}
+          ></circle>
+          <text>
+            {% if year == 1997 %}ES1{% endif %}
+            {% if year == 1998 %}ES2{% endif %}
+            {% if year == 1999 %}ES3{% endif %}
+            <br></br>{{ year }}
+          </text>
+        </year>
+      {% endfor %}
+    </bar>
+
+    <p>
+      {{ "**In 2023**, 26 years later the 14th edition made its debut. " | mdToHtml | safe }}
     </p>
   </page>
       
+  <page>
+    <p>
+      {{ "The years **without a new edition** were" | mdToHtml | safe }}
+    </p>
+
+    <bar>
+      <line></line>
+      {% for year in yearsSinceJsWasBorn %}
+        {% set isSkipYear = (year == 1995 or year == 1996) or ((year > 1999) and (year < 2011)) or (year > 2011 and year < 2015) %}
+        <year class="{{year}}">
+          <circle {% if isSkipYear %}class="main"{% endif %}></circle>
+          <text>
+            {% if year == 1997 %}ES1{% endif %}
+            {% if year == 1998 %}ES2{% endif %}
+            {% if year == 1999 %}ES3{% endif %}
+            <br></br>{{ year }}
+          </text>
+        </year>
+      {% endfor %}
+    </bar>
+    
+    <p>
+      {{ "**1999 until 2011**   
+      and  
+      **2011 until 2015**." | mdToHtml | safe }}
+    </p>    
+  </page>
+
+  <page>
+    <h1>ES6 – Game Changer</h1>
+    
+    <bar>
+      <line></line>
+      {% for year in yearsSinceJsWasBorn %}
+        {% set esYear = (year == 1997 or year == 1998 or year == 1999 or year == 2011 or year == 2015) %}
+        <year class="{{year}}">
+          <circle 
+            {% if year == 2015 %}style="background: var(--main-color); --_size: 1rem;"{% else %}
+              {% if esYear or year > 2015 %}class="secondary"{% endif %}
+            {% endif %}
+          ></circle>
+          <text>
+            {% if year == 1997 %}ES1{% endif %}
+            {% if year == 1998 %}ES2{% endif %}
+            {% if year == 1999 %}ES3{% endif %}
+            {% if year == 2011 %}ES5{% endif %}
+            {% if year == 2015 %}ES6{% endif %}
+            <br></br>{{ year }}
+          </text>
+        </year>
+      {% endfor %}
+    </bar>
+    
+    <p>
+      {{ "**Since 2015** a new edition is published every year!" | mdToHtml | safe }}
+    </p>
+  </page>
+  
+
+
   <page>
     <h1>The 4th Edition</h1>
     <p>
       {{ "**never saw the light of the day** due to disagreements on the language evolution." | mdToHtml | safe }}
-    </p>
-  </page>
-
-  <page>
-    <h1>Game Changer: ES6</h1>
-    <p>
-      {{ "**Since 2015** a new edition is published every year!" | mdToHtml | safe }}
     </p>
   </page>
 
