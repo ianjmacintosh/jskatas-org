@@ -11,6 +11,7 @@
   --font-size-large: 1.5rem;
   --font-size-larger: 2rem;
   --font-size-huge: 3rem;
+  --font-size-hugest: 6rem;
 
   --border-radius-small: var(--distance-small); /* Does this kinda think work? */
 
