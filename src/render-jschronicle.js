@@ -60,7 +60,7 @@ export const generateJsChroniclePages = async ({pageParams}) => {
     Object.entries(chronicle).forEach(([key, value]) => {
       const lastSize = allBuiltins.size;
       allBuiltins = new Set([...allBuiltins, ...Object.keys(value)]);
-      builtinsByVersion.set(key, {all: allBuiltins.size, existed: lastSize, added: allBuiltins.size - lastSize });
+      builtinsByVersion.set(key, {all: allBuiltins.size, existed: lastSize, added: allBuiltins.size - lastSize, addedNames: [...allBuiltins].slice(lastSize)});
     });
     const maxSize = Math.max(...[...builtinsByVersion.values()].map(({all}) => all));
     builtinsByVersion.forEach((value, key) => {

@@ -285,6 +285,7 @@
   </page>
 
   <page id="page-es6">
+    <input type="checkbox" data-trigger id="trigger-es6"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <h1>ES6 – Game Changer</h1>
     
     <bar>
@@ -310,7 +311,11 @@
     </bar>
     
     <p>
-      {{ "**Since 2015** a new edition is published every year!" | mdToHtml | safe }}
+      {{ "**Since 2015** a new edition  
+      is published" | mdToHtml | safe }}
+      <label for="trigger-es6">each year</label><show-later>!
+      <br>
+      The naming includes the year, for example, ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
     </p>
   </page>
 
@@ -357,21 +362,36 @@
           transparent calc(var(--width1) + var(--width2))
         );
       }
+      td names {
+        flex: 1;
+        text-align: center;
+        font-size: var(--font-size-small);
+        filter: blur(1rem);
+      }
+      td names:hover {
+        transition: filter 1s ease;
+        filter: blur(0);
+      }
     }
   </style>
   <page id="page-esx-builtins">
     <p>
-      The Number of Built-ins is Growing.
+      The Number of <strong>Built-ins</strong>.
     </p>
     <table style="width: 70%; margin: auto">
       {% for version, data in builtinsByVersion %}
         <tr>
           <td style="--width1: {{ data.percent.existed }}%; --width2: {{ data.percent.added }}%">
-            <strong style="width: 50%">{{ version }}</strong> 
+            <span>{{ version }}</span> 
+            <names>{{ data.addedNames | join(" ") }}</names>
             {% if data.added %}+{{ data.added }}{% endif %}
           </td>
         </tr>
       {% endfor %}
+      <tr>
+        <td style="font-size: var(--font-size-small); justify-content: center; border: 0;">
+          Move the mouse over a row, to see the built-ins added that year.</td>
+      </tr>
     </table>
     <p>
       Now it is: {{ numBuiltins }}.
@@ -383,7 +403,7 @@
   </page>
 
   <p style="padding: var(--page-padding);">
-    v0.4
+    v0.5
   </p>
 
   {{ parts.pageFooter(navigationItems) }}
