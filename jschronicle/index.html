@@ -778,6 +778,7 @@ ES1 <br><br> &nbsp;
 </p>
 </page>
 <page id="page-es6">
+<input type="checkbox" data-trigger id="trigger-es6">
 <h1>ES6 – Game Changer</h1>
 <bar>
 <line></line>
@@ -957,7 +958,10 @@ ES6 <br><br> 2015
 </year>
 </bar>
 <p>
-<strong>Since 2015</strong> a new edition is published every year!
+<strong>Since 2015</strong> a new edition<br> is published
+<label for="trigger-es6">each year</label><show-later>!
+<br>
+The naming includes the year, for example, ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
 </p>
 </page>
 <page id="page-4th-edition">
@@ -998,77 +1002,104 @@ page {
           transparent calc(var(--width1) + var(--width2))
         );
       }
+      td names {
+        flex: 1;
+        text-align: center;
+        font-size: var(--font-size-small);
+        filter: blur(1rem);
+      }
+      td names:hover {
+        transition: filter 1s ease;
+        filter: blur(0);
+      }
     }
 </style>
 <page id="page-esx-builtins">
 <p>
-The Number of Built-ins is Growing.
+The Number of <strong>Built-ins</strong>.
 </p>
 <table style="width: 70%; margin: auto">
 <tr>
 <td style="--width1: 0%; --width2: 20%">
-<strong style="width: 50%">ES1</strong>
+<span>ES1</span>
+<names>global Array Boolean Date Function Math Number Object String</names>
 +9 </td>
 </tr>
 <tr>
 <td style="--width1: 20%; --width2: 0%">
-<strong style="width: 50%">ES2</strong>
+<span>ES2</span>
+<names></names>
 </td>
 </tr>
 <tr>
 <td style="--width1: 20%; --width2: 18%">
-<strong style="width: 50%">ES3</strong>
+<span>ES3</span>
+<names>Error EvalError RangeError ReferenceError RegExp SyntaxError TypeError URIError</names>
 +8 </td>
 </tr>
 <tr>
 <td style="--width1: 39%; --width2: 2%">
-<strong style="width: 50%">ES5</strong>
+<span>ES5</span>
+<names>JSON</names>
 +1 </td>
 </tr>
 <tr>
 <td style="--width1: 41%; --width2: 48%">
-<strong style="width: 50%">ES6</strong>
+<span>ES6</span>
+<names>Symbol Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array Map Set WeakMap WeakSet ArrayBuffer DataView GeneratorFunction Generator Promise Reflect Proxy</names>
 +21 </td>
 </tr>
 <tr>
 <td style="--width1: 90%; --width2: 0%">
-<strong style="width: 50%">ES2016</strong>
+<span>ES2016</span>
+<names></names>
 </td>
 </tr>
 <tr>
 <td style="--width1: 90%; --width2: 0%">
-<strong style="width: 50%">ES2017</strong>
+<span>ES2017</span>
+<names></names>
 </td>
 </tr>
 <tr>
 <td style="--width1: 90%; --width2: 0%">
-<strong style="width: 50%">ES2018</strong>
+<span>ES2018</span>
+<names></names>
 </td>
 </tr>
 <tr>
 <td style="--width1: 90%; --width2: 0%">
-<strong style="width: 50%">ES2019</strong>
+<span>ES2019</span>
+<names></names>
 </td>
 </tr>
 <tr>
 <td style="--width1: 90%; --width2: 2%">
-<strong style="width: 50%">ES2020</strong>
+<span>ES2020</span>
+<names>BigInt</names>
 +1 </td>
 </tr>
 <tr>
 <td style="--width1: 93%; --width2: 6%">
-<strong style="width: 50%">ES2021</strong>
+<span>ES2021</span>
+<names>AggregateError WeakRef FinalizationRegistry</names>
 +3 </td>
 </tr>
 <tr>
 <td style="--width1: 100%; --width2: 0%">
-<strong style="width: 50%">ES2022</strong>
+<span>ES2022</span>
+<names></names>
 </td>
 </tr>
 <tr>
 <td style="--width1: 100%; --width2: 0%">
-<strong style="width: 50%">ES2023</strong>
+<span>ES2023</span>
+<names></names>
 </td>
+</tr>
+<tr>
+<td style="font-size: var(--font-size-small); justify-content: center; border: 0;">
+Move the mouse over a row, to see the built-ins added that year.</td>
 </tr>
 </table>
 <p>
@@ -1079,7 +1110,7 @@ If you run <code>Object.keys(globalThis).length</code> in the browser console<br
 <p></p>
 </page>
 <p style="padding: var(--page-padding);">
-v0.4
+v0.5
 </p>
 <footer>
 <div>
