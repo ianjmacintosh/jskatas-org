@@ -40,6 +40,7 @@
       height: 100vh;
       overflow-y: scroll;
       margin: 0;
+      scroll-behavior: smooth;
     }
     header {
       position: sticky;
@@ -60,7 +61,7 @@
       justify-content: space-evenly;
       padding: var(--page-padding);
       margin: var(--page-margin);
-      
+      position: relative;
       
       &:first-of-type {
         /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
@@ -75,6 +76,23 @@
         font-size: var(--font-size-huge);
         line-height: 1.5;
         text-align: center;
+        
+        auto-show-later {
+          --delay: 1s;
+          --speed: 2s;
+          filter: blur(0.8rem);
+          opacity: 0.5;
+          animation: fadeIn var(--speed) ease var(--delay) forwards, blurOut var(--speed) ease var(--delay) forwards;
+        }
+      }
+      a {
+        color: var(--color-foreground-main);
+        text-decoration-color: transparent;
+        box-shadow: inset 0 -2px 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
+      }
+      a:hover {
+        text-decoration-color: var(--color-foreground-highlight-2nd);
+        box-shadow: inset 0 -1.2em 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
       }
       
       bar {
@@ -91,6 +109,70 @@
       text {
         font-size: var(--font-size-large);
       }
+      
+      guide {
+        display: block;
+        
+        a {
+          width: 3rem;
+          height: 3rem;
+          text-align: center;
+          border: 2px solid var(--color-foreground-main);
+          border-radius: 50%;
+          position: absolute;
+          font-size: 2rem;
+          left: 50%;
+          opacity: 0;
+          transform: translateX(-50%);
+          animation: fadeInSlideIn 1s ease var(--delay) forwards, bounce 1s ease var(--delay) 2;
+        }
+      }
+      
+      [data-trigger] {
+        display: none;
+      }
+      p label {
+        cursor: pointer;
+        border: 2px solid var(--color-foreground-main);
+        border-radius: 2rem;
+        padding: 0.2rem 1rem;
+        background: var(--color-foreground-main);
+        color: var(--color-background-main);
+      }
+      [data-trigger]:checked ~ p label {
+        background: var(--color-background-main);
+        color: var(--color-foreground-main);
+      }
+      [data-trigger]:checked ~ show-later,
+      [data-trigger]:checked ~ * show-later {
+        --delay: 0s;
+        transition: filter 1s ease, opactiy 1s ease;
+        transition-delay: var(--delay);
+        filter: blur(0);
+        opacity: 1;
+      }
+      show-later {
+        filter: blur(0.8rem);
+        opacity: 0.5;
+      }
+  
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0.5; }
+        to { opacity: 1; }
+    }
+    @keyframes blurOut {
+        from { filter: blur(0.8rem); }
+        to { filter: blur(0); }
+    }
+    @keyframes fadeInSlideIn {
+        from { bottom: 10rem; opacity: 0; }
+        to { bottom: 1rem; opacity: 1; }
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        20% { transform: translateX(-50%) translateY(-20px); }
     }
   </style>
 
@@ -102,7 +184,7 @@
     {% endif %}
   {% endmacro %}
 
-  <page>
+  <page id="page1">
     <h1>The JS Chronicle</h1>
     
     <bar>
@@ -117,39 +199,49 @@
       {% endfor %}
     </bar>
     
-    <p>JavaScript, born December 4th 1995</p>
+    <p>
+      {{ "JavaScript was [announced](https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html) December 4th 1995." | mdToHtml | safe }}
+      <br>
+      <auto-show-later style="--delay: 2s;">After Brendan Eich created it in ten days.</auto-show-later>
+    </p>
+    
+    <guide>
+      <a href="#page-es1" style="--delay: 6s;">&downarrow;</a>
+    </guide>
   </page>
 
-  <page>
+  <page id="page-es1">
+    <input type="checkbox" data-trigger id="trigger-on-began"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <p>
-      {{ "**In 1997** the \"official\" journey of JavaScript began, with its 1st specification  
-      (aka ECMAScript 1 or ES1)." | mdToHtml | safe }}
+      <strong>In 1997</strong> the &quot;official&quot; journey of JavaScript 
+      <label for="trigger-on-began">began</label><show-later>, with its first specification (also known as ECMAScript 1 or ES1).</show-later>
     </p>    
 
+    <show-later style="--delay: 3s">
     <bar>
       <line></line>
       {% for year in yearsSinceJsWasBorn %}
         <year class="{{year}}">
           <circle 
             {% if year == 1995 or year == 1997 or year == 2023 %}class="main"{% endif %}
-            {% if year == 1998 or year == 1999 %}class="secondary"{% endif %}
           ></circle>
           <text>
             {% if year == 1997 %}ES1{% endif %}
-            {% if year == 1998 %}2{% endif %}
-            {% if year == 1999 %}3{% endif %}
-            <br></br>{{ yearOutput(year, loop) }}
+            <br></br>{% if year == 1997 %}{{ year }}{% else %}{{ yearOutput(year, loop) }}{% endif %}
           </text>
         </year>
       {% endfor %}
     </bar>
+    </show-later>
 
     <p>
-      {{ "**In 2023**, 26 years later the 14th edition made its debut. " | mdToHtml | safe }}
+      <show-later style="--delay: 6s">
+        {{ "**In 2023** the 14th edition made its debut. " | mdToHtml | safe }}
+      </show-later>
     </p>
   </page>
       
-  <page>
+  <page id="page-no-new-editions">
     <p>
       {{ "The years **without a new edition** were" | mdToHtml | safe }}
     </p>
@@ -171,13 +263,12 @@
     </bar>
     
     <p>
-      {{ "**1999 until 2011**   
-      and  
-      **2011 until 2015**." | mdToHtml | safe }}
+      {{ "**2000 until 2010** (11 years),  
+      **2012 until 2014** (3 years)." | mdToHtml | safe }}
     </p>    
   </page>
 
-  <page>
+  <page id="page-es6">
     <h1>ES6 – Game Changer</h1>
     
     <bar>
@@ -206,15 +297,28 @@
       {{ "**Since 2015** a new edition is published every year!" | mdToHtml | safe }}
     </p>
   </page>
-  
 
-
-  <page>
+  <page id="page-4th-edition">
+    <input type="checkbox" data-trigger id="trigger-4th-edition"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <h1>The 4th Edition</h1>
     <p>
-      {{ "**never saw the light of the day** due to disagreements on the language evolution." | mdToHtml | safe }}
+      <label for="trigger-4th-edition">never came about</label><show-later>, due to disagreements on the language evolution.</show-later>
     </p>
   </page>
+
+  <page id="page-es1-details">
+    <p>
+      {{ "ES1 had nine sections on \"Native ECMAScript objects\". `Array`, `Boolean`, `Date`, `Function`, `Math`, `Number`, `Object`, `String` and some global functions like `parseInt`, etc. " | mdToHtml | safe }}
+    </p>
+    
+    <bubble></bubble>
+    
+    
+  </page>
+
+  <p style="padding: var(--page-padding);">
+    v0.3
+  </p>
 
   {{ parts.pageFooter(navigationItems) }}
 {% endblock %}

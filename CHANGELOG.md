@@ -40,7 +40,8 @@
 # JSChronicle 
 - [ ] add removed properties
 - [ ] type all the es versions JSON
-- [ ]
+- [ ] show progress bar
+- [ ] update URL hash, so one can also link a side directly
 
 # More (ideas)
 
