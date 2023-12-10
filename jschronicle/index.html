@@ -202,8 +202,20 @@ Continuously Learn JavaScript. Your Way.
         20% { transform: translateX(-50%) translateY(-20px); }
     }
 </style>
-<page>
-<h1>The JS Chronicle</h1>
+<page id="page-after-cobol">
+<p>
+JavaScript a high-level programming language.
+</p>
+<img src="/js-logo.svg" alt="JavaScript Logo" style="width: 20rem; margin: 0 auto;">
+<p>
+Created 59 years after the first high-level programming language <a href="https://en.m.wikipedia.org/wiki/COBOL">COBOL</a>.
+</p>
+<guide>
+<a href="#page1" style="--delay: 6s;">&downarrow;</a>
+</guide>
+</page>
+<page id="page1">
+<h1>Welcome to the<br>JS Chronicle</h1>
 <bar>
 <line></line>
 <year class="1995">
@@ -387,10 +399,10 @@ JavaScript was <a href="https://web.archive.org/web/20070916144913/https://wp.ne
 <auto-show-later style="--delay: 2s;">After Brendan Eich created it in ten days.</auto-show-later>
 </p>
 <guide>
-<a href="#page2" style="--delay: 6s;">&downarrow;</a>
+<a href="#page-es1" style="--delay: 6s;">&downarrow;</a>
 </guide>
 </page>
-<page id="page2">
+<page id="page-es1">
 <input type="checkbox" data-trigger id="trigger-on-began">
 <p>
 <strong>In 1997</strong> the &quot;official&quot; journey of JavaScript
@@ -580,7 +592,7 @@ ES1 <br><br>1997 </text>
 </show-later>
 </p>
 </page>
-<page>
+<page id="page-no-new-editions">
 <p>
 The years <strong>without a new edition</strong> were
 </p>
@@ -765,7 +777,7 @@ ES1 <br><br> &nbsp;
 <strong>2000 until 2010</strong> (11 years),<br> <strong>2012 until 2014</strong> (3 years).
 </p>
 </page>
-<page>
+<page id="page-es6">
 <h1>ES6 – Game Changer</h1>
 <bar>
 <line></line>
@@ -948,15 +960,26 @@ ES6 <br><br> 2015
 <strong>Since 2015</strong> a new edition is published every year!
 </p>
 </page>
-<page>
+<page id="page-4th-edition">
 <input type="checkbox" data-trigger id="trigger-4th-edition">
 <h1>The 4th Edition</h1>
 <p>
 <label for="trigger-4th-edition">never came about</label><show-later>, due to disagreements on the language evolution.</show-later>
 </p>
 </page>
+<page id="page-es1-details">
+<input type="checkbox" data-trigger id="trigger-es1-details">
+<p>
+ES1 started with <label for="trigger-es1-details">nine built-ins</label> in 1997<show-later>, called 'Native ECMAScript Objects'.</show-later>
+</p>
+<p>
+<show-later style="--delay: 2s">
+<code>Array</code>, <code>Boolean</code>, <code>Date</code>, <code>Function</code>,<br> <code>Math</code>, <code>Number</code>, <code>Object</code>, <code>String</code><br> and seven global functions.
+</show-later>
+</p>
+</page>
 <p style="padding: var(--page-padding);">
-v0.3
+v0.4
 </p>
 <footer>
 <div>
