@@ -189,6 +189,24 @@ const chronicle = {
   ES2023: es14.stats.builtins,
 };
 
+// take every key in obj and return the length of the deepest nested object and sum them all up
+const inDepthLength = obj => {
+  let sum = 0;
+  Object.entries(obj).forEach(([key, value]) => {
+    if (typeof value === 'object') {
+      sum += inDepthLength(value);
+    } else {
+      sum ++;
+    }
+  });
+  return sum;
+};
+
+// Object.entries(chronicle).forEach(([key, value]) => {
+//   console.log(key, inDepthLength(value), Object.entries(value).map(([key, value]) => [key, inDepthLength(value)])); 
+// });
+
+
 const meta = {
   ES1: es1.meta,
   ES2: es2.meta,

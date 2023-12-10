@@ -55,6 +55,27 @@ export const generateJsChroniclePages = async ({pageParams}) => {
   }
 
   {
+    let allBuiltins = new Set();
+    const builtinsByVersion = new Map();
+    Object.entries(chronicle).forEach(([key, value]) => {
+      const lastSize = allBuiltins.size;
+      allBuiltins = new Set([...allBuiltins, ...Object.keys(value)]);
+      builtinsByVersion.set(key, {all: allBuiltins.size, existed: lastSize, added: allBuiltins.size - lastSize });
+    });
+    const maxSize = Math.max(...[...builtinsByVersion.values()].map(({all}) => all));
+    builtinsByVersion.forEach((value, key) => {
+      builtinsByVersion.set(key, {
+        ...value, 
+        percent: { 
+          all: Math.floor(value.all / maxSize * 100), 
+          existed: Math.floor(value.existed / maxSize * 100), 
+          added: Math.floor(value.added / maxSize * 100) 
+        }
+      });
+    });
+    console.log(builtinsByVersion);
+    
+    
     const thisYear = (new Date).getFullYear();
     const metaByYear = Object.fromEntries(Object.entries(meta).map(([key, value]) => [value.publishedAt[1], value]));
     const jsWasBornYear = 1995;
@@ -65,7 +86,7 @@ export const generateJsChroniclePages = async ({pageParams}) => {
     ;
     const page = 'jschronicle/index.html';
     const renderedFile = await renderTemplate(page, {
-      ...pageParams, meta, yearsSinceJsWasBorn, metaByYear,
+      ...pageParams, meta, yearsSinceJsWasBorn, metaByYear, builtinsByVersion, numBuiltins: allBuiltins.size,
       pageTitlePrefix: 'JSChronicle',
       stats
     });

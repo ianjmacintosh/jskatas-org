@@ -184,8 +184,24 @@
     {% endif %}
   {% endmacro %}
 
+  <page id="page-after-cobol">
+    <p>
+      {{ "JavaScript a high-level programming language." | mdToHtml | safe }}
+    </p>
+    
+    <img src="/js-logo.svg" alt="JavaScript Logo" style="width: 20rem; margin: 0 auto;">
+    
+    <p>
+      {{ "Created 59 years after the first high-level programming language [COBOL](https://en.m.wikipedia.org/wiki/COBOL)." | mdToHtml | safe }}
+    </p>
+    
+    <guide>
+      <a href="#page1" style="--delay: 6s;">&downarrow;</a>
+    </guide>
+  </page>
+
   <page id="page1">
-    <h1>The JS Chronicle</h1>
+    <h1>Welcome to the<br>JS Chronicle</h1>
     
     <bar>
       <line></line>
@@ -307,17 +323,67 @@
   </page>
 
   <page id="page-es1-details">
+    <input type="checkbox" data-trigger id="trigger-es1-details"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <p>
-      {{ "ES1 had nine sections on \"Native ECMAScript objects\". `Array`, `Boolean`, `Date`, `Function`, `Math`, `Number`, `Object`, `String` and some global functions like `parseInt`, etc. " | mdToHtml | safe }}
+      ES1 started with <label for="trigger-es1-details">nine built-ins</label> in 1997<show-later>,
+      <br>
+      called 'Native ECMAScript Objects'.</show-later>
     </p>
-    
-    <bubble></bubble>
-    
+    <p>
+      <show-later style="--delay: 2s">
+        {{ "`Array`, `Boolean`, `Date`, `Function`,  
+        `Math`, `Number`, `Object`, `String`  
+        and seven global functions." | mdToHtml | safe }}  
+      </show-later>
+    </p>
     
   </page>
 
+  <style>
+    page {
+      td {
+        display: flex;
+        justify-content: space-between;
+        
+        border: 1px solid var(--color-foreground-2nd);
+        border-width: 1px 0 1px 0;
+        
+        font-size: var(--font-size-large);
+        background-image: linear-gradient(
+          to right, 
+          transparent var(--width1), 
+          var(--main-color) var(--width1), 
+          var(--main-color) calc(var(--width1) + var(--width2)),
+          transparent calc(var(--width1) + var(--width2))
+        );
+      }
+    }
+  </style>
+  <page id="page-esx-builtins">
+    <p>
+      The Number of Built-ins is Growing.
+    </p>
+    <table style="width: 70%; margin: auto">
+      {% for version, data in builtinsByVersion %}
+        <tr>
+          <td style="--width1: {{ data.percent.existed }}%; --width2: {{ data.percent.added }}%">
+            <strong style="width: 50%">{{ version }}</strong> 
+            {% if data.added %}+{{ data.added }}{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+    <p>
+      Now it is: {{ numBuiltins }}.
+      <div style="font-size: var(--font-size-medium); text-align: center">
+        {{ "If you run `Object.keys(globalThis).length` in the browser console  
+        the number might be far above 200, due to all the APIs a browser provides." | mdToHtml | safe }}
+      </div>
+    </p>
+  </page>
+
   <p style="padding: var(--page-padding);">
-    v0.3
+    v0.4
   </p>
 
   {{ parts.pageFooter(navigationItems) }}
