@@ -67,6 +67,7 @@ Continuously Learn JavaScript. Your Way.
       height: 100vh;
       overflow-y: scroll;
       margin: 0;
+      scroll-behavior: smooth;
     }
     header {
       position: sticky;
@@ -102,6 +103,14 @@ Continuously Learn JavaScript. Your Way.
         font-size: var(--font-size-huge);
         line-height: 1.5;
         text-align: center;
+        
+        auto-show-later {
+          --delay: 1s;
+          --speed: 2s;
+          filter: blur(0.8rem);
+          opacity: 0.5;
+          animation: fadeIn var(--speed) ease var(--delay) forwards, blurOut var(--speed) ease var(--delay) forwards;
+        }
       }
       a {
         color: var(--color-foreground-main);
@@ -130,28 +139,64 @@ Continuously Learn JavaScript. Your Way.
       
       guide {
         display: block;
+        
+        a {
+          width: 3rem;
+          height: 3rem;
+          text-align: center;
+          border: 2px solid var(--color-foreground-main);
+          border-radius: 50%;
+          position: absolute;
+          font-size: 2rem;
+          left: 50%;
+          opacity: 0;
+          transform: translateX(-50%);
+          animation: fadeInSlideIn 1s ease var(--delay) forwards, bounce 1s ease var(--delay) 2;
+        }
+      }
+      
+      [data-trigger] {
+        display: none;
+      }
+      p label {
+        cursor: pointer;
+        border: 2px solid var(--color-foreground-main);
+        border-radius: 2rem;
+        padding: 0.2rem 1rem;
+        background: var(--color-foreground-main);
+        color: var(--color-background-main);
+      }
+      [data-trigger]:checked ~ p label {
+        background: var(--color-background-main);
+        color: var(--color-foreground-main);
+      }
+      [data-trigger]:checked ~ show-later,
+      [data-trigger]:checked ~ * show-later {
+        --delay: 0s;
+        transition: filter 1s ease, opactiy 1s ease;
+        transition-delay: var(--delay);
+        filter: blur(0);
+        opacity: 1;
+      }
+      show-later {
+        filter: blur(0.8rem);
+        opacity: 0.5;
       }
   
-      arrow {
-        width: 0; 
-        height: 0; 
-        border-left: 3rem solid transparent;
-        border-right: 3rem solid transparent;
-        border-top: 1rem solid black; /* Size of the arrow */
-        position: absolute;
-        left: 50%;
-        bottom: 1rem;
-        opacity: 0;
-        transform: translateX(-50%);
-        animation: fadeInSlideIn 1s ease 2s forwards, bounce 1s ease-out 3s 2;
-      }
-  
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0.5; }
+        to { opacity: 1; }
+    }
+    @keyframes blurOut {
+        from { filter: blur(0.8rem); }
+        to { filter: blur(0); }
     }
     @keyframes fadeInSlideIn {
         from { bottom: 10rem; opacity: 0; }
         to { bottom: 1rem; opacity: 1; }
     }
-
     @keyframes bounce {
         0%, 100% { transform: translateX(-50%) translateY(0); }
         20% { transform: translateX(-50%) translateY(-20px); }
@@ -337,16 +382,21 @@ Continuously Learn JavaScript. Your Way.
 </year>
 </bar>
 <p>
-JavaScript, <a href="https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html">announced</a> December 4th 1995,<br> after Brendan Eich created it in ten days.
+JavaScript was <a href="https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html">announced</a> December 4th 1995.
+<br>
+<auto-show-later style="--delay: 2s;">After Brendan Eich created it in ten days.</auto-show-later>
 </p>
 <guide>
-<arrow></arrow>
+<a href="#page2" style="--delay: 6s;">&downarrow;</a>
 </guide>
 </page>
-<page>
+<page id="page2">
+<input type="checkbox" data-trigger id="trigger-on-began">
 <p>
-<strong>In 1997</strong> the &quot;official&quot; journey of JavaScript began, with its 1st specification<br> (aka ECMAScript 1 or ES1).
+<strong>In 1997</strong> the &quot;official&quot; journey of JavaScript
+<label for="trigger-on-began">began</label><show-later>, with its 1st specification (aka ECMAScript 1 or ES1).</show-later>
 </p>
+<show-later style="--delay: 2s">
 <bar>
 <line></line>
 <year class="1995">
@@ -364,19 +414,18 @@ JavaScript, <a href="https://web.archive.org/web/20070916144913/https://wp.netsc
 <year class="1997">
 <circle class="main"></circle>
 <text>
-ES1 <br><br> &nbsp;
-</text>
+ES1 <br><br>1997 </text>
 </year>
 <year class="1998">
-<circle class="secondary"></circle>
+<circle></circle>
 <text>
-2 <br><br> &nbsp;
+<br><br> &nbsp;
 </text>
 </year>
 <year class="1999">
-<circle class="secondary"></circle>
+<circle></circle>
 <text>
-3 <br><br> &nbsp;
+<br><br> &nbsp;
 </text>
 </year>
 <year class="2000">
@@ -524,8 +573,11 @@ ES1 <br><br> &nbsp;
 </text>
 </year>
 </bar>
+</show-later>
 <p>
-<strong>In 2023</strong>, 26 years later the 14th edition made its debut.
+<show-later style="--delay: 4s">
+<strong>In 2023</strong> the 14th edition made its debut.
+</show-later>
 </p>
 </page>
 <page>
@@ -710,7 +762,7 @@ ES1 <br><br> &nbsp;
 </year>
 </bar>
 <p>
-<strong>1999 until 2011</strong><br> and<br> <strong>2011 until 2015</strong>.
+<strong>2000 until 2010</strong> (11 years),<br> <strong>2012 until 2014</strong> (3 years).
 </p>
 </page>
 <page>
