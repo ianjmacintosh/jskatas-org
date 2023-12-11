@@ -61,14 +61,15 @@
       scroll-snap-align: start;
     }
     page {
-      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 2 * var(--page-padding));
-      background: lightgray;
+      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 4 * var(--page-padding));
+      background: #EDEDED;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
-      padding: var(--page-padding);
+      padding: calc(2 * var(--page-padding));
       margin: var(--page-margin);
       position: relative;
+      border-radius: 1rem;
       
       &:first-of-type {
         /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
@@ -146,10 +147,15 @@
         padding: 0.2rem 1rem;
         background: var(--color-foreground-main);
         color: var(--color-background-main);
+        text-decoration: underline;
+      }
+      p label:hover {
+        text-decoration: none;
       }
       [data-trigger]:checked ~ p label {
         background: var(--color-background-main);
         color: var(--color-foreground-main);
+        text-decoration: none;
       }
       [data-trigger]:checked ~ show-later,
       [data-trigger]:checked ~ * show-later {
@@ -194,13 +200,14 @@
 
   <page id="page-after-cobol">
     <p>
-      {{ "JavaScript a high-level programming language." | mdToHtml | safe }}
+      {{ "JavaScript, a high-level programming language." | mdToHtml | safe }}
     </p>
     
     <img src="/js-logo.svg" alt="JavaScript Logo" style="width: 20rem; margin: 0 auto;">
     
     <p>
-      {{ "Created 59 years after the first high-level programming language [COBOL](https://en.m.wikipedia.org/wiki/COBOL)." | mdToHtml | safe }}
+      {{ "Created 59 years after the first  
+      high-level programming language [COBOL](https://en.m.wikipedia.org/wiki/COBOL)." | mdToHtml | safe }}
     </p>
     
     <guide>
@@ -362,7 +369,6 @@
         display: flex;
         justify-content: space-between;
         
-        border: 1px solid var(--color-foreground-2nd);
         border-width: 1px 0 1px 0;
         
         font-size: var(--font-size-large);
@@ -384,6 +390,11 @@
         transition: filter 1s ease;
         filter: blur(0);
       }
+      tr:last-of-type td {
+        font-size: var(--font-size-medium); 
+        justify-content: center;
+        background: none;
+      }
     }
   </style>
   <page id="page-esx-builtins">
@@ -401,12 +412,12 @@
         </tr>
       {% endfor %}
       <tr>
-        <td style="font-size: var(--font-size-small); justify-content: center; border: 0;">
+        <td>
           Move the mouse over a row, to see the built-ins added that year.</td>
       </tr>
     </table>
     <p>
-      Now it is: {{ numBuiltins }}.
+      Latest JS has {{ numBuiltins }} Built-ins.
       <div style="font-size: var(--font-size-medium); text-align: center">
         {{ "If you run `Object.keys(globalThis).length` in the browser console  
         the number might be far above 200, due to all the APIs a browser provides." | mdToHtml | safe }}
@@ -421,7 +432,7 @@
     <p>
       I am Wolfram Kriesing.
       <br>
-      I run <label for="trigger-more">JavaScript workshops</label> in Germany.
+      I run <label for="trigger-more">JavaScript workshops</label>.
       <br>
       <show-later>Book it, book me ...</show-later>
     </p>
@@ -437,9 +448,27 @@
   </page>
 
   <p style="padding: var(--page-padding);">
-    v0.6
+    v0.7
   </p>
 
   {{ parts.pageFooter(navigationItems) }}
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  const pageId = entry.target.id;
+                  history.pushState({}, '', `#${pageId}`);
+                  plausible(`jsChronicle - ${pageId}`);
+                }
+            });
+        }, { threshold: 0.5 });
+    
+        document.querySelectorAll('page[id]').forEach(page => {
+            observer.observe(page);
+        });
+    });
+  </script>
 {% endblock %}
 
