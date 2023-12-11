@@ -28,7 +28,7 @@
       --page-margin: var(--spacing-large);
       
       --main-color: red;
-      --secondary-color: #ffdcdc;
+      --secondary-color: #3a34a7;
       
       /*--main-color: #f47c7c; !* (A vibrant pinkish-red, adding energy to the palette) *!*/
       /*--secondary-color: #f7f48b; !* (A bright, sunny yellow for a lively contrast) *!*/
@@ -106,6 +106,9 @@
       bar {
         height: auto;
         border: 0;
+      }
+      circle, line {
+        background: var(--color-foreground-main);
       }
       circle.main {
         background: var(--main-color);
@@ -434,7 +437,11 @@
       <br>
       I run <label for="trigger-more">JavaScript workshops</label>.
       <br>
-      <show-later>Book it, book me ...</show-later>
+      <show-later>
+        <br>
+        Contact me <a href="https://www.linkedin.com/in/wolframkriesing/">Linkedin</a>
+        or <a href="mailto:w+jschronicle@kriesing.de">e-mail me</a>.
+      </show-later>
     </p>
   </page>
     
