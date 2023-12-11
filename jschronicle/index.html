@@ -56,6 +56,13 @@ Continuously Learn JavaScript. Your Way.
       
       --main-color: red;
       --secondary-color: #ffdcdc;
+      
+      /*--main-color: #f47c7c; !* (A vibrant pinkish-red, adding energy to the palette) *!*/
+      /*--secondary-color: #f7f48b; !* (A bright, sunny yellow for a lively contrast) *!*/
+      /*--accent-color: #a1de93; !* (A fresh green to complement and balance the vibrancy) *!*/
+      /*--main-color: #c68b59; !*(A warm, earthy tone that complements your existing highlight colors) *!*/
+      /*--secondary-color: #ffd6a5; !*(A lighter, softer tone to provide contrast and readability) *!*/
+      /*--accent-color: #8a5343; !*(A darker shade for emphasis and depth) *!*/
     }
     html {
       overflow: hidden; /* This is required for the snap scrolling to work. */
@@ -82,7 +89,7 @@ Continuously Learn JavaScript. Your Way.
     }
     page {
       height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 2 * var(--page-padding));
-      background: lightgrey;
+      background: lightgray;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
@@ -124,6 +131,7 @@ Continuously Learn JavaScript. Your Way.
       
       bar {
         height: auto;
+        border: 0;
       }
       circle.main {
         background: var(--main-color);
@@ -592,191 +600,6 @@ ES1 <br><br>1997 </text>
 </show-later>
 </p>
 </page>
-<page id="page-no-new-editions">
-<p>
-The years <strong>without a new edition</strong> were
-</p>
-<bar>
-<line></line>
-<year class="1995">
-<circle class="main"></circle>
-<text>
-<br><br> 1995
-</text>
-</year>
-<year class="1996">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="1997">
-<circle></circle>
-<text>
-ES1 <br><br> &nbsp;
-</text>
-</year>
-<year class="1998">
-<circle></circle>
-<text>
-2 <br><br> &nbsp;
-</text>
-</year>
-<year class="1999">
-<circle></circle>
-<text>
-3 <br><br> &nbsp;
-</text>
-</year>
-<year class="2000">
-<circle class="main"></circle>
-<text>
-<br><br> 2000
-</text>
-</year>
-<year class="2001">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2002">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2003">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2004">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2005">
-<circle class="main"></circle>
-<text>
-<br><br> 2005
-</text>
-</year>
-<year class="2006">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2007">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2008">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2009">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2010">
-<circle class="main"></circle>
-<text>
-<br><br> 2010
-</text>
-</year>
-<year class="2011">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2012">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2013">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2014">
-<circle class="main"></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2015">
-<circle></circle>
-<text>
-<br><br> 2015
-</text>
-</year>
-<year class="2016">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2017">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2018">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2019">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2020">
-<circle></circle>
-<text>
-<br><br> 2020
-</text>
-</year>
-<year class="2021">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2022">
-<circle></circle>
-<text>
-<br><br> &nbsp;
-</text>
-</year>
-<year class="2023">
-<circle></circle>
-<text>
-<br><br> 2023
-</text>
-</year>
-</bar>
-<p>
-<strong>2000 until 2010</strong> (11 years),<br> <strong>2012 until 2014</strong> (3 years).
-</p>
-</page>
 <page id="page-es6">
 <input type="checkbox" data-trigger id="trigger-es6">
 <h1>ES6 – Game Changer</h1>
@@ -961,7 +784,9 @@ ES6 <br><br> 2015
 <strong>Since 2015</strong> a new edition<br> is published
 <label for="trigger-es6">each year</label><show-later>!
 <br>
-The naming includes the year, for example, ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
+The names start to include the year, for example,
+<br>
+ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
 </p>
 </page>
 <page id="page-4th-edition">
@@ -1020,67 +845,67 @@ The Number of <strong>Built-ins</strong>.
 </p>
 <table style="width: 70%; margin: auto">
 <tr>
-<td style="--width1: 0%; --width2: 20%">
+<td style="--width1: 0%; --width2: 21%">
 <span>ES1</span>
 <names>global Array Boolean Date Function Math Number Object String</names>
 +9 </td>
 </tr>
 <tr>
-<td style="--width1: 20%; --width2: 0%">
+<td style="--width1: 21%; --width2: 0%">
 <span>ES2</span>
 <names></names>
 </td>
 </tr>
 <tr>
-<td style="--width1: 20%; --width2: 18%">
+<td style="--width1: 21%; --width2: 19%">
 <span>ES3</span>
 <names>Error EvalError RangeError ReferenceError RegExp SyntaxError TypeError URIError</names>
 +8 </td>
 </tr>
 <tr>
-<td style="--width1: 39%; --width2: 2%">
+<td style="--width1: 40%; --width2: 2%">
 <span>ES5</span>
 <names>JSON</names>
 +1 </td>
 </tr>
 <tr>
-<td style="--width1: 41%; --width2: 48%">
+<td style="--width1: 42%; --width2: 49%">
 <span>ES6</span>
 <names>Symbol Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array Map Set WeakMap WeakSet ArrayBuffer DataView GeneratorFunction Generator Promise Reflect Proxy</names>
 +21 </td>
 </tr>
 <tr>
-<td style="--width1: 90%; --width2: 0%">
+<td style="--width1: 91%; --width2: 0%">
 <span>ES2016</span>
 <names></names>
 </td>
 </tr>
 <tr>
-<td style="--width1: 90%; --width2: 0%">
+<td style="--width1: 91%; --width2: 0%">
 <span>ES2017</span>
 <names></names>
 </td>
 </tr>
 <tr>
-<td style="--width1: 90%; --width2: 0%">
+<td style="--width1: 91%; --width2: 0%">
 <span>ES2018</span>
 <names></names>
 </td>
 </tr>
 <tr>
-<td style="--width1: 90%; --width2: 0%">
+<td style="--width1: 91%; --width2: 0%">
 <span>ES2019</span>
 <names></names>
 </td>
 </tr>
 <tr>
-<td style="--width1: 90%; --width2: 2%">
+<td style="--width1: 91%; --width2: 2%">
 <span>ES2020</span>
 <names>BigInt</names>
 +1 </td>
 </tr>
 <tr>
-<td style="--width1: 93%; --width2: 6%">
+<td style="--width1: 93%; --width2: 7%">
 <span>ES2021</span>
 <names>AggregateError WeakRef FinalizationRegistry</names>
 +3 </td>
@@ -1109,8 +934,27 @@ If you run <code>Object.keys(globalThis).length</code> in the browser console<br
 </div>
 <p></p>
 </page>
+<page id="page-more">
+<h1>Learn More?</h1>
+<input type="checkbox" data-trigger id="trigger-more">
+<p>
+I am Wolfram Kriesing.
+<br>
+I run <label for="trigger-more">JavaScript workshops</label> in Germany.
+<br>
+<show-later>Book it, book me ...</show-later>
+</p>
+</page>
+<page id="page-do-a-kata">
+<h1>Or do a Kata...</h1>
+<p>
+Maybe the <a href="/katas/es6/language/number-api/isinteger/">Number.isInteger()</a> kata, for a start?
+<br><br>
+Or the <strong>more difficult</strong> <a href="/katas/es5/language/strict-mode/on-off/">strict mode</a> kata?
+</p>
+</page>
 <p style="padding: var(--page-padding);">
-v0.5
+v0.6
 </p>
 <footer>
 <div>

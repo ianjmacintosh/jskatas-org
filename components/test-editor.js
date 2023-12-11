@@ -276,8 +276,7 @@ const runTest = async (sourceCode, options) => {
   if (possiblySyntaxError instanceof Error) {
     return Promise.resolve({success: false, message: String(possiblySyntaxError)});
   }
-  const isTestCode = sourceCode.includes('assert.') || sourceCode.includes('assert(');
-  if (sourceCode.trim() === '' || false === isTestCode) {
+  if (sourceCode.trim() === '') {
     return Promise.resolve({success: false, message: 'This looks like there is nothing tested.'});
   }
   return await runCodeInWorker(sourceCode, options);
