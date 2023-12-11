@@ -67,9 +67,9 @@ export const generateJsChroniclePages = async ({pageParams}) => {
       builtinsByVersion.set(key, {
         ...value, 
         percent: { 
-          all: Math.floor(value.all / maxSize * 100), 
-          existed: Math.floor(value.existed / maxSize * 100), 
-          added: Math.floor(value.added / maxSize * 100) 
+          all: Math.round(value.all / maxSize * 100), 
+          existed: Math.round(value.existed / maxSize * 100), 
+          added: Math.round(value.added / maxSize * 100) 
         }
       });
     });
