@@ -29,6 +29,13 @@
       
       --main-color: red;
       --secondary-color: #ffdcdc;
+      
+      /*--main-color: #f47c7c; !* (A vibrant pinkish-red, adding energy to the palette) *!*/
+      /*--secondary-color: #f7f48b; !* (A bright, sunny yellow for a lively contrast) *!*/
+      /*--accent-color: #a1de93; !* (A fresh green to complement and balance the vibrancy) *!*/
+      /*--main-color: #c68b59; !*(A warm, earthy tone that complements your existing highlight colors) *!*/
+      /*--secondary-color: #ffd6a5; !*(A lighter, softer tone to provide contrast and readability) *!*/
+      /*--accent-color: #8a5343; !*(A darker shade for emphasis and depth) *!*/
     }
     html {
       overflow: hidden; /* This is required for the snap scrolling to work. */
@@ -55,7 +62,7 @@
     }
     page {
       height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 2 * var(--page-padding));
-      background: lightgrey;
+      background: lightgray;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
@@ -97,6 +104,7 @@
       
       bar {
         height: auto;
+        border: 0;
       }
       circle.main {
         background: var(--main-color);
@@ -406,8 +414,30 @@
     </p>
   </page>
 
+  <page id="page-more">
+    <h1>Learn More?</h1>
+    <input type="checkbox" data-trigger id="trigger-more">
+    
+    <p>
+      I am Wolfram Kriesing.
+      <br>
+      I run <label for="trigger-more">JavaScript workshops</label> in Germany.
+      <br>
+      <show-later>Book it, book me ...</show-later>
+    </p>
+  </page>
+    
+  <page id="page-do-a-kata">
+    <h1>Or do a Kata...</h1>
+    <p>
+      Maybe the <a href="/katas/es6/language/number-api/isinteger/">Number.isInteger()</a> kata, for a start?
+      <br><br>
+      Or the <strong>more difficult</strong> <a href="/katas/es5/language/strict-mode/on-off/">strict mode</a> kata?
+    </p>
+  </page>
+
   <p style="padding: var(--page-padding);">
-    v0.5
+    v0.6
   </p>
 
   {{ parts.pageFooter(navigationItems) }}
