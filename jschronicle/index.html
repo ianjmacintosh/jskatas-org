@@ -998,7 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (entry.isIntersecting) {
                   const pageId = entry.target.id;
                   history.pushState({}, '', `#${pageId}`);
-                  plausible(`jschronicle - ${pageId}`);
+                  plausible(`jsChronicle - ${pageId}`);
                 }
             });
         }, { threshold: 0.5 });
