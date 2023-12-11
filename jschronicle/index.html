@@ -173,10 +173,15 @@ Continuously Learn JavaScript. Your Way.
         padding: 0.2rem 1rem;
         background: var(--color-foreground-main);
         color: var(--color-background-main);
+        text-decoration: underline;
+      }
+      p label:hover {
+        text-decoration: none;
       }
       [data-trigger]:checked ~ p label {
         background: var(--color-background-main);
         color: var(--color-foreground-main);
+        text-decoration: none;
       }
       [data-trigger]:checked ~ show-later,
       [data-trigger]:checked ~ * show-later {
@@ -212,11 +217,11 @@ Continuously Learn JavaScript. Your Way.
 </style>
 <page id="page-after-cobol">
 <p>
-JavaScript a high-level programming language.
+JavaScript, a high-level programming language.
 </p>
 <img src="/js-logo.svg" alt="JavaScript Logo" style="width: 20rem; margin: 0 auto;">
 <p>
-Created 59 years after the first high-level programming language <a href="https://en.m.wikipedia.org/wiki/COBOL">COBOL</a>.
+Created 59 years after the first<br> high-level programming language <a href="https://en.m.wikipedia.org/wiki/COBOL">COBOL</a>.
 </p>
 <guide>
 <a href="#page1" style="--delay: 6s;">&downarrow;</a>
@@ -940,7 +945,7 @@ If you run <code>Object.keys(globalThis).length</code> in the browser console<br
 <p>
 I am Wolfram Kriesing.
 <br>
-I run <label for="trigger-more">JavaScript workshops</label> in Germany.
+I run <label for="trigger-more">JavaScript workshops</label>.
 <br>
 <show-later>Book it, book me ...</show-later>
 </p>
@@ -954,7 +959,7 @@ Or the <strong>more difficult</strong> <a href="/katas/es5/language/strict-mode/
 </p>
 </page>
 <p style="padding: var(--page-padding);">
-v0.6
+v0.7
 </p>
 <footer>
 <div>
@@ -986,5 +991,22 @@ v0.6
 </ul>
 </div>
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  const pageId = entry.target.id;
+                  history.pushState({}, '', `#${pageId}`);
+                  plausible(`jschronicle - ${pageId}`);
+                }
+            });
+        }, { threshold: 0.5 });
+    
+        document.querySelectorAll('page[id]').forEach(page => {
+            observer.observe(page);
+        });
+    });
+</script>
 </body>
 </html>
