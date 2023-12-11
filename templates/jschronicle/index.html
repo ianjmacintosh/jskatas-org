@@ -257,6 +257,7 @@
     </p>
   </page>
       
+{#
   <page id="page-no-new-editions">
     <p>
       {{ "The years **without a new edition** were" | mdToHtml | safe }}
@@ -283,6 +284,7 @@
       **2012 until 2014** (3 years)." | mdToHtml | safe }}
     </p>    
   </page>
+#}
 
   <page id="page-es6">
     <input type="checkbox" data-trigger id="trigger-es6"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
@@ -315,7 +317,9 @@
       is published" | mdToHtml | safe }}
       <label for="trigger-es6">each year</label><show-later>!
       <br>
-      The naming includes the year, for example, ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
+      The names start to include the year, for example,
+      <br>
+      ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
     </p>
   </page>
 
