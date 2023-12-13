@@ -1,5 +1,6 @@
 {% macro _itemsAsListOfLinks(items) %}
   <ul>
+    <li class="highlight"><a href="/jschronicle" class="jschronicle">👉 JS Chronicle 👈🏻</a></li>
     {% for item in items %}
       {% if item.imgSrc %}
         <li><a href="{{ item.path }}" class="{{ item.pagename }}" title="{{ item.title }}">

@@ -38,10 +38,13 @@
 - [ ] Feedback Loop: Regularly collect feedback from your users and use this feedback to improve your website. You may also want to conduct user testing to identify any usability issues or areas for improvement.
 
 # JSChronicle 
+- [ ] show progress bar
+- [x] update URL hash, so one can also link a side directly
+- [x] add tracking, so I see to which depth people used it
+- [ ] fix mobile!
+
 - [ ] add removed properties
 - [ ] type all the es versions JSON
-- [ ] show progress bar
-- [ ] update URL hash, so one can also link a side directly
 
 # More (ideas)
 
