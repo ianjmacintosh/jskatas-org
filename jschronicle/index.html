@@ -55,7 +55,7 @@ Continuously Learn JavaScript. Your Way.
       --page-margin: var(--spacing-large);
       
       --main-color: red;
-      --secondary-color: #ffdcdc;
+      --secondary-color: #3a34a7;
       
       /*--main-color: #f47c7c; !* (A vibrant pinkish-red, adding energy to the palette) *!*/
       /*--secondary-color: #f7f48b; !* (A bright, sunny yellow for a lively contrast) *!*/
@@ -88,14 +88,15 @@ Continuously Learn JavaScript. Your Way.
       scroll-snap-align: start;
     }
     page {
-      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 2 * var(--page-padding));
-      background: lightgray;
+      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 4 * var(--page-padding));
+      background: #EDEDED;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
-      padding: var(--page-padding);
+      padding: calc(2 * var(--page-padding));
       margin: var(--page-margin);
       position: relative;
+      border-radius: 1rem;
       
       &:first-of-type {
         /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
@@ -132,6 +133,9 @@ Continuously Learn JavaScript. Your Way.
       bar {
         height: auto;
         border: 0;
+      }
+      circle, line {
+        background: var(--color-foreground-main);
       }
       circle.main {
         background: var(--main-color);
@@ -820,7 +824,6 @@ page {
         display: flex;
         justify-content: space-between;
         
-        border: 1px solid var(--color-foreground-2nd);
         border-width: 1px 0 1px 0;
         
         font-size: var(--font-size-large);
@@ -841,6 +844,11 @@ page {
       td names:hover {
         transition: filter 1s ease;
         filter: blur(0);
+      }
+      tr:last-of-type td {
+        font-size: var(--font-size-medium); 
+        justify-content: center;
+        background: none;
       }
     }
 </style>
@@ -928,26 +936,1093 @@ The Number of <strong>Built-ins</strong>.
 </td>
 </tr>
 <tr>
-<td style="font-size: var(--font-size-small); justify-content: center; border: 0;">
-Move the mouse over a row, to see the built-ins added that year.</td>
+<td>
+ℹ️ Move the mouse over a row, to see the built-ins added that year.</td>
 </tr>
 </table>
 <p>
-Now it is: 43.
+Latest JS has 43 Built-ins.
 </p><div style="font-size: var(--font-size-medium); text-align: center">
 If you run <code>Object.keys(globalThis).length</code> in the browser console<br> the number might be far above 200, due to all the APIs a browser provides.
 </div>
 <p></p>
 </page>
+<style>
+.words {
+      overflow: scroll;
+      font-size: max(0.8vh, 0.8vw);
+      top: auto;
+      left: auto;
+      height: 80%;
+      text-align: center;
+      padding: var(--spacing-large)
+    }
+    .words .esVersion > .name:hover ~ .object :first-child,
+    .words .object:hover {
+      background: var(--color-foreground-highlight-3rd);
+    }
+    .esVersion > .name {
+      font-weight: bold;
+      background: var(--color-foreground-highlight-2nd);
+      font-size: 1.0rem;
+      overflow: visible;
+      line-height: 0.8rem;
+      vertical-align: middle;
+      letter-spacing: 0.2rem;
+      padding-left: 0.2rem;
+    }
+    .object :first-child {
+      color: var(--secondary-color)
+    }
+</style>
+<page id="page-stats">
+<p>
+What was Added When?
+<br>
+<script>
+let timer;
+        const debounce = (func, delay=200) => {
+          clearTimeout(timer);
+          timer = setTimeout(func, delay);
+        };
+        const searchAllProps = (s) => debounce(() => markFoundProps(s));
+        const markFoundProps = (searchString) => {
+          // search all <span> tags and replace these that contain searchString with the string, where the searchString
+          // is wrapped in <mark> tags.
+          const spans = document.querySelectorAll('.words span.name');
+          spans.forEach(span => {
+            const text = span.innerText;
+            if (text.toLowerCase().includes(searchString.toLowerCase())) {
+              span.innerHTML = text.replace(searchString, `<mark>${searchString}</mark>`);
+            } else {
+              span.innerHTML = text;
+            }
+          });
+        }
+</script>
+</p>
+<div style="display: flex;">
+<div class="words" style="flex: 1; height: auto;">
+<span class="esVersion">
+<span class="name">ES1</span>
+<span class="object">
+<span class="name">global</span>
+<span class="name">Infinity</span>
+<span class="name">NaN</span>
+<span class="name">eval</span>
+<span class="name">parseInt</span>
+<span class="name">parseFloat</span>
+<span class="name">escape</span>
+<span class="name">unescape</span>
+<span class="name">isNaN</span>
+<span class="name">isFinite</span>
+<span class="name">Array</span>
+<span class="name">Boolean</span>
+<span class="name">Date</span>
+<span class="name">Function</span>
+<span class="name">Number</span>
+<span class="name">Object</span>
+<span class="name">String</span>
+</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">prototype</span>
+<span class="name">length</span>
+<span class="name">constructor</span>
+<span class="name">reverse</span>
+<span class="name">join</span>
+<span class="name">sort</span>
+</span>
+<span class="object">
+<span class="name">Boolean</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+</span>
+<span class="object">
+<span class="name">Date</span>
+<span class="name">prototype</span>
+<span class="name">parse</span>
+<span class="name">UTC</span>
+<span class="name">constructor</span>
+<span class="name">getTime</span>
+<span class="name">getYear</span>
+<span class="name">getFullYear</span>
+<span class="name">getUTCFullYear</span>
+<span class="name">getMonth</span>
+<span class="name">getUTCMonth</span>
+<span class="name">getDate</span>
+<span class="name">getUTCDate</span>
+<span class="name">getDay</span>
+<span class="name">getUTCDay</span>
+<span class="name">getHours</span>
+<span class="name">getUTCHours</span>
+<span class="name">getMinutes</span>
+<span class="name">getUTCMinutes</span>
+<span class="name">getSeconds</span>
+<span class="name">getUTCSeconds</span>
+<span class="name">getMilliseconds</span>
+<span class="name">getUTCMilliseconds</span>
+<span class="name">getTimezoneOffset</span>
+<span class="name">setTime</span>
+<span class="name">setMilliseconds</span>
+<span class="name">setUTCMilliseconds</span>
+<span class="name">setSeconds</span>
+<span class="name">setUTCSeconds</span>
+<span class="name">setMinutes</span>
+<span class="name">setUTCMinutes</span>
+<span class="name">setHours</span>
+<span class="name">setUTCHours</span>
+<span class="name">setDate</span>
+<span class="name">setUTCDate</span>
+<span class="name">setMonth</span>
+<span class="name">setUTCMonth</span>
+<span class="name">setFullYear</span>
+<span class="name">setUTCFullYear</span>
+<span class="name">setYear</span>
+<span class="name">toUTCString</span>
+<span class="name">toGMTString</span>
+<span class="name">toLocaleString</span>
+</span>
+<span class="object">
+<span class="name">Function</span>
+<span class="name">prototype</span>
+<span class="name">length</span>
+<span class="name">constructor</span>
+<span class="name">arguments</span>
+</span>
+<span class="object">
+<span class="name">Math</span>
+<span class="name">E</span>
+<span class="name">LN10</span>
+<span class="name">LN2</span>
+<span class="name">LOG2E</span>
+<span class="name">LOG10E</span>
+<span class="name">PI</span>
+<span class="name">SQRT1_2</span>
+<span class="name">SQRT2</span>
+<span class="name">abs</span>
+<span class="name">acos</span>
+<span class="name">asin</span>
+<span class="name">atan</span>
+<span class="name">atan2</span>
+<span class="name">ceil</span>
+<span class="name">cos</span>
+<span class="name">exp</span>
+<span class="name">floor</span>
+<span class="name">log</span>
+<span class="name">max</span>
+<span class="name">min</span>
+<span class="name">pow</span>
+<span class="name">random</span>
+<span class="name">round</span>
+<span class="name">sin</span>
+<span class="name">sqrt</span>
+<span class="name">tan</span>
+</span>
+<span class="object">
+<span class="name">Number</span>
+<span class="name">prototype</span>
+<span class="name">MAX_VALUE</span>
+<span class="name">MIN_VALUE</span>
+<span class="name">NaN</span>
+<span class="name">NEGATIVE_INFINITY</span>
+<span class="name">POSITIVE_INFINITY</span>
+<span class="name">constructor</span>
+</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">valueOf</span>
+<span class="name">toString</span>
+</span>
+<span class="object">
+<span class="name">String</span>
+<span class="name">prototype</span>
+<span class="name">fromCharCode</span>
+<span class="name">constructor</span>
+<span class="name">length</span>
+<span class="name">charAt</span>
+<span class="name">charCodeAt</span>
+<span class="name">indexOf</span>
+<span class="name">lastIndexOf</span>
+<span class="name">split</span>
+<span class="name">substring</span>
+<span class="name">toLowerCase</span>
+<span class="name">toUpperCase</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2</span>
+</span>
+<span class="esVersion">
+<span class="name">ES3</span>
+<span class="object">
+<span class="name">global</span>
+<span class="name">undefined</span>
+<span class="name">decodeURI</span>
+<span class="name">decodeURIComponent</span>
+<span class="name">encodeURI</span>
+<span class="name">encodeURIComponent</span>
+<span class="name">RegExp</span>
+<span class="name">Error</span>
+<span class="name">EvalError</span>
+<span class="name">RangeError</span>
+<span class="name">ReferenceError</span>
+<span class="name">SyntaxError</span>
+<span class="name">TypeError</span>
+<span class="name">URIError</span>
+</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">concat</span>
+<span class="name">pop</span>
+<span class="name">push</span>
+<span class="name">shift</span>
+<span class="name">slice</span>
+<span class="name">splice</span>
+<span class="name">unshift</span>
+</span>
+<span class="object">
+<span class="name">Date</span>
+<span class="name">toDateString</span>
+<span class="name">toTimeString</span>
+<span class="name">toLocaleDateString</span>
+<span class="name">toLocaleTimeString</span>
+</span>
+<span class="object">
+<span class="name">Error</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+<span class="object">
+<span class="name">EvalError</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+<span class="object">
+<span class="name">Function</span>
+<span class="name">apply</span>
+<span class="name">call</span>
+</span>
+<span class="object">
+<span class="name">Number</span>
+<span class="name">toFixed</span>
+<span class="name">toExponential</span>
+<span class="name">toPrecision</span>
+</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">toLocaleString</span>
+<span class="name">hasOwnProperty</span>
+<span class="name">isPrototypeOf</span>
+<span class="name">propertyIsEnumerable</span>
+</span>
+<span class="object">
+<span class="name">RangeError</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+<span class="object">
+<span class="name">ReferenceError</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+<span class="object">
+<span class="name">RegExp</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">global</span>
+<span class="name">ignoreCase</span>
+<span class="name">lastIndex</span>
+<span class="name">multiline</span>
+<span class="name">source</span>
+<span class="name">exec</span>
+<span class="name">test</span>
+</span>
+<span class="object">
+<span class="name">String</span>
+<span class="name">concat</span>
+<span class="name">localeCompare</span>
+<span class="name">match</span>
+<span class="name">replace</span>
+<span class="name">search</span>
+<span class="name">slice</span>
+<span class="name">toLocaleLowerCase</span>
+<span class="name">toLocaleUpperCase</span>
+</span>
+<span class="object">
+<span class="name">SyntaxError</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+<span class="object">
+<span class="name">TypeError</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+<span class="object">
+<span class="name">URIError</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+<span class="name">message</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES5</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">isArray</span>
+<span class="name">indexOf</span>
+<span class="name">lastIndexOf</span>
+<span class="name">every</span>
+<span class="name">some</span>
+<span class="name">forEach</span>
+<span class="name">map</span>
+<span class="name">filter</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+</span>
+<span class="object">
+<span class="name">Date</span>
+<span class="name">now</span>
+<span class="name">toISOString</span>
+<span class="name">toJSON</span>
+</span>
+<span class="object">
+<span class="name">Function</span>
+<span class="name">bind</span>
+</span>
+<span class="object">
+<span class="name">JSON</span>
+<span class="name">parse</span>
+<span class="name">stringify</span>
+</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">getPrototypeOf</span>
+<span class="name">getOwnPropertyDescriptor</span>
+<span class="name">getOwnPropertyNames</span>
+<span class="name">create</span>
+<span class="name">defineProperty</span>
+<span class="name">defineProperties</span>
+<span class="name">seal</span>
+<span class="name">freeze</span>
+<span class="name">preventExtensions</span>
+<span class="name">isSealed</span>
+<span class="name">isFrozen</span>
+<span class="name">isExtensible</span>
+<span class="name">keys</span>
+</span>
+<span class="object">
+<span class="name">String</span>
+<span class="name">trim</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES6</span>
+<span class="object">
+<span class="name">global</span>
+<span class="name">ArrayBuffer</span>
+<span class="name">DataView</span>
+<span class="name">Float32Array</span>
+<span class="name">Float64Array</span>
+<span class="name">Int8Array</span>
+<span class="name">Int16Array</span>
+<span class="name">Int32Array</span>
+<span class="name">Proxy</span>
+<span class="name">Promise</span>
+<span class="name">Map</span>
+<span class="name">Set</span>
+<span class="name">Symbol</span>
+<span class="name">Uint8Array</span>
+<span class="name">Uint8ClampedArray</span>
+<span class="name">Uint16Array</span>
+<span class="name">Uint32Array</span>
+<span class="name">WeakMap</span>
+<span class="name">WeakSet</span>
+</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">assign</span>
+<span class="name">getOwnPropertySymbols</span>
+<span class="name">is</span>
+<span class="name">setPrototypeOf</span>
+</span>
+<span class="object">
+<span class="name">Function</span>
+<span class="name">name</span>
+</span>
+<span class="object">
+<span class="name">Symbol</span>
+<span class="name">constructor</span>
+<span class="name">prototype</span>
+<span class="name">hasInstance</span>
+<span class="name">isConcatSpreadable</span>
+<span class="name">iterator</span>
+<span class="name">match</span>
+<span class="name">replace</span>
+<span class="name">search</span>
+<span class="name">species</span>
+<span class="name">split</span>
+<span class="name">toPrimitive</span>
+<span class="name">toStringTag</span>
+<span class="name">unscopables</span>
+<span class="name">for</span>
+<span class="name">keyFor</span>
+</span>
+<span class="object">
+<span class="name">Number</span>
+<span class="name">EPSILON</span>
+<span class="name">MAX_SAFE_INTEGER</span>
+<span class="name">MIN_SAFE_INTEGER</span>
+<span class="name">isFinite</span>
+<span class="name">isInteger</span>
+<span class="name">isNaN</span>
+<span class="name">isSafeInteger</span>
+<span class="name">parseFloat</span>
+<span class="name">parseInt</span>
+</span>
+<span class="object">
+<span class="name">Math</span>
+<span class="name">acosh</span>
+<span class="name">asinh</span>
+<span class="name">atanh</span>
+<span class="name">cbrt</span>
+<span class="name">clz32</span>
+<span class="name">cosh</span>
+<span class="name">expm1</span>
+<span class="name">fround</span>
+<span class="name">hypot</span>
+<span class="name">imul</span>
+<span class="name">log2</span>
+<span class="name">log10</span>
+<span class="name">log1p</span>
+<span class="name">sign</span>
+<span class="name">sinh</span>
+<span class="name">tanh</span>
+<span class="name">trunc</span>
+</span>
+<span class="object">
+<span class="name">String</span>
+<span class="name">raw</span>
+<span class="name">codePointAt</span>
+<span class="name">endsWith</span>
+<span class="name">fromCodePoint</span>
+<span class="name">includes</span>
+<span class="name">normalize</span>
+<span class="name">repeat</span>
+<span class="name">startsWith</span>
+</span>
+<span class="object">
+<span class="name">RegExp</span>
+<span class="name">flags</span>
+<span class="name">sticky</span>
+<span class="name">unicode</span>
+</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">fill</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">includes</span>
+<span class="name">keys</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Int8Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Uint8Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Uint8ClampedArray</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Int16Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Uint16Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Int32Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Uint32Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Float32Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Float64Array</span>
+<span class="name">prototype</span>
+<span class="name">BYTES_PER_ELEMENT</span>
+<span class="name">from</span>
+<span class="name">of</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">length</span>
+<span class="name">copyWithin</span>
+<span class="name">entries</span>
+<span class="name">every</span>
+<span class="name">fill</span>
+<span class="name">filter</span>
+<span class="name">find</span>
+<span class="name">findIndex</span>
+<span class="name">forEach</span>
+<span class="name">indexOf</span>
+<span class="name">join</span>
+<span class="name">keys</span>
+<span class="name">lastIndexOf</span>
+<span class="name">map</span>
+<span class="name">reduce</span>
+<span class="name">reduceRight</span>
+<span class="name">reverse</span>
+<span class="name">set</span>
+<span class="name">slice</span>
+<span class="name">some</span>
+<span class="name">sort</span>
+<span class="name">subarray</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Map</span>
+<span class="name">prototype</span>
+<span class="name">size</span>
+<span class="name">constructor</span>
+<span class="name">clear</span>
+<span class="name">delete</span>
+<span class="name">entries</span>
+<span class="name">forEach</span>
+<span class="name">get</span>
+<span class="name">has</span>
+<span class="name">keys</span>
+<span class="name">set</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">Set</span>
+<span class="name">prototype</span>
+<span class="name">size</span>
+<span class="name">constructor</span>
+<span class="name">add</span>
+<span class="name">clear</span>
+<span class="name">delete</span>
+<span class="name">entries</span>
+<span class="name">forEach</span>
+<span class="name">has</span>
+<span class="name">keys</span>
+<span class="name">values</span>
+</span>
+<span class="object">
+<span class="name">WeakMap</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">delete</span>
+<span class="name">get</span>
+<span class="name">has</span>
+<span class="name">set</span>
+</span>
+<span class="object">
+<span class="name">WeakSet</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">add</span>
+<span class="name">delete</span>
+<span class="name">has</span>
+</span>
+<span class="object">
+<span class="name">ArrayBuffer</span>
+<span class="name">prototype</span>
+<span class="name">isView</span>
+<span class="name">constructor</span>
+<span class="name">byteLength</span>
+<span class="name">slice</span>
+</span>
+<span class="object">
+<span class="name">DataView</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">buffer</span>
+<span class="name">byteLength</span>
+<span class="name">byteOffset</span>
+<span class="name">getFloat32</span>
+<span class="name">getFloat64</span>
+<span class="name">getInt8</span>
+<span class="name">getInt16</span>
+<span class="name">getInt32</span>
+<span class="name">getUint8</span>
+<span class="name">getUint16</span>
+<span class="name">getUint32</span>
+<span class="name">setFloat32</span>
+<span class="name">setFloat64</span>
+<span class="name">setInt8</span>
+<span class="name">setInt16</span>
+<span class="name">setInt32</span>
+<span class="name">setUint8</span>
+<span class="name">setUint16</span>
+<span class="name">setUint32</span>
+</span>
+<span class="object">
+<span class="name">GeneratorFunction</span>
+<span class="name">length</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">name</span>
+</span>
+<span class="object">
+<span class="name">Generator</span>
+<span class="name">prototype</span>
+<span class="name">constructor</span>
+<span class="name">next</span>
+<span class="name">return</span>
+<span class="name">throw</span>
+</span>
+<span class="object">
+<span class="name">Promise</span>
+<span class="name">prototype</span>
+<span class="name">all</span>
+<span class="name">race</span>
+<span class="name">reject</span>
+<span class="name">resolve</span>
+<span class="name">constructor</span>
+<span class="name">catch</span>
+<span class="name">then</span>
+</span>
+<span class="object">
+<span class="name">Reflect</span>
+<span class="name">apply</span>
+<span class="name">construct</span>
+<span class="name">defineProperty</span>
+<span class="name">deleteProperty</span>
+<span class="name">enumerate</span>
+<span class="name">get</span>
+<span class="name">getOwnPropertyDescriptor</span>
+<span class="name">getPrototypeOf</span>
+<span class="name">has</span>
+<span class="name">isExtensible</span>
+<span class="name">ownKeys</span>
+<span class="name">preventExtensions</span>
+<span class="name">set</span>
+<span class="name">setPrototypeOf</span>
+</span>
+<span class="object">
+<span class="name">Proxy</span>
+<span class="name">revocable</span>
+<span class="name">constructor</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2016</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">includes</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2017</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">values</span>
+<span class="name">entries</span>
+<span class="name">getOwnPropertyDescriptors</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2018</span>
+<span class="object">
+<span class="name">Promise</span>
+<span class="name">finally</span>
+</span>
+<span class="object">
+<span class="name">RegExp</span>
+<span class="name">dotAll</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2019</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">flat</span>
+<span class="name">flatMap</span>
+</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">fromEntries</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2020</span>
+<span class="object">
+<span class="name">global</span>
+<span class="name">globalThis</span>
+<span class="name">BigInt</span>
+</span>
+<span class="object">
+<span class="name">BigInt</span>
+<span class="name">asIntN</span>
+<span class="name">asUintN</span>
+<span class="name">prototype</span>
+<span class="name">toLocaleString</span>
+<span class="name">toString</span>
+<span class="name">valueOf</span>
+<span class="name">constructor</span>
+</span>
+<span class="object">
+<span class="name">Promise</span>
+<span class="name">allSettled</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2021</span>
+<span class="object">
+<span class="name">global</span>
+<span class="name">WeakRef</span>
+<span class="name">FinalizationRegistry</span>
+</span>
+<span class="object">
+<span class="name">String</span>
+<span class="name">replaceAll</span>
+</span>
+<span class="object">
+<span class="name">Promise</span>
+<span class="name">any</span>
+</span>
+<span class="object">
+<span class="name">AggregateError</span>
+<span class="name">errors</span>
+</span>
+<span class="object">
+<span class="name">WeakRef</span>
+<span class="name">prototype</span>
+<span class="name">deref</span>
+<span class="name">constructor</span>
+</span>
+<span class="object">
+<span class="name">FinalizationRegistry</span>
+<span class="name">prototype</span>
+<span class="name">register</span>
+<span class="name">unregister</span>
+<span class="name">constructor</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2022</span>
+<span class="object">
+<span class="name">Object</span>
+<span class="name">hasOwn</span>
+</span>
+</span>
+<span class="esVersion">
+<span class="name">ES2023</span>
+<span class="object">
+<span class="name">Array</span>
+<span class="name">fromAsync</span>
+<span class="name">at</span>
+<span class="name">toReversed</span>
+<span class="name">toSorted</span>
+<span class="name">toSpliced</span>
+<span class="name">with</span>
+</span>
+</span>
+</div>
+</div>
+<p style="font-size: var(--font-size-medium)">ℹ️ Move the mouse over the version or the object name to explore more.</p>
+</page>
 <page id="page-more">
-<h1>Learn More?</h1>
+<h1>You Lilked It?</h1>
 <input type="checkbox" data-trigger id="trigger-more">
 <p>
 I am Wolfram Kriesing.
+<br><br>
+Book my workshop on
 <br>
-I run <label for="trigger-more">JavaScript workshops</label>.
-<br>
-<show-later>Book it, book me ...</show-later>
+<a href="https://www.alm.sh/academy/modern-javascript">Modern JavaScript Development</a>
 </p>
 </page>
 <page id="page-do-a-kata">
@@ -977,10 +2052,11 @@ v0.7
 <div>
 <h2>Contact</h2>
 <ul>
+<li><a href="https://www.linkedin.com/in/wolframkriesing/">LinkedIn</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">Mastodon</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email me</a></li>
+<li style="text-decoration: line-through;">Twitter</li>
 <li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
-<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">@WolframKriesing on Mastodon</a></li>
-<li>Made by <a href="https://twitter.com/wolframkriesing" rel="me">@WolframKriesing</a></li>
-<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email</a> to author</li>
 </ul>
 </div>
 <div>
