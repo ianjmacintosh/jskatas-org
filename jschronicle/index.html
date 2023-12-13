@@ -97,8 +97,9 @@ Continuously Learn JavaScript. Your Way.
       margin: var(--page-margin);
       position: relative;
       border-radius: 1rem;
+    }
       
-      &:first-of-type {
+      page:first-of-type {
         /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
         margin-top: calc(2 * var(--page-margin));
       }
@@ -111,15 +112,14 @@ Continuously Learn JavaScript. Your Way.
         font-size: var(--font-size-huge);
         line-height: 1.5;
         text-align: center;
-        
-        auto-show-later {
+      }
+      p auto-show-later {
           --delay: 1s;
           --speed: 2s;
           filter: blur(0.8rem);
           opacity: 0.5;
           animation: fadeIn var(--speed) ease var(--delay) forwards, blurOut var(--speed) ease var(--delay) forwards;
         }
-      }
       a {
         color: var(--color-foreground-main);
         text-decoration-color: transparent;
@@ -151,8 +151,8 @@ Continuously Learn JavaScript. Your Way.
       
       guide {
         display: block;
-        
-        a {
+      }
+      guide a {
           width: 3rem;
           height: 3rem;
           text-align: center;
@@ -165,7 +165,6 @@ Continuously Learn JavaScript. Your Way.
           transform: translateX(-50%);
           animation: fadeInSlideIn 1s ease var(--delay) forwards, bounce 1s ease var(--delay) 2;
         }
-      }
       
       [data-trigger] {
         display: none;
@@ -199,8 +198,6 @@ Continuously Learn JavaScript. Your Way.
         filter: blur(0.8rem);
         opacity: 0.5;
       }
-  
-    }
     
     @keyframes fadeIn {
         from { opacity: 0.5; }
@@ -819,8 +816,7 @@ called 'Native ECMAScript Objects'.</show-later>
 </p>
 </page>
 <style>
-page {
-      td {
+page td {
         display: flex;
         justify-content: space-between;
         
@@ -835,22 +831,21 @@ page {
           transparent calc(var(--width1) + var(--width2))
         );
       }
-      td names {
+    page td names {
         flex: 1;
         text-align: center;
         font-size: var(--font-size-small);
         filter: blur(1rem);
       }
-      td names:hover {
+    page td names:hover {
         transition: filter 1s ease;
         filter: blur(0);
       }
-      tr:last-of-type td {
+    page tr:last-of-type td {
         font-size: var(--font-size-medium); 
         justify-content: center;
         background: none;
       }
-    }
 </style>
 <page id="page-esx-builtins">
 <p>
