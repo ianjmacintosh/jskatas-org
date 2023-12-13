@@ -267,6 +267,10 @@
         {{ "**In 2023** the 14th edition made its debut. " | mdToHtml | safe }}
       </show-later>
     </p>
+    
+    <guide>
+      <a href="#page-es6" style="--delay: 6s;">&downarrow;</a>
+    </guide>
   </page>
       
 {#
@@ -333,13 +337,19 @@
       <br>
       ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
     </p>
+    
+    <guide>
+      <a href="#page-4th-edition" style="--delay: 6s;">&downarrow;</a>
+    </guide>
   </page>
 
   <page id="page-4th-edition" class="alt-style" style="height: 50vh;">
     <input type="checkbox" data-trigger id="trigger-4th-edition"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <h1>The 4th Edition</h1>
     <p>
-      <label for="trigger-4th-edition">never came about</label><show-later>, due to disagreements on the language evolution.</show-later>
+      <label for="trigger-4th-edition">never came about</label>
+      <br/>
+      <show-later>due to disagreements on the language evolution.</show-later>
     </p>
   </page>
 
@@ -424,7 +434,7 @@
   <style>
     page .words {
       overflow: scroll;
-      font-size: max(0.9vh, 0.9vw);
+      font-size: max(0.8vh, 0.8vw);
       top: auto;
       left: auto;
       height: 80%;
@@ -438,7 +448,7 @@
     page .esVersion > .name {
       font-weight: bold;
       background: var(--color-foreground-highlight-2nd);
-      font-size: 1.0rem;
+      font-size: 1.2em;
       overflow: visible;
       line-height: 0.8rem;
       vertical-align: middle;
