@@ -66,16 +66,11 @@ Continuously Learn JavaScript. Your Way.
       /*--accent-color: #8a5343; !*(A darker shade for emphasis and depth) *!*/
     }
     html {
-      overflow: hidden; /* This is required for the snap scrolling to work. */
-      height: 100vh;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + var(--header-margin-bottom));
     }
     body {
-      scroll-snap-type: y mandatory;
-      scroll-padding-top: calc(var(--header-height) + var(--header-margin-bottom) + var(--page-margin));
-      height: 100vh;
-      overflow-y: scroll;
       margin: 0;
-      scroll-behavior: smooth;
     }
     header {
       position: sticky;
@@ -85,75 +80,74 @@ Continuously Learn JavaScript. Your Way.
       align-items: center;
       margin-bottom: var(--header-margin-bottom);
     }
-    page, footer {
-      scroll-snap-align: start;
-    }
     page {
-      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-margin) - 4 * var(--page-padding));
+      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 4 * var(--page-padding));
       background: #EDEDED;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
       padding: calc(2 * var(--page-padding));
-      margin: var(--page-margin);
       position: relative;
-      border-radius: 1rem;
+    }
+    page.alt-style {
+      background: var(--color-foreground-2nd);
+    }
+    page.alt-style * {
+      color: white;
+    }
+    page.alt-style2 {
+      background: var(--color-foreground-highlight-3rd);
     }
       
-      page:first-of-type {
-        /* For some reason the first <page> is missing a top margin, so I hack it like this ... I am tired of trying (or learning?). */
-        margin-top: calc(2 * var(--page-margin));
-      }
-      
-      h1 {
+    page h1 {
         font-size: var(--font-size-hugest);
         margin: var(--spacing-large) 0;
       }
-      p {
+    page p {
         font-size: var(--font-size-huge);
         line-height: 1.5;
         text-align: center;
       }
-      p auto-show-later {
+    page p auto-show-later {
           --delay: 1s;
           --speed: 2s;
           filter: blur(0.8rem);
           opacity: 0.5;
           animation: fadeIn var(--speed) ease var(--delay) forwards, blurOut var(--speed) ease var(--delay) forwards;
         }
-      a {
+    page a {
         color: var(--color-foreground-main);
         text-decoration-color: transparent;
         box-shadow: inset 0 -2px 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
       }
-      a:hover {
+    page a:hover {
         text-decoration-color: var(--color-foreground-highlight-2nd);
         box-shadow: inset 0 -1.2em 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
       }
       
-      bar {
+    page bar {
         height: auto;
         border: 0;
       }
-      circle, line {
+    page circle, line {
         background: var(--color-foreground-main);
       }
-      circle.main {
+    page circle.main {
         background: var(--main-color);
         --_size: 1rem;
       }
-      circle.secondary {
+    page circle.secondary {
         background: var(--secondary-color);
         --_size: 1rem;
       }
-      text {
+    page text {
         font-size: var(--font-size-large);
       }
       
-      guide {
+    page guide {
         display: block;
       }
-      guide a {
+    page guide a {
           width: 3rem;
           height: 3rem;
           text-align: center;
@@ -167,10 +161,10 @@ Continuously Learn JavaScript. Your Way.
           animation: fadeInSlideIn 1s ease var(--delay) forwards, bounce 1s ease var(--delay) 2;
         }
       
-      [data-trigger] {
+    page [data-trigger] {
         display: none;
       }
-      p label {
+    page p label {
         cursor: pointer;
         border: 2px solid var(--color-foreground-main);
         border-radius: 2rem;
@@ -179,23 +173,23 @@ Continuously Learn JavaScript. Your Way.
         color: var(--color-background-main);
         text-decoration: underline;
       }
-      p label:hover {
+    page p label:hover {
         text-decoration: none;
       }
-      [data-trigger]:checked ~ p label {
+    page [data-trigger]:checked ~ p label {
         background: var(--color-background-main);
         color: var(--color-foreground-main);
         text-decoration: none;
       }
-      [data-trigger]:checked ~ show-later,
-      [data-trigger]:checked ~ * show-later {
+    page [data-trigger]:checked ~ show-later,
+    page [data-trigger]:checked ~ * show-later {
         --delay: 0s;
         transition: filter 1s ease, opactiy 1s ease;
         transition-delay: var(--delay);
         filter: blur(0);
         opacity: 1;
       }
-      show-later {
+    page show-later {
         filter: blur(0.8rem);
         opacity: 0.5;
       }
@@ -217,7 +211,7 @@ Continuously Learn JavaScript. Your Way.
         20% { transform: translateX(-50%) translateY(-20px); }
     }
 </style>
-<page id="page-after-cobol">
+<page id="page-after-cobol" class="alt-style">
 <p>
 JavaScript, a high-level programming language.
 </p>
@@ -230,7 +224,10 @@ Created 59 years after the first<br> high-level programming language <a href="ht
 </guide>
 </page>
 <page id="page1">
-<h1>Welcome to the<br>JS Chronicle</h1>
+<h1>
+JS Chronicle
+<div style="font-weight: normal; font-size: var(--font-size-medium)">A short journey through JS from it's beginning.</div>
+</h1>
 <bar>
 <line></line>
 <year class="1995">
@@ -607,7 +604,7 @@ ES1 <br><br>1997 </text>
 </show-later>
 </p>
 </page>
-<page id="page-es6">
+<page id="page-es6" class="alt-style2">
 <input type="checkbox" data-trigger id="trigger-es6">
 <h1>ES6 – Game Changer</h1>
 <bar>
@@ -796,7 +793,7 @@ The names start to include the year, for example,
 ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
 </p>
 </page>
-<page id="page-4th-edition">
+<page id="page-4th-edition" class="alt-style" style="height: 50vh;">
 <input type="checkbox" data-trigger id="trigger-4th-edition">
 <h1>The 4th Edition</h1>
 <p>
@@ -831,6 +828,7 @@ page td {
           var(--main-color) calc(var(--width1) + var(--width2)),
           transparent calc(var(--width1) + var(--width2))
         );
+        background-color: transparent;
       }
     page td names {
         flex: 1;
@@ -848,7 +846,7 @@ page td {
         background: none;
       }
 </style>
-<page id="page-esx-builtins">
+<page id="page-esx-builtins" class="alt-style">
 <p>
 The Number of <strong>Built-ins</strong>.
 </p>
@@ -944,20 +942,20 @@ If you run <code>Object.keys(globalThis).length</code> in the browser console<br
 <p></p>
 </page>
 <style>
-.words {
+page .words {
       overflow: scroll;
-      font-size: max(0.8vh, 0.8vw);
+      font-size: max(0.9vh, 0.9vw);
       top: auto;
       left: auto;
       height: 80%;
       text-align: center;
       padding: var(--spacing-large)
     }
-    .words .esVersion > .name:hover ~ .object :first-child,
-    .words .object:hover {
+    page .words .esVersion > .name:hover ~ .object :first-child,
+    page .words .object:hover {
       background: var(--color-foreground-highlight-3rd);
     }
-    .esVersion > .name {
+    page .esVersion > .name {
       font-weight: bold;
       background: var(--color-foreground-highlight-2nd);
       font-size: 1.0rem;
@@ -967,11 +965,11 @@ If you run <code>Object.keys(globalThis).length</code> in the browser console<br
       letter-spacing: 0.2rem;
       padding-left: 0.2rem;
     }
-    .object :first-child {
+    page .object :first-child {
       color: var(--secondary-color)
     }
 </style>
-<page id="page-stats">
+<page id="page-stats" style="height: auto;">
 <p>
 What was Added When?
 <br>
@@ -2010,18 +2008,18 @@ let timer;
 </div>
 <p style="font-size: var(--font-size-medium)">ℹ️ Move the mouse over the version or the object name to explore more.</p>
 </page>
-<page id="page-more">
-<h1>You Liked It?</h1>
+<page id="page-more" class="alt-style2">
+<h1>You Want to Learn More?</h1>
 <input type="checkbox" data-trigger id="trigger-more">
 <p>
 I am Wolfram Kriesing.
 <br><br>
-Book my workshop on
+Come to my workshop
 <br>
 <a href="https://www.alm.sh/academy/modern-javascript">Modern JavaScript Development</a>
 </p>
 </page>
-<page id="page-do-a-kata">
+<page id="page-do-a-kata" class="alt-style">
 <h1>Or do a Kata...</h1>
 <p>
 Maybe the <a href="/katas/es6/language/number-api/isinteger/">Number.isInteger()</a> kata, for a start?
@@ -2029,8 +2027,8 @@ Maybe the <a href="/katas/es6/language/number-api/isinteger/">Number.isInteger()
 Or the <strong>more difficult</strong> <a href="/katas/es5/language/strict-mode/on-off/">strict mode</a> kata?
 </p>
 </page>
-<p style="padding: var(--page-padding);">
-v0.7
+<p style="padding: var(--page-padding); font-size: var(--font-size-small)">
+v1.0
 </p>
 <footer>
 <div>
