@@ -206,6 +206,14 @@ Continuously Learn JavaScript. Your Way.
         opacity: 0.5;
       }
     
+    page .page-link {
+      box-shadow: none;
+      opacity: 0.3;
+    }
+    page .page-link:hover {
+      opacity: 1;
+    }
+    
     @keyframes fadeIn {
         from { opacity: 0.5; }
         to { opacity: 1; }
@@ -226,6 +234,7 @@ Continuously Learn JavaScript. Your Way.
 <page id="page-after-cobol" class="alt-style">
 <p>
 JavaScript, a high-level programming language.
+<a class="page-link" href="#page-after-cobol">#</a>
 </p>
 <img src="/js-logo.svg" alt="JavaScript Logo" style="width: 20rem; margin: 0 auto;">
 <p>
@@ -238,6 +247,7 @@ Created 59 years after the first<br> high-level programming language <a href="ht
 <page id="page1">
 <h1>
 JS Chronicle
+<a class="page-link" href="#page1">#</a>
 <div style="font-weight: normal; font-size: var(--font-size-medium)">A short journey through JS from it's beginning.</div>
 </h1>
 <bar>
@@ -429,6 +439,7 @@ JavaScript was <a href="https://web.archive.org/web/20070916144913/https://wp.ne
 <page id="page-es1">
 <input type="checkbox" data-trigger id="trigger-on-began">
 <p>
+<a class="page-link" href="#page-es1">#</a>
 <strong>In 1997</strong> the &quot;official&quot; journey of JavaScript
 <label for="trigger-on-began">began</label><show-later>, with its first specification (also known as ECMAScript 1 or ES1).</show-later>
 </p>
@@ -621,7 +632,9 @@ ES1 <br><br>1997 </text>
 </page>
 <page id="page-es6" class="alt-style2">
 <input type="checkbox" data-trigger id="trigger-es6">
-<h1>ES6 – Game Changer</h1>
+<h1>
+ES6 – Game Changer<a class="page-link" href="#page-es6">#</a>
+</h1>
 <bar>
 <line></line>
 <year class="1995">
@@ -813,7 +826,9 @@ ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
 </page>
 <page id="page-4th-edition" class="alt-style" style="height: 50vh;">
 <input type="checkbox" data-trigger id="trigger-4th-edition">
-<h1>The 4th Edition</h1>
+<h1>
+The 4th Edition<a class="page-link" href="#page-4th-edition">#</a>
+</h1>
 <p>
 <label for="trigger-4th-edition">never came about</label>
 <br>
@@ -823,6 +838,7 @@ ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
 <page id="page-es1-details">
 <input type="checkbox" data-trigger id="trigger-es1-details">
 <p>
+<a class="page-link" href="#page-es1-details">#</a>
 ES1 started with <label for="trigger-es1-details">nine built-ins</label> in 1997<show-later>,
 <br>
 called 'Native ECMAScript Objects'.</show-later>
@@ -890,7 +906,7 @@ page table {
 </style>
 <page id="page-esx-builtins" class="alt-style" style="height: auto;">
 <p>
-The Number of <strong>Built-ins</strong>.
+The Number of <strong>Built-ins</strong><a class="page-link" href="#page-esx-builtins">#</a>
 </p>
 <table>
 <tr>
@@ -1013,7 +1029,7 @@ page .words {
 </style>
 <page id="page-stats" style="height: auto;">
 <p>
-What was Added When?
+What was Added When?<a class="page-link" href="#page-stats">#</a>
 <br>
 <script>
 let timer;
@@ -2051,7 +2067,9 @@ let timer;
 </div>
 </page>
 <page id="page-more" class="alt-style2">
-<h1>You Want to Learn More?</h1>
+<h1>
+You Want to Learn More?<a class="page-link" href="#page-more">#</a>
+</h1>
 <input type="checkbox" data-trigger id="trigger-more">
 <p>
 I am Wolfram Kriesing.
@@ -2062,7 +2080,7 @@ Come to my workshop
 </p>
 </page>
 <page id="page-do-a-kata" class="alt-style">
-<h1>Or do a Kata...</h1>
+<h1>Or do a Kata...<a class="page-link" href="#page-do-a-kata">#</a></h1>
 <p>
 Maybe the <a href="/katas/es6/language/number-api/isinteger/">Number.isInteger()</a> kata, for a start?
 <br><br>
@@ -2110,7 +2128,6 @@ document.addEventListener("DOMContentLoaded", () => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                   const pageId = entry.target.id;
-                  history.pushState({}, '', `#${pageId}`);
                   plausible(`jsChronicle - ${pageId}`);
                 }
             });
