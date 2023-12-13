@@ -73,8 +73,23 @@ export const generateJsChroniclePages = async ({pageParams}) => {
         }
       });
     });
-    console.log(builtinsByVersion);
     
+    // extract all builtins as key and all properties as values in a set
+    const all = {};
+    Object.entries(chronicle).forEach(([esVersion, objects]) => {
+      all[esVersion] = {};
+      Object.entries(objects).forEach(([obj, propTypes]) => {
+        Object.entries(propTypes).forEach(([propType, propNames]) => {
+          if (propNames.length === 0) {
+            return;
+          }
+          if (false === (obj in all[esVersion])) {
+            all[esVersion][obj] = new Set();
+          }
+          all[esVersion][obj] = new Set([...all[esVersion][obj], ...propNames]);
+        });
+      });
+    });
     
     const thisYear = (new Date).getFullYear();
     const metaByYear = Object.fromEntries(Object.entries(meta).map(([key, value]) => [value.publishedAt[1], value]));
@@ -86,7 +101,7 @@ export const generateJsChroniclePages = async ({pageParams}) => {
     ;
     const page = 'jschronicle/index.html';
     const renderedFile = await renderTemplate(page, {
-      ...pageParams, meta, yearsSinceJsWasBorn, metaByYear, builtinsByVersion, numBuiltins: allBuiltins.size,
+      ...pageParams, meta, yearsSinceJsWasBorn, metaByYear, builtinsByVersion, numBuiltins: allBuiltins.size, all,
       pageTitlePrefix: 'JSChronicle',
       stats
     });
