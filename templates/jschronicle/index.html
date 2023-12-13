@@ -61,6 +61,12 @@
       padding: calc(2 * var(--page-padding));
       position: relative;
     }
+    @media screen and (max-width: 600px) {
+      page {
+        height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-padding));
+        padding: var(--page-padding);
+      }
+    }    
     page.alt-style {
       background: var(--color-foreground-2nd);
     }
@@ -80,6 +86,11 @@
         line-height: 1.5;
         text-align: center;
       }
+    @media screen and (max-width: 600px) {
+      page h1, page p {
+        font-size: var(--font-size-medium);
+      }
+    }    
     page p auto-show-later {
           --delay: 1s;
           --speed: 2s;
@@ -144,6 +155,7 @@
         background: var(--color-foreground-main);
         color: var(--color-background-main);
         text-decoration: underline;
+        white-space: nowrap;
       }
     page p label:hover {
         text-decoration: none;
@@ -371,6 +383,14 @@
   </page>
 
   <style>
+    page table {
+      width: 70%; margin: auto;
+    }
+    @media screen and (max-width: 600px) {
+      page table {
+        width: 100%;
+      }
+    }
     page td {
         display: flex;
         justify-content: space-between;
@@ -387,6 +407,12 @@
         );
         background-color: transparent;
       }
+    @media screen and (max-width: 600px) {
+      page td {
+        font-size: var(--font-size-medium);
+        height: 1em; /*  Do not adapt to the built-ins that are inside a cell, that makes the td grow too much, on click they will be shown */
+      }      
+    }
     page td names {
         flex: 1;
         text-align: center;
@@ -398,16 +424,24 @@
         filter: blur(0);
       }
     page tr:last-of-type td {
-        font-size: var(--font-size-medium); 
         justify-content: center;
         background: none;
       }
+    
+    page .usage-hint {
+      font-size: var(--font-size-medium);
+    }
+    @media screen and (max-width: 600px) {
+      page .usage-hint {
+        font-size: var(--font-size-small);
+      }
+    }
   </style>
-  <page id="page-esx-builtins" class="alt-style">
+  <page id="page-esx-builtins" class="alt-style" style="height: auto;">
     <p>
       The Number of <strong>Built-ins</strong>.
     </p>
-    <table style="width: 70%; margin: auto">
+    <table>
       {% for version, data in builtinsByVersion %}
         <tr>
           <td style="--width1: {{ data.percent.existed }}%; --width2: {{ data.percent.added }}%">
@@ -418,13 +452,13 @@
         </tr>
       {% endfor %}
       <tr>
-        <td>
-          ℹ️ Move the mouse over a row, to see the built-ins added that year.</td>
+        <td class="usage-hint" style="height: auto">
+          ℹ️ Touch a row, to see the built-ins added that year.</td>
       </tr>
     </table>
     <p>
       Latest JS has {{ numBuiltins }} Built-ins.
-      <div style="font-size: var(--font-size-medium); text-align: center">
+      <div style="text-align: center" class="usage-hint">
         {{ "If you run `Object.keys(globalThis).length` in the browser console  
         the number might be far above 200, due to all the APIs a browser provides." | mdToHtml | safe }}
       </div>
@@ -526,7 +560,7 @@
       </div>
     </div>
     
-    <p style="font-size: var(--font-size-medium)">ℹ️ Move the mouse over the version or the object name to explore more.</p>
+    <p class="usage-hint">ℹ️ Touch the version or the object name.</p>
   </page>
 
   <page id="page-more" class="alt-style2">
