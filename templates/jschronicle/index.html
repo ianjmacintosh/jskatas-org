@@ -91,13 +91,6 @@
         font-size: var(--font-size-medium);
       }
     }    
-    page p auto-show-later {
-          --delay: 1s;
-          --speed: 2s;
-          filter: blur(0.8rem);
-          opacity: 0.5;
-          animation: fadeIn var(--speed) ease var(--delay) forwards, blurOut var(--speed) ease var(--delay) forwards;
-        }
     page a {
         color: var(--color-foreground-main);
         text-decoration-color: transparent;
@@ -144,40 +137,6 @@
           animation: fadeInSlideIn 1s ease var(--delay) forwards, bounce 1s ease var(--delay) 2;
         }
       
-    page [data-trigger] {
-        display: none;
-      }
-    page p label {
-        cursor: pointer;
-        border: 2px solid var(--color-foreground-main);
-        border-radius: 2rem;
-        padding: 0.2rem 1rem;
-        background: var(--color-foreground-main);
-        color: var(--color-background-main);
-        text-decoration: underline;
-        white-space: nowrap;
-      }
-    page p label:hover {
-        text-decoration: none;
-      }
-    page [data-trigger]:checked ~ p label {
-        background: var(--color-background-main);
-        color: var(--color-foreground-main);
-        text-decoration: none;
-      }
-    page [data-trigger]:checked ~ show-later,
-    page [data-trigger]:checked ~ * show-later {
-        --delay: 0s;
-        transition: filter 1s ease, opactiy 1s ease;
-        transition-delay: var(--delay);
-        filter: blur(0);
-        opacity: 1;
-      }
-    page show-later {
-        filter: blur(0.8rem);
-        opacity: 0.5;
-      }
-    
     page .page-link {
       box-shadow: none;
       opacity: 0.3;
@@ -252,7 +211,7 @@
     <p>
       {{ "JavaScript was [announced](https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html) December 4th 1995." | mdToHtml | safe }}
       <br>
-      <auto-show-later style="--delay: 2s;">After Brendan Eich created it in ten days.</auto-show-later>
+      After Brendan Eich created it in ten days.
     </p>
     
     <guide>
@@ -261,11 +220,10 @@
   </page>
 
   <page id="page-es1">
-    <input type="checkbox" data-trigger id="trigger-on-began"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <p>
       <a class="page-link" href="#page-es1">#</a>
       <strong>In 1997</strong> the &quot;official&quot; journey of JavaScript 
-      <label for="trigger-on-began">began</label><show-later>, with its first specification (also known as ECMAScript 1 or ES1).</show-later>
+      began, with its first specification (also known as ECMAScript 1 or ES1).
     </p>    
 
     <show-later style="--delay: 3s">
@@ -326,7 +284,6 @@
 #}
 
   <page id="page-es6" class="alt-style2">
-    <input type="checkbox" data-trigger id="trigger-es6"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <h1>
       ES6 – Game Changer<a class="page-link" href="#page-es6">#</a>
     </h1>
@@ -355,12 +312,11 @@
     
     <p>
       {{ "**Since 2015** a new edition  
-      is published" | mdToHtml | safe }}
-      <label for="trigger-es6">each year</label><show-later>!
+      is published each year!" | mdToHtml | safe }}
       <br>
       The names start to include the year, for example,
       <br>
-      ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
+      ES2016 in 2016, ES2017 in 2017, and so on.
     </p>
     
     <guide>
@@ -369,31 +325,26 @@
   </page>
 
   <page id="page-4th-edition" class="alt-style" style="height: 50vh;">
-    <input type="checkbox" data-trigger id="trigger-4th-edition"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <h1>
       The 4th Edition<a class="page-link" href="#page-4th-edition">#</a>
     </h1>
     <p>
-      <label for="trigger-4th-edition">never came about</label>
-      <br/>
-      <show-later>due to disagreements on the language evolution.</show-later>
+      never came about<br/>
+      due to disagreements on the language evolution.
     </p>
   </page>
 
   <page id="page-es1-details">
-    <input type="checkbox" data-trigger id="trigger-es1-details"> {# Place this right under PAGE so the CSS selector hits all SHOW-LATER elements and shows them. #}
     <p>
       <a class="page-link" href="#page-es1-details">#</a>
-      ES1 started with <label for="trigger-es1-details">nine built-ins</label> in 1997<show-later>,
+      ES1 started with nine built-ins in 1997,
       <br>
-      called 'Native ECMAScript Objects'.</show-later>
+      called 'Native ECMAScript Objects'.
     </p>
     <p>
-      <show-later style="--delay: 2s">
-        {{ "`Array`, `Boolean`, `Date`, `Function`,  
-        `Math`, `Number`, `Object`, `String`  
-        and seven global functions." | mdToHtml | safe }}  
-      </show-later>
+      {{ "`Array`, `Boolean`, `Date`, `Function`,  
+      `Math`, `Number`, `Object`, `String`  
+      and seven global functions." | mdToHtml | safe }}  
     </p>
     
   </page>
@@ -554,7 +505,7 @@
       <input type="search" placeholder="find" oninput="searchAllProps(this.value)" style="font-size: var(--font-size-large); text-align: center; border-radius: 0.5rem; border: 0;">
 #}
     </p>
-    <p class="usage-hint">ℹ️ Go, explore the data!</p>
+    <p class="usage-hint">ℹ️ Use the mouse/touch to explore the data!</p>
     
     <div style="display: flex;">
 {#      <input type="range" min="0" max="1" step="0.05" style="writing-mode: tb; flex: 0; height: 50%; align-self: center;"/>
@@ -582,7 +533,6 @@
     <h1>
       You Want to Learn More?<a class="page-link" href="#page-more">#</a>
     </h1>
-    <input type="checkbox" data-trigger id="trigger-more">
     
     <p>
       I am Wolfram Kriesing.
@@ -592,13 +542,11 @@
       <a href="https://www.alm.sh/academy/modern-javascript">Modern JavaScript Development</a>
       
 {#      
-      I run <label for="trigger-more">JavaScript workshops</label>.
+      I run JavaScript workshops.
       <br>
-      <show-later>
-        <br>
-        Contact me <a href="https://www.linkedin.com/in/wolframkriesing/">Linkedin</a>
-        or <a href="mailto:w+jschronicle@kriesing.de">e-mail me</a>.
-      </show-later>
+      <br>
+      Contact me <a href="https://www.linkedin.com/in/wolframkriesing/">Linkedin</a>
+      or <a href="mailto:w+jschronicle@kriesing.de">e-mail me</a>.
 #}      
     </p>
   </page>
@@ -613,7 +561,7 @@
   </page>
 
   <p style="padding: var(--page-padding); font-size: var(--font-size-small)">
-    v1.0
+    v1.1
   </p>
 
   {{ parts.pageFooter(navigationItems) }}

@@ -43,8 +43,8 @@
 - [x] update URL hash, so one can also link a side directly
 - [x] add tracking, so I see to which depth people used it
 - [x] fix mobile!
-- [ ] remove "hidden" content, show it right away
-- [ ] dont override the back button behavior
+- [x] remove "hidden" content, show it right away
+- [x] dont override the back button behavior
 
 - [ ] add removed properties
 - [ ] type all the es versions JSON
