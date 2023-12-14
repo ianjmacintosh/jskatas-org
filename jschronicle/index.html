@@ -119,13 +119,6 @@ Continuously Learn JavaScript. Your Way.
         font-size: var(--font-size-medium);
       }
     }    
-    page p auto-show-later {
-          --delay: 1s;
-          --speed: 2s;
-          filter: blur(0.8rem);
-          opacity: 0.5;
-          animation: fadeIn var(--speed) ease var(--delay) forwards, blurOut var(--speed) ease var(--delay) forwards;
-        }
     page a {
         color: var(--color-foreground-main);
         text-decoration-color: transparent;
@@ -172,40 +165,6 @@ Continuously Learn JavaScript. Your Way.
           animation: fadeInSlideIn 1s ease var(--delay) forwards, bounce 1s ease var(--delay) 2;
         }
       
-    page [data-trigger] {
-        display: none;
-      }
-    page p label {
-        cursor: pointer;
-        border: 2px solid var(--color-foreground-main);
-        border-radius: 2rem;
-        padding: 0.2rem 1rem;
-        background: var(--color-foreground-main);
-        color: var(--color-background-main);
-        text-decoration: underline;
-        white-space: nowrap;
-      }
-    page p label:hover {
-        text-decoration: none;
-      }
-    page [data-trigger]:checked ~ p label {
-        background: var(--color-background-main);
-        color: var(--color-foreground-main);
-        text-decoration: none;
-      }
-    page [data-trigger]:checked ~ show-later,
-    page [data-trigger]:checked ~ * show-later {
-        --delay: 0s;
-        transition: filter 1s ease, opactiy 1s ease;
-        transition-delay: var(--delay);
-        filter: blur(0);
-        opacity: 1;
-      }
-    page show-later {
-        filter: blur(0.8rem);
-        opacity: 0.5;
-      }
-    
     page .page-link {
       box-shadow: none;
       opacity: 0.3;
@@ -430,18 +389,16 @@ JS Chronicle
 <p>
 JavaScript was <a href="https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html">announced</a> December 4th 1995.
 <br>
-<auto-show-later style="--delay: 2s;">After Brendan Eich created it in ten days.</auto-show-later>
+After Brendan Eich created it in ten days.
 </p>
 <guide>
 <a href="#page-es1" style="--delay: 6s;">&downarrow;</a>
 </guide>
 </page>
 <page id="page-es1">
-<input type="checkbox" data-trigger id="trigger-on-began">
 <p>
 <a class="page-link" href="#page-es1">#</a>
-<strong>In 1997</strong> the &quot;official&quot; journey of JavaScript
-<label for="trigger-on-began">began</label><show-later>, with its first specification (also known as ECMAScript 1 or ES1).</show-later>
+<strong>In 1997</strong> the &quot;official&quot; journey of JavaScript began, with its first specification (also known as ECMAScript 1 or ES1).
 </p>
 <show-later style="--delay: 3s">
 <bar>
@@ -631,7 +588,6 @@ ES1 <br><br>1997 </text>
 </guide>
 </page>
 <page id="page-es6" class="alt-style2">
-<input type="checkbox" data-trigger id="trigger-es6">
 <h1>
 ES6 – Game Changer<a class="page-link" href="#page-es6">#</a>
 </h1>
@@ -813,40 +769,34 @@ ES6 <br><br> 2015
 </year>
 </bar>
 <p>
-<strong>Since 2015</strong> a new edition<br> is published
-<label for="trigger-es6">each year</label><show-later>!
+<strong>Since 2015</strong> a new edition<br> is published each year!
 <br>
 The names start to include the year, for example,
 <br>
-ES2016 in 2016, ES2017 in 2017, and so on.</show-later>
+ES2016 in 2016, ES2017 in 2017, and so on.
 </p>
 <guide>
 <a href="#page-4th-edition" style="--delay: 6s;">&downarrow;</a>
 </guide>
 </page>
 <page id="page-4th-edition" class="alt-style" style="height: 50vh;">
-<input type="checkbox" data-trigger id="trigger-4th-edition">
 <h1>
 The 4th Edition<a class="page-link" href="#page-4th-edition">#</a>
 </h1>
 <p>
-<label for="trigger-4th-edition">never came about</label>
-<br>
-<show-later>due to disagreements on the language evolution.</show-later>
+never came about<br>
+due to disagreements on the language evolution.
 </p>
 </page>
 <page id="page-es1-details">
-<input type="checkbox" data-trigger id="trigger-es1-details">
 <p>
 <a class="page-link" href="#page-es1-details">#</a>
-ES1 started with <label for="trigger-es1-details">nine built-ins</label> in 1997<show-later>,
+ES1 started with nine built-ins in 1997,
 <br>
-called 'Native ECMAScript Objects'.</show-later>
+called 'Native ECMAScript Objects'.
 </p>
 <p>
-<show-later style="--delay: 2s">
 <code>Array</code>, <code>Boolean</code>, <code>Date</code>, <code>Function</code>,<br> <code>Math</code>, <code>Number</code>, <code>Object</code>, <code>String</code><br> and seven global functions.
-</show-later>
 </p>
 </page>
 <style>
@@ -1053,7 +1003,7 @@ let timer;
         }
 </script>
 </p>
-<p class="usage-hint">ℹ️ Go, explore the data!</p>
+<p class="usage-hint">ℹ️ Use the mouse/touch to explore the data!</p>
 <div style="display: flex;">
 <div class="words" style="flex: 1; height: auto;">
 <span class="esVersion">
@@ -2070,7 +2020,6 @@ let timer;
 <h1>
 You Want to Learn More?<a class="page-link" href="#page-more">#</a>
 </h1>
-<input type="checkbox" data-trigger id="trigger-more">
 <p>
 I am Wolfram Kriesing.
 <br><br>
@@ -2088,7 +2037,7 @@ Or the <strong>more difficult</strong> <a href="/katas/es5/language/strict-mode/
 </p>
 </page>
 <p style="padding: var(--page-padding); font-size: var(--font-size-small)">
-v1.0
+v1.1
 </p>
 <footer>
 <div>
