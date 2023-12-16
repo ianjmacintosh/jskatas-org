@@ -8,7 +8,7 @@
 {% block main %}
   <h1>Latest Posts</h1>
 
-  {% import "blog/_parts.html" as blogParts %}
+  {% import "blog/_parts.njk.html" as blogParts %}
   <section>
     {% for post in posts %}
       {{ blogParts.articlePreview(post) }}

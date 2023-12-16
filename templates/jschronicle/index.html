@@ -1,4 +1,4 @@
-{% extends "_empty.html" %}
+{% extends "_empty.njk.html" %}
 
 {% block pagename %}jschronicle{% endblock %}
 {% block canonicalUrl %}https://{{ site.domain }}/jschronicle/{% endblock %}
@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="jschronicle.css" type="text/css">
 {% endblock %}
 
-{% import "_parts.html" as parts %}
+{% import "_parts.njk.html" as parts %}
 {% block body %}
   <header>
     <a class="sitename" href="/">

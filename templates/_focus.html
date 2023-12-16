@@ -1,4 +1,4 @@
-{% extends "_empty.html" %}
+{% extends "_empty.njk.html" %}
 
 {% set canonicalUrl %}{% block canonicalUrl %}{% endblock %}{% endset %}
 
@@ -21,7 +21,7 @@
 
 {% block head %}{% endblock %}
 
-{% import "_parts.html" as parts %}
+{% import "_parts.njk.html" as parts %}
 {% block body %}
   <header>
     <a class="sitename" href="/">
