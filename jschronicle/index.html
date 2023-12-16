@@ -81,13 +81,15 @@ Continuously Learn JavaScript. Your Way.
       margin-bottom: var(--header-margin-bottom);
     }
     page {
-      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 4 * var(--page-padding));
       background: #EDEDED;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
       padding: calc(2 * var(--page-padding));
       position: relative;
+    }
+    page.fullpage {
+      height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 4 * var(--page-padding));
     }
     @media screen and (max-width: 600px) {
       page {
@@ -109,6 +111,11 @@ Continuously Learn JavaScript. Your Way.
         font-size: var(--font-size-hugest);
         margin: var(--spacing-large) 0;
       }
+    page h1 subtitle {
+      display: block;
+      font-weight: normal;
+      font-size: var(--font-size-medium);
+    }
     page p {
         font-size: var(--font-size-huge);
         line-height: 1.5;
@@ -122,7 +129,7 @@ Continuously Learn JavaScript. Your Way.
     page a {
         color: var(--color-foreground-main);
         text-decoration-color: transparent;
-        box-shadow: inset 0 -2px 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
+        box-shadow: inset 0 -0.1em 0 var(--color-foreground-highlight-2nd), 0 0.1em 0 var(--color-foreground-highlight-2nd);
       }
     page a:hover {
         text-decoration-color: var(--color-foreground-highlight-2nd);
@@ -168,9 +175,15 @@ Continuously Learn JavaScript. Your Way.
     page .page-link {
       box-shadow: none;
       opacity: 0.3;
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-size: var(--font-size-large);
+      margin: var(--spacing-large);
     }
     page .page-link:hover {
       opacity: 1;
+      box-shadow: none;
     }
     
     @keyframes fadeIn {
@@ -190,10 +203,10 @@ Continuously Learn JavaScript. Your Way.
         20% { transform: translateX(-50%) translateY(-20px); }
     }
 </style>
-<page id="page-after-cobol" class="alt-style">
+<page id="page-after-cobol" class="alt-style fullpage">
+<a class="page-link" href="#page-after-cobol">#</a>
 <p>
 JavaScript, a high-level programming language.
-<a class="page-link" href="#page-after-cobol">#</a>
 </p>
 <img src="/js-logo.svg" alt="JavaScript Logo" style="width: 20rem; margin: 0 auto;">
 <p>
@@ -203,11 +216,11 @@ Created 59 years after the first<br> high-level programming language <a href="ht
 <a href="#page1" style="--delay: 6s;">&downarrow;</a>
 </guide>
 </page>
-<page id="page1">
+<page id="page1" class="fullpage">
+<a class="page-link" href="#page1">#</a>
 <h1>
 JS Chronicle
-<a class="page-link" href="#page1">#</a>
-<div style="font-weight: normal; font-size: var(--font-size-medium)">A short journey through JS from it's beginning.</div>
+<subtitle>A short journey through JS from it's beginning.</subtitle>
 </h1>
 <bar>
 <line></line>
@@ -386,25 +399,175 @@ JS Chronicle
 </text>
 </year>
 </bar>
-<p>
-JavaScript was <a href="https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html">announced</a> December 4th 1995.
-<br>
-After Brendan Eich created it in ten days.
-</p>
 <guide>
-<a href="#page-es1" style="--delay: 6s;">&downarrow;</a>
+<a href="#page-first-browser" style="--delay: 6s;">&downarrow;</a>
 </guide>
 </page>
-<page id="page-es1">
+<style>
+table.timeline tr {
+      font-size: var(--font-size-large);
+    }
+    table.timeline td {
+      background: none;
+      vertical-align: top;
+    }
+    table.timeline td links {
+      display: block;
+      font-size: var(--font-size-medium);
+    }
+    table.timeline td img {
+      width: 100%;
+      max-height: 5vw;
+      object-fit: cover;
+    }
+    table.timeline td:first-of-type {
+      white-space: nowrap;
+      vertical-align: top;
+      font-weight: bold;
+    }
+    table.timeline tr td:last-of-type {
+      text-align: left;
+    }
+</style>
+<page id="page-first-browser" style="padding-bottom: 0;">
+<a class="page-link" href="#page-first-browser">#</a>
+<h1>A bit Browser History
+<subtitle>JavaScript was created for web scripting.
+<br>
+But <strong>when did the history of browsers begin</strong>, making JavaScript necessary?</subtitle>
+</h1>
+<table class="timeline">
+<tr>
+<td>1989</td>
+<td>
+<picture>
+<img src="./images/internet-proposal.gif" alt="Tim Berners-Lee's proposal for the internet">
+</picture>
+</td>
+<td>
+<strong><a href="https://www.w3.org/People/Berners-Lee/">Tim Berners-Lee</a> <a href="https://info.cern.ch/Proposal.html">proposed</a> the internet</strong>
+<links>
+More details about the proposal <a href="https://www.w3.org/History/1989/proposal.html">on w3.org</a>
+</links>
+</td>
+</tr>
+<tr>
+<td>1990</td>
+<td>
+<picture>
+<source srcset="./images/WorldWideWeb-browser.webp" type="image/webp">
+<img src="./images/WorldWideWeb-browser.gif" alt="Tim Berners-Lee's WorldWideWeb browser">
+</picture>
+</td>
+<td>
+<strong>The first web browser <a href="https://en.wikipedia.org/wiki/WorldWideWeb">WorldWideWeb</a></strong><br> Later it was renamed to Nexus. It only ran on the NeXT platform.
+<links>
+<a href="https://www.w3.org/People/Berners-Lee/FAQ.html#browser">Image source</a>, <a href="https://www.w3.org/History/1991-WWW-NeXT/Implementation/">browser source code</a>
+</links>
+</td>
+</tr>
+<tr>
+<td>1991</td>
+<td>
+<picture>
+<source srcset="./images/Line_Mode_Browser_Wikipedia.webp" type="image/webp">
+<source srcset="./images/Line_Mode_Browser_Wikipedia.avif" type="image/avif">
+<img src="./images/Line_Mode_Browser_Wikipedia.png" alt="Line Mode Browser">
+</picture>
+</td>
+<td>
+<strong><a href="https://en.wikipedia.org/wiki/Nicola_Pellow">Nicola Pellow</a>&#39;s <a href="https://www.w3.org/LineMode/">Line Mode Browser</a></strong><br> The first cross-platform browser from the CERN, written in C.<br> It displayed text only, no images and ran on the command line.
+<links>
+<a href="https://en.wikipedia.org/wiki/Line_Mode_Browser">Image source</a>
+</links>
+</td>
+</tr>
+<tr>
+<td></td>
+<td>
+<picture>
+<source srcset="./images/erwise.avif" type="image/avif">
+<img src="./images/erwise.jpg" alt="Erwise browser">
+</picture>
+</td>
+<td>
+<strong>Erwise &quot;the first graphical web browser&quot;</strong>.<br> Developed by four Finnish students.
+<links>
+<a href="https://www.osnews.com/story/21076/the-worlds-first-graphical-browser-erwise/">Image source</a>
+</links>
+</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>
+<picture>
+<img src="./images/Amosaic-mosaic.png" alt="AMosaic Amiga Web browser">
+</picture>
+</td>
+<td>
+<strong>NCSA Mosaic was released</strong>.<br> A cross-platform browser with a GUI, for AmigaOS, Classic Mac OS, Unix, OpenVMS, OS/2, Microsoft Windows. This browser was the base for the successful Netscape.
+<links>
+<a href="https://en.wikipedia.org/wiki/Mosaic_(web_browser)">Details</a>
+<a href="http://blog.a-eon.biz/blog/index.php/2012/07/18/just-browsing/">Image source</a>
+</links>
+</td>
+</tr>
+<tr>
+<td>1994</td>
+<td>
+<picture>
+<img src="./images/netscape-navigator-1-0-01.png" alt="Netscape Navigator 1.0">
+</picture>
+</td>
+<td>
+<strong>Netscape Navigator 1.0 was announced</strong><br> The first free but commercial web browser.
+<links>
+Image source <a href="https://www.webdesignmuseum.org/software/netscape-navigator-1-0-in-1994">and many more</a>
+</links>
+</td>
+</tr>
+<tr style="background: var(--color-foreground-highlight-3rd)">
+<td>1995</td>
+<td>
+<picture>
+<img src="/js-logo.svg" alt="JavaScript" style="width: auto; border: 1px solid black; box-shadow: 2px 2px 3px black;">
+</picture>
+</td>
+<td>
+<strong>Netscape Navigator 2.0 ships JavaScript</strong><br> The initial version of JavaScript is in the beta of Netscape Navigator 2.0.
+<links>
+The JS logo was created around 2011 <a href="https://github.com/voodootikigod/logo.js/blob/1544bdeed/js.svg">source is here</a>
+</links>
+</td>
+</tr>
+</table>
+</page>
+<page id="page-js-birth" class="alt-style2 fullpage">
+<a class="page-link" href="#page-js-birth">#</a>
 <p>
-<a class="page-link" href="#page-es1">#</a>
-<strong>In 1997</strong> the &quot;official&quot; journey of JavaScript began, with its first specification (also known as ECMAScript 1 or ES1).
+JavaScript was implemented in May 1995 and
+<a href="https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html">announced</a> December 4th 1995.
 </p>
-<show-later style="--delay: 3s">
+<p>
+After Brendan Eich created it in ten days.<br> <a href="http://www.wirfs-brock.com/allen/jshopl.pdf">(Brendan Eich believes it was May 6–15)</a>
+</p>
+</page>
+<page id="page-es1" class="alt-style">
+<a class="page-link" href="#page-es1">#</a>
+<p>
+<strong>In 1997</strong> the &quot;official&quot; journey of JavaScript began, with its
+<a href="https://www.ecma-international.org/wp-content/uploads/ECMA-262_1st_edition_june_1997.pdf">first specification</a>
+<br>
+<span style="opacity: 0.5;">(also known as ECMAScript 1 or ES1)</span>.
+<br><br>
+</p>
+<h1 style="font-size: 20vw; line-height: 0.8;">
+ES1
+</h1>
 <bar>
 <line></line>
 <year class="1995">
-<circle class="main"></circle>
+<circle></circle>
 <text>
 <br><br> 1995
 </text>
@@ -571,25 +734,44 @@ ES1 <br><br>1997 </text>
 </text>
 </year>
 <year class="2023">
-<circle class="main"></circle>
+<circle></circle>
 <text>
 <br><br> 2023
 </text>
 </year>
 </bar>
-</show-later>
 <p>
-<show-later style="--delay: 6s">
-<strong>In 2023</strong> the 14th edition made its debut.
-</show-later>
+<br><br>
+<span style="opacity: 0.5;">The official title of the specification is:</span>
+<br>
+ECMAScript: A general purpose, cross-platform programming language
 </p>
-<guide>
-<a href="#page-es6" style="--delay: 6s;">&downarrow;</a>
-</guide>
 </page>
-<page id="page-es6" class="alt-style2">
+<page id="page-es1-details">
+<a class="page-link" href="#page-es1-details">#</a>
+<p>
+ES1 started with nine built-ins,
+<br>
+called 'Native ECMAScript Objects'.
+</p>
+<p>
+<code>Array</code>, <code>Boolean</code>, <code>Date</code>, <code>Function</code>,<br> <code>Math</code>, <code>Number</code>, <code>Object</code>, <code>String</code><br> and seven global functions.
+</p>
+</page>
+<page id="page-4th-edition" class="alt-style" style="height: 60vh;">
+<a class="page-link" href="#page-4th-edition">#</a>
 <h1>
-ES6 – Game Changer<a class="page-link" href="#page-es6">#</a>
+The 4th Edition
+</h1>
+<p>
+never came about<br>
+due to disagreements on the language evolution.
+</p>
+</page>
+<page id="page-es6" class="alt-style2" style="height: 60vh">
+<a class="page-link" href="#page-es6">#</a>
+<h1>
+ES6 – Game Changer
 </h1>
 <bar>
 <line></line>
@@ -770,45 +952,22 @@ ES6 <br><br> 2015
 </bar>
 <p>
 <strong>Since 2015</strong> a new edition<br> is published each year!
-<br>
+<br><br>
 The names start to include the year, for example,
 <br>
 ES2016 in 2016, ES2017 in 2017, and so on.
 </p>
-<guide>
-<a href="#page-4th-edition" style="--delay: 6s;">&downarrow;</a>
-</guide>
-</page>
-<page id="page-4th-edition" class="alt-style" style="height: 50vh;">
-<h1>
-The 4th Edition<a class="page-link" href="#page-4th-edition">#</a>
-</h1>
-<p>
-never came about<br>
-due to disagreements on the language evolution.
-</p>
-</page>
-<page id="page-es1-details">
-<p>
-<a class="page-link" href="#page-es1-details">#</a>
-ES1 started with nine built-ins in 1997,
-<br>
-called 'Native ECMAScript Objects'.
-</p>
-<p>
-<code>Array</code>, <code>Boolean</code>, <code>Date</code>, <code>Function</code>,<br> <code>Math</code>, <code>Number</code>, <code>Object</code>, <code>String</code><br> and seven global functions.
-</p>
 </page>
 <style>
-page table {
+page table.builtins {
       width: 70%; margin: auto;
     }
     @media screen and (max-width: 600px) {
-      page table {
+      page table.builtins {
         width: 100%;
       }
     }
-    page td {
+    page table.builtins td {
         display: flex;
         justify-content: space-between;
         
@@ -825,40 +984,41 @@ page table {
         background-color: transparent;
       }
     @media screen and (max-width: 600px) {
-      page td {
+      page table.builtins td {
         font-size: var(--font-size-medium);
         height: 1em; /*  Do not adapt to the built-ins that are inside a cell, that makes the td grow too much, on click they will be shown */
       }      
     }
-    page td names {
+    page table.builtins td names {
         flex: 1;
         text-align: center;
         font-size: var(--font-size-small);
         filter: blur(1rem);
       }
-    page td names:hover {
+    page table.builtins td names:hover {
         transition: filter 1s ease;
         filter: blur(0);
       }
-    page tr:last-of-type td {
+    page table.builtins tr:last-of-type td {
         justify-content: center;
         background: none;
       }
     
-    page .usage-hint {
+    page table.builtins .usage-hint {
       font-size: var(--font-size-medium);
     }
     @media screen and (max-width: 600px) {
-      page .usage-hint {
+      page table.builtins .usage-hint {
         font-size: var(--font-size-small);
       }
     }
 </style>
 <page id="page-esx-builtins" class="alt-style" style="height: auto;">
+<a class="page-link" href="#page-esx-builtins">#</a>
 <p>
-The Number of <strong>Built-ins</strong><a class="page-link" href="#page-esx-builtins">#</a>
+The Number of <strong>Built-ins</strong>
 </p>
-<table>
+<table class="builtins">
 <tr>
 <td style="--width1: 0%; --width2: 21%">
 <span>ES1</span>
@@ -978,8 +1138,9 @@ page .words {
     }
 </style>
 <page id="page-stats" style="height: auto;">
+<a class="page-link" href="#page-stats">#</a>
 <p>
-What was Added When?<a class="page-link" href="#page-stats">#</a>
+What was Added When?
 <br>
 <script>
 let timer;
@@ -2016,9 +2177,10 @@ let timer;
 </div>
 </div>
 </page>
-<page id="page-more" class="alt-style2">
+<page id="page-more" class="alt-style2 fullpage">
+<a class="page-link" href="#page-more">#</a>
 <h1>
-You Want to Learn More?<a class="page-link" href="#page-more">#</a>
+You Want to Learn More?
 </h1>
 <p>
 I am Wolfram Kriesing.
@@ -2029,7 +2191,8 @@ Come to my workshop
 </p>
 </page>
 <page id="page-do-a-kata" class="alt-style">
-<h1>Or do a Kata...<a class="page-link" href="#page-do-a-kata">#</a></h1>
+<a class="page-link" href="#page-do-a-kata">#</a>
+<h1>Or do a Kata...</h1>
 <p>
 Maybe the <a href="/katas/es6/language/number-api/isinteger/">Number.isInteger()</a> kata, for a start?
 <br><br>
@@ -2037,7 +2200,7 @@ Or the <strong>more difficult</strong> <a href="/katas/es5/language/strict-mode/
 </p>
 </page>
 <p style="padding: var(--page-padding); font-size: var(--font-size-small)">
-v1.1
+v1.2
 </p>
 <footer>
 <div>

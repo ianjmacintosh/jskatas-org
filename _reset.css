@@ -25,3 +25,8 @@ ul
   margin: 0;
   padding: 0;
 }
+
+/* Remove the default space that is always set on all cells. */
+table {
+  border-spacing: 0;
+}
