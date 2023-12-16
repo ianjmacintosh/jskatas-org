@@ -202,7 +202,7 @@
     </guide>
   </page>
 
-  <page id="page1">
+  <page id="page1" class="fullpage">
     <a class="page-link" href="#page1">#</a>
     <h1>
       JS Chronicle
@@ -220,6 +220,10 @@
         </year>
       {% endfor %}
     </bar>
+    
+    <guide>
+      <a href="#page-first-browser" style="--delay: 6s;">&downarrow;</a>
+    </guide>
   </page>
     
     {# #############
@@ -254,10 +258,10 @@
       text-align: left;
     }
   </style>
-  <page id="page-first-browser">
+  <page id="page-first-browser" style="padding-bottom: 0;">
     <a class="page-link" href="#page-first-browser">#</a>
 
-    <h1>Browser First
+    <h1>A bit Browser History
       <subtitle>JavaScript was created for web scripting.
         <br>
         But <strong>when did the history of browsers begin</strong>, making JavaScript necessary?</subtitle>
@@ -341,7 +345,7 @@
         </td>
         <td>
           {{ "**NCSA Mosaic was released**.  
-          A cross-platform browser with a GUI, for AmigaOS, Classic Mac OS, Unix, OpenVMS, OS/2, Microsoft Windows.  
+          A cross-platform browser with a GUI, for AmigaOS, Classic Mac OS, Unix, OpenVMS, OS/2, Microsoft Windows.
           This browser was the base for the successful Netscape." | mdToHtml | safe }}
           <links>
             {{ "[Details](https://en.wikipedia.org/wiki/Mosaic_(web_browser))" | mdToHtml | safe }}
@@ -366,11 +370,11 @@
         </td>
       </tr>
       
-      <tr style="background: var(--color-foreground-highlight-4th)">
+      <tr style="background: var(--color-foreground-highlight-3rd)">
         <td>1995</td>
         <td>
           <picture>
-            <img src="/js-logo.svg" alt="JavaScript" style="width: auto">
+            <img src="/js-logo.svg" alt="JavaScript" style="width: auto; border: 1px solid black; box-shadow: 2px 2px 3px black;">
           </picture>
         </td>
         <td>
@@ -381,89 +385,89 @@
           </links>
         </td>
       </tr>
-      
-      <tr>
-        <td colspan="10" style="text-align: center">
-          {{ "More in [What were the first WWW browsers?](https://www.w3.org/People/Berners-Lee/FAQ.html#browser) from Tim Berners-Lee himself." | mdToHtml | safe }}
-        </td>
-      </tr>
+
+{#      <tr>#}
+{#        <td colspan="10" style="text-align: center">#}
+{#          {{ "More in [What were the first WWW browsers?](https://www.w3.org/People/Berners-Lee/FAQ.html#browser) from Tim Berners-Lee himself." | mdToHtml | safe }}#}
+{#        </td>#}
+{#      </tr>#}
     </table>
   </page>
     
-    
-  <page id="page-???">
-    <a class="page-link" href="#page-???">#</a>
-    
-    {# #############
-      JavaScript before and until it is first announced and released 
+  {# #############
+    JavaScript before and until it is first announced and released 
     ############## #}
     
-    
-    netscape logo in the bg
+  <page id="page-js-birth" class="alt-style2 fullpage">
+    <a class="page-link" href="#page-js-birth">#</a>
     
     <p>
-      
-      JavaScript was implemented in May 1995 and 
-      [announced](https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html) December 4th 1995.
-      
-      After Brendan Eich created it in ten days. (Brendan Eich believes it was May 6–15) [http://www.wirfs-brock.com/allen/jshopl.pdf]
-      
-      First, Brendan Eich was expecting to implement Scheme in the browser, but the strategy changed to implement a "little language" [1]
-      which should serve as a glue language to give HTML a dynamic flavour and write it write into HTML.
-      
-      [1] https://chreke.com/little-languages.html
-      
-      focus for the summer 1995 was to more fully integrate Mocha into the browser. This would require designing and implementing the APIs that enabled Mocha programs to interact with Web pages.
-      source code: https://github.com/m1t0s1s/netscape-communicator-3-0-2-source/tree/main/mocha
-      
-      In the annoucement the plan to standardized was mentioned: 
-    
-      <blockquote>
-        Netscape and Sun plan to propose JavaScript to the W3 Consortium (W3C) and the Internet Engineering Task Force (IETF) as an open Internet scripting language standard.
-      </blockquote>
-    
-      Microsoft reverse-engineered its JavaScript engine, which led to some incompatibilities.
+      {{ "JavaScript was implemented in May 1995 and
+      [announced](https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html) December 4th 1995." | mdToHtml | safe }}
     </p>
     
-    <guide>
-      <a href="#page-es1" style="--delay: 6s;">&downarrow;</a>
-    </guide>
+    <p>
+      {{ "After Brendan Eich created it in ten days.  
+      [(Brendan Eich believes it was May 6–15)](http://www.wirfs-brock.com/allen/jshopl.pdf)" | mdToHtml | safe }}
+    </p>
+    
+{#    <p>#}
+{#      #}
+{#      JavaScript was implemented in May 1995 and#}
+{#               [announced](https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html) December 4th 1995.#}
+{#      #}
+{#      After Brendan Eich created it in ten days. (Brendan Eich believes it was May 6–15) [http://www.wirfs-brock.com/allen/jshopl.pdf]#}
+{#      #}
+{#      First, Brendan Eich was expecting to implement Scheme in the browser, but the strategy changed to implement a "little language" [1]#}
+{#      which should serve as a glue language to give HTML a dynamic flavour and write it write into HTML.#}
+{#      #}
+{#      [1] https://chreke.com/little-languages.html#}
+{#      #}
+{#      focus for the summer 1995 was to more fully integrate Mocha into the browser. This would require designing and implementing the APIs that enabled Mocha programs to interact with Web pages.#}
+{#      source code: https://github.com/m1t0s1s/netscape-communicator-3-0-2-source/tree/main/mocha#}
+{#      #}
+{#      In the announcement the plan to standardized was mentioned: #}
+{#    #}
+{#      <blockquote>#}
+{#        Netscape and Sun plan to propose JavaScript to the W3 Consortium (W3C) and the Internet Engineering Task Force (IETF) as an open Internet scripting language standard.#}
+{#      </blockquote>#}
+{#    #}
+{#      Microsoft reverse-engineered its JavaScript engine, which led to some incompatibilities.#}
+{#    </p>#}
+{#    #}
+{#    <guide>#}
+{#      <a href="#page-es1" style="--delay: 6s;">&downarrow;</a>#}
+{#    </guide>#}
   </page>
 
   {# #############
     ES1 Spec 
   ############## #}
 
-  <page>
-  </page>
-
-  <page id="page-org-names">
-    Early code-name "Mocha"
-    JavaScript
-    ECMAScript
-    ECMA-262
-    TC39 (Technical Committee 39)
-    TC39-TG1 (Task Group 1) was assigned with responsibility for ECMAScript
-    Test-262
-  </page>
-
-  <page id="page-" class="alt-style">
-  </page>
+{#  <page id="page-org-names">#}
+{#    Early code-name "Mocha"#}
+{#    JavaScript#}
+{#    ECMAScript#}
+{#    ECMA-262#}
+{#    TC39 (Technical Committee 39)#}
+{#    TC39-TG1 (Task Group 1) was assigned with responsibility for ECMAScript#}
+{#    Test-262#}
+{#  </page>#}
 
   <page id="page-es1" class="alt-style">
     <a class="page-link" href="#page-es1">#</a>
-    <h1 style="font-size: 40vw; line-height: 0.8;">
+    
+    <p>
+      {{ "**In 1997** the \"official\" journey of JavaScript began, with its 
+      [first specification](https://www.ecma-international.org/wp-content/uploads/ECMA-262_1st_edition_june_1997.pdf)" | mdToHtml | safe }}
+      <br>
+      <span style="opacity: 0.5;">(also known as ECMAScript 1 or ES1)</span>.
+      <br><br>
+    </p>
+    
+    <h1 style="font-size: 20vw; line-height: 0.8;">
       ES1
     </h1>
-    <p>ECMAScript 1, JavaScript Version 1</p>
-    <p>
-      The official title of the specification is:
-    </p>
-    <p>
-      ECMAScript: A general purpose,
-      cross-platform programming
-      language
-    </p>
     
     <bar>
       <line></line>
@@ -479,68 +483,78 @@
         </year>
       {% endfor %}
     </bar>
-  </page>
-
-  <page id="page-es1-spec">
-    <p>The specification started out to have been written
-      in different editors, 
-      was originally written in Microsoft Word, it </p>
-  </page>
-
-  <page id="page-es1-spec">
-    <a class="page-link" href="#page-es1-spec">#</a>
     
     <p>
-      In 1996, the standardization process for JavaScript was begun
-      [1] http://www.wirfs-brock.com/allen/jshopl.pdf
-    </p>
-    <p>
-      <strong>In 1997</strong> the &quot;official&quot; journey of JavaScript 
-      began, with its first specification (also known as ECMAScript 1 or ES1).
-      
-      A first draft ready for the next meeting in January 1997, a final draft in April 1997, and
-      targeting approval of the standard by the Ecma General Assembly in June 1997
-    </p>    
-
-    <bar>
-      <line></line>
-      {% for year in yearsSinceJsWasBorn %}
-        <year class="{{year}}">
-          <circle 
-            {% if year == 1995 or year == 1997 or year == 2023 %}class="main"{% endif %}
-          ></circle>
-          <text>
-            {% if year == 1997 %}ES1{% endif %}
-            <br></br>{% if year == 1997 %}{{ year }}{% else %}{{ yearOutput(year, loop) }}{% endif %}
-          </text>
-        </year>
-      {% endfor %}
-    </bar>
-
-    <p>
-      {{ "**In 2023** the 14th edition made its debut. " | mdToHtml | safe }}
+      <br><br>
+      <span style="opacity: 0.5;">The official title of the specification is:</span>
+      <br>
+      ECMAScript: A general purpose,
+      cross-platform programming
+      language
     </p>
     
-    <guide>
-      <a href="#page-es6" style="--delay: 6s;">&downarrow;</a>
-    </guide>
   </page>
 
-  <page id="page-version-names">
-    With ES6/ES2015
-    Also: Harmony, ES.next
-    
-    The names start to include the year, for example,
-    <br>
-    ES2016 in 2016, ES2017 in 2017, and so on.
-    
-  </page>
+{#  <page id="page-es1-spec">#}
+{#    <p>The specification started out to have been written#}
+{#      in different editors, #}
+{#      was originally written in Microsoft Word, it </p>#}
+{#  </page>#}
+
+{#  <page id="page-es1-spec">#}
+{#    <a class="page-link" href="#page-es1-spec">#</a>#}
+{#    #}
+{#    <p>#}
+{#      In 1996, the standardization process for JavaScript was begun#}
+{#      [1] http://www.wirfs-brock.com/allen/jshopl.pdf#}
+{#    </p>#}
+{#    <p>#}
+{#      <strong>In 1997</strong> the &quot;official&quot; journey of JavaScript #}
+{#      began, with its first specification (also known as ECMAScript 1 or ES1).#}
+{#      #}
+{#      A first draft ready for the next meeting in January 1997, a final draft in April 1997, and#}
+{#      targeting approval of the standard by the Ecma General Assembly in June 1997#}
+{#    </p>    #}
+
+{#    <bar>#}
+{#      <line></line>#}
+{#      {% for year in yearsSinceJsWasBorn %}#}
+{#        <year class="{{year}}">#}
+{#          <circle #}
+{#            {% if year == 1995 or year == 1997 or year == 2023 %}class="main"{% endif %}#}
+{#          ></circle>#}
+{#          <text>#}
+{#            {% if year == 1997 %}ES1{% endif %}#}
+{#            <br></br>{% if year == 1997 %}{{ year }}{% else %}{{ yearOutput(year, loop) }}{% endif %}#}
+{#          </text>#}
+{#        </year>#}
+{#      {% endfor %}#}
+{#    </bar>#}
+
+{#    <p>#}
+{#      {{ "**In 2023** the 14th edition made its debut. " | mdToHtml | safe }}#}
+{#    </p>#}
+{#    #}
+{#    <guide>#}
+{#      <a href="#page-es6" style="--delay: 6s;">&downarrow;</a>#}
+{#    </guide>#}
+{#  </page>#}
+
+{#  <page id="page-version-names">#}
+{#    With ES6/ES2015#}
+{#    Also: Harmony, ES.next#}
+{#    #}
+{#    The names start to include the year, for example,#}
+{#    <br>#}
+{#    ES2016 in 2016, ES2017 in 2017, and so on.#}
+{#    #}
+{#  </page>#}
 
 
   <page id="page-es1-details">
     <a class="page-link" href="#page-es1-details">#</a>
     <p>
-      ES1 started with nine built-ins in 1997,
+      ES1 started with nine built-ins,
       <br>
       called 'Native ECMAScript Objects'.
     </p>
@@ -582,7 +596,19 @@
   </page>
 #}
 
-  <page id="page-es6" class="alt-style2">
+  <page id="page-4th-edition" class="alt-style" style="height: 60vh;">
+    <a class="page-link" href="#page-4th-edition">#</a>
+    <h1>
+      The 4th Edition
+    </h1>
+    <p>
+      never came about<br/>
+      due to disagreements on the language evolution.
+    </p>
+  </page>
+
+  
+  <page id="page-es6" class="alt-style2" style="height: 60vh">
     <a class="page-link" href="#page-es6">#</a>
     <h1>
       ES6 – Game Changer
@@ -604,7 +630,7 @@
             {% if year == 1999 %}3{% endif %}
             {% if year == 2011 %}ES5{% endif %}
             {% if year == 2015 %}ES6{% endif %}
-            <br></br>{{ yearOutput(year, loop) }}
+            <br><br>{{ yearOutput(year, loop) }}
           </text>
         </year>
       {% endfor %}
@@ -613,21 +639,11 @@
     <p>
       {{ "**Since 2015** a new edition  
       is published each year!" | mdToHtml | safe }}
-    </p>
-    
-    <guide>
-      <a href="#page-4th-edition" style="--delay: 6s;">&downarrow;</a>
-    </guide>
-  </page>
-
-  <page id="page-4th-edition" class="alt-style" style="height: 50vh;">
-    <a class="page-link" href="#page-4th-edition">#</a>
-    <h1>
-      The 4th Edition
-    </h1>
-    <p>
-      never came about<br/>
-      due to disagreements on the language evolution.
+      <br><br>
+      The names start to include the year, for example,
+      <br>
+      ES2016 in 2016, ES2017 in 2017, and so on.
+      
     </p>
   </page>
 
@@ -813,7 +829,7 @@
     </div>
   </page>
 
-  <page id="page-more" class="alt-style2">
+  <page id="page-more" class="alt-style2 fullpage">
     <a class="page-link" href="#page-more">#</a>
     <h1>
       You Want to Learn More?
@@ -847,7 +863,7 @@
   </page>
 
   <p style="padding: var(--page-padding); font-size: var(--font-size-small)">
-    v1.1
+    v1.2
   </p>
 
   {{ parts.pageFooter(navigationItems) }}
