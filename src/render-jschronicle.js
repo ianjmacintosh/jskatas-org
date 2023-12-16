@@ -44,7 +44,7 @@ export const generateJsChroniclePages = async ({pageParams}) => {
   const stats = {data, allYears: Object.keys(data.all), facts};
 
   {
-    const page = 'jschronicle/all.html';
+    const page = 'jschronicle/all.njk.html';
     const renderedFile = await renderTemplate(page, {
       ...pageParams,
       meta,
@@ -99,7 +99,7 @@ export const generateJsChroniclePages = async ({pageParams}) => {
       // .filter(year => false === (year > 2002 && year < 2009))
       // .map(year => year === 2002 ? '...' : year)
     ;
-    const page = 'jschronicle/index.html';
+    const page = 'jschronicle/index.njk.html';
     const renderedFile = await renderTemplate(page, {
       ...pageParams, meta, yearsSinceJsWasBorn, metaByYear, builtinsByVersion, numBuiltins: allBuiltins.size, all,
       pageTitlePrefix: 'JSChronicle',
