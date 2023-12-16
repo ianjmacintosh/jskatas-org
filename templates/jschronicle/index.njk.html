@@ -101,7 +101,7 @@
     page a {
         color: var(--color-foreground-main);
         text-decoration-color: transparent;
-        box-shadow: inset 0 -2px 0 var(--color-foreground-highlight-2nd), 0 2px 0 var(--color-foreground-highlight-2nd);
+        box-shadow: inset 0 -0.1em 0 var(--color-foreground-highlight-2nd), 0 0.1em 0 var(--color-foreground-highlight-2nd);
       }
     page a:hover {
         text-decoration-color: var(--color-foreground-highlight-2nd);
@@ -228,43 +228,166 @@
 
     ############## #}
 
+  <style>
+    table.timeline tr {
+      font-size: var(--font-size-large);
+    }
+    table.timeline td {
+      background: none;
+      vertical-align: top;
+    }
+    table.timeline td links {
+      display: block;
+      font-size: var(--font-size-medium);
+    }
+    table.timeline td img {
+      width: 100%;
+      max-height: 5vw;
+      object-fit: cover;
+    }
+    table.timeline td:first-of-type {
+      white-space: nowrap;
+      vertical-align: top;
+      font-weight: bold;
+    }
+    table.timeline tr td:last-of-type {
+      text-align: left;
+    }
+  </style>
   <page id="page-first-browser">
     <a class="page-link" href="#page-first-browser">#</a>
 
     <h1>Browser First
-      <subtitle>JavaScript was created for web scripting. When did the history of browsers begin, making JavaScript necessary?</subtitle>
+      <subtitle>JavaScript was created for web scripting.
+        <br>
+        But <strong>when did the history of browsers begin</strong>, making JavaScript necessary?</subtitle>
     </h1>
     
-    <p>
-      <picture>
-        <source srcset="./internet-proposal.webp" type="image/webp">
-        <source srcset="./internet-proposal.avif" type="image/avif">
-        <img src="./internet-proposal.jpg" alt="Tim Berners-Lee's proposal for the internet" style="width: 100%; max-width: 10rem; margin: 0 auto;">
-      </picture>
-      {{ "1989 [Tim Berners-Lee](https://www.w3.org/People/Berners-Lee/) (working at the CERN at this time) [proposed](https://info.cern.ch/Proposal.html) what became the internet" | mdToHtml | safe }}
-    </p>
-    
-    <p>
-      {{ "25th Dec 1990 he created first web browser, called [WorldWideWeb](https://en.wikipedia.org/wiki/WorldWideWeb) (later renamed to Nexus), for the NeXT platform" | mdToHtml | safe }}
-    </p>
-    
-    <p>
-      {{ "14 May 1991 Nicola Pellow implemented the [Line Mode Browser](https://www.w3.org/LineMode/) 
-      (LMB, WWWLib, or just www) the second web browser, the first cross-platform browser, written in C
-      only displayed text, no images and ran on the command line." | mdToHtml | safe }}
-    </p>
-    
-    <p>
-      January 23, 1993 released NCSA Mosaic, cross-platform browser with a GUI, for  AmigaOS, Classic Mac OS, Unix, OpenVMS, OS/2, Microsoft Windows 
-    </p>
-    
-    <p>
-      {{ "October 13, 1994 Netscape Navigator 1.0 was announced, the first commercial web browser" | mdToHtml | safe }}
-    </p>
-    
-    <p>
-      What were the first WWW browsers? https://www.w3.org/People/Berners-Lee/FAQ.html#browser
-    </p>
+    <table class="timeline">
+      <tr>
+        <td>1989</td>
+        <td>
+          <picture>
+            <img src="./images/internet-proposal.gif" alt="Tim Berners-Lee's proposal for the internet">
+          </picture>
+        </td>
+        <td>
+          {{ "**[Tim Berners-Lee](https://www.w3.org/People/Berners-Lee/) [proposed](https://info.cern.ch/Proposal.html) the internet**" | mdToHtml | safe }}
+          <links>
+            {{ "More details about the proposal [on w3.org](https://www.w3.org/History/1989/proposal.html)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>1990</td>
+        <td>
+          <picture>
+            <source srcset="./images/WorldWideWeb-browser.webp" type="image/webp">
+            <img src="./images/WorldWideWeb-browser.gif" alt="Tim Berners-Lee's WorldWideWeb browser">
+          </picture>
+        </td>
+        <td>
+          {{ "**The first web browser [WorldWideWeb](https://en.wikipedia.org/wiki/WorldWideWeb)**  
+           Later it was renamed to Nexus. It only ran on the NeXT platform." | mdToHtml | safe }}
+          <links>
+            {{ "[Image source](https://www.w3.org/People/Berners-Lee/FAQ.html#browser), [browser source code](https://www.w3.org/History/1991-WWW-NeXT/Implementation/)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>1991</td>
+        <td>
+          <picture>
+            <source srcset="./images/Line_Mode_Browser_Wikipedia.webp" type="image/webp">
+            <source srcset="./images/Line_Mode_Browser_Wikipedia.avif" type="image/avif">
+            <img src="./images/Line_Mode_Browser_Wikipedia.png" alt="Line Mode Browser">
+          </picture>
+        </td>
+        <td>
+          {{ "**[Nicola Pellow](https://en.wikipedia.org/wiki/Nicola_Pellow)'s [Line Mode Browser](https://www.w3.org/LineMode/)**   
+          The first cross-platform browser from the CERN, written in C.  
+          It displayed text only, no images and ran on the command line." | mdToHtml | safe }}
+          <links>
+            {{ "[Image source](https://en.wikipedia.org/wiki/Line_Mode_Browser)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr>
+        <td></td>
+        <td>
+          <picture>
+            <source srcset="./images/erwise.avif" type="image/avif">
+            <img src="./images/erwise.jpg" alt="Erwise browser">
+          </picture>
+        </td>
+        <td>
+          {{ "**Erwise \"the first graphical web browser\"**.  
+          Developed by four Finnish students." | mdToHtml | safe }}
+          <links>
+            {{ "[Image source](https://www.osnews.com/story/21076/the-worlds-first-graphical-browser-erwise/)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>1993</td>
+        <td>
+          <picture>
+            <img src="./images/Amosaic-mosaic.png" alt="AMosaic Amiga Web browser">
+          </picture>
+        </td>
+        <td>
+          {{ "**NCSA Mosaic was released**.  
+          A cross-platform browser with a GUI, for AmigaOS, Classic Mac OS, Unix, OpenVMS, OS/2, Microsoft Windows.  
+          This browser was the base for the successful Netscape." | mdToHtml | safe }}
+          <links>
+            {{ "[Details](https://en.wikipedia.org/wiki/Mosaic_(web_browser))" | mdToHtml | safe }}
+            {{ "[Image source](http://blog.a-eon.biz/blog/index.php/2012/07/18/just-browsing/)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>1994</td>
+        <td>
+          <picture>
+            <img src="./images/netscape-navigator-1-0-01.png" alt="Netscape Navigator 1.0">
+          </picture>
+        </td>
+        <td>
+          {{ "**Netscape Navigator 1.0 was announced**  
+          The first free but commercial web browser." | mdToHtml | safe }}
+          <links>
+            {{ "Image source [and many more](https://www.webdesignmuseum.org/software/netscape-navigator-1-0-in-1994)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr style="background: var(--color-foreground-highlight-4th)">
+        <td>1995</td>
+        <td>
+          <picture>
+            <img src="/js-logo.svg" alt="JavaScript" style="width: auto">
+          </picture>
+        </td>
+        <td>
+          {{ "**Netscape Navigator 2.0 ships JavaScript**  
+          The initial version of JavaScript is in the beta of Netscape Navigator 2.0." | mdToHtml | safe }}
+          <links>
+            {{ "The JS logo was created around 2011 [source is here](https://github.com/voodootikigod/logo.js/blob/1544bdeed/js.svg)" | mdToHtml | safe }}
+          </links>
+        </td>
+      </tr>
+      
+      <tr>
+        <td colspan="10" style="text-align: center">
+          {{ "More in [What were the first WWW browsers?](https://www.w3.org/People/Berners-Lee/FAQ.html#browser) from Tim Berners-Lee himself." | mdToHtml | safe }}
+        </td>
+      </tr>
+    </table>
   </page>
     
     
@@ -509,15 +632,15 @@
   </page>
 
   <style>
-    page table {
+    page table.builtins {
       width: 70%; margin: auto;
     }
     @media screen and (max-width: 600px) {
-      page table {
+      page table.builtins {
         width: 100%;
       }
     }
-    page td {
+    page table.builtins td {
         display: flex;
         justify-content: space-between;
         
@@ -534,31 +657,31 @@
         background-color: transparent;
       }
     @media screen and (max-width: 600px) {
-      page td {
+      page table.builtins td {
         font-size: var(--font-size-medium);
         height: 1em; /*  Do not adapt to the built-ins that are inside a cell, that makes the td grow too much, on click they will be shown */
       }      
     }
-    page td names {
+    page table.builtins td names {
         flex: 1;
         text-align: center;
         font-size: var(--font-size-small);
         filter: blur(1rem);
       }
-    page td names:hover {
+    page table.builtins td names:hover {
         transition: filter 1s ease;
         filter: blur(0);
       }
-    page tr:last-of-type td {
+    page table.builtins tr:last-of-type td {
         justify-content: center;
         background: none;
       }
     
-    page .usage-hint {
+    page table.builtins .usage-hint {
       font-size: var(--font-size-medium);
     }
     @media screen and (max-width: 600px) {
-      page .usage-hint {
+      page table.builtins .usage-hint {
         font-size: var(--font-size-small);
       }
     }
@@ -568,7 +691,7 @@
     <p>
       The Number of <strong>Built-ins</strong>
     </p>
-    <table>
+    <table class="builtins">
       {% for version, data in builtinsByVersion %}
         <tr>
           <td style="--width1: {{ data.percent.existed }}%; --width2: {{ data.percent.added }}%">

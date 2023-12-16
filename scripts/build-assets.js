@@ -34,7 +34,10 @@ const buildAssets = async () => {
     $`cp templates/google22370c00d132ce23.html _output`,
     // css
     $`cp templates/*.css _output/ && cp templates/blog/*.css _output/blog/ && cp templates/about/*.css _output/about/ && cp templates/katas/*.css _output/katas/`,
-    $`cp cp templates/jschronicle/*.{css,jpg,webp,avif} _output/jschronicle/`,
+    // chronicle assets
+    $`cp templates/jschronicle/*.css _output/jschronicle/`,
+    $`mkdir -p _output/jschronicle/images`,
+    $`cp templates/jschronicle/images/*.{jpg,webp,avif,gif} _output/jschronicle/images/`,
     // favicon
     $`cp templates/*.ico _output/`,
     // components
