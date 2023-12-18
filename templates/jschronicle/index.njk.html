@@ -59,13 +59,13 @@
       justify-content: space-evenly;
       padding: calc(2 * var(--page-padding));
       position: relative;
+      height: auto;
     }
     page.fullpage {
       height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 4 * var(--page-padding));
     }
     @media screen and (max-width: 600px) {
       page {
-        height: calc(100vh - var(--header-height) - var(--header-margin-bottom) - 2 * var(--page-padding));
         padding: var(--page-padding);
       }
     }    
@@ -249,6 +249,11 @@
       max-height: 5vw;
       object-fit: cover;
     }
+    @media screen and (max-width: 600px) {
+      table.timeline td img {
+        min-width: 10vw;
+      }
+    }
     table.timeline td:first-of-type {
       white-space: nowrap;
       vertical-align: top;
@@ -256,6 +261,12 @@
     }
     table.timeline tr td:last-of-type {
       text-align: left;
+    }
+    dialog img {
+      width: 90vw;
+      height: 90vh;
+      object-fit: contain;
+      margin: 5vh 5vw;
     }
   </style>
   <page id="page-first-browser" style="padding-bottom: 0;">
@@ -266,12 +277,28 @@
         <br>
         But <strong>when did the history of browsers begin</strong>, making JavaScript necessary?</subtitle>
     </h1>
+
+    <script>
+      const showImageInModalDialog = (el) => {
+        const $dialog = document.createElement('dialog');
+        $dialog.style = `
+          width: 100vw;
+          height: 100vh;
+          background: rgba(0,0,0,0.5);
+        `;
+        $dialog.appendChild(el.cloneNode(true));
+        $dialog.querySelector('picture').onclick = () => {};
+        $dialog.addEventListener('click', () => $dialog.close());
+        document.body.appendChild($dialog);
+        $dialog.showModal();
+      }
+    </script>
     
     <table class="timeline">
       <tr>
         <td>1989</td>
         <td>
-          <picture>
+          <picture onclick="showImageInModalDialog(this)">
             <img src="./images/internet-proposal.gif" alt="Tim Berners-Lee's proposal for the internet">
           </picture>
         </td>
@@ -286,7 +313,7 @@
       <tr>
         <td>1990</td>
         <td>
-          <picture>
+          <picture onclick="showImageInModalDialog(this)">
             <source srcset="./images/WorldWideWeb-browser.webp" type="image/webp">
             <img src="./images/WorldWideWeb-browser.gif" alt="Tim Berners-Lee's WorldWideWeb browser">
           </picture>
@@ -303,7 +330,7 @@
       <tr>
         <td>1991</td>
         <td>
-          <picture>
+          <picture onclick="showImageInModalDialog(this)">
             <source srcset="./images/Line_Mode_Browser_Wikipedia.webp" type="image/webp">
             <source srcset="./images/Line_Mode_Browser_Wikipedia.avif" type="image/avif">
             <img src="./images/Line_Mode_Browser_Wikipedia.png" alt="Line Mode Browser">
@@ -322,7 +349,7 @@
       <tr>
         <td></td>
         <td>
-          <picture>
+          <picture onclick="showImageInModalDialog(this)">
             <source srcset="./images/erwise.avif" type="image/avif">
             <img src="./images/erwise.jpg" alt="Erwise browser">
           </picture>
@@ -339,7 +366,7 @@
       <tr>
         <td>1993</td>
         <td>
-          <picture>
+          <picture onclick="showImageInModalDialog(this)">
             <img src="./images/Amosaic-mosaic.png" alt="AMosaic Amiga Web browser">
           </picture>
         </td>
@@ -357,7 +384,7 @@
       <tr>
         <td>1994</td>
         <td>
-          <picture>
+          <picture onclick="showImageInModalDialog(this)">
             <img src="./images/netscape-navigator-1-0-01.png" alt="Netscape Navigator 1.0">
           </picture>
         </td>
@@ -373,8 +400,8 @@
       <tr style="background: var(--color-foreground-highlight-3rd)">
         <td>1995</td>
         <td>
-          <picture>
-            <img src="/js-logo.svg" alt="JavaScript" style="width: auto; border: 1px solid black; box-shadow: 2px 2px 3px black;">
+          <picture onclick="showImageInModalDialog(this)">
+            <img src="/js-logo.svg" alt="The JavaScript logo, created around 2011" style="width: auto; border: 1px solid black; box-shadow: 2px 2px 3px black;">
           </picture>
         </td>
         <td>
