@@ -30,6 +30,11 @@
       --main-color: red;
       --secondary-color: #3a34a7;
       
+      --page-font-size-small: var(--font-size-medium);
+      --page-font-size-medium: var(--font-size-huge);
+      --page-font-size-large: var(--font-size-hugest);
+      --page-font-size-huge: 20vw;
+      
       /*--main-color: #f47c7c; !* (A vibrant pinkish-red, adding energy to the palette) *!*/
       /*--secondary-color: #f7f48b; !* (A bright, sunny yellow for a lively contrast) *!*/
       /*--accent-color: #a1de93; !* (A fresh green to complement and balance the vibrancy) *!*/
@@ -37,6 +42,15 @@
       /*--secondary-color: #ffd6a5; !*(A lighter, softer tone to provide contrast and readability) *!*/
       /*--accent-color: #8a5343; !*(A darker shade for emphasis and depth) *!*/
     }
+    @media screen and (max-width: 600px) {
+      :root {
+        --page-font-size-small: var(--font-size-medium);
+        --page-font-size-medium: var(--font-size-medium);
+        --page-font-size-large: var(--font-size-medium);
+        --page-font-size-huge: var(--font-size-medium);
+      }
+    }
+    
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-height) + var(--header-margin-bottom));
@@ -89,7 +103,7 @@
       font-size: var(--font-size-medium);
     }
     page p {
-        font-size: var(--font-size-huge);
+        font-size: var(--page-font-size-large);
         line-height: 1.5;
         text-align: center;
       }
