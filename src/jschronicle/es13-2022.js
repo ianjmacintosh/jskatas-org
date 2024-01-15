@@ -13,6 +13,11 @@ const stats = {
       constructors: [],
       functions: []
     },
+    Array: {
+      instanceMethods: [
+        'at',
+      ],
+    },
     Object: {
       staticMethods: [
         'hasOwn',

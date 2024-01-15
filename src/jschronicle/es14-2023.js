@@ -17,7 +17,6 @@ const stats = {
         'fromAsync',
       ],
       instanceMethods: [
-        'at',
         'toReversed',
         'toSorted',
         'toSpliced',
