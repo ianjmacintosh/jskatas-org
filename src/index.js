@@ -46,8 +46,9 @@ const bundlePaths = [
   'es8/language',
   'es10/language',
   'es11/language',
-  // 'es2019/language',
-  // 'es2020/language',
+  // 'es12/language',
+  // 'es13/language',
+  'es14/language',
 ];
 
 const blogPostsForKataGroups = new Map([

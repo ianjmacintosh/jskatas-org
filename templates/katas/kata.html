@@ -307,6 +307,47 @@
     </p>
   {% endif %}
 
+  {% if requiredKnowledgeKatas.length %}
+    <h2>Required Knowledge</h2>
+    <ul>
+      {% for kata in requiredKnowledgeKatas %}
+        <li>
+          <a href="{{ kata.absolutePath }}">{{ kata.name }}</a> ({{ kata.groupName }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  
+  {% if alikeKataGroups.length %}
+    <h2>Related Katas</h2>  
+    {% for kataGroup in alikeKataGroups %}
+        <h3>{{ kataGroup[0].groupName }}</h3>
+        <ul>
+          {% for kata in kataGroup %}
+            {% if kata.name === kataData.name %}
+              <li class="this-kata">{{ kata.name | mdToHtml | safe }}</li>
+            {% else %}
+              <li><a href="{{ kata.absolutePath }}">{{ kata.name | mdToHtml | safe }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+    {% endfor %}
+  {% endif %}
+
+  <h2>Difficulty Level</h2>
+  <p>{{ kataData.level }}</p>
+  
+  {% if kataData.readableCreatedAt %}
+    <h2>First Published</h2>
+    <p data-nosnippet>{{ kataData.readableCreatedAt }}</p>
+  {% endif %}
+  
+  {% if kataData.stats.numTests %}
+    <h2>Stats</h2>
+    <p>{{ kataData.stats.numTests }} tests to solve</p>
+  {% endif %}
+  
+
 {% endblock %}
 
 {% block sidebar %}
@@ -321,33 +362,6 @@
         <li>Move on to the next test</li>
       </ul>
       <button class="huge-link-as-button">Start to solve kata &#9658;️</button>
-    </aside>
-
-    {% if requiredKnowledgeKatas.length %}
-      <aside class="box-sidebar">
-        <h2>Required Knowledge</h2>
-        <ul>
-          {% for kata in requiredKnowledgeKatas %}
-            <li>
-              <a href="{{ kata.absolutePath }}">{{ kata.name }}</a> ({{ kata.groupName }})
-            </li>
-          {% endfor %}
-        </ul>
-      </aside>
-    {% endif %}
-    <aside class="box-sidebar">
-      <h2>Difficulty Level</h2>
-      <p>{{ kataData.level }}</p>
-      
-      {% if kataData.readableCreatedAt %}
-        <h2>First Published</h2>
-        <p data-nosnippet>{{ kataData.readableCreatedAt }}</p>
-      {% endif %}
-
-      {% if kataData.stats.numTests %}
-        <h2>Stats</h2>
-        <p>{{ kataData.stats.numTests }} tests to solve</p>
-      {% endif %}
     </aside>
   </aside>
 
@@ -375,24 +389,6 @@
           </label></li>
       </ul>
     </aside>
-    
-    {% if alikeKataGroups.length %}
-      <aside class="box-sidebar katas">
-        <h2>Related Katas</h2>  
-        {% for kataGroup in alikeKataGroups %}
-            <h3>{{ kataGroup[0].groupName }}</h3>
-            <ul>
-              {% for kata in kataGroup %}
-                {% if kata.name === kataData.name %}
-                  <li class="this-kata">{{ kata.name | mdToHtml | safe }}</li>
-                {% else %}
-                  <li><a href="{{ kata.absolutePath }}">{{ kata.name | mdToHtml | safe }}</a></li>
-                {% endif %}
-              {% endfor %}
-            </ul>
-        {% endfor %}
-      </aside>
-    {% endif %}
   </aside>
 
   <style>
