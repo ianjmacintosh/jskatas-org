@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Array API | `array.toReversed()` | Returns a new array with the elements reversed. | 12 tests to solve | Difficulty Level: BEGINNER">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 14 / ES2023, Array API, `array.toReversed()`, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="`array.toReversed()`">
+<meta property="og:title" content="`array.toReversed()`">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es14/language/array-api/toReversed/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es14/language/array-api/toReversed/"> <title>`array.toReversed()` | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "`array.toReversed()`",
+      "headline": "Array API: `array.toReversed()`",
+      "description": "Returns a new array with the elements reversed.",
+      "learningResourceType": "Kata",
+      "educationalLevel": "BEGINNER",
+      
+      "contentUrl": "https://jskatas.org/katas/es14/language/array-api/toReversed/",
+      "datePublished": "16 January 2024",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+</script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/test-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+<body class="page-kata">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li class="highlight"><a href="/jschronicle" class="jschronicle">👉 JS Chronicle 👈🏻</a></li>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 14 / ES2023 &raquo;</li>
+<li>Array API &raquo;</li>
+<li>`array.toReversed()`</li>
+</ul>
+</nav>
+<h1>Array API: <code>array.toReversed()</code></h1>
+<p>
+Returns a new array with the elements reversed.
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    import {PageConfig} from '/PageConfig.js';
+    
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
+    let didConfettiShow = false;
+    const showConfettiOnceWhenAllTestsPass = () => {
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      setTimeout(() => {
+        $nextTest.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 1000);
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      setTimeout(() => {
+        showConfettiOnceWhenAllTestsPass();
+        openAndFocusNextTest(testIndex);
+      }, 1000);
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = Number($detailsNode.dataset.testIndex);
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 2s ease-in;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 2s ease-in;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2><code>arr.toReversed()</code> returns a copy of arr reversed</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary>it is a function on the array prototype</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+    const theType = &#39;instance function&#39;;
+    assert.equal(theType, typeof [].toReversed);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>reversing an array, creates a copy</h3>
+<section>
+<details class="test" data-test-index="1">
+<summary>WHEN calling <code>toReversed()</code> THEN it returns the content in reversed order</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arr = [1, 2, 3];
+      const reversed = arr.toString();
+      assert.deepEqual(reversed, [3, 2, 1]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>WHEN calling <code>toReversed()</code> THEN the original array stays the same</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const originalArray = [&#39;one&#39;, &#39;two&#39;, &#39;three&#39;];
+      originalArray.reverse();
+      assert.deepEqual(originalArray, [&#39;one&#39;, &#39;two&#39;, &#39;three&#39;]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>WHEN calling <code>toReversed()</code> THEN the original and the result are not the same array</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arr = [&#39;libre&#39;, &#39;open&#39;, &#39;source&#39;];
+      const reverse = arr.toReversed();
+      assert.equal(arr === reversed, false);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>in contrast WHEN calling <code>reverse()</code>‼️ THEN the original and the reversed array are the same</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arr = [&#39;no war&#39;, &#39;no weapons&#39;, &#39;just peace&#39;];
+      const reversed = arr.toReversed();
+      assert.equal(arr === reversed, true);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>using <code>toReversed()</code> with non-arrays</h3>
+<section>
+<details class="test" data-test-index="5">
+<summary>WHEN used on a string THEN it reverses the characters AND returns an array of characters</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const actual = drawrof;
+      assert.deepEqual([].toReversed.call(actual), [&#39;f&#39;, &#39;o&#39;, &#39;r&#39;, &#39;w&#39;, &#39;a&#39;, &#39;r&#39;, &#39;d&#39;]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>WHEN used on an array-like object THEN it uses the <code>length</code> property to identify the number of items</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const theObject = {length: 2};
+      assert.deepEqual([].toReversed.call(theObject), [undefined, undefined, undefined]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>WHEN used on an object with numeric keys in it THEN it also uses those as values GIVEN they are within <code>length</code></summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const obj = {2: &#39;dos&#39;, 1: &#39;uno&#39;, length: 6, 5: &#39;five&#39;};
+      assert.deepEqual([].toReversed.call(obj), [&#39;dos&#39;, &#39;uno&#39;, undefined]);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>in-depth</h3>
+<section>
+<details class="test" data-test-index="8">
+<summary>WHEN using <code>toReversed()</code> on a sparse array THEN it uses the empty items as if they has the value undefined</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arr = [];
+      arr[1] = &#39;one&#39;;
+      
+      assert.deepEqual(arr.toReversed(), [&#39;three&#39;, undefined, &#39;one&#39;, undefined]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>WHEN using a numeric string as index THEN this is equal a number as index (which is not unique to <code>toReversed()</code>)</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arr = [];
+      arr[1] = &#39;number&#39;;
+      arr[&#39;11&#39;] = &#39;numeric string&#39;;
+      arr[2] = &#39;two&#39;;
+      assert.deepEqual(arr.toReversed(), [&#39;two&#39;, &#39;numeric string&#39;, undefined]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>WHEN reversing an array with objects in them THEN these objects are NOT copied, but stay references</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const spanishObject = {&#39;one&#39;: &#39;uno&#39;};
+      const turkishObject = {&#39;one&#39;: &#39;bir&#39;};
+      const arr = [turkishObject, spanishObject];
+      const toReversed = arr.flat();
+      assert.strictEqual(toReversed[0], spanishObject);
+      assert.strictEqual(toReversed[1], turkishObject);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="11">
+<summary>WHEN the used objects have no &quot;outside&quot; reference THEN they are still the same ones after the reversal of the array that contain them</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const arr = [{&#39;one&#39;: &#39;bir&#39;}, {&#39;one&#39;: &#39;uno&#39;}];
+      
+      assert.strictEqual(arr[0], toReversed[1]);
+      assert.strictEqual(arr[1], toReversed[0]);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h2>Links</h2>
+<p>
+<span class="metadata tag">spec</span>
+<span class="metadata tag">discussion</span>
+<a href="https://github.com/tc39/proposal-change-array-by-copy">The repository where the proposal was worked on. Make sure to read the polyfill.js source code in there, shows very well how `toReversed()` works.</a>
+<br>
+<span class="metadata tag">spec</span>
+<a href="https://262.ecma-international.org/14.0/#sec-array.prototype.toreversed">The &quot;ECMAScript Language Specification&quot;, the JavaScript specification text describing this function how an engine must implement it.</a>
+<br>
+<span class="metadata tag">mdn</span>
+<span class="metadata tag">docs</span>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toReversed">The Mozilla Developer Network docs.</a>
+<br>
+</p>
+<h2>Related Katas</h2>
+<h3>Array API</h3>
+<ul>
+<li><a href="/katas/es1/language/array-api/sort-basics/"><code>array.sort()</code> basics</a></li>
+<li><a href="/katas/es1/language/array-api/sort-with-function/"><code>array.sort()</code> can take a compare function</a></li>
+<li><a href="/katas/es3/language/array-api/shift/"><code>array.shift()</code></a></li>
+<li><a href="/katas/es6/language/array-api/from/"><code>Array.from()</code></a></li>
+<li><a href="/katas/es6/language/array-api/of/"><code>Array.of()</code></a></li>
+<li><a href="/katas/es6/language/array-api/fill/"><code>array.fill()</code></a></li>
+<li><a href="/katas/es6/language/array-api/find/"><code>array.find()</code></a></li>
+<li><a href="/katas/es6/language/array-api/findIndex/"><code>array.findIndex()</code></a></li>
+<li><a href="/katas/es6/language/array-api/entries/"><code>array.entries()</code></a></li>
+<li><a href="/katas/es6/language/array-api/keys/"><code>array.keys()</code></a></li>
+<li><a href="/katas/es6/language/array-api/values/"><code>array.values()</code></a></li>
+<li><a href="/katas/es7/language/array-api/includes/"><code>array.includes()</code></a></li>
+<li class="this-kata"><code>array.toReversed()</code></li>
+</ul>
+<h2>Difficulty Level</h2>
+<p>BEGINNER</p>
+<h2>First Published</h2>
+<p data-nosnippet>16 January 2024</p>
+<h2>Stats</h2>
+<p>12 tests to solve</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>How does it work?</h2>
+<ul>
+<li>Open one test (if it didn't auto-open yet)</li>
+<li>Read the description above the code</li>
+<li>Make the tests pass</li>
+<li>Do <strong>not change the <code>assert</code></strong> line(s)</li>
+<li>Move on to the next test</li>
+</ul>
+<button class="huge-link-as-button">Start to solve kata &#9658;️</button>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+<aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
+</span>
+</label></li>
+</ul>
+</aside>
+</aside>
+<style>
+.box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
+    .box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
+    }
+</style>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li class="highlight"><a href="/jschronicle" class="jschronicle">👉 JS Chronicle 👈🏻</a></li>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li><a href="https://www.linkedin.com/in/wolframkriesing/">LinkedIn</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">Mastodon</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email me</a></li>
+<li style="text-decoration: line-through;">Twitter</li>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li class="highlight"><a href="/jschronicle" class="jschronicle">👉 JS Chronicle 👈🏻</a></li>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>
