@@ -13,8 +13,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="author" content="Wolfram Kriesing">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A kata to (re-)learn about Map | Basics | A Map holds key-value pairs, the key can even be a complex value. | 8 tests to solve | Difficulty Level: BEGINNER">
-<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Map, Basics, " name="keywords">
+<meta name="description" content="A kata to (re-)learn about Map | basics | A `Map` holds key-value pairs, the key can even be a complex value. | 12 tests to solve | Difficulty Level: BEGINNER">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Map, basics, " name="keywords">
 <link rel="preload" href="/_vars.css" as="style">
 <link rel="preload" href="/_reset.css" as="style">
 <link rel="preload" href="/_global.css" as="style">
@@ -23,21 +23,21 @@
 <link rel="apple-touch-icon" href="/logo-180x180.png">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
-<meta name="twitter:title" content="Basics">
-<meta property="og:title" content="Basics">
+<meta name="twitter:title" content="basics">
+<meta property="og:title" content="basics">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jskatas.org/katas/es6/language/map/basics/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
-<link rel="canonical" href="https://jskatas.org/katas/es6/language/map/basics/"> <title>Basics | JavaScript Katas</title>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/map/basics/"> <title>basics | JavaScript Katas</title>
 <script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
 <link rel="stylesheet" href="/katas/kata.css" type="text/css">
 <script type="application/ld+json">
 {
       "@context": "https://schema.org",
       "@type": ["Article", "LearningResource"],
-      "name": "Basics",
-      "headline": "Map: Basics",
-      "description": "A Map holds key-value pairs, the key can even be a complex value.",
+      "name": "basics",
+      "headline": "Map: basics",
+      "description": "A `Map` holds key-value pairs, the key can even be a complex value.",
       "learningResourceType": "Kata",
       "educationalLevel": "BEGINNER",
         "competencyRequired": [
@@ -82,12 +82,12 @@ Continuously Learn JavaScript. Your Way.
 <li><a href="/katas/">All katas</a> &raquo;</li>
 <li>ECMAScript 6 / ES2015 &raquo;</li>
 <li>Map &raquo;</li>
-<li>Basics</li>
+<li>basics</li>
 </ul>
 </nav>
-<h1>Map: Basics</h1>
+<h1>Map: basics</h1>
 <p>
-A Map holds key-value pairs, the key can even be a complex value.
+A <code>Map</code> holds key-value pairs, the key can even be a complex value.
 </p>
 <div>
 <main>
@@ -272,10 +272,10 @@ details[open] .content-wrapper {
       color: green;
     }
 </style>
-<h2><code>Map</code> is a key/value map</h2>
+<h2><code>Map</code> is a key/value pair, way more flexible than object</h2>
 <section>
 <details class="test" data-test-index="0">
-<summary><code>Map</code> is a global constructor function</summary>
+<summary><code>Map()</code> is a global constructor function</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
     const typeOfMap = &#39;???&#39;;
@@ -283,77 +283,114 @@ details[open] .content-wrapper {
 </section>
 </details>
 <details class="test" data-test-index="1">
-<summary>provides <code>new Map().set()</code> to add key+value pair, <code>get()</code> to read it by key</summary>
+<summary><code>new Map()</code> creates a new empty map</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const map = new Map();
-    map.set(&#39;key&#39;, null);
-    const value = map.get();
-    assert.equal(value, &#39;value&#39;);</jskatas-test-editor>
+    const map = Map();
+    assert.equal(map instanceof Map, true);</jskatas-test-editor>
 </section>
 </details>
+</section>
+<h3>the API basics</h3>
+<section>
 <details class="test" data-test-index="2">
-<summary><code>has()</code> tells if map has the given key</summary>
+<summary>WHEN passing an array of key+value pairs to <code>new Map()</code> THEN the map is initialized with those pairs</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const map = new Map();
-    map.set(&#39;key&#39;, &#39;value&#39;);
-    const hasIt = map.hazz;
-    assert.equal(hasIt, true);</jskatas-test-editor>
+      const map = new Map([1, &#39;one&#39;]);
+      assert.deepEqual([...map], [[1, &#39;one&#39;], [2, &#39;two&#39;]]);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="3">
-<summary><code>delete()</code> deletes the element given by the key AND <code>map.size</code> reports the number of items</summary>
+<summary>GIVEN an empty Map WHEN calling <code>map.get(42)</code> THEN it returns <code>undefined</code></summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const map = new Map([[&#39;key&#39;, &#39;value&#39;]]);
-    map.delete(&#39;key&#39;);
-    assert.equal(map.size, 0);</jskatas-test-editor>
+      const map = new Map([[42, &#39;forty-two&#39;]]);
+      const value = map.get(42);
+      assert.equal(value, undefined);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="4">
-<summary><code>keys()</code> and <code>values()</code> return iterables of the keys and values</summary>
+<summary>GIVEN a Map that has the key <code>42</code> WHEN calling <code>map.get(42)</code> THEN it returns the value of the pair</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const map = new Map([[&#39;key&#39;, &#39;value&#39;]]);
-    assert.deepEqual(Array.from(map.keys()), [&#39;key&#39;]);
-    assert.deepEqual(Array.from(map.values()), [&#39;value&#39;]);</jskatas-test-editor>
+      const map = new Map([[42, &#39;forty-two&#39;]]);
+      const value = map.get();
+      assert.equal(value, &#39;forty-two&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="5">
-<summary>a map can be iterated over using for-of</summary>
+<summary>GIVEN an empty Map WHEN calling <code>map.set(42, &quot;forty-two&quot;)</code> THEN the value is added to the map</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const map = new Map([
-      [&#39;uno&#39;, &#39;one&#39;],
-    ]);
-    for (let [key, value] of map) {
-      assert.equal(key, &#39;one&#39;);
-      assert.equal(value, &#39;uno&#39;);
-    }</jskatas-test-editor>
+      const map = new Map();
+      map.set();
+      assert.equal(map.get(42), &#39;forty-two&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="6">
-<summary>a map is iterable</summary>
+<summary>WHEN calling <code>map.has(&quot;key&quot;)</code> THEN it tells if map has &quot;key&quot;</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const map = new Map();
-    map.set(&#39;1&#39;, &#39;one&#39;);
-    map.set(&#39;2&#39;, &#39;two&#39;);
-    const mapAsArray = map; // hint: kata #29 http://tddbin.com/#?kata=es6/language/array-api/from
-    assert.deepEqual(mapAsArray, [[&#39;1&#39;, &#39;one&#39;], [&#39;2&#39;, &#39;two&#39;]]);</jskatas-test-editor>
+      const map = new Map([[&#39;key&#39;, &#39;value&#39;]]);
+      const hasIt = map.hazz;
+      assert.equal(hasIt, true);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
+<summary>WHEN reading the <code>size</code> property of a Map THEN it tells how many items are in the map</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const map = new Map([[1, &#39;one&#39;], [2, &#39;two&#39;]]);
+      const mapSize = map.count;
+      assert.equal(mapSize, 2);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="8">
+<summary>WHEN calling <code>delete(&quot;key&quot;)</code> THEN the element with the key &quot;key&quot; is removed AND <code>map.size</code> reports the number of items left</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const map = new Map([[&#39;key&#39;, &#39;value&#39;]]);
+      map.delete();
+      assert.equal(map.size, 0);
+      assert.equal(map.has(&#39;key&#39;), false);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>in depth features</h3>
+<section>
+<details class="test" data-test-index="9">
+<summary><code>map.keys()</code> and <code>map.values()</code> return iterables</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const map = new Map([[&#39;key&#39;, &#39;value&#39;], [&#39;key2&#39;, &#39;value2&#39;]]);
+      assert.deepEqual(Array.from(map.keys()), [&#39;key1&#39;, &#39;key2&#39;]);
+      assert.deepEqual(Array.from(map.values()), [&#39;value1&#39;, &#39;value2&#39;]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="10">
+<summary>a <code>Map</code> can be iterated over using for-of</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const map = new Map([
+        [&#39;uno&#39;, &#39;one&#39;],
+      ]);
+      for (let [key, value] of map) {
+        assert.equal(key, &#39;one&#39;);
+        assert.equal(value, &#39;uno&#39;);
+      }</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="11">
 <summary>complex types can be keys</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
-    const obj = {x: 1};
-    const otherObj = {x: 1};
-    const map = new Map();
-    map.set(obj, &#39;&#39;);
-    map.set(otherObj, &#39;&#39;);
-    assert.equal(map.has(otherObj), false);</jskatas-test-editor>
+      const obj = {x: 1};
+      const otherObj = {x: 1};
+      const map = new Map();
+      map.set(obj, &#39;&#39;);
+      map.set(otherObj, &#39;&#39;);
+      assert.equal(map.has(otherObj), false);</jskatas-test-editor>
 </section>
 </details>
 </section>
@@ -375,7 +412,7 @@ details[open] .content-wrapper {
 <h2>Related Katas</h2>
 <h3>Map</h3>
 <ul>
-<li class="this-kata">Basics</li>
+<li class="this-kata">basics</li>
 <li><a href="/katas/es6/language/map/get/"><code>map.get()</code></a></li>
 <li><a href="/katas/es6/language/map/set/"><code>map.set()</code></a></li>
 <li><a href="/katas/es6/language/map/initialize/">initialize</a></li>
@@ -386,7 +423,7 @@ details[open] .content-wrapper {
 <h2>First Published</h2>
 <p data-nosnippet>21 May 2015</p>
 <h2>Stats</h2>
-<p>8 tests to solve</p>
+<p>12 tests to solve</p>
 </div>
 </main>
 <aside class="box-sidebar-container">
