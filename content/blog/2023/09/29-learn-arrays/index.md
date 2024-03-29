@@ -22,6 +22,18 @@ For example, to make an array with the numbers 0 to 3, you write `[0, 1, 2, 3]`.
 
 Let's start to build a queue in JavaScript, using an array. But before we get started, let me set the stage.
 
+## Content
+
+1. [How do we work?](#how-do-we-work)
+2. [Creating an Array](#creating-an-array)
+3. [Accessing Items](#accessing-items)
+4. [Using the `*.at()` Function](#using-the-at-function)
+5. [Using the `*.toReversed()` Function](#using-the-toreversed-function)
+6. [You want more?](#you-want-more)
+
+[//]: # (just a dummy headeline to make space, since i dont know CSS good enough :&#41;)
+## 
+
 ## How do we work?
 
 This article has one non-negotiable goal. 
