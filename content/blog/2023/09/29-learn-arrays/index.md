@@ -35,7 +35,7 @@ But it's a skill that's worth learning, it will when practiced make you not just
 because it forces you to do the right thing right.
 If you're not willing to embrace this, this article isn't for you.
 
-### First Test
+## First Test
 
 Let's get to work. Below is a small JavaScript code editor. 
 The `assert(...)` function takes any expression — simply put, some code — in place of the `...`, and tells us if the expression is valid.
@@ -61,6 +61,9 @@ assert(...)</jskatas-test-editor>
 }
 </script>
 
+You made the test above green and experimented a bit. How does it feel? Instant feedback and a simple goal, isn't that nice?  
+We are all set, now let's learn something about arrays.
+
 ## Creating an Array
 
 There are many ways to create an array, let's explore the most used one and some exotic ones.
@@ -75,15 +78,16 @@ it.
 (and many other programming languages), but let's ignore the other uses here.
 
 **GIVEN** a variable `emptyArray`  
-**WHEN** you assign an empty array to it  
+**WHEN** you assign an empty array to it (using the brackets)  
 **THEN** the test will be green.  
 ℹ️ The lines starting with `assert` are testing if you fulfill this task, so please do not change them!
 
 <!-- htmlmin:ignore -->
 <div><!-- the <div> is known by markdown (<jskatas-test-editor> NOT), so all enclosed in this div is not parsed by markdown -->
 <jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
+
 // Don't change the lines below, just edit code above this line.
-assert(Array.isArray(emptyArray), '`emptyArray` is no array (yet)');
+assert(Array.isArray(emptyArray), '`emptyArray` is not an array (yet)');
 assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.length} items, not 0 as expected`);</jskatas-test-editor>
 </div>
 <script>
@@ -94,19 +98,23 @@ assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.lengt
 </script>
 <!-- htmlmin:ignore -->
 
-### The Array Constructor and Function
+[//]: # (### The Array Constructor and Function)
 
-`Array()` vs. `new Array()`
+[//]: # ()
+[//]: # (`Array&#40;&#41;` vs. `new Array&#40;&#41;`)
 
-### Other ways
+[//]: # ()
+[//]: # (### Other ways)
 
-`'abc'.split('')`
-`Array.from('')`
+[//]: # ()
+[//]: # (`'abc'.split&#40;''&#41;`)
+
+[//]: # (`Array.from&#40;''&#41;`)
 
 ## Accessing Items
 
 Above has been quite technical, so let's become a bit more practical.
-We still have a queue with some people. The queue we are using (the array) only has the ages of the people.
+Let's assume we want to program a queue with some people. The queue we are using (the array) only has the ages of the people.
 For example: `[10, 17, 18, 22, 33]`. The first person in the queue is 10 years old, the second 18, and so on.
 As touched on above, the first person in the queue is at index 0 and the second at index 1.
 
@@ -121,6 +129,7 @@ Let's try accessing the first person's age.
 <div>
 <jskatas-test-editor autocompletion="off" class="ages-array">const peoplesAges = [10, 17, 18, 22, 33];
 const firstPersonsAge = peoplesAges[____];
+
 // Don't change the lines below, just edit code above this line.
 assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
 </div>
@@ -132,7 +141,7 @@ assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
 </script>
 <!-- htmlmin:ignore -->
 
-Feels like we got the hang of it, accessing an array's item is done using a numerical index, starting with 0.
+Test is green? Accessing an array's item is done using a numerical index, starting with 0.
 If that was too easy, try adding all the ages of all the people.
 
 **GIVEN** an array (a queue) with the ages of people, like above  
@@ -143,7 +152,8 @@ If that was too easy, try adding all the ages of all the people.
 <!-- htmlmin:ignore -->
 <div>
 <jskatas-test-editor autocompletion="off" class="sum-of-ages">const peoplesAges = [10, 17, 18, 22, 33];
-const sumOfAges = peoplesAges[0] + peoplesAges[1] + peoplesAges[5];
+const sumOfAges = peoplesAges[0] + peoplesAges[1];
+
 // Don't change the lines below, just edit code above this line.
 assert.equal(sumOfAges, 100);</jskatas-test-editor>
 </div>
@@ -155,7 +165,8 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor>
 </script>
 <!-- htmlmin:ignore -->
 
-Indexing the elements via `[0]`, `[1]`, `[2]`, ... is a bit cumbersome, so let's try to make it easier.
+Indexing the elements via `[0]`, `[1]`, `[2]`, ... is a bit cumbersome. What if the array grows dynamically?
+So let's try to make it easier. 
 And a bit more generic by letting a `counter` just look up one after another, for that we use the `counter++`
 notation, which means "increase the counter by one" and we use this new value for reading the item in our queue/array.
 
@@ -170,6 +181,7 @@ notation, which means "increase the counter by one" and we use this new value fo
 <jskatas-test-editor autocompletion="off" class="sum-of-ages1">const peoplesAges = [10, 17, 18, 22, 33];
 let counter = 0;
 const sumOfAges = peoplesAges[counter++] + peoplesAges[counter++] + peoplesAges[counter++];
+
 // Don't change the lines below, just edit code above this line.
 assert.equal(sumOfAges, 100);</jskatas-test-editor>
 </div>
@@ -185,22 +197,24 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor>
 
 Accessing items in an array using the brackets (`[` and `]`) is the standard and most often used way.
 Since 2019 there is a new function `array.at()` to access items in an array.
-It is a bit more flexible, but let's use it instead of the brackets first.  
-First let's touch on one aspect of arrays that we didn't cover yet, array items can be of various
+It is a bit more flexible than the brackets we used above. Let's try it out instead of the brackets.  
+One aspect of arrays that we didn't cover yet: array items can be of various
 types, they can be any type of value, even other arrays. We will use strings, as the 
-names of people in our queue, like so `['Fatima', 'Raj', ...]`.
+names of people in our queue, like so `['Fatima', 'Raj', ...]`, and we will access
+the names of the people as we accessed the ages above but this time we use the `at()` function.
 
 **GIVEN** an array (a queue) with the names of people  
-**WHEN** we want to read the first person's name  
-**THEN** we use the `names.at(0)` function.  
+**WHEN** we want to read the second person's name  
+**THEN** we use the `names.at(1)` function.  
 ℹ️ Try to play with the parameter, for example `0`, `null` or even `"some string"`. 
 
 <!-- htmlmin:ignore -->
 <div>
 <jskatas-test-editor autocompletion="off" class="names-array">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
-const firstPersonsName = names.at(' 42 ');
+const firstPersonsName = names.at(0);
+
 // Don't change the lines below, just edit code above this line.
-assert.equal(firstPersonsName, 'Fatima');</jskatas-test-editor>
+assert.equal(firstPersonsName, 'Raj');</jskatas-test-editor>
 </div>
 <script>
 {
@@ -210,9 +224,36 @@ assert.equal(firstPersonsName, 'Fatima');</jskatas-test-editor>
 </script>
 <!-- htmlmin:ignore -->
 
-One feature of the `at()` function over the brackets is that it can also be used to access items from the end of the array.
-For example `names.at(-1)` will return the last item in the array, `names.at(-2)` the second last, and so on.
-Let's try this.
+Let's try to apply the `at()` function on the array of ages we worked on before.
+Instead of accessing the ages with the brackets, we will use the `at()` function.
+
+**GIVEN** an array with the ages of people, like above  
+**WHEN** we want to sum up all ages using the `at()` function  
+**THEN** this works like accessing the array using the brackets.  
+
+<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="ages-array-using-at">const peoplesAges = [10, 17, 18, 22, 33];
+const sumOfAges = peoplesAges.at(0) + peoplesAges.at(1) + peoplesAges.at(2);
+
+// Don't change the lines below, just edit code above this line.
+assert.equal(sumOfAges, 100);</jskatas-test-editor>
+</div>
+<script>
+{
+    const editor = document.querySelector('jskatas-test-editor.ages-array-using-at');
+    editor.loadCodeAndFocus();
+}
+</script>
+<!-- htmlmin:ignore -->
+
+Why was `at()` introduced, one might ask. It was introduced quite late, 22 years after JavaScript was born. There must have been a need, right?
+JavaScript takes a lot of inspiration from e.g. Python and that was one thing that I believe came from it, because
+in Python accessing arrays is way more flexible, than in JavaScript. Let's see what else the `at()` function offers.
+
+A nice feature of the `at()` function, which would have broken JavaScript if done with brackets, 
+is that it can also be used to access items from the end of the array. 
+For example, `names.at(-1)` will return the last item in the array, and `names.at(-2)` the second last, and so on.
 
 **GIVEN** an array (a queue) with the names of people, as above  
 **WHEN** we want to read the person's names in reverse order  
@@ -222,8 +263,9 @@ Let's try this.
 <div>
 <jskatas-test-editor autocompletion="off" class="names-array-reverse">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
 const reverseNames = [names.at(1), names.at(2), names.at(3)];
+
 // Don't change the lines below, just edit code above this line.
-assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], `Was   ${JSON.stringify(reverseNames)} but should be ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].`);</jskatas-test-editor>
+assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], \`Was "${reverseNames.join(',')}" but should be "${['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].join(',')}".\`);</jskatas-test-editor>
 </div>
 <script>
 {
@@ -233,68 +275,133 @@ assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima']
 </script>
 <!-- htmlmin:ignore -->
 
+Good job. If you are wondering if this can be done easier. You are on the right track, and as usual there are many ways to do things in programming.
 
+### Using the `*.toReversed()` Function
 
+Just lately in JavaScript's 14th edition from the year 2023, also called ES2023, a new function `array.toReversed()` was introduced.
+What you did above, by accessing every member of the array explicitly from the end towards the beginning, can be done in 
+one go, just reversing the array and returning a new one. Let's try it out.
 
-
-
-## Filling an Array
-
-## Cloning vs. Referencing
-
-## Filter+Map+Reduce
-
-## Iterating
-
-## Sorting
-
-## Searching
-
-## Removing Items
-
-## Adding Items
-
-## Merging Arrays
-
-## Splitting Arrays
-
-## Joining Arrays
-
-
-
-
-
-
-
-
-
-
-
-
-<span style="font-size: 2rem;" id="test-1">[0, 1, 2, 3]</span>
+**GIVEN** an array (a queue) with the names of people, as above  
+**WHEN** we want to get a new array with all the names in reverse order, and use only one function call  
+**THEN** we can use `array.toReversed()` to achieve this.
 
 <!-- htmlmin:ignore -->
-<jskatas-test-editor autocompletion="off">
-queue = [];
-assert(Array.isArray(queue) === true);</jskatas-test-editor>
-<!-- htmlmin:ignore -->
+<div>
+<jskatas-test-editor autocompletion="off" class="names-array-toReversed">const names = ['Fatima', 'Raj', 'Amina', 'Carlos', 'Mei'];
+const reverseNames = names;
 
+// Don't change the lines below, just edit code above this line.
+assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], \`Was "${reverseNames.join(',')}" but should be "${['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].join(',')}".\`);</jskatas-test-editor>
+</div>
 <script>
 {
-    // const output = document.querySelector('#test-1');
-    // const renderArray = () => {
-    //     output.innerHTML = JSON.stringify(queue);
-    // };
-
-    // const editor = document.querySelector('jskatas-test-editor');
-    // editor.loadCodeAndFocus();
-    // editor.addEventListener('change', renderArray);
+    const editor = document.querySelector('jskatas-test-editor.names-array-toReversed');
+    editor.loadCodeAndFocus();
 }
 </script>
+<!-- htmlmin:ignore -->
 
-<span style="font-size: 2rem;">&#x25A2; &#x25A3; &#x25A4; &#x25A5; &#x25A6; &#x25A7; &#x25A8; &#x25A9;</span>
-<br/>
-<span style="font-size: 2rem;">&#x25B3; &#x25EF;</span>
-<br/>
-<span style="font-size: 2rem;">&#x31; &#x1bc;</span>
+### You want more?
 
+Thanks a lot for exploring arrays with me so far.
+If you have comments or any type of feedback, I would love to hear from you either on [mastodon](https://mastodontech.de/@wolframkriesing)
+or maybe on [LinkedIn](https://www.linkedin.com/in/wolframkriesing/).
+
+
+
+[//]: # ()
+[//]: # (## Filling an Array)
+
+[//]: # ()
+[//]: # (## Cloning vs. Referencing)
+
+[//]: # ()
+[//]: # (## Filter+Map+Reduce)
+
+[//]: # ()
+[//]: # (## Iterating)
+
+[//]: # ()
+[//]: # (## Sorting)
+
+[//]: # ()
+[//]: # (## Searching)
+
+[//]: # ()
+[//]: # (## Removing Items)
+
+[//]: # ()
+[//]: # (## Adding Items)
+
+[//]: # ()
+[//]: # (## Merging Arrays)
+
+[//]: # ()
+[//]: # (## Splitting Arrays)
+
+[//]: # ()
+[//]: # (## Joining Arrays)
+
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # ()
+[//]: # (<span style="font-size: 2rem;" id="test-1">[0, 1, 2, 3]</span>)
+
+[//]: # ()
+[//]: # (<!-- htmlmin:ignore -->)
+
+[//]: # (<jskatas-test-editor autocompletion="off">)
+
+[//]: # (queue = [];)
+
+[//]: # (assert&#40;Array.isArray&#40;queue&#41; === true&#41;;</jskatas-test-editor>)
+
+[//]: # (<!-- htmlmin:ignore -->)
+
+[//]: # ()
+[//]: # (<script>)
+
+[//]: # ({)
+
+[//]: # (    // const output = document.querySelector&#40;'#test-1'&#41;;)
+
+[//]: # (    // const renderArray = &#40;&#41; => {)
+
+[//]: # (    //     output.innerHTML = JSON.stringify&#40;queue&#41;;)
+
+[//]: # (    // };)
+
+[//]: # ()
+[//]: # (    // const editor = document.querySelector&#40;'jskatas-test-editor'&#41;;)
+
+[//]: # (    // editor.loadCodeAndFocus&#40;&#41;;)
+
+[//]: # (    // editor.addEventListener&#40;'change', renderArray&#41;;)
+
+[//]: # (})
+
+[//]: # (</script>)
+
+[//]: # ()
+[//]: # (<span style="font-size: 2rem;">&#x25A2; &#x25A3; &#x25A4; &#x25A5; &#x25A6; &#x25A7; &#x25A8; &#x25A9;</span>)
+
+[//]: # (<br/>)
+
+[//]: # (<span style="font-size: 2rem;">&#x25B3; &#x25EF;</span>)
+
+[//]: # (<br/>)
+
+[//]: # (<span style="font-size: 2rem;">&#x31; &#x1bc;</span>)
+
+[//]: # ()
