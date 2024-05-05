@@ -29,6 +29,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jskatas.org/blog/2023/09/29-learn-arrays/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
 <script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://speedin.site/static/js/collect.js"></script>
 <link rel="canonical" href="https://jskatas.org/blog/2023/09/29-learn-arrays/"> <title>Learning JavaScript Arrays | JavaScript Katas</title>
 <script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
 <link rel="stylesheet" href="/blog/blog.css" type="text/css">
@@ -128,16 +129,15 @@ assert(...)</jskatas-test-editor>
 <jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert(Array.isArray(emptyArray), &#39;<code>emptyArray</code> is not an array (yet)&#39;);
-assert(emptyArray.length === 0, <code>\</code>emptyArray` seems to have ${emptyArray.length} items, not 0 as expected`);</jskatas-test-editor></p>
-</div>
+assert(Array.isArray(emptyArray), &quot;&#39;emptyArray&#39; is not an array (yet).&quot;);
+assert(emptyArray.length === 0, `&#39;emptyArray&#39; seems to have ${emptyArray.length} item(s), not 0 as expected.`);</jskatas-test-editor></div></p>
+
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.empty-array');
     editor.loadCodeAndFocus();
 }
 </script>
-
 <h2 is="more-h2" show-link-on-mouseover id="accessing-items">Accessing Items</h2>
 <p>Above has been quite technical, so let&#39;s become a bit more practical. Let&#39;s assume we want to program a queue with some people. The queue we are using (the array) only has the ages of the people. For example: <code>[10, 17, 18, 22, 33]</code>. The first person in the queue is 10 years old, the second 18, and so on. As touched on above, the first person in the queue is at index 0 and the second at index 1.</p>
 <p>Let&#39;s try accessing the first person&#39;s age.</p>
@@ -148,8 +148,7 @@ assert(emptyArray.length === 0, <code>\</code>emptyArray` seems to have ${emptyA
 const firstPersonsAge = peoplesAges[____];
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.equal(firstPersonsAge, 10);</jskatas-test-editor></p>
-</div>
+assert.equal(firstPersonsAge, 10);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.ages-array');
@@ -165,8 +164,7 @@ assert.equal(firstPersonsAge, 10);</jskatas-test-editor></p>
 const sumOfAges = peoplesAges[0] + peoplesAges[1];
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.equal(sumOfAges, 100);</jskatas-test-editor></p>
-</div>
+assert.equal(sumOfAges, 100);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.sum-of-ages');
@@ -184,8 +182,7 @@ let counter = 0;
 const sumOfAges = peoplesAges[counter++] + peoplesAges[counter++] + peoplesAges[counter++];
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.equal(sumOfAges, 100);</jskatas-test-editor></p>
-</div>
+assert.equal(sumOfAges, 100);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.sum-of-ages1');
@@ -194,7 +191,8 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor></p>
 </script>
 
 <h3 is="more-h3" show-link-on-mouseover id="using-the-at-function">Using the <code>*.at()</code> Function</h3>
-<p>Accessing items in an array using the brackets (<code>[</code> and <code>]</code>) is the standard and most often used way. Since 2019 there is a new function <code>array.at()</code> to access items in an array. It is a bit more flexible than the brackets we used above. Let&#39;s try it out instead of the brackets.<br>One aspect of arrays that we didn&#39;t cover yet: array items can be of various types, they can be any type of value, even other arrays. We will use strings, as the names of people in our queue, like so <code>[&#39;Fatima&#39;, &#39;Raj&#39;, ...]</code>, and we will access the names of the people as we accessed the ages above but this time we use the <code>at()</code> function.</p>
+<p>Accessing items in an array using the brackets (<code>[</code> and <code>]</code>) is the standard and most often used way. Since 2019 there is a new function <code>array.at()</code> to access items in an array. It is a bit more flexible than the brackets we used above. Let&#39;s try it out instead of the brackets.</p>
+<p>Before we dive into <code>at()</code>, lets add one more thing to learn into our bucket. One aspect of arrays that we didn&#39;t cover yet: array items can be of various types, they can be any type of value, even other arrays. We will use strings, as the names of people in our queue, like so <code>[&#39;Fatima&#39;, &#39;Raj&#39;, ...]</code>, and we will access the names of the people as we accessed the ages above but this time we use the <code>at()</code> function.</p>
 <p><strong>GIVEN</strong> an array (a queue) with the names of people<br><strong>WHEN</strong> we want to read the second person&#39;s name<br><strong>THEN</strong> we use the <code>names.at(1)</code> function.<br>ℹ️ Try to play with the parameter, for example <code>0</code>, <code>null</code> or even <code>&quot;some string&quot;</code>. </p>
 
 <div>
@@ -202,8 +200,7 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor></p>
 const firstPersonsName = names.at(0);
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.equal(firstPersonsName, &#39;Raj&#39;);</jskatas-test-editor></p>
-</div>
+assert.equal(firstPersonsName, &#39;Raj&#39;);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.names-array');
@@ -219,8 +216,7 @@ assert.equal(firstPersonsName, &#39;Raj&#39;);</jskatas-test-editor></p>
 const sumOfAges = peoplesAges.at(0) + peoplesAges.at(1) + peoplesAges.at(2);
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.equal(sumOfAges, 100);</jskatas-test-editor></p>
-</div>
+assert.equal(sumOfAges, 100);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.ages-array-using-at');
@@ -237,8 +233,7 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor></p>
 const reverseNames = [names.at(1), names.at(2), names.at(3)];
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.deepStrictEqual(reverseNames, [&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;], `Was &quot;${reverseNames.join(&#39;,&#39;)}&quot; but should be &quot;${[&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;].join(&#39;,&#39;)}&quot;.`);</jskatas-test-editor></p>
-</div>
+assert.deepStrictEqual(reverseNames, [&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;], `Was &quot;${reverseNames.join(&#39;,&#39;)}&quot; but should be &quot;${[&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;].join(&#39;,&#39;)}&quot;.`);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.names-array-reverse');
@@ -256,8 +251,7 @@ assert.deepStrictEqual(reverseNames, [&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amin
 const reverseNames = names;
 
 <p>// Don&#39;t change the lines below, just edit code above this line.
-assert.deepStrictEqual(reverseNames, [&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;], `Was &quot;${reverseNames.join(&#39;,&#39;)}&quot; but should be &quot;${[&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;].join(&#39;,&#39;)}&quot;.`);</jskatas-test-editor></p>
-</div>
+assert.deepStrictEqual(reverseNames, [&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;], `Was &quot;${reverseNames.join(&#39;,&#39;)}&quot; but should be &quot;${[&#39;Mei&#39;, &#39;Carlos&#39;, &#39;Amina&#39;, &#39;Raj&#39;, &#39;Fatima&#39;].join(&#39;,&#39;)}&quot;.`);</jskatas-test-editor></div></p>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.names-array-toReversed');
