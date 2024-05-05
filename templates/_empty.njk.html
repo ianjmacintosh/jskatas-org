@@ -31,6 +31,8 @@
   {% block metaOpenGraph %}{% endblock %}
 
   <script defer data-domain="{{ site.domain }}" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+  <script defer data-domain="{{ site.domain }}" src="https://speedin.site/static/js/collect.js"></script>
+  
   {% if canonicalUrl %}<link rel="canonical" href="{{ canonicalUrl }}">{% endif %}
   <title>{% block title %}{{ pageTitlePrefix|escape }} | {{ site.title }}{% endblock %}</title>
 
