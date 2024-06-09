@@ -339,6 +339,7 @@ main {
     main {
       box-shadow: none;
       padding: var(--spacing-medium);
+      min-height: auto;
     }
   }
 

@@ -99,16 +99,15 @@ it.
 <jskatas-test-editor autocompletion="off" class="empty-array">const emptyArray = 0;
 
 // Don't change the lines below, just edit code above this line.
-assert(Array.isArray(emptyArray), '`emptyArray` is not an array (yet)');
-assert(emptyArray.length === 0, `\`emptyArray\` seems to have ${emptyArray.length} items, not 0 as expected`);</jskatas-test-editor>
-</div>
+assert(Array.isArray(emptyArray), "'emptyArray' is not an array (yet).");
+assert(emptyArray.length === 0, \`'emptyArray' seems to have ${emptyArray.length} item(s), not 0 as expected.\`);</jskatas-test-editor></div>
+<!-- htmlmin:ignore -->
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.empty-array');
     editor.loadCodeAndFocus();
 }
 </script>
-<!-- htmlmin:ignore -->
 
 [//]: # (### The Array Constructor and Function)
 
@@ -143,8 +142,7 @@ Let's try accessing the first person's age.
 const firstPersonsAge = peoplesAges[____];
 
 // Don't change the lines below, just edit code above this line.
-assert.equal(firstPersonsAge, 10);</jskatas-test-editor>
-</div>
+assert.equal(firstPersonsAge, 10);</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.ages-array');
@@ -167,8 +165,7 @@ If that was too easy, try adding all the ages of all the people.
 const sumOfAges = peoplesAges[0] + peoplesAges[1];
 
 // Don't change the lines below, just edit code above this line.
-assert.equal(sumOfAges, 100);</jskatas-test-editor>
-</div>
+assert.equal(sumOfAges, 100);</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.sum-of-ages');
@@ -195,8 +192,7 @@ let counter = 0;
 const sumOfAges = peoplesAges[counter++] + peoplesAges[counter++] + peoplesAges[counter++];
 
 // Don't change the lines below, just edit code above this line.
-assert.equal(sumOfAges, 100);</jskatas-test-editor>
-</div>
+assert.equal(sumOfAges, 100);</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.sum-of-ages1');
@@ -209,7 +205,9 @@ assert.equal(sumOfAges, 100);</jskatas-test-editor>
 
 Accessing items in an array using the brackets (`[` and `]`) is the standard and most often used way.
 Since 2019 there is a new function `array.at()` to access items in an array.
-It is a bit more flexible than the brackets we used above. Let's try it out instead of the brackets.  
+It is a bit more flexible than the brackets we used above. Let's try it out instead of the brackets.
+
+Before we dive into `at()`, lets add one more thing to learn into our bucket.
 One aspect of arrays that we didn't cover yet: array items can be of various
 types, they can be any type of value, even other arrays. We will use strings, as the 
 names of people in our queue, like so `['Fatima', 'Raj', ...]`, and we will access
@@ -226,8 +224,7 @@ the names of the people as we accessed the ages above but this time we use the `
 const firstPersonsName = names.at(0);
 
 // Don't change the lines below, just edit code above this line.
-assert.equal(firstPersonsName, 'Raj');</jskatas-test-editor>
-</div>
+assert.equal(firstPersonsName, 'Raj');</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.names-array');
@@ -249,8 +246,7 @@ Instead of accessing the ages with the brackets, we will use the `at()` function
 const sumOfAges = peoplesAges.at(0) + peoplesAges.at(1) + peoplesAges.at(2);
 
 // Don't change the lines below, just edit code above this line.
-assert.equal(sumOfAges, 100);</jskatas-test-editor>
-</div>
+assert.equal(sumOfAges, 100);</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.ages-array-using-at');
@@ -277,8 +273,7 @@ For example, `names.at(-1)` will return the last item in the array, and `names.a
 const reverseNames = [names.at(1), names.at(2), names.at(3)];
 
 // Don't change the lines below, just edit code above this line.
-assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], \`Was "${reverseNames.join(',')}" but should be "${['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].join(',')}".\`);</jskatas-test-editor>
-</div>
+assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], \`Was "${reverseNames.join(',')}" but should be "${['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].join(',')}".\`);</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.names-array-reverse');
@@ -305,8 +300,7 @@ one go, just reversing the array and returning a new one. Let's try it out.
 const reverseNames = names;
 
 // Don't change the lines below, just edit code above this line.
-assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], \`Was "${reverseNames.join(',')}" but should be "${['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].join(',')}".\`);</jskatas-test-editor>
-</div>
+assert.deepStrictEqual(reverseNames, ['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'], \`Was "${reverseNames.join(',')}" but should be "${['Mei', 'Carlos', 'Amina', 'Raj', 'Fatima'].join(',')}".\`);</jskatas-test-editor></div>
 <script>
 {
     const editor = document.querySelector('jskatas-test-editor.names-array-toReversed');
