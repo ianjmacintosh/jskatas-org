@@ -13,6 +13,7 @@
   --font-size-huge: 3rem;
   --font-size-hugest: 6rem;
 
+  --border-radius-smaller: var(--distance-smaller);
   --border-radius-small: var(--distance-small); /* Does this kinda think work? */
 
   /* use smaller, small, medium, large, larger - thats it. If it's not enough maybe all of them need adjustment, KISS */

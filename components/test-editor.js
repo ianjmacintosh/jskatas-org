@@ -39,12 +39,54 @@ kataEditorTemplate.innerHTML = `
       background: var(--color-background-main);
       padding: var(--spacing-small);
     }
+    
+    .reset {
+      display: none;
+      color: var(--color-foreground-main);
+      padding: 0 var(--spacing-small);
+      border: 1px outset var(--color-foreground-highlight);
+      border-radius: var(--border-radius-smaller);
+      background: var(--color-foreground-highlight-2nd);
+    }
+    
+    .reset:hover {
+      cursor: pointer;
+      transition: background-color 0.5s;
+      color: var(--color-foreground-inverse);
+      background: var(--color-foreground-highlight);
+      box-shadow: 0 0 1px 1px var(--color-foreground-highlight-3rd);
+    }
+    
     .result.errors {
       color: red;
+      gap: var(--spacing-medium);
+      align-items: baseline;
+      justify-content: space-between;
     }
+    
+    .result.errors .message {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      min-width: 0;
+      padding: 0 var(--spacing-small) 0;
+      border: solid transparent;
+      border-width: 1px 0;
+    }
+    
+    .result.errors:hover {
+      display: initial;
+    }
+    
+    .result.errors:hover .reset {
+      display: initial;
+    }
+    
     .result.success {
       color: green;
     }
+    
     #editor .ace_scrollbar {
       scrollbar-width: none;
     }
@@ -102,6 +144,7 @@ class TestEditor extends HTMLElement {
     editor.session.on('change', () => updateEditorHeight(editor));
     updateEditorHeight(editor);
     editor.session.on('change', () => this.runTest());
+    editor.session.on('reset', () => this.loadCodeAndFocus());
 
     // Make auto-completion show up right after the "." was typed.
     editor.commands.on("afterExec", function(e) {
@@ -136,10 +179,17 @@ class TestEditor extends HTMLElement {
 
       $result.classList.add('errors');
       $result.classList.remove('success');
-      $result.innerHTML = result.message;
+      $result.innerHTML = `<span class="message">${result.message}</span><a class="reset">Reset</a>`;
+      $result.querySelector('.reset').addEventListener('click', () => this.onReset());
+      // removeEventListener is unnecessary when DOM gets overwritten
       this.$container.classList.add('error');
       this.$container.classList.remove('success');
     }
+  }
+
+  onReset() {
+    this._isLoaded = false;
+    this.loadCodeAndFocus();
   }
 
   disconnectedCallback() {
@@ -153,7 +203,7 @@ class TestEditor extends HTMLElement {
       this.#runnerOptions = {...this.#runnerOptions, ...readRunnerOptions(code)};
       this.editor.setValue(options.cleanMetaLine ? cleanMetaLine(code) : code);
       this._isLoaded = true;
-      this.shadowRoot.querySelector('.result').style.display = 'block';
+      this.shadowRoot.querySelector('.result').style.display = 'flex';
     }
     this.editor.clearSelection();
   }
