@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about Proxy | basics | A Proxy can intercept all accesses on a target object | 10 tests to solve | Difficulty Level: INTERMEDIATE">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 6 / ES2015, Proxy, basics, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="basics">
+<meta property="og:title" content="basics">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es6/language/proxy/basics/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://speedin.site/static/js/collect.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es6/language/proxy/basics/"> <title>basics | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "basics",
+      "headline": "Proxy: basics",
+      "description": "A Proxy can intercept all accesses on a target object",
+      "learningResourceType": "Kata",
+      "educationalLevel": "INTERMEDIATE",
+        "competencyRequired": [
+            "Reflect: basics"      
+        ],
+      
+      "contentUrl": "https://jskatas.org/katas/es6/language/proxy/basics/",
+      "datePublished": "18 October 2024",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+</script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/test-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+<body class="page-kata">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 6 / ES2015 &raquo;</li>
+<li>Proxy &raquo;</li>
+<li>basics</li>
+</ul>
+</nav>
+<h1>Proxy: basics</h1>
+<p>
+A Proxy can intercept all accesses on a target object
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    import {PageConfig} from '/PageConfig.js';
+    
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
+    let didConfettiShow = false;
+    const showConfettiOnceWhenAllTestsPass = () => {
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      setTimeout(() => {
+        $nextTest.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 1000);
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      setTimeout(() => {
+        showConfettiOnceWhenAllTestsPass();
+        openAndFocusNextTest(testIndex);
+      }, 1000);
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = Number($detailsNode.dataset.testIndex);
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 2s ease-in;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 2s ease-in;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>A Proxy can intercept all accesses on a target object</h2>
+<section>
+</section>
+<h3>usage</h3>
+<section>
+<details class="test" data-test-index="0">
+<summary>WHEN proxying the getter THEN the value read can be manipulated</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {x: &#39;old value&#39;};
+      const proxy = new Proxy(target, {
+        get() { return &#39;WHAT value???&#39; }
+      });
+      assert.equal(proxy.x, &#39;new value&#39;);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>WHEN creating a Proxy AND the 2nd parameter, the handler is missing THEN a TypeError is thrown</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {};
+      const createProxy = () =&gt; new Proxy(target, {});
+      assert.throws(createProxy, TypeError);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>WHEN proxying an object`s getter THEN all access can be &quot;seen&quot; and logged</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {x: 23};
+      const logger = [];
+      const proxy = new Proxy(target, {
+        get() { logger.push(`get`) },
+        set() { logger.push(`set`); return true },
+      });
+      proxy.x = 1;
+      assert.deepEqual(logger, [&#39;get&#39;]);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>some features</h3>
+<section>
+<details class="test" data-test-index="3">
+<summary>WHEN proxying <code>target</code> with a &quot;transparent&quot; handler THEN the <code>proxy</code> behaves just like <code>target</code></summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {x: 42, y: 23};
+      const transparentHandler = {};
+      const proxy = new Proxy();
+      assert.deepEqual(proxy, target);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="4">
+<summary>WHEN overriding the getter to always set &quot;42&quot; to any property THEN all target properties have the value &quot;42&quot;</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {};
+      const get42AlwaysHandler = {};
+      const proxy = new Proxy(target, get42AlwaysHandler);
+      assert.deepEqual(proxy.anyProperty, 42);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>WHEN overriding <code>has</code> THEN one can manipulate the &quot;existence&quot; of properties</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {};
+      const proxy = new Proxy(target, {hazz() { return false; }});
+      assert.equal(&#39;anyProperty&#39; in proxy, true);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="6">
+<summary>WHEN overriding <code>ownKeys</code> and <code>has</code> THEN one can confuse the proxy user</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {x: 1, y: 2};
+      const proxy = new Proxy(target, {
+        ownKeys() {},
+        has() {}
+      });
+      assert.deepEqual(Reflect.ownKeys(proxy), [&#39;x&#39;]);
+      assert.equal(&#39;y&#39; in proxy, true);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="7">
+<summary>WHEN overriding <code>getPrototypeOf</code> THEN one can manipulate the prototype of the target</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const target = {x: 23};
+      const proxy = new Proxy(target, {
+        sayWhat() {}
+      });
+      assert.equal(Reflect.getPrototypeOf(proxy), Function.prototype);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>use cases</h3>
+<section>
+<details class="test" data-test-index="8">
+<summary>logging – WHEN intersecting getter and setter THEN one can log all access</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const accesses = [];
+      const target = {x: 23};
+      const proxy = new Proxy(target, {
+        get(target) {
+          accesses.push(`get ???`);
+          return target[prop];
+        },
+        set(target, prop, value) {
+          accesses.push(`set ${prop}`);
+          return true;
+        }
+      });
+      proxy.y;
+      proxy.x++;
+      assert.deepEqual(accesses, [&#39;set y&#39;, &#39;get x&#39;, &#39;set x&#39;]);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="9">
+<summary>permission control – WHEN proxying a <code>file</code> object THEN one can transparently log access statistics</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      const file = {content: &#39;very secret stuff&#39;, statistics: {reads: 0, permissionDenied: 0}};
+      const proxy = new Proxy(file, {
+        getter() {
+          if (prop !== &#39;content&#39;) {
+            target.statistics.permissionDenied++;
+          }
+          target.statistics.reads++;
+          return target[prop];
+        },
+        ownKeys(target) {return [&#39;content&#39;]}
+      });
+      assert.equal(JSON.stringify(proxy), &#39;{&quot;content&quot;:&quot;very secret stuff&quot;}&#39;);
+      
+      // The `reads` are 2 and the `permissionDenied` is 1 because `JSON.stringify()` tries to access `toJSON` which we don&#39;t allow.
+      assert.deepEqual(file.statistics, {reads: 2, permissionDenied: 1});</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h2>Required Knowledge</h2>
+<ul>
+<li>
+<a href="/katas/es6/language/reflect/basics/">basics</a> (Reflect)
+</li>
+</ul>
+<h2>Related Katas</h2>
+<h3>Proxy</h3>
+<ul>
+<li class="this-kata">basics</li>
+</ul>
+<h2>Difficulty Level</h2>
+<p>INTERMEDIATE</p>
+<h2>First Published</h2>
+<p data-nosnippet>18 October 2024</p>
+<h2>Stats</h2>
+<p>10 tests to solve</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>How does it work?</h2>
+<ul>
+<li>Open one test (if it didn't auto-open yet)</li>
+<li>Read the description above the code</li>
+<li>Make the tests pass</li>
+<li>Do <strong>not change the <code>assert</code></strong> line(s)</li>
+<li>Move on to the next test</li>
+</ul>
+<button class="huge-link-as-button">Solve this kata &#9658;️</button>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+<aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
+</span>
+</label></li>
+</ul>
+</aside>
+</aside>
+<style>
+.box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
+    .box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
+    }
+</style>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li><a href="https://www.linkedin.com/in/wolframkriesing/">LinkedIn</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">Mastodon</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email me</a></li>
+<li style="text-decoration: line-through;">Twitter</li>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>
