@@ -9,7 +9,7 @@ import {writeOutputFile} from "../_deps/fs.js";
 import {findAlikeKataGroups, findRequiredKnowledgeKatas} from "./queries.js";
 
 const generateKataPage = async (site, kata, alikeKataGroups, requiredKnowledgeKatas, breadCrumbs, pageParams) => {
-  const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: kata.name, alikeKataGroups, requiredKnowledgeKatas};
+  const data = {...pageParams, kataData: kata, breadCrumbs, page: site, pageTitlePrefix: `${kata.groupName} – ${kata.name}`, alikeKataGroups, requiredKnowledgeKatas};
   const fileContent = await renderTemplate('katas/kata.html', data);
 
   await writeOutputFile(`${site.url}/index.html`, fileContent);
