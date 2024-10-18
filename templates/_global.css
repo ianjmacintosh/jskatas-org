@@ -1,6 +1,10 @@
 @import "./_vars.css";
 @import "./_reset.css";
 
+@view-transition {
+  navigation: auto;
+}
+
 body {
   font-family: monospace;
   -webkit-font-smoothing: antialiased;

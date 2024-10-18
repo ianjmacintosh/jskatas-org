@@ -62,7 +62,7 @@ const blogPostsForKataGroups = new Map([
 const buildKataBundles = () =>
   Promise.all(
     bundlePaths.map(async (bundlePath) => {
-        const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {assert: {type: "json"}})).default;
+        const bundleJson = (await import(path.join(kataRoot, bundlePath, '__all__.json'), {with: {type: "json"}})).default;
         return KataBundle.fromRawMetadataObject(bundleJson, {rootUrl: bundlePath, bundleId: bundlePath}, {blogPostsForKataGroups});
       }
     ));
