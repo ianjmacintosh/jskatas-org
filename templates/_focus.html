@@ -55,6 +55,8 @@
     {% endblock %}
   </div>
 
+  {% block afterMain %}{% endblock %}
+
   {{ parts.pageFooter(navigationItems) }}
   {{ parts.secondaryNavigation(navigationItems) }}
 {% endblock %}

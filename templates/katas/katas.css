@@ -11,9 +11,6 @@ main {
 }
 .intro {
 }
-  .intro p {
-    margin: 0 10% var(--spacing-larger);
-  }
   .intro h1 {
     font-size: var(--font-size-huge);
     text-align: center;
