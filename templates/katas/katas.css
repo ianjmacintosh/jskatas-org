@@ -68,10 +68,6 @@ nav.katas {
     font-weight: bold;
   }
 
-/* Do only add a margin to the top of the kata sections' H2s. */
-main h2 {
-  margin-top: var(--spacing-larger);
-}
 h2 .stats {
   display: block;
   color: var(--color-secondary);
