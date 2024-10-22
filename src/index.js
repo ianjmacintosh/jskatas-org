@@ -103,7 +103,13 @@ const runAndTimeIt = async (label, fn) => {
   console.timeEnd(paddedLabel);
 }
 
-const sortByItemsCount = (a, b) => a.length < b.length ? 1 : -1;
+const sortByNewestAndItemsCount = (a, b) => {
+  // Compare two arrays of katas: prioritize those with new katas, then by length
+  const aNewest = a.some(kata => kata.isNew);
+  const bNewest = b.some(kata => kata.isNew);
+  if (aNewest !== bNewest) return aNewest ? -1 : 1;
+  return b.length - a.length;  
+}
 const buildKataGroups = ({bundles}) => {
   // the kataGroups across ALL katas, independent of their bundle
   const groups = {};
@@ -118,7 +124,7 @@ const buildKataGroups = ({bundles}) => {
       groups[groupName].blogPosts = [...(groups[groupName].blogPosts ?? []), ...(katas.blogPosts ?? [])]; 
     });
   });
-  return Object.values(groups).sort(sortByItemsCount);
+  return Object.values(groups).sort(sortByNewestAndItemsCount);
 }
 
 console.time('Overall');
