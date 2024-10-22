@@ -11,9 +11,6 @@ main {
 }
 .intro {
 }
-  .intro p {
-    margin: 0 10% var(--spacing-larger);
-  }
   .intro h1 {
     font-size: var(--font-size-huge);
     text-align: center;
@@ -71,10 +68,6 @@ nav.katas {
     font-weight: bold;
   }
 
-/* Do only add a margin to the top of the kata sections' H2s. */
-main h2 {
-  margin-top: var(--spacing-larger);
-}
 h2 .stats {
   display: block;
   color: var(--color-secondary);
@@ -95,7 +88,15 @@ h2 a {
   padding: var(--spacing-small) var(--spacing-medium);
   border: 1px solid var(--color-foreground-highlight-3rd);
   background-image: linear-gradient(121deg, var(--color-background-main) 80%, var(--color-foreground-highlight-4th));
+  /* Make all kata groups visible on first sight. */
+  max-height: 6em;
+  overflow: hidden;
+  transition: 2s;
 }
+  .group:hover {
+    max-height: 100em; /* 100em seems to animate, 100% does not */
+    transition-delay: 0.5s; /* delay the "opening" of the group, so one can just move the mouse over it without a lot of jumping boxes */
+  }
   .group a {
     display: block;
   }
