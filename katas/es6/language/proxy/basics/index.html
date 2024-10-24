@@ -306,7 +306,10 @@ details[open] .content-wrapper {
       const logger = [];
       const proxy = new Proxy(target, {
         get() { logger.push(`get`) },
-        set() { logger.push(`set`); return true },
+        set() {
+          logger.push(`set`);
+          return true
+        },
       });
       proxy.x = 1;
       assert.deepEqual(logger, [&#39;get&#39;]);</jskatas-test-editor>
@@ -350,11 +353,11 @@ details[open] .content-wrapper {
 <jskatas-test-editor>
       const target = {x: 1, y: 2};
       const proxy = new Proxy(target, {
-        ownKeys() {},
-        has() {}
+        ownKeys: () =&gt; [],
+        has: () =&gt; false
       });
-      assert.deepEqual(Reflect.ownKeys(proxy), [&#39;x&#39;]);
-      assert.equal(&#39;y&#39; in proxy, true);</jskatas-test-editor>
+      assert.deepEqual(Reflect.ownKeys(proxy), [&#39;x&#39;], &#39;Checking `ownKeys`&#39;);
+      assert(&#39;y&#39; in proxy, &#39;Expected `y` to be in `proxy`, but it isnt :(&#39;);</jskatas-test-editor>
 </section>
 </details>
 <details class="test" data-test-index="7">
@@ -372,7 +375,7 @@ details[open] .content-wrapper {
 <h3>use cases</h3>
 <section>
 <details class="test" data-test-index="8">
-<summary>logging – WHEN intersecting getter and setter THEN one can log all access</summary>
+<summary>logging – WHEN intersecting getter and setter THEN one can log all accesses</summary>
 <section class="content-wrapper">
 <jskatas-test-editor>
       const accesses = [];
@@ -408,7 +411,7 @@ details[open] .content-wrapper {
         ownKeys(target) {return [&#39;content&#39;]}
       });
       assert.equal(JSON.stringify(proxy), &#39;{&quot;content&quot;:&quot;very secret stuff&quot;}&#39;);
-      
+
       // The `reads` are 2 and the `permissionDenied` is 1 because `JSON.stringify()` tries to access `toJSON` which we don&#39;t allow.
       assert.deepEqual(file.statistics, {reads: 2, permissionDenied: 1});</jskatas-test-editor>
 </section>
