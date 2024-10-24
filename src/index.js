@@ -111,6 +111,17 @@ const sortByNewestAndItemsCount = (a, b) => {
   if (aNewest !== bNewest) return aNewest ? -1 : 1;
   return b.length - a.length;  
 }
+
+const sortByNewestAndName = (a, b) => {
+  if (a.isNew) {
+    return -1;
+  }
+  if (b.isNew) {
+    return 1;
+  }
+  return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1
+};
+
 const buildKataGroups = ({bundles}) => {
   // the kataGroups across ALL katas, independent of their bundle
   const groups = {};
@@ -125,7 +136,10 @@ const buildKataGroups = ({bundles}) => {
       groups[groupName].blogPosts = [...(groups[groupName].blogPosts ?? []), ...(katas.blogPosts ?? [])]; 
     });
   });
-  return Object.values(groups).sort(sortByNewestAndItemsCount);
+  for (const groupName in groups) {
+    groups[groupName] = groups[groupName].sort(sortByNewestAndName);
+  }
+  return Object.values(groups).sort(sortByNewestAndItemsCount);  
 }
 
 console.time('Overall');

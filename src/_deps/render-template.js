@@ -18,7 +18,6 @@ nunjucksEnv.addFilter('toReadableDate', toReadableDate);
 nunjucksEnv.addFilter('toReadableYearAndMonth', toReadableYearAndMonth);
 nunjucksEnv.addFilter('toWeekday', toWeekday);
 nunjucksEnv.addFilter('mdToHtml', markdownToHtml);
-nunjucksEnv.addFilter('sortByKataName', (katas) => katas.sort((kata1, kata2) => kata1.name.toLowerCase() < kata2.name.toLowerCase() ? -1 : 1));
 
 const minifyOptions = {
   collapseWhitespace: true,

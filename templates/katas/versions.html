@@ -21,7 +21,7 @@
     {% for group in bundle.kataGroups %}
       <div class="group ">
         <h3>{{ group[0].groupName }} <span style="color: var(--color-foreground-highlight-2nd)">{{ group|length + group.blogPosts|length }}</span></h3>
-        {% for kata in group | sortByKataName %}
+        {% for kata in group %}
           <div class="kata">
             <a href="{{ kata.absolutePath }}">{{ kata.name | mdToHtml | safe }}</a>
             {% if kata.level === 'BEGINNER' %}
