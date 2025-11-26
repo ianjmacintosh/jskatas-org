@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<script type="importmap">
+{
+      "imports": {
+        "assert": "/assert.js"
+      }
+    }
+</script>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="author" content="Wolfram Kriesing">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A kata to (re-)learn about label | label basics | A label can be jumped to from break or continue | 6 tests to solve | Difficulty Level: INTERMEDIATE">
+<meta content="javascript, learning, coding, kata, es6 katas, koans, training, practice, exercises, challenges, programming skills, code kata, tests, unit tests, course, ECMAScript 3, label, label basics, " name="keywords">
+<link rel="preload" href="/_vars.css" as="style">
+<link rel="preload" href="/_reset.css" as="style">
+<link rel="preload" href="/_global.css" as="style">
+<link rel="preload" href="/_header.css" as="style">
+<link rel="preload" href="/katas/katas.css" as="style">
+<link rel="apple-touch-icon" href="/logo-180x180.png">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="twitter:card" content="summary"> <meta name="twitter:site" content="@jskatas">
+<meta name="twitter:title" content="label – label basics">
+<meta property="og:title" content="label – label basics">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jskatas.org/katas/es3/language/label/basics/"> <meta property="og:site_name" content="JavaScript Katas - Continuously Learn JavaScript. Your Way.">
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://speedin.site/static/js/collect.js"></script>
+<link rel="canonical" href="https://jskatas.org/katas/es3/language/label/basics/"> <title>label – label basics | JavaScript Katas</title>
+<script async defer="defer" type="module" src="https://more-html.github.io/components/src/Heading-loader.js"></script>
+<link rel="stylesheet" href="/katas/kata.css" type="text/css">
+<script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": ["Article", "LearningResource"],
+      "name": "label – label basics",
+      "headline": "label: label basics",
+      "description": "A label can be jumped to from break or continue",
+      "learningResourceType": "Kata",
+      "educationalLevel": "INTERMEDIATE",
+        "competencyRequired": [
+            "Block scope: `let` declaration"      
+        ],
+      
+      "contentUrl": "https://jskatas.org/katas/es3/language/label/basics/",
+      "datePublished": "26 November 2025",
+      "author": {"@type": "Person", "name": "Wolfram Kriesing"}
+    }
+</script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ace.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ace/1.24.1/mode-javascript.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="/assert.js" type="text/javascript" charset="utf-8"></script>
+<script src="/components/test-editor.js"></script>
+<script defer="defer" data-domain="jskatas.org" src="https://plausible.io/js/script.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+<body class="page-kata">
+<header>
+<a class="sitename" href="/">
+<span style="color: var(--color-foreground-highlight-2nd)">js</span>katas.org
+<span class="subtitle">
+Continuously Learn JavaScript. Your Way.
+</span>
+</a>
+<nav class="primary">
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</header>
+<nav class="breadcrumb">
+<ul>
+<li><a href="/katas/">All katas</a> &raquo;</li>
+<li>ECMAScript 3 &raquo;</li>
+<li>label &raquo;</li>
+<li>label basics</li>
+</ul>
+</nav>
+<h1>label: label basics</h1>
+<p>
+A label can be jumped to from break or continue
+</p>
+<div>
+<main>
+<div class="box-main-content">
+<script type="module">
+import {Tracking} from '/Tracking.js';
+    import {PageConfig} from '/PageConfig.js';
+    
+    //
+    // Page Config
+    //
+    const isOn = (configName) => {
+      if (configName === 'autoOpenFirstKata') return pageConfig.isAutoOpenFirstKataOn;
+      if (configName === 'autoOpenNextKata') return pageConfig.isAutoOpenNextKataOn;
+      return false;
+    }
+    const set = (key, value) => {
+      if (key === 'autoOpenFirstKata') pageConfig.isAutoOpenFirstKataOn = value;
+      if (key === 'autoOpenNextKata') pageConfig.isAutoOpenNextKataOn = value;
+    }
+    
+    const pageConfig = new PageConfig({storage: localStorage});
+    document.addEventListener('DOMContentLoaded', () => {
+      const $pageConfigCheckboxes = document.querySelectorAll('.page-config input[type=checkbox]');
+      $pageConfigCheckboxes.forEach((el) => {
+        el.checked = isOn(el.dataset.configName)
+        el.addEventListener('change', (event) => {
+          const $checkbox = event.target;
+          const configName = $checkbox.dataset.configName;
+          set(configName, $checkbox.checked);
+        });
+      });
+    });
+    
+    //
+    // ...
+    //
+    let didConfettiShow = false;
+    const showConfettiOnceWhenAllTestsPass = () => {
+      const allTestsPassed = tests.every((test) => test.passed);
+      if (allTestsPassed && false === didConfettiShow) {
+        import('/components/confetti.js');
+        document.body.append(document.createElement('jskatas-confetti'));
+        didConfettiShow = true;
+      }
+    };
+    
+    const openAndFocusNextTest = (testIndex) => {
+      if (pageConfig.isAutoOpenNextKataOn === false) {
+        return;
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      const $nextTest = $detailsNodes?.[testIndex + 1];
+      if (!$nextTest) {
+        return;
+      }
+      handleKataClick($nextTest, undefined, {forceFocus: true});
+      $nextTest.open = true;
+      setTimeout(() => {
+        $nextTest.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 1000);
+    };
+    
+    const tracking = new Tracking({track: plausible});
+    const tests = [];
+
+    const markTestAsPassed = (testIndex) => {
+      tests[testIndex].passed = true;
+      tracking.trackTestProgress(tests);
+      setTimeout(() => {
+        showConfettiOnceWhenAllTestsPass();
+        openAndFocusNextTest(testIndex);
+      }, 1000);
+    }
+    const markTestAsFailed = (testIndex) => {
+      tests[testIndex].passed = false;
+      tracking.trackTestProgress(tests);
+    }
+    
+    /**
+     * @param event {Event}
+     */
+    const onKataClick = (event) => {
+      const $clickedNode = event.target;
+      const $detailsNode = $clickedNode.closest('details');
+      if (!$detailsNode) {
+        console.error('Could not find the details node for the click event');
+        return;
+      }
+      handleKataClick($detailsNode, $clickedNode);
+    }
+
+    const initTheKataEditor = (editor, $detailsNode) => {
+      editor.loadCodeAndFocus();
+      const testIndex = Number($detailsNode.dataset.testIndex);
+      const $summary = $detailsNode.querySelector('summary');
+      
+      const onTestCodeChange = (testIndex) => (event) => {
+        const testPassed = event.detail?.testPassed;
+        if (testPassed) {
+          markTestAsPassed(testIndex);
+          $summary.classList.add('test-passed');
+        } else {
+          markTestAsFailed(testIndex);
+          $summary.classList.remove('test-passed');
+        }
+      };
+      
+      editor.addEventListener('change', onTestCodeChange(testIndex));
+    };
+
+    const loadedKataEditors = new Map();
+    const handleKataClick = ($detailsNode, $clickedNode = undefined, options = {forceFocus: false}) => {
+      const editor = $detailsNode.querySelector('jskatas-test-editor');
+      
+      if (options.forceFocus) {
+        editor.focus();
+      }
+      if (String($clickedNode?.tagName).toLowerCase() === 'jskatas-test-editor') {
+        editor.focus();
+        return;
+      }
+
+      // If the <details> is open just close it.
+      if ($detailsNode.open) {
+        if ($detailsNode?.tagName === 'SUMMARY') {
+          editor.blur();
+        }
+        return;
+      }
+
+      if (loadedKataEditors.has($detailsNode)) {
+        editor.delayedFocus();
+        return;
+      }
+      initTheKataEditor(editor, $detailsNode);
+      loadedKataEditors.set($detailsNode, true);
+    }
+    
+    const openAndFocusFirstKata = () => {
+      const $firstKata = document.querySelector('details');
+      setTimeout(() => {
+        handleKataClick($firstKata, undefined, {forceFocus: true});
+        $firstKata.open = true;
+      }, 100);
+    }
+    
+    // open first kata when the site is loaded and done rendering, delay it by 1 sec
+    document.addEventListener('DOMContentLoaded', () => {
+      if (pageConfig.isAutoOpenFirstKataOn) {
+        setTimeout(openAndFocusFirstKata, 1000);
+      }
+      
+      const $detailsNodes = document.querySelectorAll('details.test');
+      $detailsNodes.forEach(($detailsNode) => {
+        $detailsNode.addEventListener('click', onKataClick);
+        tests.push({passed: false});
+      });
+      
+      document.querySelector('.huge-link-as-button').addEventListener('click', openAndFocusFirstKata);
+    });
+</script>
+<style>
+details[open] .content-wrapper {
+      max-height: 100vh;
+      transition: max-height 2s ease-in;
+    }
+    
+    .content-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 2s ease-in;
+      margin-left: var(--spacing-medium); 
+      padding: var(--spacing-medium) 0;
+    }
+    
+    summary::marker {
+      color: red;
+    }
+    summary.test-passed::marker {
+      color: green;
+    }
+</style>
+<h2>Labeled statements basics</h2>
+<section>
+<details class="test" data-test-index="0">
+<summary>a label is a (non-reserved) word followed by a colon</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+    nonReservedWord;
+    { break nonReservedWord; }
+    assert(true);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="1">
+<summary>WHEN prefixing a block with a label THEN <code>break label</code> stops execution of this block</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+    label:
+    {
+      break;
+      assert(false, &#39;This should never be reached&#39;);
+    }
+    assert(true);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="2">
+<summary>GIVEN a nested loop WHEN breaking the most inner loop THEN both loops stop</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+    let count = 0;
+
+    outer-label:
+    for (let i = 0; i &lt; 3; i++) {
+      for (let j = 0; j &lt; 3; j++) {
+        count++;
+        break outer;
+      }
+    }
+
+    assert.deepEqual(count, 1);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="3">
+<summary>GIVEN a nested loop WHEN calling <code>continue label</code> inside THEN the inner loop is skipped</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+    let hits = [];
+    outer: for (let i = 0; i &lt; 2; i++) {
+      for (let j = 0; j &lt; 2; j++) {
+        if (j === 1) {
+          break outer;
+        }
+        hits.push([i, j]);
+      }
+    }
+    assert.deepEqual(hits, [[0, 0], [1, 0]]);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h3>some fun</h3>
+<section>
+<details class="test" data-test-index="4">
+<summary>an unused <code>label:</code> is fine, valid but useless JS</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      label
+      assert(true);</jskatas-test-editor>
+</section>
+</details>
+<details class="test" data-test-index="5">
+<summary>a URL is valid code 😮</summary>
+<section class="content-wrapper">
+<jskatas-test-editor>
+      http s://jskatas.org
+      assert(true);</jskatas-test-editor>
+</section>
+</details>
+</section>
+<h2>Links</h2>
+<p>
+<span class="metadata tag">mdn</span>
+<span class="metadata tag">docs</span>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/label">Very well readable, easy to understand description of how labels works.</a>
+<br>
+<span class="metadata tag">spec</span>
+<a href="https://ecma-international.org/wp-content/uploads/ECMA-262_3rd_edition_december_1999.pdf">The version of the specification where labels were introduced, see section 12.12. (PDF 723kB)</a>
+<br>
+<span class="metadata tag">article</span>
+<a href="https://0x96f.dev/blog/js-labeled-statements">Labeled statements - the forgotten JS feature – Filip</a>
+<br>
+</p>
+<h2>Required Knowledge</h2>
+<ul>
+<li>
+<a href="/katas/es6/language/block-scoping/let/">`let` declaration</a> (Block scope)
+</li>
+</ul>
+<h2>Related Katas</h2>
+<h3>label</h3>
+<ul>
+<li class="this-kata">label basics</li>
+</ul>
+<h2>Difficulty Level</h2>
+<p>INTERMEDIATE</p>
+<h2>First Published</h2>
+<p data-nosnippet>26 November 2025</p>
+<h2>Stats</h2>
+<p>6 tests to solve</p>
+</div>
+</main>
+<aside class="box-sidebar-container">
+<aside class="box-sidebar">
+<h2>How does it work?</h2>
+<ul>
+<li>Open one test (if it didn't auto-open yet)</li>
+<li>Read the description above the code</li>
+<li>Make the tests pass</li>
+<li>Do <strong>not change the <code>assert</code></strong> line(s)</li>
+<li>Move on to the next test</li>
+</ul>
+<button class="huge-link-as-button">Solve this kata &#9658;️</button>
+</aside>
+</aside>
+<aside class="box-sidebar-container">
+<!--    <aside class="box-sidebar">-->
+<!--      <h2>Recommended next katas</h2>-->
+<!--      <ul style="margin: 1rem">-->
+<!--        <li><a href="">parseInt in depth</a>-->
+<!--      </ul>-->
+<!--    </aside>-->
+<aside class="box-sidebar">
+<h2>Settings</h2>
+<ul class="page-config">
+<li><input type="checkbox" id="config-auto-open" data-config-name="autoOpenFirstKata">
+<label for="config-auto-open">Open 1st test on page load?
+<span class="hint">Will have an effect when opening the next kata page.</span>
+</label>
+</li>
+<li><input type="checkbox" id="config-auto-open-next-test" data-config-name="autoOpenNextKata">
+<label for="config-auto-open-next-test">Open next test on green?
+<span class="hint">When turned on, the next test automatically opens when you made the test pass (on green). And the next test is centered on the screen, so you can start working on it right away.
+</span>
+</label></li>
+</ul>
+</aside>
+</aside>
+<style>
+.box-sidebar.katas ul {
+      margin: 0;
+    }
+    .box-sidebar.katas li {
+      list-style: none;
+    }
+    
+    .box-sidebar .this-kata,
+    .box-sidebar .this-kata * {
+      color: var(--color-foreground-highlight);
+    }
+    
+    .page-config {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+    .page-config li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-small);
+    }
+    .page-config li > * {
+      padding-left: var(--spacing-small);
+    }
+    .page-config .hint {
+      display: block;
+      font-size: var(--font-size-smaller);
+      color: var(--color-foreground-2nd);
+    }
+</style>
+</div>
+<footer>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li><a href="https://www.linkedin.com/in/wolframkriesing/">LinkedIn</a></li>
+<li><a rel="me" href="https://mastodontech.de/@wolframkriesing">Mastodon</a></li>
+<li><a href="mailto:w+through-jskatas-blog-footer-contact@kriesing.de">Email me</a></li>
+<li style="text-decoration: line-through;">Twitter</li>
+<li>@jskatas on <a href="https://twitter.com/jskatas">twitter</a></li>
+</ul>
+</div>
+<div>
+<h2>Source Code</h2>
+<ul>
+<li>Page code at <a href="https://codeberg.org/wolframkriesing/jskatas.org">codeberg.org</a></li>
+<li>Kata's at <a href="https://codeberg.org/wolframkriesing/javascript-katas">codeberg.org</a></li>
+</ul>
+</div>
+</footer>
+<nav class="secondary">
+<div class="menu-button">&#9776;</div>
+<ul>
+<li><a href="https://mastodontech.de/@wolframkriesing" class="mastodon" title="Feedback welcome on Mastodon">
+<img src="/mastodon-icon.svg" alt="Mastodon" style="height: var(--font-size-large); vertical-align: middle;">
+</a></li>
+<li><a href="/katas/" class="kata">Katas</a></li>
+<li><a href="/blog/" class="blog">Blog</a></li>
+<li><a href="/about/" class="about">About</a></li>
+<li><a href="https://julenka.org" class="support ukraine">🇺🇦</a></li>
+</ul>
+</nav>
+</body>
+</html>
